@@ -1,7 +1,20 @@
 <?php
 // api/config.php
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Origin: *"); // En producción, cámbialo al dominio de tu web
+
+$origenesPermitidos = [
+    "https://davidparadix.github.io",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+];
+
+$origin = $_SERVER["HTTP_ORIGIN"] ?? "";
+if (in_array($origin, $origenesPermitidos, true)) {
+    header("Access-Control-Allow-Origin: {$origin}");
+} else {
+    header("Access-Control-Allow-Origin: https://davidparadix.github.io");
+}
+
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
 
@@ -16,6 +29,5 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// Mejor aún: leer desde variable de entorno del servidor/panel si está disponible
-define("GEMINI_API_KEY", getenv("GEMINI_API_KEY") ?: "TU_GEMINI_API_KEY");
+define("GEMINI_API_KEY", getenv("GEMINI_API_KEY") ?: "");
 define("GEMINI_MODEL", "gemini-2.5-flash");
