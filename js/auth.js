@@ -7,16 +7,23 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const RUTA_POR_ROL = {
-  admin: "/panel/admin.html",
-  profesor: "/panel/profesor.html",
-  estudiante: "/panel/estudiante.html"
-};
+function obtenerRaizProyecto() {
+  return window.location.pathname.includes("/panel/") ? ".." : ".";
+}
+
+function rutaPanelPorRol(rol) {
+  const raiz = obtenerRaizProyecto();
+  const mapas = {
+    admin: `${raiz}/panel/admin.html`,
+    profesor: `${raiz}/panel/profesor.html`,
+    estudiante: `${raiz}/panel/estudiante.html`
+  };
+  return mapas[rol] || `${raiz}/panel/estudiante.html`;
+}
 
 export async function iniciarSesion(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email, password);
-  const userRef = doc(db, "usuarios", cred.user.uid);
-  const snap = await getDoc(userRef);
+  const snap = await getDoc(doc(db, "usuarios", cred.user.uid));
 
   if (!snap.exists()) {
     throw new Error("El usuario no tiene perfil asignado en Firestore.");
@@ -28,30 +35,33 @@ export async function iniciarSesion(email, password) {
     throw new Error("Tu cuenta está suspendida. Contacta a la academia.");
   }
 
-  window.location.href = RUTA_POR_ROL[rol] || "/panel/estudiante.html";
+  window.location.href = rutaPanelPorRol(rol);
 }
 
 export function protegerPanel(rolesPermitidos = []) {
+  const raiz = obtenerRaizProyecto();
+
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
-      window.location.href = "/index.html";
+      window.location.href = `${raiz}/index.html`;
       return;
     }
 
     const snap = await getDoc(doc(db, "usuarios", user.uid));
     if (!snap.exists()) {
-      window.location.href = "/index.html";
+      window.location.href = `${raiz}/index.html`;
       return;
     }
 
     const userData = snap.data();
     if (rolesPermitidos.length > 0 && !rolesPermitidos.includes(userData.rol)) {
-      window.location.href = RUTA_POR_ROL[userData.rol] || "/index.html";
+      window.location.href = rutaPanelPorRol(userData.rol);
     }
   });
 }
 
 export async function cerrarSesion() {
+  const raiz = obtenerRaizProyecto();
   await signOut(auth);
-  window.location.href = "/index.html";
+  window.location.href = `${raiz}/index.html`;
 }
