@@ -1,5 +1,6 @@
 // js/ia-materiales.js
 import { auth, db } from "./firebase-config.js";
+import { API_BASE_URL } from "./api-config.js";
 import {
   collection,
   addDoc,
@@ -10,13 +11,8 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const ENDPOINT_IA = "/api/ia-clase.php";
-
-/**
- * Solicita al endpoint PHP que genere una clase, ejercicio o actividad con IA
- */
 export async function generarMaterialConIA({ idioma, nivel, tema, tipoActividad, instruccionesExtra }) {
-  const res = await fetch(ENDPOINT_IA, {
+  const res = await fetch(`${API_BASE_URL}/api/ia-clase.php`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -33,12 +29,9 @@ export async function generarMaterialConIA({ idioma, nivel, tema, tipoActividad,
     throw new Error(data.error || "No se pudo generar el contenido con IA.");
   }
 
-  return data; // { ok, tituloSugerido, idioma, nivel, tipoActividad, contenido }
+  return data;
 }
 
-/**
- * Publica/comparte el material en Firestore para que lo vean los estudiantes del idioma y nivel
- */
 export async function compartirMaterialConAlumnos({ titulo, idioma, nivel, tipo, contenido, claseId = null }) {
   const user = auth.currentUser;
   if (!user) throw new Error("Debes iniciar sesión.");
@@ -47,7 +40,7 @@ export async function compartirMaterialConAlumnos({ titulo, idioma, nivel, tipo,
     titulo: titulo.trim(),
     idioma,
     nivel,
-    tipo, // "ia_guia" | "ia_ejercicios" | "ia_dialogo" | "ia_vocabulario"
+    tipo,
     contenido,
     claseId,
     creadoPor: user.uid,
@@ -57,9 +50,6 @@ export async function compartirMaterialConAlumnos({ titulo, idioma, nivel, tipo,
   return docRef.id;
 }
 
-/**
- * Escucha en tiempo real los materiales compartidos para un idioma y nivel
- */
 export function observarMaterialesPorCurso(idioma, nivel, callback) {
   const q = query(
     collection(db, "materiales"),
