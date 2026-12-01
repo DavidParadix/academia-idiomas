@@ -28,7 +28,8 @@ if ($montoDolares <= 0 || $clientTxId === "") {
 $centavos = (int) round($montoDolares * 100);
 $protocolo = (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") ? "https" : "http";
 $host = $_SERVER["HTTP_HOST"] ?? "localhost";
-$responseUrl = "{$protocolo}://{$host}/panel/estudiante.html?pago=retorno";
+$responseUrl = filter_var($input["responseUrl"] ?? "", FILTER_VALIDATE_URL)
+    ?: "https://davidparadix.github.io/academia-idiomas/panel/estudiante.html";
 
 $payload = [
     "amount" => $centavos,
