@@ -1,41 +1,43 @@
 // js/pagos.js
-import { auth, db } from "./firebase-config.js";
+import { app, auth, db } from "./firebase-config.js";
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 import {
   collection,
   addDoc,
   doc,
   updateDoc,
-  query,
-  where,
-  orderBy,
-  onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/**
- * Sube un comprobante (JPG, PNG o PDF) al servidor PHP y devuelve su URL
- */
+const storage = getStorage(app);
+
 export async function subirComprobante(archivo) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Debes iniciar sesión.");
   if (!archivo) throw new Error("Selecciona un comprobante de transferencia.");
 
-  const formData = new FormData();
-  formData.append("comprobante", archivo);
-
-  const res = await fetch("/api/subir-comprobante.php", {
-    method: "POST",
-    body: formData
-  });
-
-  const data = await res.json();
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || "No se pudo subir el comprobante.");
+  const permitidos = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+  if (!permitidos.includes(archivo.type)) {
+    throw new Error("Solo se permiten archivos JPG, PNG, WEBP o PDF.");
   }
-  return data.url;
+
+  if (archivo.size > 5 * 1024 * 1024) {
+    throw new Error("El comprobante no debe superar los 5 MB.");
+  }
+
+  const ext = archivo.name.split(".").pop() || "bin";
+  const rutaStorage = `comprobantes/${user.uid}/${Date.now()}.${ext}`;
+  const archivoRef = ref(storage, rutaStorage);
+
+  await uploadBytes(archivoRef, archivo);
+  return await getDownloadURL(archivoRef);
 }
 
-/**
- * Registra un pago por transferencia en estado "pendiente"
- */
 export async function registrarTransferencia({ monto, concepto, banco, referencia, archivo }) {
   const user = auth.currentUser;
   if (!user) throw new Error("Debes iniciar sesión.");
@@ -51,16 +53,13 @@ export async function registrarTransferencia({ monto, concepto, banco, referenci
     banco: banco.trim(),
     referencia: referencia.trim(),
     comprobanteUrl,
-    estado: "pendiente", // pendiente | aprobado | rechazado
+    estado: "pendiente",
     creadoEn: serverTimestamp()
   });
 
   return pagoRef.id;
 }
 
-/**
- * Acción del administrador: aprueba o rechaza un pago y actualiza al estudiante
- */
 export async function resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado) {
   if (!["aprobado", "rechazado"].includes(nuevoEstado)) {
     throw new Error("Estado de pago no válido.");
