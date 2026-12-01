@@ -1,5 +1,6 @@
 // js/pagos-tarjeta.js
 import { auth, db } from "./firebase-config.js";
+import { API_BASE_URL, FRONTEND_BASE_URL } from "./api-config.js";
 import {
   collection,
   addDoc,
@@ -28,10 +29,15 @@ export async function iniciarPagoTarjeta({ monto, concepto }) {
     creadoEn: serverTimestamp()
   });
 
-  const res = await fetch("/api/payphone-init.php", {
+  const res = await fetch(`${API_BASE_URL}/api/payphone-init.php`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ monto: Number(monto), concepto, clientTxId })
+    body: JSON.stringify({
+      monto: Number(monto),
+      concepto,
+      clientTxId,
+      responseUrl: `${FRONTEND_BASE_URL}/panel/estudiante.html`
+    })
   });
 
   const data = await res.json();
@@ -50,7 +56,7 @@ export async function verificarRetornoTarjeta() {
 
   if (!id || !clientTxId || !user) return null;
 
-  const res = await fetch("/api/payphone-confirm.php", {
+  const res = await fetch(`${API_BASE_URL}/api/payphone-confirm.php`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, clientTxId })
@@ -86,5 +92,7 @@ export async function verificarRetornoTarjeta() {
     }
   }
 
+  // Limpia los parámetros de la URL tras procesar
+  window.history.replaceState({}, document.title, window.location.pathname);
   return data;
 }
