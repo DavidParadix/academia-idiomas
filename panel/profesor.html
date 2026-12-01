@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Profesor - Academia de Idiomas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- Barra superior -->
+  <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-bold">Panel del Profesor</h1>
+      <p id="info-profesor" class="text-xs text-slate-300">Cargando sesión...</p>
+    </div>
+    <button id="btn-salir" class="bg-rose-600 hover:bg-rose-500 text-white text-sm px-4 py-2 rounded-lg">
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+
+    <!-- SECCIÓN 1: Crear clase Zoom + Asistencia en vivo -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Crear clase -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-4">1. Programar Clase en Vivo (Zoom)</h2>
+        <form id="form-clase" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Título de la clase</label>
+            <input id="clase-titulo" type="text" required placeholder="Ej. Speaking: Present Continuous"
+              class="w-full border rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Idioma</label>
+              <select id="clase-idioma" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="Inglés">Inglés</option>
+                <option value="Francés">Francés</option>
+                <option value="Alemán">Alemán</option>
+                <option value="Italiano">Italiano</option>
+                <option value="Español">Español</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nivel</label>
+              <select id="clase-nivel" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Fecha y hora</label>
+              <input id="clase-fecha" type="datetime-local" required
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tolerancia (min)</label>
+              <input id="clase-tolerancia" type="number" value="5" min="0" max="60"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Enlace de Zoom</label>
+            <input id="clase-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
+              class="w-full border rounded-lg px-3 py-2 text-sm" />
+          </div>
+
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-lg text-sm">
+            Guardar Clase
+          </button>
+        </form>
+        <p id="msg-clase" class="text-xs mt-2 text-emerald-700 font-medium"></p>
+      </div>
+
+      <!-- Mis clases y asistencia dual -->
+      <div class="bg-white rounded-xl shadow p-6 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold mb-3">2. Mis Clases y Asistencia (Profesor y Alumnos)</h2>
+          <div id="lista-clases-profesor" class="space-y-2 max-h-60 overflow-y-auto mb-4">
+            <p class="text-xs text-slate-500">Cargando clases...</p>
+          </div>
+        </div>
+
+        <div id="panel-asistencia" class="border-t pt-4 hidden">
+          <h3 class="text-sm font-bold mb-2">Asistencia de la clase seleccionada</h3>
+          <div id="asistencia-profesor" class="text-xs bg-slate-100 p-2.5 rounded-lg mb-2"></div>
+          <ul id="asistencia-estudiantes" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECCIÓN 2: Generador con IA y compartir material -->
+    <section class="bg-white rounded-xl shadow p-6">
+      <h2 class="text-base font-bold mb-4">3. Asistente IA para Clases y Trabajos (Compartir con Alumnos)</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Idioma</label>
+          <select id="ia-idioma" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="Inglés">Inglés</option>
+            <option value="Francés">Francés</option>
+            <option value="Alemán">Alemán</option>
+            <option value="Italiano">Italiano</option>
+            <option value="Español">Español</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Nivel</label>
+          <select id="ia-nivel" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tipo de material</label>
+          <select id="ia-tipo" class="w-full border rounded-lg px-3 py-2 text-sm">
+            <option value="ia_guia">Guía de clase</option>
+            <option value="ia_ejercicios">Ejercicios prácticos</option>
+            <option value="ia_dialogo">Diálogo / Conversación</option>
+            <option value="ia_vocabulario">Vocabulario y ejemplos</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Tema</label>
+          <input id="ia-tema" type="text" placeholder="Ej. Pedir comida en un restaurante"
+            class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs font-semibold mb-1">Instrucciones adicionales (opcional)</label>
+        <input id="ia-extra" type="text" placeholder="Ej. Incluye 6 preguntas de opción múltiple con respuestas al final"
+          class="w-full border rounded-lg px-3 py-2 text-sm" />
+      </div>
+
+      <button id="btn-generar-ia" type="button"
+        class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2 rounded-lg text-sm">
+        Generar con IA
+      </button>
+      <span id="estado-ia" class="ml-3 text-xs text-slate-600"></span>
+
+      <!-- Área editable antes de compartir -->
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Título para compartir</label>
+          <input id="ia-titulo-compartir" type="text" placeholder="Título del recurso"
+            class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Contenido generado (puedes editarlo antes de publicar)</label>
+          <textarea id="ia-resultado" rows="10"
+            class="w-full border rounded-lg p-3 text-sm font-mono bg-slate-50"></textarea>
+        </div>
+        <button id="btn-compartir-ia" type="button"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-lg text-sm">
+          Compartir con Estudiantes
+        </button>
+        <p id="msg-compartir" class="text-xs text-emerald-700 font-medium"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { auth, db } from "../js/firebase-config.js";
+    import {
+      crearClaseZoom,
+      entrarClaseYRegistrarAsistencia,
+      observarAsistenciaDeClase
+    } from "../js/clases-asistencia.js";
+    import {
+      generarMaterialConIA,
+      compartirMaterialConAlumnos
+    } from "../js/ia-materiales.js";
+    import {
+      collection,
+      query,
+      where,
+      orderBy,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    protegerPanel(["profesor", "admin"]);
+
+    document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+
+    let desuscribirAsistencia = null;
+
+    // 1. Crear clase Zoom
+    document.getElementById("form-clase").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-clase");
+      msg.textContent = "Guardando clase...";
+      try {
+        await crearClaseZoom({
+          titulo: document.getElementById("clase-titulo").value,
+          idioma: document.getElementById("clase-idioma").value,
+          nivel: document.getElementById("clase-nivel").value,
+          fechaHoraISO: document.getElementById("clase-fecha").value,
+          zoomUrl: document.getElementById("clase-zoom").value,
+          toleranciaMinutos: document.getElementById("clase-tolerancia").value
+        });
+        e.target.reset();
+        msg.textContent = "Clase programada correctamente.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    // 2. Listar clases del profesor
+    onAuthStateChanged(auth, (user) => {
+      if (!user) return;
+      document.getElementById("info-profesor").textContent = `Sesión: ${user.email}`;
+
+      const q = query(
+        collection(db, "clases"),
+        where("profesorId", "==", user.uid),
+        orderBy("fechaHora", "desc")
+      );
+
+      onSnapshot(q, (snap) => {
+        const cont = document.getElementById("lista-clases-profesor");
+        cont.innerHTML = "";
+        if (snap.empty) {
+          cont.innerHTML = `<p class="text-xs text-slate-500">Aún no tienes clases programadas.</p>`;
+          return;
+        }
+
+        snap.forEach((docSnap) => {
+          const c = docSnap.data();
+          const fechaStr = c.fechaHora?.toDate
+            ? c.fechaHora.toDate().toLocaleString()
+            : "";
+
+          const item = document.createElement("div");
+          item.className = "border rounded-lg p-3 flex flex-wrap items-center justify-between gap-2";
+          item.innerHTML = `
+            <div>
+              <p class="text-sm font-semibold">${c.titulo} <span class="text-xs text-blue-700">[${c.idioma} ${c.nivel}]</span></p>
+              <p class="text-xs text-slate-500">${fechaStr}</p>
+            </div>
+            <div class="flex gap-2">
+              <button data-entrar="${docSnap.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3 py-1.5 rounded">
+                Entrar Zoom
+              </button>
+              <button data-ver="${docSnap.id}" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-3 py-1.5 rounded">
+                Asistencia
+              </button>
+            </div>
+          `;
+
+          item.querySelector("[data-entrar]").addEventListener("click", async () => {
+            try {
+              const estado = await entrarClaseYRegistrarAsistencia(docSnap.id);
+              alert(`Asistencia de profesor registrada (${estado}). Abriendo Zoom...`);
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+
+          item.querySelector("[data-ver]").addEventListener("click", () => {
+            if (desuscribirAsistencia) desuscribirAsistencia();
+            document.getElementById("panel-asistencia").classList.remove("hidden");
+
+            desuscribirAsistencia = observarAsistenciaDeClase(docSnap.id, ({ profesor, estudiantes }) => {
+              const profBox = document.getElementById("asistencia-profesor");
+              if (profesor) {
+                const horaP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
+                profBox.innerHTML = `<strong>Profesor:</strong> ${profesor.nombreUsuario} — Ingresó a las <strong>${horaP}</strong> (${profesor.estado})`;
+              } else {
+                profBox.innerHTML = `<strong>Profesor:</strong> Aún no ha marcado ingreso a Zoom.`;
+              }
+
+              const ulEst = document.getElementById("asistencia-estudiantes");
+              ulEst.innerHTML = estudiantes.length
+                ? estudiantes.map((est) => {
+                    const horaE = est.horaIngreso?.toDate ? est.horaIngreso.toDate().toLocaleTimeString() : "";
+                    return `<li class="flex justify-between border-b pb-1">
+                      <span>${est.nombreUsuario}</span>
+                      <span class="font-medium">${horaE} · ${est.estado}</span>
+                    </li>`;
+                  }).join("")
+                : `<li class="text-slate-500">Sin estudiantes conectados aún.</li>`;
+            });
+          });
+
+          cont.appendChild(item);
+        });
+      });
+    });
+
+    // 3. Generar material con IA
+    document.getElementById("btn-generar-ia").addEventListener("click", async () => {
+      const estado = document.getElementById("estado-ia");
+      estado.textContent = "Generando contenido con IA...";
+      try {
+        const res = await generarMaterialConIA({
+          idioma: document.getElementById("ia-idioma").value,
+          nivel: document.getElementById("ia-nivel").value,
+          tipoActividad: document.getElementById("ia-tipo").value,
+          tema: document.getElementById("ia-tema").value,
+          instruccionesExtra: document.getElementById("ia-extra").value
+        });
+        document.getElementById("ia-titulo-compartir").value = res.tituloSugerido;
+        document.getElementById("ia-resultado").value = res.contenido;
+        estado.textContent = "Listo para revisar y compartir.";
+      } catch (err) {
+        estado.textContent = err.message;
+      }
+    });
+
+    // 4. Compartir material en Firestore
+    document.getElementById("btn-compartir-ia").addEventListener("click", async () => {
+      const msg = document.getElementById("msg-compartir");
+      msg.textContent = "Compartiendo con estudiantes...";
+      try {
+        await compartirMaterialConAlumnos({
+          titulo: document.getElementById("ia-titulo-compartir").value,
+          idioma: document.getElementById("ia-idioma").value,
+          nivel: document.getElementById("ia-nivel").value,
+          tipo: document.getElementById("ia-tipo").value,
+          contenido: document.getElementById("ia-resultado").value
+        });
+        msg.textContent = "Material publicado y disponible para los estudiantes.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

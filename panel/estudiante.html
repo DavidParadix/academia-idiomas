@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Estudiante - Academia de Idiomas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-bold">Mi Aula Virtual</h1>
+      <p id="info-estudiante" class="text-xs text-slate-300">Cargando perfil...</p>
+    </div>
+    <button id="btn-salir" class="bg-rose-600 hover:bg-rose-500 text-white text-sm px-4 py-2 rounded-lg">
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+
+    <!-- Aviso de retorno tras pago con tarjeta -->
+    <div id="aviso-pago" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl text-sm"></div>
+
+    <!-- Clases y materiales -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Próximas clases -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-4">Mis Clases en Vivo</h2>
+        <div id="lista-clases-estudiante" class="space-y-3">
+          <p class="text-xs text-slate-500">Cargando clases...</p>
+        </div>
+      </div>
+
+      <!-- Materiales compartidos por el profesor / IA -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-4">Materiales y Actividades Compartidas</h2>
+        <div id="lista-materiales" class="space-y-3 max-h-96 overflow-y-auto">
+          <p class="text-xs text-slate-500">Cargando materiales...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Pagos: Transferencia y Tarjeta -->
+    <section class="bg-white rounded-xl shadow p-6">
+      <h2 class="text-base font-bold mb-4">Pagos de Curso / Mensualidad</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Cobro con tarjeta -->
+        <div class="border rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">Pago directo con Tarjeta</h3>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Concepto</label>
+            <input id="tarjeta-concepto" type="text" value="Mensualidad Idiomas"
+              class="w-full border rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
+            <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
+              class="w-full border rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <button id="btn-pagar-tarjeta" type="button"
+            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-lg text-sm">
+            Pagar con Tarjeta
+          </button>
+        </div>
+
+        <!-- Pago por transferencia -->
+        <form id="form-transferencia" class="border rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">Reportar Transferencia Bancaria</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Banco</label>
+              <input id="transf-banco" type="text" required placeholder="Ej. Pichincha"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">N° Comprobante</label>
+              <input id="transf-ref" type="text" required placeholder="Ej. 8849201"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
+              <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Archivo (JPG/PNG/PDF)</label>
+              <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
+                class="w-full text-xs border rounded-lg p-1.5" />
+            </div>
+          </div>
+          <input id="transf-concepto" type="hidden" value="Mensualidad Idiomas" />
+          <button type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm">
+            Enviar Comprobante
+          </button>
+          <p id="msg-transf" class="text-xs text-emerald-700 font-medium"></p>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { auth, db } from "../js/firebase-config.js";
+    import { entrarClaseYRegistrarAsistencia } from "../js/clases-asistencia.js";
+    import { observarMaterialesPorCurso } from "../js/ia-materiales.js";
+    import { registrarTransferencia } from "../js/pagos.js";
+    import { iniciarPagoTarjeta, verificarRetornoTarjeta } from "../js/pagos-tarjeta.js";
+    import {
+      collection,
+      doc,
+      getDoc,
+      query,
+      where,
+      orderBy,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    protegerPanel(["estudiante", "admin"]);
+    document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+
+      const snap = await getDoc(doc(db, "usuarios", user.uid));
+      const perfil = snap.exists() ? snap.data() : {};
+      const idioma = perfil.idioma || "Inglés";
+      const nivel = perfil.nivel || "A1";
+      const estadoPago = perfil.estadoPago || "pendiente";
+
+      document.getElementById("info-estudiante").textContent =
+        `${user.email} · ${idioma} ${nivel} · Estado de pago: ${estadoPago.toUpperCase()}`;
+
+      // Verificar retorno de pago con tarjeta si aplica
+      try {
+        const retorno = await verificarRetornoTarjeta();
+        if (retorno) {
+          const aviso = document.getElementById("aviso-pago");
+          aviso.classList.remove("hidden");
+          aviso.textContent = retorno.aprobado
+            ? "¡Pago con tarjeta aprobado! Tu acceso está activo."
+            : `Estado del pago con tarjeta: ${retorno.estadoTexto}`;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      // Clases del idioma y nivel del alumno
+      const qClases = query(
+        collection(db, "clases"),
+        where("idioma", "==", idioma),
+        where("nivel", "==", nivel),
+        orderBy("fechaHora", "asc")
+      );
+
+      onSnapshot(qClases, (cSnap) => {
+        const cont = document.getElementById("lista-clases-estudiante");
+        cont.innerHTML = "";
+        if (cSnap.empty) {
+          cont.innerHTML = `<p class="text-xs text-slate-500">No hay clases programadas para ${idioma} ${nivel}.</p>`;
+          return;
+        }
+
+        cSnap.forEach((d) => {
+          const c = d.data();
+          const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+          const div = document.createElement("div");
+          div.className = "border rounded-lg p-3 flex items-center justify-between gap-2";
+          div.innerHTML = `
+            <div>
+              <p class="text-sm font-semibold">${c.titulo}</p>
+              <p class="text-xs text-slate-500">${fechaStr}</p>
+            </div>
+            <button class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-2 rounded-lg font-semibold">
+              Entrar a Clase
+            </button>
+          `;
+          div.querySelector("button").addEventListener("click", async () => {
+            try {
+              const estado = await entrarClaseYRegistrarAsistencia(d.id);
+              alert(`Tu asistencia quedó registrada (${estado}). Abriendo Zoom...`);
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+          cont.appendChild(div);
+        });
+      });
+
+      // Materiales compartidos
+      observarMaterialesPorCurso(idioma, nivel, (materiales) => {
+        const cont = document.getElementById("lista-materiales");
+        cont.innerHTML = "";
+        if (!materiales.length) {
+          cont.innerHTML = `<p class="text-xs text-slate-500">Aún no hay materiales compartidos para este grupo.</p>`;
+          return;
+        }
+
+        materiales.forEach((m) => {
+          const card = document.createElement("div");
+          card.className = "border rounded-lg p-3 bg-slate-50";
+          card.innerHTML = `
+            <p class="text-sm font-bold">${m.titulo}</p>
+            <p class="text-[11px] text-indigo-700 mb-2">Tipo: ${m.tipo}</p>
+            <pre class="whitespace-pre-wrap text-xs bg-white p-2.5 rounded border">${m.contenido}</pre>
+          `;
+          cont.appendChild(card);
+        });
+      });
+    });
+
+    // Pago con tarjeta
+    document.getElementById("btn-pagar-tarjeta").addEventListener("click", async () => {
+      try {
+        await iniciarPagoTarjeta({
+          concepto: document.getElementById("tarjeta-concepto").value,
+          monto: document.getElementById("tarjeta-monto").value
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    // Pago por transferencia
+    document.getElementById("form-transferencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-transf");
+      msg.textContent = "Subiendo comprobante y registrando pago...";
+      try {
+        await registrarTransferencia({
+          banco: document.getElementById("transf-banco").value,
+          referencia: document.getElementById("transf-ref").value,
+          monto: document.getElementById("transf-monto").value,
+          concepto: document.getElementById("transf-concepto").value,
+          archivo: document.getElementById("transf-archivo").files[0]
+        });
+        e.target.reset();
+        msg.textContent = "Comprobante enviado. Queda pendiente de revisión por administración.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

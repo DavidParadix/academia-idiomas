@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia de Idiomas - Aula Virtual</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Encabezado -->
+  <header class="bg-slate-900 text-white px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-lg tracking-tight">Academia de Idiomas</span>
+        <span class="text-xs bg-blue-600 px-2 py-0.5 rounded-full">Clases en Vivo</span>
+      </div>
+      <a href="#acceso" class="text-sm bg-blue-600 hover:bg-blue-500 px-4 py-1.5 rounded-lg font-medium">
+        Iniciar sesión
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+    <!-- Información de la academia -->
+    <section class="lg:col-span-7 space-y-5">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+        Plataforma Educativa
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+        Aprende idiomas en vivo con profesores y materiales asistidos por IA
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Accede a tus clases por Zoom, descarga guías y ejercicios prácticos compartidos por tu docente,
+        consulta tu registro de asistencia y gestiona tus pagos directamente en la plataforma.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+        <div class="bg-white p-4 rounded-xl shadow-sm border">
+          <p class="font-bold text-slate-900">Clases en Vivo (Zoom)</p>
+          <p class="text-xs text-slate-500 mt-1">Ingreso directo desde tu aula con registro automático de asistencia.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border">
+          <p class="font-bold text-slate-900">Guías y Ejercicios con IA</p>
+          <p class="text-xs text-slate-500 mt-1">Materiales adaptados a tu idioma y nivel listos para practicar.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border">
+          <p class="font-bold text-slate-900">Control de Asistencia Dual</p>
+          <p class="text-xs text-slate-500 mt-1">Registro de ingreso tanto de profesores como de estudiantes.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow-sm border">
+          <p class="font-bold text-slate-900">Pagos en Línea</p>
+          <p class="text-xs text-slate-500 mt-1">Paga con tarjeta o reporta tu transferencia con comprobante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de inicio de sesión -->
+    <section id="acceso" class="lg:col-span-5">
+      <div class="bg-white rounded-2xl shadow-md border p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Ingresar al Campus</h2>
+        <p class="text-xs text-slate-500 mb-6">
+          Ingresa con tu correo y contraseña asignados para ir a tu panel.
+        </p>
+
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1">
+              Correo electrónico
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">
+              Contraseña
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <button
+            id="btn-login"
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-slate-400 text-white font-semibold py-2.5 rounded-lg text-sm transition"
+          >
+            Entrar a mi panel
+          </button>
+        </form>
+
+        <p id="msg-login" class="text-xs text-rose-600 font-medium mt-3 min-h-[1rem]"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t py-4 px-6 text-center text-xs text-slate-500">
+    Academia de Idiomas · Plataforma Web + Firebase
+  </footer>
+
+  <script type="module">
+    import { iniciarSesion } from "./js/auth.js";
+
+    const form = document.getElementById("form-login");
+    const btn = document.getElementById("btn-login");
+    const msg = document.getElementById("msg-login");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        await iniciarSesion(email, password);
+      } catch (err) {
+        msg.textContent = err.message || "No se pudo iniciar sesión.";
+        btn.disabled = false;
+        btn.textContent = "Entrar a mi panel";
+      }
+    });
+  </script>
+</body>
+</html>

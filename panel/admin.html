@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador - Academia de Idiomas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- Barra superior -->
+  <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-lg font-bold">Panel de Administración</h1>
+      <p id="info-admin" class="text-xs text-slate-300">Cargando sesión...</p>
+    </div>
+    <button id="btn-salir" class="bg-rose-600 hover:bg-rose-500 text-white text-sm px-4 py-2 rounded-lg">
+      Cerrar sesión
+    </button>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+
+    <!-- FILA 1: Crear/Guardar Perfil de Usuario + Revisión de Pagos -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Alta / Actualización de Usuario en Firestore -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-1">1. Registrar / Asignar Perfil de Usuario</h2>
+        <p class="text-xs text-slate-500 mb-4">
+          Guarda el perfil en Firestore. Si ya tienes su <code>UID</code> de Authentication, pégalo; si no, se genera un ID de perfil para vincularlo luego.
+        </p>
+
+        <form id="form-usuario" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nombre completo</label>
+              <input id="usr-nombre" type="text" required placeholder="Ej. Ana María López"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Correo electrónico</label>
+              <input id="usr-email" type="email" required placeholder="ana@correo.com"
+                class="w-full border rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Rol</label>
+              <select id="usr-rol" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="estudiante">Estudiante</option>
+                <option value="profesor">Profesor</option>
+                <option value="admin">Administrador</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Idioma</label>
+              <select id="usr-idioma" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="Inglés">Inglés</option>
+                <option value="Francés">Francés</option>
+                <option value="Alemán">Alemán</option>
+                <option value="Italiano">Italiano</option>
+                <option value="Español">Español</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nivel</label>
+              <select id="usr-nivel" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">UID de Firebase Auth (opcional)</label>
+              <input id="usr-uid" type="text" placeholder="Ej. 8kLm92xPq..."
+                class="w-full border rounded-lg px-3 py-2 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Estado de pago</label>
+              <select id="usr-pago" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="pendiente">Pendiente</option>
+                <option value="activo">Activo</option>
+                <option value="vencido">Vencido</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-lg text-sm">
+            Guardar Perfil de Usuario
+          </button>
+        </form>
+        <p id="msg-usuario" class="text-xs mt-2 text-emerald-700 font-medium"></p>
+      </div>
+
+      <!-- Pagos y Comprobantes -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-3">2. Pagos y Transferencias por Revisar</h2>
+        <div id="lista-pagos" class="space-y-3 max-h-96 overflow-y-auto">
+          <p class="text-xs text-slate-500">Cargando pagos...</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FILA 2: Usuarios Registrados + Clases y Asistencia General -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Lista de usuarios -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-3">3. Usuarios Registrados</h2>
+        <div id="lista-usuarios" class="space-y-2 max-h-80 overflow-y-auto text-xs">
+          <p class="text-slate-500">Cargando usuarios...</p>
+        </div>
+      </div>
+
+      <!-- Clases y Asistencia -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-bold mb-3">4. Clases Programadas y Asistencia</h2>
+        <div id="lista-clases-admin" class="space-y-2 max-h-52 overflow-y-auto mb-4">
+          <p class="text-xs text-slate-500">Cargando clases...</p>
+        </div>
+
+        <div id="detalle-asistencia-admin" class="border-t pt-3 hidden">
+          <h3 class="text-xs font-bold uppercase text-slate-600 mb-2">Asistencia de la clase</h3>
+          <div id="admin-asist-profesor" class="text-xs bg-slate-100 p-2 rounded mb-2"></div>
+          <ul id="admin-asist-estudiantes" class="space-y-1 text-xs max-h-36 overflow-y-auto"></ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { auth, db } from "../js/firebase-config.js";
+    import { resolverPagoTransferencia } from "../js/pagos.js";
+    import { observarAsistenciaDeClase } from "../js/clases-asistencia.js";
+    import {
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    protegerPanel(["admin"]);
+    document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("info-admin").textContent = `Administrador: ${user.email}`;
+      }
+    });
+
+    // 1. Guardar perfil de usuario en Firestore
+    document.getElementById("form-usuario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-usuario");
+      msg.textContent = "Guardando perfil...";
+
+      try {
+        const uidInput = document.getElementById("usr-uid").value.trim();
+        const docId = uidInput || `perfil_${Date.now()}`;
+        const rol = document.getElementById("usr-rol").value;
+
+        await setDoc(doc(db, "usuarios", docId), {
+          uid: uidInput || null,
+          nombre: document.getElementById("usr-nombre").value.trim(),
+          email: document.getElementById("usr-email").value.trim().toLowerCase(),
+          rol,
+          idioma: document.getElementById("usr-idioma").value,
+          nivel: document.getElementById("usr-nivel").value,
+          estadoPago: document.getElementById("usr-pago").value,
+          activo: true,
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+
+        e.target.reset();
+        msg.textContent = `Perfil guardado (ID: ${docId}).`;
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    // 2. Escuchar pagos en tiempo real
+    const qPagos = query(collection(db, "pagos"), orderBy("creadoEn", "desc"));
+    onSnapshot(qPagos, (snap) => {
+      const cont = document.getElementById("lista-pagos");
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-xs text-slate-500">No hay pagos registrados todavía.</p>`;
+        return;
+      }
+
+      snap.forEach((docSnap) => {
+        const p = docSnap.data();
+        const badgeColor =
+          p.estado === "aprobado"
+            ? "bg-emerald-100 text-emerald-800"
+            : p.estado === "rechazado"
+            ? "bg-rose-100 text-rose-800"
+            : "bg-amber-100 text-amber-800";
+
+        const card = document.createElement("div");
+        card.className = "border rounded-lg p-3 space-y-2 text-xs";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">$${Number(p.monto || 0).toFixed(2)} · ${p.metodo || "pago"}</span>
+            <span class="px-2 py-0.5 rounded-full font-semibold ${badgeColor}">${p.estado}</span>
+          </div>
+          <p class="text-slate-600">Estudiante: <strong>${p.estudianteEmail || p.estudianteId}</strong></p>
+          ${p.banco ? `<p class="text-slate-600">Banco: ${p.banco} · Ref: ${p.referencia || "-"}</p>` : ""}
+          ${p.comprobanteUrl ? `<a href="${p.comprobanteUrl}" target="_blank" rel="noopener" class="inline-block text-blue-600 underline font-medium">Ver comprobante</a>` : ""}
+          <div class="flex gap-2 pt-1">
+            <button data-aprobar class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded font-semibold">
+              Aprobar
+            </button>
+            <button data-rechazar class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded font-semibold">
+              Rechazar
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-aprobar]").addEventListener("click", async () => {
+          try {
+            await resolverPagoTransferencia(docSnap.id, p.estudianteId, "aprobado");
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+
+        card.querySelector("[data-rechazar]").addEventListener("click", async () => {
+          try {
+            await resolverPagoTransferencia(docSnap.id, p.estudianteId, "rechazado");
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+
+        cont.appendChild(card);
+      });
+    });
+
+    // 3. Listar usuarios
+    onSnapshot(collection(db, "usuarios"), (snap) => {
+      const cont = document.getElementById("lista-usuarios");
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">Sin usuarios en Firestore.</p>`;
+        return;
+      }
+
+      snap.forEach((docSnap) => {
+        const u = docSnap.data();
+        const row = document.createElement("div");
+        row.className = "border rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2";
+        row.innerHTML = `
+          <div>
+            <p class="font-bold text-slate-900">${u.nombre || "Sin nombre"} <span class="text-blue-700">[${u.rol}]</span></p>
+            <p class="text-slate-500">${u.email || ""} · ${u.idioma || ""} ${u.nivel || ""}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">Pago: ${u.estadoPago || "-"}</span>
+            <button data-toggle-pago class="border px-2 py-1 rounded hover:bg-slate-50 font-medium">
+              Cambiar pago
+            </button>
+          </div>
+        `;
+
+        row.querySelector("[data-toggle-pago]").addEventListener("click", async () => {
+          const siguiente = u.estadoPago === "activo" ? "pendiente" : "activo";
+          await updateDoc(doc(db, "usuarios", docSnap.id), {
+            estadoPago: siguiente,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        cont.appendChild(row);
+      });
+    });
+
+    // 4. Clases y Asistencia General
+    let unsubAsist = null;
+    const qClases = query(collection(db, "clases"), orderBy("fechaHora", "desc"));
+    onSnapshot(qClases, (snap) => {
+      const cont = document.getElementById("lista-clases-admin");
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-xs text-slate-500">No hay clases registradas.</p>`;
+        return;
+      }
+
+      snap.forEach((docSnap) => {
+        const c = docSnap.data();
+        const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+        const item = document.createElement("div");
+        item.className = "border rounded-lg p-2.5 flex items-center justify-between gap-2 text-xs";
+        item.innerHTML = `
+          <div>
+            <p class="font-semibold">${c.titulo} <span class="text-blue-700">[${c.idioma} ${c.nivel}]</span></p>
+            <p class="text-slate-500">${fechaStr}</p>
+          </div>
+          <button class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded">
+            Ver asistencia
+          </button>
+        `;
+
+        item.querySelector("button").addEventListener("click", () => {
+          if (unsubAsist) unsubAsist();
+          document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
+
+          unsubAsist = observarAsistenciaDeClase(docSnap.id, ({ profesor, estudiantes }) => {
+            const profDiv = document.getElementById("admin-asist-profesor");
+            if (profesor) {
+              const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
+              profDiv.innerHTML = `<strong>Profesor:</strong> ${profesor.nombreUsuario} — <strong>${hP}</strong> (${profesor.estado})`;
+            } else {
+              profDiv.innerHTML = `<strong>Profesor:</strong> Sin registro de ingreso.`;
+            }
+
+            const ul = document.getElementById("admin-asist-estudiantes");
+            ul.innerHTML = estudiantes.length
+              ? estudiantes.map((est) => {
+                  const hE = est.horaIngreso?.toDate ? est.horaIngreso.toDate().toLocaleTimeString() : "";
+                  return `<li class="flex justify-between border-b pb-1">
+                    <span>${est.nombreUsuario}</span>
+                    <span>${hE} · <strong>${est.estado}</strong></span>
+                  </li>`;
+                }).join("")
+              : `<li class="text-slate-500">Sin estudiantes registrados.</li>`;
+          });
+        });
+
+        cont.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>
