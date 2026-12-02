@@ -1,0 +1,30 @@
+name: Seed Firestore Initial Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      admin_uid:
+        description: "UID real del usuario admin en Firebase Auth (opcional)"
+        required: false
+        default: ""
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install firebase-admin
+        run: npm install firebase-admin
+
+      - name: Run Firestore seed script
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          ADMIN_UID: ${{ github.event.inputs.admin_uid }}
+        run: node scripts/seed-firestore.mjs
