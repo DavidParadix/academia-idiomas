@@ -3,111 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Estudiante - Academia de Idiomas</title>
+  <title>Mi Aula - YANA Accent Lab Academy</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #f7f4eb; color: #0b1b36; }
+    .bg-yana-navy { background-color: #071937; }
+    .text-yana-navy { color: #071937; }
+    .text-yana-gold { color: #c59228; }
+    .bg-yana-gold { background-color: #c59228; }
+    .border-yana-gold { border-color: #d4a63a; }
+    .seccion-aula { display: none; }
+    .seccion-aula.activa { display: block; }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="min-h-screen flex flex-col">
 
-  <header class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-    <div>
-      <h1 class="text-lg font-bold">Mi Aula Virtual</h1>
-      <p id="info-estudiante" class="text-xs text-slate-300">Cargando perfil...</p>
+  <!-- Barra superior estilo YANA -->
+  <header class="bg-yana-navy text-white border-b-2 border-yana-gold sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/logo-yana-escudo.jpg" alt="YANA Accent Lab Academy"
+          class="w-12 h-12 rounded-full object-cover border-2 border-yana-gold bg-white" />
+        <div>
+          <span class="font-extrabold text-sm sm:text-base tracking-wide block leading-tight text-yana-gold">
+            YANA'S ACCENT METHOD ACADEMY
+          </span>
+          <span class="text-[11px] text-slate-300">Train Your Ear · Speak Like a Native</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 sm:gap-5 text-xs sm:text-sm font-semibold">
+        <button type="button" data-tab="dashboard" class="aula-tab pb-1 border-b-2 border-yana-gold text-yana-gold">
+          Dashboard
+        </button>
+        <button type="button" data-tab="clases" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
+          Clases
+        </button>
+        <button type="button" data-tab="material" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
+          Material
+        </button>
+        <button type="button" data-tab="progreso" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
+          Progreso
+        </button>
+        <button type="button" data-tab="soporte" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
+          Soporte
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-yana-gold text-yana-navy font-extrabold flex items-center justify-center text-sm" id="inicial-usuario">
+          J
+        </div>
+        <span id="nombre-usuario-top" class="text-xs sm:text-sm font-semibold">Estudiante</span>
+        <button type="button" id="btn-salir"
+          class="text-xs bg-white/10 hover:bg-rose-600 text-white px-3 py-1.5 rounded-lg transition">
+          Salir
+        </button>
+      </div>
     </div>
-    <button id="btn-salir" class="bg-rose-600 hover:bg-rose-500 text-white text-sm px-4 py-2 rounded-lg">
-      Cerrar sesión
-    </button>
   </header>
 
-  <main class="max-w-6xl mx-auto p-6 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <!-- Aviso de retorno tras pago con tarjeta -->
-    <div id="aviso-pago" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl text-sm"></div>
+    <!-- Aviso de pago -->
+    <div id="aviso-pago" class="hidden bg-amber-100 border border-yana-gold text-yana-navy px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
 
-    <!-- Clases y materiales -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- =====================================================
+         PESTAÑA 1: DASHBOARD (Estilo captura 5 / 6)
+    ====================================================== -->
+    <section id="tab-dashboard" class="seccion-aula activa space-y-6">
+      <!-- Banner principal -->
+      <div class="bg-gradient-to-r from-[#071937] via-[#0b2754] to-[#071937] text-white rounded-2xl p-6 sm:p-8 border-2 border-yana-gold shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <p class="text-2xl sm:text-3xl font-extrabold text-yana-gold">
+            Hola <span id="saludo-nombre">Juan</span>,
+          </p>
+          <h1 class="text-lg sm:text-2xl font-bold leading-snug">
+            Welcome back to YANA's Accent Method Academy
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200">
+            Continúa tu práctica de acento y lleva tu inglés al siguiente nivel hoy · <span id="meta-curso">Nivel B1 · Inglés</span>
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" id="btn-ir-clase-vivo"
+              class="bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+              Entrar a mi clase en vivo →
+            </button>
+            <button type="button" data-tab="material"
+              class="bg-white/10 hover:bg-white/20 border border-yana-gold/50 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
+              Ver Mi Material
+            </button>
+          </div>
+        </div>
+        <img src="../assets/logo-yana-escudo.jpg" alt="YANA Mascota"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-yana-gold shadow-xl shrink-0" />
+      </div>
 
-      <!-- Próximas clases -->
-      <div class="bg-white rounded-xl shadow p-6">
-        <h2 class="text-base font-bold mb-4">Mis Clases en Vivo</h2>
+      <!-- Franja YANA CARE -->
+      <div class="bg-[#e8cf90] text-yana-navy rounded-xl px-5 py-3 text-center text-xs sm:text-sm font-bold border border-yana-gold">
+        🐾 Con tu pago ayudas a perritos de la calle — No solo aprendes inglés · También ayudas con propósito (YANA CARE)
+      </div>
+
+      <!-- 3 Tarjetas resumen -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mis Clases</p>
+          <h3 id="dash-proxima-clase" class="text-base font-extrabold text-yana-navy">Cargando próxima clase...</h3>
+          <p id="dash-fecha-clase" class="text-xs text-slate-600">Revisa tu horario en la pestaña Clases.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mi Material</p>
+          <h3 class="text-base font-extrabold text-yana-navy">Guías, Audio y Vocabulario IA</h3>
+          <p id="dash-total-materiales" class="text-xs text-slate-600">Materiales listos para practicar en casa.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mi Progreso &amp; Pago</p>
+          <h3 id="dash-estado-pago" class="text-base font-extrabold text-yana-navy">Estado: Pendiente</h3>
+          <p class="text-xs text-slate-600">Gestiona tu pago en la pestaña Soporte / Pagos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PESTAÑA 2: CLASES EN VIVO (ZOOM)
+    ====================================================== -->
+    <section id="tab-clases" class="seccion-aula space-y-6">
+      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs">
+        <h2 class="text-xl font-extrabold text-yana-navy mb-1">Mis Clases en Vivo / Live Classes</h2>
+        <p class="text-xs text-slate-600 mb-5">Al hacer clic en entrar, el sistema registra tu asistencia automáticamente y abre Zoom.</p>
         <div id="lista-clases-estudiante" class="space-y-3">
           <p class="text-xs text-slate-500">Cargando clases...</p>
         </div>
       </div>
-
-      <!-- Materiales compartidos por el profesor / IA -->
-      <div class="bg-white rounded-xl shadow p-6">
-        <h2 class="text-base font-bold mb-4">Materiales y Actividades Compartidas</h2>
-        <div id="lista-materiales" class="space-y-3 max-h-96 overflow-y-auto">
-          <p class="text-xs text-slate-500">Cargando materiales...</p>
-        </div>
-      </div>
-
     </section>
 
-    <!-- Pagos: Transferencia y Tarjeta -->
-    <section class="bg-white rounded-xl shadow p-6">
-      <h2 class="text-base font-bold mb-4">Pagos de Curso / Mensualidad</h2>
+    <!-- =====================================================
+         PESTAÑA 3: MI MATERIAL (Estilo captura 1)
+    ====================================================== -->
+    <section id="tab-material" class="seccion-aula space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-yana-navy">Mi Material</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Todo el material de tu clase para repasar y practicar.</p>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Cobro con tarjeta -->
-        <div class="border rounded-xl p-4 space-y-3">
-          <h3 class="text-sm font-bold">Pago directo con Tarjeta</h3>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Concepto</label>
-            <input id="tarjeta-concepto" type="text" value="Mensualidad Idiomas"
-              class="w-full border rounded-lg px-3 py-2 text-sm" />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Columna izquierda: Materiales compartidos por el profesor / IA -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
+          <h3 class="text-base font-extrabold text-yana-navy">Guías, Ejercicios y Recursos Compartidos</h3>
+          <div id="lista-materiales" class="space-y-4">
+            <p class="text-xs text-slate-500">Cargando materiales...</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
-            <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
-              class="w-full border rounded-lg px-3 py-2 text-sm" />
-          </div>
-          <button id="btn-pagar-tarjeta" type="button"
-            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-lg text-sm">
-            Pagar con Tarjeta
-          </button>
         </div>
 
-        <!-- Pago por transferencia -->
-        <form id="form-transferencia" class="border rounded-xl p-4 space-y-3">
-          <h3 class="text-sm font-bold">Reportar Transferencia Bancaria</h3>
-          <div class="grid grid-cols-2 gap-2">
+        <!-- Columna derecha: Tip de Yana + YANA CARE -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-2xl p-5 border-2 border-yana-navy shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-extrabold text-yana-gold text-sm">🐾 Tip de Yana</span>
+              <img src="../assets/logo-yana-escudo.jpg" alt="Yana" class="w-12 h-12 rounded-full object-cover border border-yana-gold" />
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Repite el audio 3 veces en voz alta. La primera para entender, la segunda para imitar, la tercera para fluir. ¡Así mejorarás tu acento!
+            </p>
+          </div>
+
+          <div class="bg-[#f3e3b3] rounded-2xl p-5 border border-yana-gold">
+            <p class="font-extrabold text-yana-navy text-sm mb-1">🐾 Con tu pago ayudas a perritos de la calle</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Inspirados en Yana y Liko, cada clase y avance impulsa una enseñanza consciente con empatía hacia los animales rescatados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PESTAÑA 4: PROGRESO Y ASISTENCIA (Estilo captura 2)
+    ====================================================== -->
+    <section id="tab-progreso" class="seccion-aula space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border-2 border-yana-gold/70">
+          <h2 class="text-xl font-extrabold text-yana-navy mb-1">Registro de Asistencia / Attendance</h2>
+          <p class="text-xs text-slate-600 mb-4">Tus ingresos registrados al entrar a las clases en vivo.</p>
+          <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs">
+            <li class="text-slate-500">Cargando asistencias...</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
+          <h3 class="text-base font-extrabold text-yana-navy">Mi Progreso / My Progress</h3>
+          <div class="space-y-3 text-xs">
             <div>
-              <label class="block text-xs font-semibold mb-1">Banco</label>
-              <input id="transf-banco" type="text" required placeholder="Ej. Pichincha"
-                class="w-full border rounded-lg px-3 py-2 text-sm" />
+              <div class="flex justify-between font-bold mb-1"><span>Listening / Escucha</span><span>75%</span></div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div class="bg-yana-gold h-full w-3/4"></div>
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">N° Comprobante</label>
-              <input id="transf-ref" type="text" required placeholder="Ej. 8849201"
-                class="w-full border rounded-lg px-3 py-2 text-sm" />
+              <div class="flex justify-between font-bold mb-1"><span>Speaking / Expresión Oral</span><span>65%</span></div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div class="bg-yana-navy h-full w-2/3"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold mb-1"><span>Pronunciation / Pronunciación</span><span>70%</span></div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div class="bg-yana-gold h-full w-[70%]"></div>
+              </div>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PESTAÑA 5: SOPORTE Y PAGOS (Tarjeta + Transferencia)
+    ====================================================== -->
+    <section id="tab-soporte" class="seccion-aula space-y-6">
+      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/70">
+        <h2 class="text-xl font-extrabold text-yana-navy mb-4">Pagos de Mensualidad / Curso</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Tarjeta -->
+          <div class="border rounded-xl p-5 space-y-3 bg-[#faf8f2]">
+            <h3 class="text-sm font-extrabold text-yana-navy">Pago directo con Tarjeta</h3>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Concepto</label>
+              <input id="tarjeta-concepto" type="text" value="Mensualidad YANA Academy"
+                class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+            </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
-              <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
-                class="w-full border rounded-lg px-3 py-2 text-sm" />
+              <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
+                class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Archivo (JPG/PNG/PDF)</label>
-              <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
-                class="w-full text-xs border rounded-lg p-1.5" />
-            </div>
+            <button id="btn-pagar-tarjeta" type="button"
+              class="w-full bg-yana-navy hover:bg-[#0c295a] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
+              Pagar con Tarjeta →
+            </button>
           </div>
-          <input id="transf-concepto" type="hidden" value="Mensualidad Idiomas" />
-          <button type="submit"
-            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm">
-            Enviar Comprobante
-          </button>
-          <p id="msg-transf" class="text-xs text-emerald-700 font-medium"></p>
-        </form>
 
+          <!-- Transferencia -->
+          <form id="form-transferencia" class="border rounded-xl p-5 space-y-3 bg-[#faf8f2]">
+            <h3 class="text-sm font-extrabold text-yana-navy">Reportar Transferencia Bancaria</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Banco</label>
+                <input id="transf-banco" type="text" required placeholder="Ej. Pichincha"
+                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">N° Comprobante</label>
+                <input id="transf-ref" type="text" required placeholder="Ej. 992817"
+                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
+                <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
+                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Comprobante</label>
+                <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
+                  class="w-full text-xs border rounded-lg p-1.5 bg-white" />
+              </div>
+            </div>
+            <input id="transf-concepto" type="hidden" value="Mensualidad YANA Academy" />
+            <button type="submit"
+              class="w-full bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold py-2.5 rounded-xl text-sm transition">
+              Enviar Comprobante
+            </button>
+            <p id="msg-transf" class="text-xs text-emerald-700 font-semibold"></p>
+          </form>
+        </div>
       </div>
     </section>
 
   </main>
+
+  <!-- Footer YANA -->
+  <footer class="bg-yana-navy text-white text-center py-4 px-6 text-xs border-t-2 border-yana-gold">
+    TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA's Accent Method Academy · Ayudando a perritos con cada clase
+  </footer>
 
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
@@ -130,19 +311,47 @@
     protegerPanel(["estudiante", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
+    // Pestañas del aula
+    const tabs = document.querySelectorAll(".aula-tab");
+    const secciones = document.querySelectorAll(".seccion-aula");
+
+    function activarTab(nombre) {
+      secciones.forEach((s) => s.classList.remove("activa"));
+      document.getElementById(`tab-${nombre}`)?.classList.add("activa");
+
+      tabs.forEach((b) => {
+        if (b.dataset.tab === nombre) {
+          b.classList.add("border-yana-gold", "text-yana-gold");
+          b.classList.remove("border-transparent", "text-slate-200");
+        } else {
+          b.classList.remove("border-yana-gold", "text-yana-gold");
+          b.classList.add("border-transparent", "text-slate-200");
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => activarTab(el.dataset.tab));
+    });
+
+    let primeraClaseId = null;
+
     onAuthStateChanged(auth, async (user) => {
       if (!user) return;
 
       const snap = await getDoc(doc(db, "usuarios", user.uid));
       const perfil = snap.exists() ? snap.data() : {};
+      const nombre = perfil.nombre || user.email.split("@")[0];
       const idioma = perfil.idioma || "Inglés";
       const nivel = perfil.nivel || "A1";
       const estadoPago = perfil.estadoPago || "pendiente";
 
-      document.getElementById("info-estudiante").textContent =
-        `${user.email} · ${idioma} ${nivel} · Estado de pago: ${estadoPago.toUpperCase()}`;
+      document.getElementById("nombre-usuario-top").textContent = nombre;
+      document.getElementById("saludo-nombre").textContent = nombre;
+      document.getElementById("inicial-usuario").textContent = nombre.charAt(0).toUpperCase();
+      document.getElementById("meta-curso").textContent = `Nivel ${nivel} · ${idioma}`;
+      document.getElementById("dash-estado-pago").textContent = `Estado de pago: ${estadoPago.toUpperCase()}`;
 
-      // Verificar retorno de pago con tarjeta si aplica
       try {
         const retorno = await verificarRetornoTarjeta();
         if (retorno) {
@@ -156,7 +365,7 @@
         console.error(err);
       }
 
-      // Clases del idioma y nivel del alumno
+      // Clases en vivo
       const qClases = query(
         collection(db, "clases"),
         where("idioma", "==", idioma),
@@ -169,21 +378,28 @@
         cont.innerHTML = "";
         if (cSnap.empty) {
           cont.innerHTML = `<p class="text-xs text-slate-500">No hay clases programadas para ${idioma} ${nivel}.</p>`;
+          document.getElementById("dash-proxima-clase").textContent = "Sin clases programadas aún";
           return;
         }
 
-        cSnap.forEach((d) => {
+        cSnap.forEach((d, idx) => {
           const c = d.data();
           const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+          if (idx === 0) {
+            primeraClaseId = d.id;
+            document.getElementById("dash-proxima-clase").textContent = c.titulo;
+            document.getElementById("dash-fecha-clase").textContent = fechaStr;
+          }
+
           const div = document.createElement("div");
-          div.className = "border rounded-lg p-3 flex items-center justify-between gap-2";
+          div.className = "border border-yana-gold/50 bg-[#faf8f2] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3";
           div.innerHTML = `
             <div>
-              <p class="text-sm font-semibold">${c.titulo}</p>
-              <p class="text-xs text-slate-500">${fechaStr}</p>
+              <p class="text-sm font-extrabold text-yana-navy">${c.titulo}</p>
+              <p class="text-xs text-slate-600">${fechaStr}</p>
             </div>
-            <button class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-2 rounded-lg font-semibold">
-              Entrar a Clase
+            <button class="bg-yana-gold hover:bg-[#dca734] text-yana-navy text-xs px-4 py-2 rounded-lg font-extrabold">
+              Entrar a Clase →
             </button>
           `;
           div.querySelector("button").addEventListener("click", async () => {
@@ -201,26 +417,70 @@
       // Materiales compartidos
       observarMaterialesPorCurso(idioma, nivel, (materiales) => {
         const cont = document.getElementById("lista-materiales");
+        document.getElementById("dash-total-materiales").textContent =
+          `${materiales.length} recurso(s) disponible(s) para ${idioma} ${nivel}.`;
+
         cont.innerHTML = "";
         if (!materiales.length) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">Aún no hay materiales compartidos para este grupo.</p>`;
+          cont.innerHTML = `<p class="text-xs text-slate-500">Aún no hay materiales compartidos para este nivel.</p>`;
           return;
         }
 
         materiales.forEach((m) => {
           const card = document.createElement("div");
-          card.className = "border rounded-lg p-3 bg-slate-50";
+          card.className = "border border-yana-gold/50 rounded-xl p-4 bg-[#faf8f2]";
           card.innerHTML = `
-            <p class="text-sm font-bold">${m.titulo}</p>
-            <p class="text-[11px] text-indigo-700 mb-2">Tipo: ${m.tipo}</p>
-            <pre class="whitespace-pre-wrap text-xs bg-white p-2.5 rounded border">${m.contenido}</pre>
+            <p class="text-sm font-extrabold text-yana-navy">${m.titulo}</p>
+            <p class="text-[11px] text-yana-gold font-bold mb-2">Recurso: ${m.tipo}</p>
+            <pre class="whitespace-pre-wrap text-xs bg-white p-3 rounded-lg border text-slate-700">${m.contenido}</pre>
           `;
           cont.appendChild(card);
         });
       });
+
+      // Asistencias del estudiante
+      const qAsist = query(
+        collection(db, "asistencias"),
+        where("usuarioId", "==", user.uid),
+        orderBy("horaIngreso", "desc")
+      );
+      onSnapshot(qAsist, (aSnap) => {
+        const ul = document.getElementById("lista-asistencias-estudiante");
+        ul.innerHTML = "";
+        if (aSnap.empty) {
+          ul.innerHTML = `<li class="text-slate-500">Aún no tienes asistencias registradas.</li>`;
+          return;
+        }
+        aSnap.forEach((docA) => {
+          const a = docA.data();
+          const hora = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "";
+          const li = document.createElement("li");
+          li.className = "border rounded-lg p-2.5 flex justify-between items-center bg-[#faf8f2]";
+          li.innerHTML = `
+            <div>
+              <p class="font-bold text-yana-navy">${a.tituloClase || "Clase en vivo"}</p>
+              <p class="text-slate-500">${hora}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">${a.estado}</span>
+          `;
+          ul.appendChild(li);
+        });
+      });
     });
 
-    // Pago con tarjeta
+    document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
+      if (!primeraClaseId) {
+        activarTab("clases");
+        return;
+      }
+      try {
+        const estado = await entrarClaseYRegistrarAsistencia(primeraClaseId);
+        alert(`Asistencia registrada (${estado}). Abriendo Zoom...`);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
     document.getElementById("btn-pagar-tarjeta").addEventListener("click", async () => {
       try {
         await iniciarPagoTarjeta({
@@ -232,11 +492,10 @@
       }
     });
 
-    // Pago por transferencia
     document.getElementById("form-transferencia").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-transf");
-      msg.textContent = "Subiendo comprobante y registrando pago...";
+      msg.textContent = "Subiendo comprobante...";
       try {
         await registrarTransferencia({
           banco: document.getElementById("transf-banco").value,
@@ -246,7 +505,7 @@
           archivo: document.getElementById("transf-archivo").files[0]
         });
         e.target.reset();
-        msg.textContent = "Comprobante enviado. Queda pendiente de revisión por administración.";
+        msg.textContent = "Comprobante enviado. Queda pendiente de revisión.";
       } catch (err) {
         msg.textContent = err.message;
       }
