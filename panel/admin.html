@@ -113,35 +113,38 @@
         <h2 class="text-lg font-extrabold text-yana-navy mb-2">Accesos Rápidos de Administración</h2>
         <p class="text-xs text-slate-600 mb-4">Selecciona una tarea frecuente para gestionar la academia:</p>
         <div class="flex flex-wrap gap-3">
-          <button type="button" data-tab="docentes" class="bg-yana-navy text-yana-gold px-4 py-2.5 rounded-xl text-xs font-extrabold">
+          <button type="button" data-tab="usuarios" class="bg-yana-navy text-yana-gold px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            + Registrar Estudiante / Usuario
+          </button>
+          <button type="button" data-tab="docentes" class="bg-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
             + Crear Docente y Asignar Clase
           </button>
-          <button type="button" data-tab="horarios" class="bg-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
+          <button type="button" data-tab="horarios" class="border-2 border-yana-navy text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
             + Crear Bloque de Horario
           </button>
-          <button type="button" data-tab="cobros" class="border-2 border-yana-navy text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
+          <button type="button" data-tab="cobros" class="border-2 border-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
             Revisar Comprobantes de Pago
-          </button>
-          <button type="button" data-tab="clases" class="border-2 border-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
-            Ver Registro de Asistencia Total
           </button>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         2. VISTA: USUARIOS (FORMULARIO + LISTA EDITAR/SUSPENDER/ELIMINAR)
+         2. VISTA: USUARIOS Y ESTUDIANTES (CREAR CON CLAVE AUTO + EDITAR/SUSPENDER/ELIMINAR)
     ======================================================== -->
     <section id="vista-usuarios" class="admin-vista space-y-6">
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
         <div class="flex items-center justify-between mb-3">
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
-              Gestión de Usuarios
+              Gestión de Usuarios y Estudiantes
             </span>
             <h2 id="titulo-form-usuario" class="text-lg font-extrabold text-yana-navy mt-2">
-              Registrar o Editar Perfil de Usuario
+              Registrar o Editar Perfil de Usuario / Estudiante
             </h2>
+            <p class="text-xs text-slate-600">
+              Si dejas la contraseña en blanco al crear un usuario nuevo, el sistema genera una clave temporal automáticamente y envía enlace de cambio al correo.
+            </p>
           </div>
           <button type="button" id="btn-limpiar-usuario" class="hidden text-xs text-rose-600 font-bold underline">
             Cancelar edición
@@ -207,26 +210,31 @@
               <option value="false">Suspendida</option>
             </select>
           </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-bold text-yana-navy mb-1">UID Firebase Auth (opcional)</label>
-            <input id="usr-uid" type="text" placeholder="Ej. 9g8sxxMjjRV..."
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Clave inicial (opcional)</label>
+            <input id="usr-password" type="text" minlength="6" placeholder="Auto si queda vacío"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth (opcional)</label>
+            <input id="usr-uid" type="text" placeholder="Solo si ya existe"
               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
           </div>
 
           <div class="md:col-span-6">
             <button type="submit"
               class="bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold px-6 py-2.5 rounded-xl text-sm transition">
-              Guardar Perfil de Usuario →
+              Guardar Perfil y Crear Acceso →
             </button>
-            <span id="msg-usuario" class="text-xs ml-3 text-emerald-700 font-semibold"></span>
           </div>
         </form>
+        <p id="msg-usuario" class="text-xs mt-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold hidden"></p>
       </div>
 
       <!-- Lista de Usuarios -->
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-yana-navy">Lista Completa de Usuarios</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-yana-navy">Lista Completa de Usuarios y Estudiantes</h3>
           <select id="filtro-rol-usuarios" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-bold">
             <option value="todos">Todos los roles</option>
             <option value="estudiante">Solo Estudiantes</option>
@@ -242,7 +250,7 @@
     </section>
 
     <!-- =======================================================
-         3. VISTA: DOCENTES (CREAR DOCENTE, ASIGNAR HORARIO Y CLASE, ELIMINAR)
+         3. VISTA: DOCENTES (CREAR DOCENTE CON CLAVE AUTO, ASIGNAR HORARIO Y CLASE, ELIMINAR)
     ======================================================== -->
     <section id="vista-docentes" class="admin-vista space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -281,22 +289,29 @@
                 </select>
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">UID Firebase Auth (si ya tiene cuenta)</label>
-              <input id="doc-uid" type="text" placeholder="Opcional"
-                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Clave inicial (opcional)</label>
+                <input id="doc-password" type="text" minlength="6" placeholder="Auto si queda vacío"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth (opcional)</label>
+                <input id="doc-uid" type="text" placeholder="Solo si ya existe"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
+              </div>
             </div>
             <div class="flex gap-2 pt-1">
               <button type="submit"
                 class="flex-1 bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
-                Guardar Docente →
+                Guardar Docente y Crear Acceso →
               </button>
               <button type="button" id="btn-cancelar-docente" class="hidden border border-slate-300 px-3 py-2 rounded-xl text-xs font-bold">
                 Cancelar
               </button>
             </div>
           </form>
-          <p id="msg-docente" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          <p id="msg-docente" class="text-xs mt-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold hidden"></p>
         </div>
 
         <!-- Formulario Asignar Horario y Clase Zoom al Docente -->
@@ -447,7 +462,6 @@
          5. VISTA: CLASES PROGRAMADAS DE TODOS LOS DOCENTES Y ASISTENCIA TOTAL
     ======================================================== -->
     <section id="vista-clases" class="admin-vista space-y-6">
-      <!-- Clases de todos los docentes -->
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
@@ -464,7 +478,6 @@
           <p class="text-slate-500">Cargando clases...</p>
         </div>
 
-        <!-- Detalle rápido por clase -->
         <div id="detalle-asistencia-admin" class="border-t border-yana-gold/50 pt-4 mt-4 hidden">
           <h3 class="text-xs font-extrabold uppercase text-yana-navy mb-2">Detalle de Asistencia de la Clase Seleccionada</h3>
           <div id="admin-asist-profesor" class="text-xs bg-[#faf6ea] border border-yana-gold/40 p-2.5 rounded-lg mb-2"></div>
@@ -472,7 +485,6 @@
         </div>
       </div>
 
-      <!-- Registro de Asistencia Total (Tabla General) -->
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
         <h3 class="text-base sm:text-lg font-extrabold text-yana-navy mb-1">
           Registro de Asistencia Total (Docentes y Estudiantes por Aula/Clase)
@@ -547,6 +559,14 @@
     import { auth, db } from "../js/firebase-config.js";
     import * as pagosMod from "../js/pagos.js";
     import * as profMod from "../js/profesor.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       collection,
       doc,
@@ -561,17 +581,6 @@
       serverTimestamp,
       Timestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      sendPasswordResetEmail,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     protegerPanel(["admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
@@ -581,6 +590,53 @@
         document.getElementById("info-admin").textContent = `Administrador: ${user.email}`;
       }
     });
+
+    // Instancia secundaria de Auth para crear cuentas sin cerrar la sesión de la administradora
+    const secondaryApp = initializeApp(
+      {
+        apiKey: "AIzaSyCBAYgMZ78ZvJYL58nCUQZmOoQHzX2wfos",
+        authDomain: "academia-ingles-63f5a.firebaseapp.com",
+        projectId: "academia-ingles-63f5a",
+        storageBucket: "academia-ingles-63f5a.firebasestorage.app",
+        messagingSenderId: "518108758424",
+        appId: "1:518108758424:web:b2800372b8cc189c246bed",
+        measurementId: "G-1RJ3YZYCXK"
+      },
+      "SecondaryAuth"
+    );
+    const secondaryAuth = getAuth(secondaryApp);
+
+    function generarClaveTemporal() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#";
+      let pass = "Yana#";
+      for (let i = 0; i < 8; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return pass;
+    }
+
+    function mostrarAviso(el, texto, esError = false) {
+      el.textContent = texto;
+      el.classList.remove("hidden", "text-emerald-800", "bg-emerald-50", "border-emerald-200", "text-rose-800", "bg-rose-50", "border-rose-200");
+      if (esError) {
+        el.classList.add("text-rose-800", "bg-rose-50", "border-rose-200");
+      } else {
+        el.classList.add("text-emerald-800", "bg-emerald-50", "border-emerald-200");
+      }
+    }
+
+    async function crearAccesoAuthSiNoExiste(email, claveManual) {
+      const claveFinal = (claveManual && claveManual.trim().length >= 6)
+        ? claveManual.trim()
+        : generarClaveTemporal();
+
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, email, claveFinal);
+      const nuevoUid = cred.user.uid;
+      await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
+      await signOut(secondaryAuth).catch(() => {});
+
+      return { uid: nuevoUid, claveUsada: claveFinal };
+    }
 
     // =========================================================
     // NAVEGACIÓN DEL MENÚ INTERNO
@@ -607,21 +663,21 @@
       el.addEventListener("click", () => activarTab(el.dataset.tab));
     });
 
-    // Diccionarios en memoria para cruzar nombres de docentes y clases
     const mapaUsuarios = {};
     const mapaClases = {};
     let listaUsuariosCache = [];
 
     // =========================================================
-    // 1. GESTIÓN DE USUARIOS (CREAR / EDITAR / SUSPENDER / ELIMINAR)
+    // 1. GESTIÓN DE USUARIOS Y ESTUDIANTES
     // =========================================================
     const formUsuario = document.getElementById("form-usuario");
     const btnLimpiarUsuario = document.getElementById("btn-limpiar-usuario");
+    const msgUsuario = document.getElementById("msg-usuario");
 
     function resetFormUsuario() {
       formUsuario.reset();
       document.getElementById("usr-doc-id").value = "";
-      document.getElementById("titulo-form-usuario").textContent = "Registrar o Editar Perfil de Usuario";
+      document.getElementById("titulo-form-usuario").textContent = "Registrar o Editar Perfil de Usuario / Estudiante";
       btnLimpiarUsuario.classList.add("hidden");
     }
 
@@ -629,31 +685,52 @@
 
     formUsuario.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = document.getElementById("msg-usuario");
-      msg.textContent = "Guardando perfil...";
+      mostrarAviso(msgUsuario, "Guardando perfil y configurando acceso...");
 
       try {
         const docIdExistente = document.getElementById("usr-doc-id").value.trim();
         const uidInput = document.getElementById("usr-uid").value.trim();
-        const docId = docIdExistente || uidInput || `perfil_${Date.now()}`;
+        const claveInput = document.getElementById("usr-password").value;
+        const nombre = document.getElementById("usr-nombre").value.trim();
+        const email = document.getElementById("usr-email").value.trim().toLowerCase();
+        const telefono = document.getElementById("usr-telefono").value.trim();
+        const rol = document.getElementById("usr-rol").value;
+        const idioma = document.getElementById("usr-idioma").value;
+        const nivel = document.getElementById("usr-nivel").value;
+        const estadoPago = document.getElementById("usr-pago").value;
+        const activo = document.getElementById("usr-activo").value === "true";
+
+        let docId = docIdExistente || uidInput;
+        let detalleClave = "";
+
+        // Si es un registro nuevo sin UID, crea la cuenta en Authentication automáticamente
+        if (!docId) {
+          const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
+          docId = creado.uid;
+          detalleClave = ` · Clave temporal: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
+        }
 
         await setDoc(doc(db, "usuarios", docId), {
-          uid: uidInput || docIdExistente || null,
-          nombre: document.getElementById("usr-nombre").value.trim(),
-          email: document.getElementById("usr-email").value.trim().toLowerCase(),
-          telefono: document.getElementById("usr-telefono").value.trim(),
-          rol: document.getElementById("usr-rol").value,
-          idioma: document.getElementById("usr-idioma").value,
-          nivel: document.getElementById("usr-nivel").value,
-          estadoPago: document.getElementById("usr-pago").value,
-          activo: document.getElementById("usr-activo").value === "true",
+          uid: docId,
+          nombre,
+          email,
+          telefono,
+          rol,
+          idioma,
+          nivel,
+          estadoPago,
+          activo,
           actualizadoEn: serverTimestamp()
         }, { merge: true });
 
         resetFormUsuario();
-        msg.textContent = `Usuario guardado correctamente (${docId}).`;
+        mostrarAviso(msgUsuario, `Perfil de ${rol} guardado correctamente.${detalleClave}`);
       } catch (err) {
-        msg.textContent = err.message;
+        if (err.code === "auth/email-already-in-use") {
+          mostrarAviso(msgUsuario, "Ese correo ya tiene cuenta en Authentication. Si sabes su UID, pégalo en el campo UID Auth para vincularlo.", true);
+        } else {
+          mostrarAviso(msgUsuario, err.message, true);
+        }
       }
     });
 
@@ -708,6 +785,7 @@
           document.getElementById("usr-nivel").value = u.nivel || "A1";
           document.getElementById("usr-pago").value = u.estadoPago || "pendiente";
           document.getElementById("usr-activo").value = String(u.activo !== false);
+          document.getElementById("usr-password").value = "";
           document.getElementById("usr-uid").value = u.uid || "";
           document.getElementById("titulo-form-usuario").textContent = `Editando usuario: ${u.nombre}`;
           btnLimpiarUsuario.classList.remove("hidden");
@@ -740,37 +818,12 @@
 
     document.getElementById("filtro-rol-usuarios").addEventListener("change", renderListaUsuarios);
 
-
-   // Instancia secundaria de Auth para no cerrar la sesión de la administradora
-    const secondaryApp = initializeApp(
-      {
-        apiKey: "AIzaSyCBAYgMZ78ZvJYL58nCUQZmOoQHzX2wfos",
-        authDomain: "academia-ingles-63f5a.firebaseapp.com",
-        projectId: "academia-ingles-63f5a",
-        storageBucket: "academia-ingles-63f5a.firebasestorage.app",
-        messagingSenderId: "518108758424",
-        appId: "1:518108758424:web:b2800372b8cc189c246bed",
-        measurementId: "G-1RJ3YZYCXK"
-      },
-      "SecondaryAuth"
-    );
-    const secondaryAuth = getAuth(secondaryApp);
-    
-    function generarClaveTemporal() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#";
-      let pass = "Yana#";
-      for (let i = 0; i < 8; i++) {
-        pass += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return pass;
-    }
-    
-    
     // =========================================================
     // 2. GESTIÓN DE DOCENTES Y ASIGNACIÓN DE HORARIOS / CLASES
     // =========================================================
     const formDocente = document.getElementById("form-docente");
     const btnCancelarDocente = document.getElementById("btn-cancelar-docente");
+    const msgDocente = document.getElementById("msg-docente");
 
     function resetFormDocente() {
       formDocente.reset();
@@ -783,30 +836,26 @@
 
     formDocente.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = document.getElementById("msg-docente");
-      msg.textContent = "Registrando docente y creando acceso...";
-    
+      mostrarAviso(msgDocente, "Registrando docente y creando acceso...");
+
       try {
         const idExistente = document.getElementById("doc-id").value.trim();
+        const uidInput = document.getElementById("doc-uid").value.trim();
+        const claveInput = document.getElementById("doc-password").value;
         const nombre = document.getElementById("doc-nombre").value.trim();
         const email = document.getElementById("doc-email").value.trim().toLowerCase();
         const telefono = document.getElementById("doc-telefono").value.trim();
         const idioma = document.getElementById("doc-idioma").value;
-        let uidFinal = document.getElementById("doc-uid").value.trim() || idExistente;
+
+        let uidFinal = idExistente || uidInput;
         let envioClaveMsg = "";
-    
-        // Si es un docente nuevo sin UID, crear su cuenta en Firebase Authentication automáticamente
+
         if (!uidFinal) {
-          const claveTemp = generarClaveTemporal();
-          const cred = await createUserWithEmailAndPassword(secondaryAuth, email, claveTemp);
-          uidFinal = cred.user.uid;
-    
-          await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
-          await signOut(secondaryAuth).catch(() => {});
-    
-          envioClaveMsg = ` · Clave temporal: ${claveTemp} (se envió enlace para cambiarla a ${email})`;
+          const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
+          uidFinal = creado.uid;
+          envioClaveMsg = ` · Clave temporal: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
         }
-    
+
         await setDoc(
           doc(db, "usuarios", uidFinal),
           {
@@ -823,19 +872,18 @@
           },
           { merge: true }
         );
-    
+
         resetFormDocente();
-        msg.textContent = `Docente registrado y habilitado para iniciar sesión${envioClaveMsg}.`;
+        mostrarAviso(msgDocente, `Docente registrado y habilitado para iniciar sesión${envioClaveMsg}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          msg.textContent = "Ese correo ya existe en Authentication. Si sabes su UID, pégalo en el campo UID para vincularlo.";
+          mostrarAviso(msgDocente, "Ese correo ya existe en Authentication. Si sabes su UID, pégalo en el campo UID Auth para vincularlo.", true);
         } else {
-          msg.textContent = err.message;
+          mostrarAviso(msgDocente, err.message, true);
         }
       }
     });
 
-    // Asignar horario y crear clase en vivo para el docente seleccionado
     document.getElementById("form-asignar-clase").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-asignar-clase");
@@ -889,7 +937,6 @@
       }
 
       docentes.forEach((d) => {
-        // Llenar selector de asignación
         if (d.activo !== false) {
           const opt = document.createElement("option");
           opt.value = d.id;
@@ -927,6 +974,7 @@
           document.getElementById("doc-email").value = d.email || "";
           document.getElementById("doc-telefono").value = d.telefono || "";
           document.getElementById("doc-idioma").value = d.idioma || "Inglés";
+          document.getElementById("doc-password").value = "";
           document.getElementById("doc-uid").value = d.uid || "";
           document.getElementById("titulo-form-docente").textContent = `Editando docente: ${d.nombre}`;
           btnCancelarDocente.classList.remove("hidden");
@@ -950,7 +998,6 @@
       selectDoc.value = valorPrevio;
     }
 
-    // Escuchar todos los usuarios en tiempo real
     onSnapshot(collection(db, "usuarios"), (snap) => {
       listaUsuariosCache = [];
       let totalEst = 0;
@@ -1127,7 +1174,6 @@
       });
     });
 
-    // Tabla de Asistencia Total en tiempo real
     onSnapshot(query(collection(db, "asistencias"), orderBy("horaIngreso", "desc")), (snap) => {
       const tbody = document.getElementById("tabla-asistencia-total");
       tbody.innerHTML = "";
