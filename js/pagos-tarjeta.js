@@ -10,7 +10,7 @@ import {
   where,
   getDocs,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 export async function iniciarPagoTarjeta({ monto, concepto }) {
   const user = auth.currentUser;
