@@ -217,7 +217,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth real (opcional)</label>
-            <input id="usr-uid" type="text" placeholder="Solo si ya tiene UID Auth"
+            <input id="usr-uid" type="text" placeholder="Auto si ya existe en lista"
               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
           </div>
 
@@ -297,7 +297,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth real (opcional)</label>
-                <input id="doc-uid" type="text" placeholder="Solo si ya tiene UID Auth"
+                <input id="doc-uid" type="text" placeholder="Auto si ya existe en lista"
                   class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
               </div>
             </div>
@@ -643,7 +643,6 @@
       await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
       await signOut(secondaryAuth).catch(() => {});
 
-      // Si existía un documento con ID temporal (prof_... o perfil_...), lo eliminamos tras migrar al UID real
       if (uidActual && uidActual !== nuevoUid) {
         await deleteDoc(doc(db, "usuarios", uidActual)).catch(() => {});
       }
@@ -680,12 +679,28 @@
     const mapaClases = {};
     let listaUsuariosCache = [];
 
+    // Autocompletar UID si el correo ya existe en Firestore con un UID válido
+    function autocompletarUidPorCorreo(emailValor, targetUidInput) {
+      const correoLimpio = (emailValor || "").trim().toLowerCase();
+      if (!correoLimpio || targetUidInput.value.trim()) return;
+      const encontrado = listaUsuariosCache.find(
+        (u) => (u.email || "").trim().toLowerCase() === correoLimpio && esUidFirebaseAuthValido(u.uid || u.id)
+      );
+      if (encontrado) {
+        targetUidInput.value = esUidFirebaseAuthValido(encontrado.uid) ? encontrado.uid : encontrado.id;
+      }
+    }
+
     // =========================================================
     // 1. GESTIÓN DE USUARIOS Y ESTUDIANTES
     // =========================================================
     const formUsuario = document.getElementById("form-usuario");
     const btnLimpiarUsuario = document.getElementById("btn-limpiar-usuario");
     const msgUsuario = document.getElementById("msg-usuario");
+    const usrEmailInput = document.getElementById("usr-email");
+    const usrUidInput = document.getElementById("usr-uid");
+
+    usrEmailInput.addEventListener("blur", () => autocompletarUidPorCorreo(usrEmailInput.value, usrUidInput));
 
     function resetFormUsuario() {
       formUsuario.reset();
@@ -702,10 +717,10 @@
 
       try {
         const docIdExistente = document.getElementById("usr-doc-id").value.trim();
-        const uidInput = document.getElementById("usr-uid").value.trim();
+        const uidInput = usrUidInput.value.trim();
         const claveInput = document.getElementById("usr-password").value;
         const nombre = document.getElementById("usr-nombre").value.trim();
-        const email = document.getElementById("usr-email").value.trim().toLowerCase();
+        const email = usrEmailInput.value.trim().toLowerCase();
         const telefono = document.getElementById("usr-telefono").value.trim();
         const rol = document.getElementById("usr-rol").value;
         const idioma = document.getElementById("usr-idioma").value;
@@ -737,7 +752,11 @@
         mostrarAviso(msgUsuario, `Perfil de ${rol} guardado y habilitado para iniciar sesión${detalleClave}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          mostrarAviso(msgUsuario, "Ese correo ya tiene cuenta en Authentication. Si sabes su UID real, pégalo en el campo UID Auth real para vincularlo.", true);
+          mostrarAviso(
+            msgUsuario,
+            "Ese correo ya tiene cuenta en Authentication. Cópialo desde Firebase Console → Authentication → Users y pégalo en 'UID Auth real (opcional)' para vincularlo.",
+            true
+          );
         } else {
           mostrarAviso(msgUsuario, err.message, true);
         }
@@ -757,16 +776,26 @@
 
       filtrados.forEach((u) => {
         const suspendido = u.activo === false;
+        const uidVisible = u.uid || u.id;
         const row = document.createElement("div");
         row.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/40 bg-[#faf8f2]"} rounded-xl p-3 flex flex-wrap items-center justify-between gap-3`;
         row.innerHTML = `
-          <div>
+          <div class="space-y-1">
             <p class="font-extrabold text-yana-navy text-sm">
               ${u.nombre || "Sin nombre"}
               <span class="text-xs uppercase px-2 py-0.5 rounded bg-yana-navy text-yana-gold ml-1">${u.rol}</span>
               ${suspendido ? '<span class="text-[10px] uppercase px-2 py-0.5 rounded bg-rose-600 text-white ml-1">Suspendido</span>' : ''}
             </p>
-            <p class="text-slate-600 mt-0.5">${u.email || ""} · Tel: ${u.telefono || "-"} · ${u.idioma || ""} ${u.nivel || ""}</p>
+            <p class="text-slate-600">${u.email || ""} · Tel: ${u.telefono || "-"} · ${u.idioma || ""} ${u.nivel || ""}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="font-mono text-[11px] bg-white border border-slate-300 text-slate-700 px-2 py-0.5 rounded">UID: ${uidVisible}</span>
+              <button type="button" data-copiar-uid class="text-[11px] bg-slate-200 hover:bg-slate-300 text-yana-navy px-2 py-0.5 rounded font-bold">
+                Copiar UID
+              </button>
+              <button type="button" data-usar-uid class="text-[11px] bg-amber-100 hover:bg-amber-200 text-yana-navy px-2 py-0.5 rounded font-bold">
+                Poner en campo UID
+              </button>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-2 py-1 rounded bg-white border font-bold">Pago: ${u.estadoPago || "-"}</span>
@@ -785,10 +814,21 @@
           </div>
         `;
 
+        row.querySelector("[data-copiar-uid]").addEventListener("click", (ev) => {
+          navigator.clipboard?.writeText(uidVisible).catch(() => {});
+          ev.currentTarget.textContent = "¡Copiado!";
+          setTimeout(() => { if (ev.currentTarget) ev.currentTarget.textContent = "Copiar UID"; }, 1200);
+        });
+
+        row.querySelector("[data-usar-uid]").addEventListener("click", () => {
+          usrUidInput.value = uidVisible;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
         row.querySelector("[data-editar]").addEventListener("click", () => {
           document.getElementById("usr-doc-id").value = u.id;
           document.getElementById("usr-nombre").value = u.nombre || "";
-          document.getElementById("usr-email").value = u.email || "";
+          usrEmailInput.value = u.email || "";
           document.getElementById("usr-telefono").value = u.telefono || "";
           document.getElementById("usr-rol").value = u.rol || "estudiante";
           document.getElementById("usr-idioma").value = u.idioma || "Inglés";
@@ -796,7 +836,7 @@
           document.getElementById("usr-pago").value = u.estadoPago || "pendiente";
           document.getElementById("usr-activo").value = String(u.activo !== false);
           document.getElementById("usr-password").value = "";
-          document.getElementById("usr-uid").value = esUidFirebaseAuthValido(u.uid) ? u.uid : "";
+          usrUidInput.value = esUidFirebaseAuthValido(u.uid) ? u.uid : "";
           document.getElementById("titulo-form-usuario").textContent = `Editando usuario: ${u.nombre}`;
           btnLimpiarUsuario.classList.remove("hidden");
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -834,6 +874,10 @@
     const formDocente = document.getElementById("form-docente");
     const btnCancelarDocente = document.getElementById("btn-cancelar-docente");
     const msgDocente = document.getElementById("msg-docente");
+    const docEmailInput = document.getElementById("doc-email");
+    const docUidInput = document.getElementById("doc-uid");
+
+    docEmailInput.addEventListener("blur", () => autocompletarUidPorCorreo(docEmailInput.value, docUidInput));
 
     function resetFormDocente() {
       formDocente.reset();
@@ -850,10 +894,10 @@
 
       try {
         const idExistente = document.getElementById("doc-id").value.trim();
-        const uidInput = document.getElementById("doc-uid").value.trim();
+        const uidInput = docUidInput.value.trim();
         const claveInput = document.getElementById("doc-password").value;
         const nombre = document.getElementById("doc-nombre").value.trim();
-        const email = document.getElementById("doc-email").value.trim().toLowerCase();
+        const email = docEmailInput.value.trim().toLowerCase();
         const telefono = document.getElementById("doc-telefono").value.trim();
         const idioma = document.getElementById("doc-idioma").value;
 
@@ -885,7 +929,11 @@
         mostrarAviso(msgDocente, `Docente registrado y habilitado para iniciar sesión${envioClaveMsg}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          mostrarAviso(msgDocente, "Ese correo ya existe en Authentication. Si sabes su UID real, pégalo en el campo UID Auth real para vincularlo.", true);
+          mostrarAviso(
+            msgDocente,
+            "Ese correo ya existe en Authentication. Cópialo desde Firebase Console → Authentication → Users y pégalo en 'UID Auth real (opcional)' para vincularlo.",
+            true
+          );
         } else {
           mostrarAviso(msgDocente, err.message, true);
         }
@@ -953,15 +1001,17 @@
         }
 
         const suspendido = d.activo === false;
+        const uidVisible = d.uid || d.id;
         const card = document.createElement("div");
         card.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/40 bg-[#faf8f2]"} rounded-xl p-3 flex flex-wrap items-center justify-between gap-2`;
         card.innerHTML = `
-          <div>
+          <div class="space-y-1">
             <p class="font-extrabold text-yana-navy text-sm">
               ${d.nombre} <span class="text-xs text-yana-gold">[${d.idioma || "Inglés"}]</span>
               ${suspendido ? '<span class="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded ml-1">Suspendido</span>' : ''}
             </p>
             <p class="text-slate-600">${d.email} · Tel: ${d.telefono || "-"}</p>
+            <p class="font-mono text-[11px] text-slate-500">UID: ${uidVisible}</p>
           </div>
           <div class="flex gap-1.5">
             <button data-edit-doc class="bg-amber-100 hover:bg-amber-200 text-yana-navy px-2.5 py-1 rounded-lg font-bold">
@@ -979,11 +1029,11 @@
         card.querySelector("[data-edit-doc]").addEventListener("click", () => {
           document.getElementById("doc-id").value = d.id;
           document.getElementById("doc-nombre").value = d.nombre || "";
-          document.getElementById("doc-email").value = d.email || "";
+          docEmailInput.value = d.email || "";
           document.getElementById("doc-telefono").value = d.telefono || "";
           document.getElementById("doc-idioma").value = d.idioma || "Inglés";
           document.getElementById("doc-password").value = "";
-          document.getElementById("doc-uid").value = esUidFirebaseAuthValido(d.uid) ? d.uid : "";
+          docUidInput.value = esUidFirebaseAuthValido(d.uid) ? d.uid : "";
           document.getElementById("titulo-form-docente").textContent = `Editando docente: ${d.nombre}`;
           btnCancelarDocente.classList.remove("hidden");
         });
