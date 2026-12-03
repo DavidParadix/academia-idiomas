@@ -130,7 +130,7 @@
     </section>
 
     <!-- =======================================================
-         2. VISTA: USUARIOS Y ESTUDIANTES (CREAR CON CLAVE AUTO + EDITAR/SUSPENDER/ELIMINAR)
+         2. VISTA: USUARIOS Y ESTUDIANTES
     ======================================================== -->
     <section id="vista-usuarios" class="admin-vista space-y-6">
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
@@ -216,8 +216,8 @@
               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth (opcional)</label>
-            <input id="usr-uid" type="text" placeholder="Solo si ya existe"
+            <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth real (opcional)</label>
+            <input id="usr-uid" type="text" placeholder="Solo si ya tiene UID Auth"
               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
           </div>
 
@@ -250,7 +250,7 @@
     </section>
 
     <!-- =======================================================
-         3. VISTA: DOCENTES (CREAR DOCENTE CON CLAVE AUTO, ASIGNAR HORARIO Y CLASE, ELIMINAR)
+         3. VISTA: DOCENTES (CREAR DOCENTE, ASIGNAR HORARIO Y CLASE, ELIMINAR)
     ======================================================== -->
     <section id="vista-docentes" class="admin-vista space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -296,8 +296,8 @@
                   class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth (opcional)</label>
-                <input id="doc-uid" type="text" placeholder="Solo si ya existe"
+                <label class="block text-xs font-bold text-yana-navy mb-1">UID Auth real (opcional)</label>
+                <input id="doc-uid" type="text" placeholder="Solo si ya tiene UID Auth"
                   class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
               </div>
             </div>
@@ -615,6 +615,10 @@
       return pass;
     }
 
+    function esUidFirebaseAuthValido(uid) {
+      return Boolean(uid && !uid.startsWith("prof_") && !uid.startsWith("perfil_"));
+    }
+
     function mostrarAviso(el, texto, esError = false) {
       el.textContent = texto;
       el.classList.remove("hidden", "text-emerald-800", "bg-emerald-50", "border-emerald-200", "text-rose-800", "bg-rose-50", "border-rose-200");
@@ -625,7 +629,11 @@
       }
     }
 
-    async function crearAccesoAuthSiNoExiste(email, claveManual) {
+    async function asegurarCuentaAuth(email, claveManual, uidActual) {
+      if (esUidFirebaseAuthValido(uidActual)) {
+        return { uid: uidActual, claveUsada: null, creadaNueva: false };
+      }
+
       const claveFinal = (claveManual && claveManual.trim().length >= 6)
         ? claveManual.trim()
         : generarClaveTemporal();
@@ -635,21 +643,14 @@
       await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
       await signOut(secondaryAuth).catch(() => {});
 
-      return { uid: nuevoUid, claveUsada: claveFinal };
+      // Si existía un documento con ID temporal (prof_... o perfil_...), lo eliminamos tras migrar al UID real
+      if (uidActual && uidActual !== nuevoUid) {
+        await deleteDoc(doc(db, "usuarios", uidActual)).catch(() => {});
+      }
+
+      return { uid: nuevoUid, claveUsada: claveFinal, creadaNueva: true };
     }
 
-
-    const tieneUidReal = uidFinal && !uidFinal.startsWith("prof_") && !uidFinal.startsWith("perfil_");
-
-if (!tieneUidReal) {
-  const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
-  // Si antes existía un documento temporal prof_... o perfil_..., lo eliminamos para no duplicar
-  if (uidFinal && uidFinal !== creado.uid) {
-    await deleteDoc(doc(db, "usuarios", uidFinal)).catch(() => {});
-  }
-  uidFinal = creado.uid;
-  envioClaveMsg = ` · Clave de acceso: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
-}
     // =========================================================
     // NAVEGACIÓN DEL MENÚ INTERNO
     // =========================================================
@@ -712,18 +713,12 @@ if (!tieneUidReal) {
         const estadoPago = document.getElementById("usr-pago").value;
         const activo = document.getElementById("usr-activo").value === "true";
 
-        let docId = docIdExistente || uidInput;
-        let detalleClave = "";
+        const candidatoUid = uidInput || docIdExistente;
+        const resultadoAuth = await asegurarCuentaAuth(email, claveInput, candidatoUid);
+        const uidFinal = resultadoAuth.uid;
 
-        // Si es un registro nuevo sin UID, crea la cuenta en Authentication automáticamente
-        if (!docId) {
-          const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
-          docId = creado.uid;
-          detalleClave = ` · Clave temporal: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
-        }
-
-        await setDoc(doc(db, "usuarios", docId), {
-          uid: docId,
+        await setDoc(doc(db, "usuarios", uidFinal), {
+          uid: uidFinal,
           nombre,
           email,
           telefono,
@@ -736,10 +731,13 @@ if (!tieneUidReal) {
         }, { merge: true });
 
         resetFormUsuario();
-        mostrarAviso(msgUsuario, `Perfil de ${rol} guardado correctamente.${detalleClave}`);
+        const detalleClave = resultadoAuth.creadaNueva
+          ? ` · Clave de acceso: ${resultadoAuth.claveUsada} (se envió enlace de cambio a ${email})`
+          : "";
+        mostrarAviso(msgUsuario, `Perfil de ${rol} guardado y habilitado para iniciar sesión${detalleClave}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          mostrarAviso(msgUsuario, "Ese correo ya tiene cuenta en Authentication. Si sabes su UID, pégalo en el campo UID Auth para vincularlo.", true);
+          mostrarAviso(msgUsuario, "Ese correo ya tiene cuenta en Authentication. Si sabes su UID real, pégalo en el campo UID Auth real para vincularlo.", true);
         } else {
           mostrarAviso(msgUsuario, err.message, true);
         }
@@ -798,7 +796,7 @@ if (!tieneUidReal) {
           document.getElementById("usr-pago").value = u.estadoPago || "pendiente";
           document.getElementById("usr-activo").value = String(u.activo !== false);
           document.getElementById("usr-password").value = "";
-          document.getElementById("usr-uid").value = u.uid || "";
+          document.getElementById("usr-uid").value = esUidFirebaseAuthValido(u.uid) ? u.uid : "";
           document.getElementById("titulo-form-usuario").textContent = `Editando usuario: ${u.nombre}`;
           btnLimpiarUsuario.classList.remove("hidden");
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -859,14 +857,9 @@ if (!tieneUidReal) {
         const telefono = document.getElementById("doc-telefono").value.trim();
         const idioma = document.getElementById("doc-idioma").value;
 
-        let uidFinal = idExistente || uidInput;
-        let envioClaveMsg = "";
-
-        if (!uidFinal) {
-          const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
-          uidFinal = creado.uid;
-          envioClaveMsg = ` · Clave temporal: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
-        }
+        const candidatoUid = uidInput || idExistente;
+        const resultadoAuth = await asegurarCuentaAuth(email, claveInput, candidatoUid);
+        const uidFinal = resultadoAuth.uid;
 
         await setDoc(
           doc(db, "usuarios", uidFinal),
@@ -886,10 +879,13 @@ if (!tieneUidReal) {
         );
 
         resetFormDocente();
+        const envioClaveMsg = resultadoAuth.creadaNueva
+          ? ` · Clave de acceso: ${resultadoAuth.claveUsada} (se envió enlace para cambiarla a ${email})`
+          : "";
         mostrarAviso(msgDocente, `Docente registrado y habilitado para iniciar sesión${envioClaveMsg}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
-          mostrarAviso(msgDocente, "Ese correo ya existe en Authentication. Si sabes su UID, pégalo en el campo UID Auth para vincularlo.", true);
+          mostrarAviso(msgDocente, "Ese correo ya existe en Authentication. Si sabes su UID real, pégalo en el campo UID Auth real para vincularlo.", true);
         } else {
           mostrarAviso(msgDocente, err.message, true);
         }
@@ -987,7 +983,7 @@ if (!tieneUidReal) {
           document.getElementById("doc-telefono").value = d.telefono || "";
           document.getElementById("doc-idioma").value = d.idioma || "Inglés";
           document.getElementById("doc-password").value = "";
-          document.getElementById("doc-uid").value = d.uid || "";
+          document.getElementById("doc-uid").value = esUidFirebaseAuthValido(d.uid) ? d.uid : "";
           document.getElementById("titulo-form-docente").textContent = `Editando docente: ${d.nombre}`;
           btnCancelarDocente.classList.remove("hidden");
         });
