@@ -12,7 +12,7 @@ import {
   setDoc,
   serverTimestamp,
   Timestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 /**
  * Crea una clase en vivo con enlace de Zoom
