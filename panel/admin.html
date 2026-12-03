@@ -174,14 +174,15 @@
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
-    import { resolverPagoTransferencia } from "../js/pagos.js";
-    import { observarAsistenciaDeClase } from "../js/clases-asistencia.js";
+    import * as pagosMod from "../js/pagos.js";
+    import * as profMod from "../js/profesor.js";
     import {
       collection,
       doc,
       setDoc,
       updateDoc,
       query,
+      where,
       orderBy,
       onSnapshot,
       serverTimestamp
@@ -196,6 +197,24 @@
         document.getElementById("info-admin").textContent = `Administrador: ${user.email}`;
       }
     });
+
+    // Función interna para observar asistencia (funciona aunque profesor.js use otro nombre)
+    function escucharAsistenciaClase(claseId, callback) {
+      if (typeof profMod.observarAsistenciaDeClase === "function") {
+        return profMod.observarAsistenciaDeClase(claseId, callback);
+      }
+      const q = query(collection(db, "asistencias"), where("claseId", "==", claseId));
+      return onSnapshot(q, (snap) => {
+        let profesor = null;
+        const estudiantes = [];
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          if (item.rol === "profesor") profesor = item;
+          else estudiantes.push(item);
+        });
+        callback({ profesor, estudiantes });
+      });
+    }
 
     // 1. Guardar perfil de usuario en Firestore
     document.getElementById("form-usuario").addEventListener("submit", async (e) => {
@@ -266,9 +285,26 @@
           </div>
         `;
 
+        const actualizarEstadoPago = async (nuevoEstado) => {
+          if (typeof pagosMod.resolverPagoTransferencia === "function") {
+            await pagosMod.resolverPagoTransferencia(docSnap.id, p.estudianteId, nuevoEstado);
+          } else {
+            await updateDoc(doc(db, "pagos", docSnap.id), {
+              estado: nuevoEstado,
+              revisadoEn: serverTimestamp()
+            });
+            if (p.estudianteId) {
+              await updateDoc(doc(db, "usuarios", p.estudianteId), {
+                estadoPago: nuevoEstado === "aprobado" ? "activo" : "pendiente",
+                actualizadoEn: serverTimestamp()
+              }).catch(() => {});
+            }
+          }
+        };
+
         card.querySelector("[data-aprobar]").addEventListener("click", async () => {
           try {
-            await resolverPagoTransferencia(docSnap.id, p.estudianteId, "aprobado");
+            await actualizarEstadoPago("aprobado");
           } catch (err) {
             alert(err.message);
           }
@@ -276,7 +312,7 @@
 
         card.querySelector("[data-rechazar]").addEventListener("click", async () => {
           try {
-            await resolverPagoTransferencia(docSnap.id, p.estudianteId, "rechazado");
+            await actualizarEstadoPago("rechazado");
           } catch (err) {
             alert(err.message);
           }
@@ -354,7 +390,7 @@
           if (unsubAsist) unsubAsist();
           document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
 
-          unsubAsist = observarAsistenciaDeClase(docSnap.id, ({ profesor, estudiantes }) => {
+          unsubAsist = escucharAsistenciaClase(docSnap.id, ({ profesor, estudiantes }) => {
             const profDiv = document.getElementById("admin-asist-profesor");
             if (profesor) {
               const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
