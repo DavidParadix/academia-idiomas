@@ -12,16 +12,24 @@
     .text-yana-gold { color: #c59228; }
     .bg-yana-gold { background-color: #c59228; }
     .border-yana-gold { border-color: #d4a63a; }
+    .admin-vista { display: none; animation: fadeIn 0.2s ease-in-out; }
+    .admin-vista.activa { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Barra superior estilo YANA -->
+  <!-- =========================================================
+       ENCABEZADO SUPERIOR
+  ========================================================== -->
   <header class="bg-yana-navy text-white border-b-2 border-yana-gold sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
       <a href="../index.html" class="flex items-center gap-3">
         <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
-          class="w-12 h-12 rounded-full object-cover border-2 border-yana-gold bg-white shrink-0" />
+          class="w-11 h-11 rounded-full object-cover border-2 border-yana-gold bg-white shrink-0" />
         <div>
           <span class="font-extrabold text-sm sm:text-base tracking-wide block leading-tight text-yana-gold">
             YANA'S ACCENT METHOD ACADEMY · ADMIN
@@ -41,128 +49,488 @@
         </button>
       </div>
     </div>
+
+    <!-- =========================================================
+         MENÚ INTERNO DE NAVEGACIÓN DEL ADMINISTRADOR
+    ========================================================== -->
+    <nav class="bg-[#041024] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <button type="button" data-tab="resumen" class="admin-tab px-3.5 py-2 rounded-lg bg-yana-gold text-yana-navy transition">
+          📊 Resumen
+        </button>
+        <button type="button" data-tab="usuarios" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          👥 Usuarios y Estudiantes
+        </button>
+        <button type="button" data-tab="docentes" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          🎓 Docentes y Asignación
+        </button>
+        <button type="button" data-tab="horarios" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          🗓️ Horarios
+        </button>
+        <button type="button" data-tab="clases" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          🎥 Clases y Asistencia Total
+        </button>
+        <button type="button" data-tab="cobros" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          💳 Validación de Cobros
+        </button>
+        <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          📩 Mensajes Web
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
 
-    <!-- FILA 1: Registrar/Asignar Perfil de Usuario + Revisión de Pagos -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- =======================================================
+         1. VISTA: RESUMEN GENERAL
+    ======================================================== -->
+    <section id="vista-resumen" class="admin-vista activa space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs">
+          <p class="text-xs font-extrabold uppercase text-yana-gold">Estudiantes</p>
+          <p id="stat-estudiantes" class="text-3xl font-extrabold text-yana-navy mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Cuentas registradas en plataforma</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs">
+          <p class="text-xs font-extrabold uppercase text-yana-gold">Docentes</p>
+          <p id="stat-docentes" class="text-3xl font-extrabold text-yana-navy mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Profesores activos asignables</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs">
+          <p class="text-xs font-extrabold uppercase text-yana-gold">Cobros Pendientes</p>
+          <p id="stat-pagos-pendientes" class="text-3xl font-extrabold text-rose-600 mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Transferencias o pagos por aprobar</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs">
+          <p class="text-xs font-extrabold uppercase text-yana-gold">Clases Programadas</p>
+          <p id="stat-clases" class="text-3xl font-extrabold text-yana-navy mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Sesiones en vivo en calendario</p>
+        </div>
+      </div>
 
-      <!-- Alta / Actualización de Usuario en Firestore -->
+      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs">
+        <h2 class="text-lg font-extrabold text-yana-navy mb-2">Accesos Rápidos de Administración</h2>
+        <p class="text-xs text-slate-600 mb-4">Selecciona una tarea frecuente para gestionar la academia:</p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-tab="docentes" class="bg-yana-navy text-yana-gold px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            + Crear Docente y Asignar Clase
+          </button>
+          <button type="button" data-tab="horarios" class="bg-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            + Crear Bloque de Horario
+          </button>
+          <button type="button" data-tab="cobros" class="border-2 border-yana-navy text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            Revisar Comprobantes de Pago
+          </button>
+          <button type="button" data-tab="clases" class="border-2 border-yana-gold text-yana-navy px-4 py-2.5 rounded-xl text-xs font-extrabold">
+            Ver Registro de Asistencia Total
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         2. VISTA: USUARIOS (FORMULARIO + LISTA EDITAR/SUSPENDER/ELIMINAR)
+    ======================================================== -->
+    <section id="vista-usuarios" class="admin-vista space-y-6">
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
-        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
-          Gestión de Cuentas
-        </span>
-        <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-1">1. Registrar / Asignar Perfil de Usuario</h2>
-        <p class="text-xs text-slate-600 mb-4">
-          Guarda o actualiza perfiles de <code>admin</code>, <code>profesor</code> o <code>estudiante</code> en Firestore.
-        </p>
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
+              Gestión de Usuarios
+            </span>
+            <h2 id="titulo-form-usuario" class="text-lg font-extrabold text-yana-navy mt-2">
+              Registrar o Editar Perfil de Usuario
+            </h2>
+          </div>
+          <button type="button" id="btn-limpiar-usuario" class="hidden text-xs text-rose-600 font-bold underline">
+            Cancelar edición
+          </button>
+        </div>
 
-        <form id="form-usuario" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <form id="form-usuario" class="grid grid-cols-1 md:grid-cols-6 gap-3">
+          <input type="hidden" id="usr-doc-id" value="" />
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-yana-navy mb-1">Nombre completo</label>
+            <input id="usr-nombre" type="text" required placeholder="Ej. Ana María López"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-yana-navy mb-1">Correo electrónico</label>
+            <input id="usr-email" type="email" required placeholder="ana@correo.com"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Teléfono</label>
+            <input id="usr-telefono" type="tel" placeholder="0999999999"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Rol</label>
+            <select id="usr-rol" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="estudiante">Estudiante</option>
+              <option value="profesor">Profesor</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Idioma</label>
+            <select id="usr-idioma" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="Inglés">Inglés</option>
+              <option value="Español">Español</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Nivel</label>
+            <select id="usr-nivel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Estado de pago</label>
+            <select id="usr-pago" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="pendiente">Pendiente</option>
+              <option value="activo">Activo</option>
+              <option value="vencido">Vencido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-yana-navy mb-1">Estado cuenta</label>
+            <select id="usr-activo" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <option value="true">Activa</option>
+              <option value="false">Suspendida</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-yana-navy mb-1">UID Firebase Auth (opcional)</label>
+            <input id="usr-uid" type="text" placeholder="Ej. 9g8sxxMjjRV..."
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
+          </div>
+
+          <div class="md:col-span-6">
+            <button type="submit"
+              class="bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold px-6 py-2.5 rounded-xl text-sm transition">
+              Guardar Perfil de Usuario →
+            </button>
+            <span id="msg-usuario" class="text-xs ml-3 text-emerald-700 font-semibold"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de Usuarios -->
+      <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-yana-navy">Lista Completa de Usuarios</h3>
+          <select id="filtro-rol-usuarios" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-bold">
+            <option value="todos">Todos los roles</option>
+            <option value="estudiante">Solo Estudiantes</option>
+            <option value="profesor">Solo Profesores</option>
+            <option value="admin">Solo Administradores</option>
+          </select>
+        </div>
+
+        <div id="lista-usuarios" class="space-y-2.5 text-xs">
+          <p class="text-slate-500">Cargando usuarios...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. VISTA: DOCENTES (CREAR DOCENTE, ASIGNAR HORARIO Y CLASE, ELIMINAR)
+    ======================================================== -->
+    <section id="vista-docentes" class="admin-vista space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulario Crear / Editar Docente -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
+            Planta Docente
+          </span>
+          <h2 id="titulo-form-docente" class="text-lg font-extrabold text-yana-navy mt-2 mb-3">
+            Registrar / Editar Docente
+          </h2>
+
+          <form id="form-docente" class="space-y-3">
+            <input type="hidden" id="doc-id" value="" />
             <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">Nombre completo</label>
-              <input id="usr-nombre" type="text" required placeholder="Ej. Ana María López"
+              <label class="block text-xs font-bold text-yana-navy mb-1">Nombre del docente</label>
+              <input id="doc-nombre" type="text" required placeholder="Ej. Prof. Carlos Mendoza"
                 class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-yana-navy mb-1">Correo electrónico</label>
-              <input id="usr-email" type="email" required placeholder="ana@correo.com"
+              <input id="doc-email" type="email" required placeholder="docente@yanaacademy.com"
                 class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
             </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">Rol</label>
-              <select id="usr-rol" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                <option value="estudiante">Estudiante</option>
-                <option value="profesor">Profesor</option>
-                <option value="admin">Administrador</option>
-              </select>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Teléfono</label>
+                <input id="doc-telefono" type="tel" placeholder="0999999999"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Idioma principal</label>
+                <select id="doc-idioma" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="Inglés">Inglés</option>
+                  <option value="Español">Español</option>
+                </select>
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">Idioma</label>
-              <select id="usr-idioma" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                <option value="Inglés">Inglés</option>
-                <option value="Español">Español</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">Nivel</label>
-              <select id="usr-nivel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                <option value="A1">A1</option>
-                <option value="A2">A2</option>
-                <option value="B1">B1</option>
-                <option value="B2">B2</option>
-                <option value="C1">C1</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">UID de Firebase Auth (opcional)</label>
-              <input id="usr-uid" type="text" placeholder="Ej. 8kLm92xPq..."
+              <label class="block text-xs font-bold text-yana-navy mb-1">UID Firebase Auth (si ya tiene cuenta)</label>
+              <input id="doc-uid" type="text" placeholder="Opcional"
                 class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-yana-navy mb-1">Estado de pago</label>
-              <select id="usr-pago" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                <option value="pendiente">Pendiente</option>
-                <option value="activo">Activo</option>
-                <option value="vencido">Vencido</option>
-              </select>
+            <div class="flex gap-2 pt-1">
+              <button type="submit"
+                class="flex-1 bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
+                Guardar Docente →
+              </button>
+              <button type="button" id="btn-cancelar-docente" class="hidden border border-slate-300 px-3 py-2 rounded-xl text-xs font-bold">
+                Cancelar
+              </button>
             </div>
-          </div>
+          </form>
+          <p id="msg-docente" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+        </div>
 
-          <button type="submit"
-            class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
-            Guardar Perfil de Usuario →
-          </button>
-        </form>
-        <p id="msg-usuario" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+        <!-- Formulario Asignar Horario y Clase Zoom al Docente -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider bg-yana-navy text-yana-gold px-2.5 py-1 rounded-full">
+            Asignación Académica
+          </span>
+          <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-3">
+            Asignar Horario y Programar Clase a Docente
+          </h2>
+
+          <form id="form-asignar-clase" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Seleccionar Docente</label>
+                <select id="asig-docente" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="">-- Elige un docente --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Horario Asignado</label>
+                <select id="asig-horario" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="">-- Sin bloque fijo / Personalizado --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-yana-navy mb-1">Título de la Clase / Aula</label>
+                <input id="asig-titulo" type="text" required placeholder="Ej. Aula B1 - Pronunciation & Listening"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Nivel</label>
+                <select id="asig-nivel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="A1">A1</option>
+                  <option value="A2">A2</option>
+                  <option value="B1">B1</option>
+                  <option value="B2">B2</option>
+                  <option value="C1">C1</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Fecha y hora de inicio</label>
+                <input id="asig-fecha" type="datetime-local" required
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Enlace Zoom de la clase</label>
+                <input id="asig-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold py-2.5 rounded-xl text-sm transition">
+              Asignar Horario y Crear Clase →
+            </button>
+          </form>
+          <p id="msg-asignar-clase" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+        </div>
       </div>
 
-      <!-- Pagos y Comprobantes -->
+      <!-- Lista de Docentes Registrados -->
+      <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+        <h3 class="text-base sm:text-lg font-extrabold text-yana-navy mb-3">Docentes Registrados</h3>
+        <div id="lista-docentes" class="space-y-2.5 text-xs">
+          <p class="text-slate-500">Cargando docentes...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. VISTA: HORARIOS (CREAR Y GESTIONAR BLOQUES DE HORARIOS)
+    ======================================================== -->
+    <section id="vista-horarios" class="admin-vista space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
+            Planificación
+          </span>
+          <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-3">Crear Nuevo Horario</h2>
+
+          <form id="form-horario" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-yana-navy mb-1">Nombre del bloque / jornada</label>
+              <input id="hor-nombre" type="text" required placeholder="Ej. Turno Nocturno Intensivo"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-yana-navy mb-1">Días de la semana</label>
+              <input id="hor-dias" type="text" required placeholder="Ej. Lunes, Miércoles y Viernes"
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Hora inicio</label>
+                <input id="hor-inicio" type="time" required value="18:00"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Hora fin</label>
+                <input id="hor-fin" type="time" required value="19:30"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Idioma</label>
+                <select id="hor-idioma" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="Inglés">Inglés</option>
+                  <option value="Español">Español</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-yana-navy mb-1">Nivel</label>
+                <select id="hor-nivel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                  <option value="A1">A1</option>
+                  <option value="A2">A2</option>
+                  <option value="B1">B1</option>
+                  <option value="B2">B2</option>
+                  <option value="C1">C1</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit"
+              class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
+              Guardar Horario →
+            </button>
+          </form>
+          <p id="msg-horario" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+          <h3 class="text-base sm:text-lg font-extrabold text-yana-navy mb-3">Horarios Creados</h3>
+          <div id="lista-horarios" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Cargando horarios...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. VISTA: CLASES PROGRAMADAS DE TODOS LOS DOCENTES Y ASISTENCIA TOTAL
+    ======================================================== -->
+    <section id="vista-clases" class="admin-vista space-y-6">
+      <!-- Clases de todos los docentes -->
+      <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-yana-navy text-yana-gold px-2.5 py-1 rounded-full">
+              Programación Global
+            </span>
+            <h2 class="text-lg font-extrabold text-yana-navy mt-2">
+              Clases Programadas de Todos los Docentes
+            </h2>
+          </div>
+        </div>
+
+        <div id="lista-clases-admin" class="space-y-2.5 text-xs">
+          <p class="text-slate-500">Cargando clases...</p>
+        </div>
+
+        <!-- Detalle rápido por clase -->
+        <div id="detalle-asistencia-admin" class="border-t border-yana-gold/50 pt-4 mt-4 hidden">
+          <h3 class="text-xs font-extrabold uppercase text-yana-navy mb-2">Detalle de Asistencia de la Clase Seleccionada</h3>
+          <div id="admin-asist-profesor" class="text-xs bg-[#faf6ea] border border-yana-gold/40 p-2.5 rounded-lg mb-2"></div>
+          <ul id="admin-asist-estudiantes" class="space-y-1 text-xs"></ul>
+        </div>
+      </div>
+
+      <!-- Registro de Asistencia Total (Tabla General) -->
+      <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
+        <h3 class="text-base sm:text-lg font-extrabold text-yana-navy mb-1">
+          Registro de Asistencia Total (Docentes y Estudiantes por Aula/Clase)
+        </h3>
+        <p class="text-xs text-slate-600 mb-4">
+          Historial consolidado en tiempo real de todos los ingresos a clases en vivo.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-yana-navy text-yana-gold">
+                <th class="p-3 rounded-tl-lg">Clase / Aula</th>
+                <th class="p-3">Docente Asignado</th>
+                <th class="p-3">Participante</th>
+                <th class="p-3">Rol</th>
+                <th class="p-3">Hora de Ingreso</th>
+                <th class="p-3 rounded-tr-lg">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-asistencia-total" class="divide-y divide-slate-200">
+              <tr><td colspan="6" class="p-3 text-slate-500">Cargando registros de asistencia...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. VISTA: VALIDACIÓN DE COBROS
+    ======================================================== -->
+    <section id="vista-cobros" class="admin-vista space-y-6">
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
         <span class="text-[11px] font-extrabold uppercase tracking-wider bg-yana-navy text-yana-gold px-2.5 py-1 rounded-full">
           Validación de Cobros
         </span>
-        <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-3">2. Pagos y Transferencias por Revisar</h2>
+        <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-4">Pagos con Tarjeta y Comprobantes de Transferencia</h2>
 
-        <div id="lista-pagos" class="space-y-3 max-h-96 overflow-y-auto">
+        <div id="lista-pagos" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <p class="text-xs text-slate-500">Cargando pagos...</p>
         </div>
       </div>
-
     </section>
 
-    <!-- FILA 2: Usuarios Registrados + Clases y Asistencia General -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-      <!-- Lista de usuarios -->
+    <!-- =======================================================
+         7. VISTA: MENSAJES WEB (FORMULARIO DE CONTACTO)
+    ======================================================== -->
+    <section id="vista-contactos" class="admin-vista space-y-6">
       <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
-        <h2 class="text-base sm:text-lg font-extrabold text-yana-navy mb-3">3. Usuarios Registrados</h2>
-        <div id="lista-usuarios" class="space-y-2 max-h-80 overflow-y-auto text-xs">
-          <p class="text-slate-500">Cargando usuarios...</p>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-[#e8cf90] text-yana-navy px-2.5 py-1 rounded-full">
+          Atención al Cliente
+        </span>
+        <h2 class="text-lg font-extrabold text-yana-navy mt-2 mb-4">Consultas Recibidas desde la Web</h2>
+
+        <div id="lista-contactos" class="space-y-3 text-xs">
+          <p class="text-slate-500">Cargando mensajes...</p>
         </div>
       </div>
-
-      <!-- Clases y Asistencia -->
-      <div class="bg-white rounded-2xl border-2 border-yana-gold/60 shadow-xs p-6">
-        <h2 class="text-base sm:text-lg font-extrabold text-yana-navy mb-3">4. Clases Programadas y Asistencia</h2>
-        <div id="lista-clases-admin" class="space-y-2 max-h-52 overflow-y-auto mb-4">
-          <p class="text-xs text-slate-500">Cargando clases...</p>
-        </div>
-
-        <div id="detalle-asistencia-admin" class="border-t border-yana-gold/50 pt-3 hidden">
-          <h3 class="text-xs font-extrabold uppercase text-yana-navy mb-2">Asistencia de la clase</h3>
-          <div id="admin-asist-profesor" class="text-xs bg-[#faf6ea] border border-yana-gold/40 p-2 rounded-lg mb-2"></div>
-          <ul id="admin-asist-estudiantes" class="space-y-1 text-xs max-h-36 overflow-y-auto"></ul>
-        </div>
-      </div>
-
     </section>
 
   </main>
@@ -171,6 +539,9 @@
     TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA's Accent Method Academy · Ayudando a perritos con cada clase
   </footer>
 
+  <!-- =========================================================
+       SCRIPTS DEL PANEL DE ADMINISTRADOR
+  ========================================================== -->
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
@@ -179,13 +550,16 @@
     import {
       collection,
       doc,
+      addDoc,
       setDoc,
       updateDoc,
+      deleteDoc,
       query,
       where,
       orderBy,
       onSnapshot,
-      serverTimestamp
+      serverTimestamp,
+      Timestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
@@ -198,7 +572,414 @@
       }
     });
 
-    // Función interna para observar asistencia (funciona aunque profesor.js use otro nombre)
+    // =========================================================
+    // NAVEGACIÓN DEL MENÚ INTERNO
+    // =========================================================
+    const tabs = document.querySelectorAll(".admin-tab");
+    const vistas = document.querySelectorAll(".admin-vista");
+
+    function activarTab(nombre) {
+      vistas.forEach((v) => v.classList.remove("activa"));
+      document.getElementById(`vista-${nombre}`)?.classList.add("activa");
+
+      tabs.forEach((btn) => {
+        if (btn.dataset.tab === nombre) {
+          btn.classList.add("bg-yana-gold", "text-yana-navy");
+          btn.classList.remove("text-slate-200");
+        } else {
+          btn.classList.remove("bg-yana-gold", "text-yana-navy");
+          btn.classList.add("text-slate-200");
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => activarTab(el.dataset.tab));
+    });
+
+    // Diccionarios en memoria para cruzar nombres de docentes y clases
+    const mapaUsuarios = {};
+    const mapaClases = {};
+    let listaUsuariosCache = [];
+
+    // =========================================================
+    // 1. GESTIÓN DE USUARIOS (CREAR / EDITAR / SUSPENDER / ELIMINAR)
+    // =========================================================
+    const formUsuario = document.getElementById("form-usuario");
+    const btnLimpiarUsuario = document.getElementById("btn-limpiar-usuario");
+
+    function resetFormUsuario() {
+      formUsuario.reset();
+      document.getElementById("usr-doc-id").value = "";
+      document.getElementById("titulo-form-usuario").textContent = "Registrar o Editar Perfil de Usuario";
+      btnLimpiarUsuario.classList.add("hidden");
+    }
+
+    btnLimpiarUsuario.addEventListener("click", resetFormUsuario);
+
+    formUsuario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-usuario");
+      msg.textContent = "Guardando perfil...";
+
+      try {
+        const docIdExistente = document.getElementById("usr-doc-id").value.trim();
+        const uidInput = document.getElementById("usr-uid").value.trim();
+        const docId = docIdExistente || uidInput || `perfil_${Date.now()}`;
+
+        await setDoc(doc(db, "usuarios", docId), {
+          uid: uidInput || docIdExistente || null,
+          nombre: document.getElementById("usr-nombre").value.trim(),
+          email: document.getElementById("usr-email").value.trim().toLowerCase(),
+          telefono: document.getElementById("usr-telefono").value.trim(),
+          rol: document.getElementById("usr-rol").value,
+          idioma: document.getElementById("usr-idioma").value,
+          nivel: document.getElementById("usr-nivel").value,
+          estadoPago: document.getElementById("usr-pago").value,
+          activo: document.getElementById("usr-activo").value === "true",
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+
+        resetFormUsuario();
+        msg.textContent = `Usuario guardado correctamente (${docId}).`;
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    function renderListaUsuarios() {
+      const filtro = document.getElementById("filtro-rol-usuarios").value;
+      const cont = document.getElementById("lista-usuarios");
+      cont.innerHTML = "";
+
+      const filtrados = listaUsuariosCache.filter((u) => filtro === "todos" || u.rol === filtro);
+      if (!filtrados.length) {
+        cont.innerHTML = `<p class="text-slate-500">No hay usuarios para este filtro.</p>`;
+        return;
+      }
+
+      filtrados.forEach((u) => {
+        const suspendido = u.activo === false;
+        const row = document.createElement("div");
+        row.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/40 bg-[#faf8f2]"} rounded-xl p-3 flex flex-wrap items-center justify-between gap-3`;
+        row.innerHTML = `
+          <div>
+            <p class="font-extrabold text-yana-navy text-sm">
+              ${u.nombre || "Sin nombre"}
+              <span class="text-xs uppercase px-2 py-0.5 rounded bg-yana-navy text-yana-gold ml-1">${u.rol}</span>
+              ${suspendido ? '<span class="text-[10px] uppercase px-2 py-0.5 rounded bg-rose-600 text-white ml-1">Suspendido</span>' : ''}
+            </p>
+            <p class="text-slate-600 mt-0.5">${u.email || ""} · Tel: ${u.telefono || "-"} · ${u.idioma || ""} ${u.nivel || ""}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-1 rounded bg-white border font-bold">Pago: ${u.estadoPago || "-"}</span>
+            <button data-editar class="bg-amber-100 hover:bg-amber-200 text-yana-navy px-2.5 py-1 rounded-lg font-bold">
+              Editar
+            </button>
+            <button data-suspender class="bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded-lg font-bold">
+              ${suspendido ? "Reactivar" : "Suspender"}
+            </button>
+            <button data-pago class="bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold px-2.5 py-1 rounded-lg font-bold">
+              Cambiar pago
+            </button>
+            <button data-eliminar class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold">
+              Eliminar
+            </button>
+          </div>
+        `;
+
+        row.querySelector("[data-editar]").addEventListener("click", () => {
+          document.getElementById("usr-doc-id").value = u.id;
+          document.getElementById("usr-nombre").value = u.nombre || "";
+          document.getElementById("usr-email").value = u.email || "";
+          document.getElementById("usr-telefono").value = u.telefono || "";
+          document.getElementById("usr-rol").value = u.rol || "estudiante";
+          document.getElementById("usr-idioma").value = u.idioma || "Inglés";
+          document.getElementById("usr-nivel").value = u.nivel || "A1";
+          document.getElementById("usr-pago").value = u.estadoPago || "pendiente";
+          document.getElementById("usr-activo").value = String(u.activo !== false);
+          document.getElementById("usr-uid").value = u.uid || "";
+          document.getElementById("titulo-form-usuario").textContent = `Editando usuario: ${u.nombre}`;
+          btnLimpiarUsuario.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        row.querySelector("[data-suspender]").addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", u.id), {
+            activo: suspendido ? true : false,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        row.querySelector("[data-pago]").addEventListener("click", async () => {
+          const siguiente = u.estadoPago === "activo" ? "pendiente" : "activo";
+          await updateDoc(doc(db, "usuarios", u.id), {
+            estadoPago: siguiente,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        row.querySelector("[data-eliminar]").addEventListener("click", async () => {
+          if (!confirm(`¿Seguro que deseas eliminar a "${u.nombre}" de Firestore?`)) return;
+          await deleteDoc(doc(db, "usuarios", u.id));
+        });
+
+        cont.appendChild(row);
+      });
+    }
+
+    document.getElementById("filtro-rol-usuarios").addEventListener("change", renderListaUsuarios);
+
+    // =========================================================
+    // 2. GESTIÓN DE DOCENTES Y ASIGNACIÓN DE HORARIOS / CLASES
+    // =========================================================
+    const formDocente = document.getElementById("form-docente");
+    const btnCancelarDocente = document.getElementById("btn-cancelar-docente");
+
+    function resetFormDocente() {
+      formDocente.reset();
+      document.getElementById("doc-id").value = "";
+      document.getElementById("titulo-form-docente").textContent = "Registrar / Editar Docente";
+      btnCancelarDocente.classList.add("hidden");
+    }
+
+    btnCancelarDocente.addEventListener("click", resetFormDocente);
+
+    formDocente.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-docente");
+      msg.textContent = "Guardando docente...";
+
+      try {
+        const idExistente = document.getElementById("doc-id").value.trim();
+        const uidInput = document.getElementById("doc-uid").value.trim();
+        const docId = idExistente || uidInput || `prof_${Date.now()}`;
+
+        await setDoc(doc(db, "usuarios", docId), {
+          uid: uidInput || idExistente || null,
+          nombre: document.getElementById("doc-nombre").value.trim(),
+          email: document.getElementById("doc-email").value.trim().toLowerCase(),
+          telefono: document.getElementById("doc-telefono").value.trim(),
+          rol: "profesor",
+          idioma: document.getElementById("doc-idioma").value,
+          nivel: "Todos",
+          estadoPago: "activo",
+          activo: true,
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+
+        resetFormDocente();
+        msg.textContent = "Docente guardado correctamente.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    // Asignar horario y crear clase en vivo para el docente seleccionado
+    document.getElementById("form-asignar-clase").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-asignar-clase");
+      msg.textContent = "Asignando clase...";
+
+      try {
+        const profesorId = document.getElementById("asig-docente").value;
+        const docente = mapaUsuarios[profesorId];
+        if (!docente) throw new Error("Selecciona un docente válido.");
+
+        const horarioId = document.getElementById("asig-horario").value || null;
+        const horarioTexto = horarioId
+          ? document.getElementById("asig-horario").selectedOptions[0].textContent
+          : "Horario personalizado";
+
+        const fechaISO = document.getElementById("asig-fecha").value;
+
+        await addDoc(collection(db, "clases"), {
+          titulo: document.getElementById("asig-titulo").value.trim(),
+          idioma: docente.idioma || "Inglés",
+          nivel: document.getElementById("asig-nivel").value,
+          profesorId,
+          profesorNombre: docente.nombre || docente.email,
+          horarioId,
+          horarioTexto,
+          fechaHora: Timestamp.fromDate(new Date(fechaISO)),
+          zoomUrl: document.getElementById("asig-zoom").value.trim(),
+          toleranciaMinutos: 5,
+          estado: "programada",
+          creadoEn: serverTimestamp()
+        });
+
+        e.target.reset();
+        msg.textContent = `Clase y horario asignados a ${docente.nombre}.`;
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    function renderDocentes(docentes) {
+      const selectDoc = document.getElementById("asig-docente");
+      const valorPrevio = selectDoc.value;
+      selectDoc.innerHTML = `<option value="">-- Elige un docente --</option>`;
+
+      const cont = document.getElementById("lista-docentes");
+      cont.innerHTML = "";
+
+      if (!docentes.length) {
+        cont.innerHTML = `<p class="text-slate-500">Aún no hay docentes registrados.</p>`;
+        return;
+      }
+
+      docentes.forEach((d) => {
+        // Llenar selector de asignación
+        if (d.activo !== false) {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = `${d.nombre} (${d.idioma || "Inglés"})`;
+          selectDoc.appendChild(opt);
+        }
+
+        const suspendido = d.activo === false;
+        const card = document.createElement("div");
+        card.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/40 bg-[#faf8f2]"} rounded-xl p-3 flex flex-wrap items-center justify-between gap-2`;
+        card.innerHTML = `
+          <div>
+            <p class="font-extrabold text-yana-navy text-sm">
+              ${d.nombre} <span class="text-xs text-yana-gold">[${d.idioma || "Inglés"}]</span>
+              ${suspendido ? '<span class="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded ml-1">Suspendido</span>' : ''}
+            </p>
+            <p class="text-slate-600">${d.email} · Tel: ${d.telefono || "-"}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-edit-doc class="bg-amber-100 hover:bg-amber-200 text-yana-navy px-2.5 py-1 rounded-lg font-bold">
+              Editar
+            </button>
+            <button data-susp-doc class="bg-slate-700 hover:bg-slate-800 text-white px-2.5 py-1 rounded-lg font-bold">
+              ${suspendido ? "Activar" : "Suspender"}
+            </button>
+            <button data-del-doc class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold">
+              Eliminar
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-edit-doc]").addEventListener("click", () => {
+          document.getElementById("doc-id").value = d.id;
+          document.getElementById("doc-nombre").value = d.nombre || "";
+          document.getElementById("doc-email").value = d.email || "";
+          document.getElementById("doc-telefono").value = d.telefono || "";
+          document.getElementById("doc-idioma").value = d.idioma || "Inglés";
+          document.getElementById("doc-uid").value = d.uid || "";
+          document.getElementById("titulo-form-docente").textContent = `Editando docente: ${d.nombre}`;
+          btnCancelarDocente.classList.remove("hidden");
+        });
+
+        card.querySelector("[data-susp-doc]").addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", d.id), {
+            activo: suspendido ? true : false,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        card.querySelector("[data-del-doc]").addEventListener("click", async () => {
+          if (!confirm(`¿Eliminar al docente "${d.nombre}"?`)) return;
+          await deleteDoc(doc(db, "usuarios", d.id));
+        });
+
+        cont.appendChild(card);
+      });
+
+      selectDoc.value = valorPrevio;
+    }
+
+    // Escuchar todos los usuarios en tiempo real
+    onSnapshot(collection(db, "usuarios"), (snap) => {
+      listaUsuariosCache = [];
+      let totalEst = 0;
+      let totalProf = 0;
+
+      snap.forEach((docSnap) => {
+        const data = { id: docSnap.id, ...docSnap.data() };
+        listaUsuariosCache.push(data);
+        mapaUsuarios[docSnap.id] = data;
+        if (data.uid) mapaUsuarios[data.uid] = data;
+
+        if (data.rol === "estudiante") totalEst++;
+        if (data.rol === "profesor") totalProf++;
+      });
+
+      document.getElementById("stat-estudiantes").textContent = totalEst;
+      document.getElementById("stat-docentes").textContent = totalProf;
+
+      renderListaUsuarios();
+      renderDocentes(listaUsuariosCache.filter((u) => u.rol === "profesor"));
+    });
+
+    // =========================================================
+    // 3. GESTIÓN DE HORARIOS
+    // =========================================================
+    document.getElementById("form-horario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-horario");
+      msg.textContent = "Guardando horario...";
+
+      try {
+        await addDoc(collection(db, "horarios"), {
+          nombre: document.getElementById("hor-nombre").value.trim(),
+          dias: document.getElementById("hor-dias").value.trim(),
+          horaInicio: document.getElementById("hor-inicio").value,
+          horaFin: document.getElementById("hor-fin").value,
+          idioma: document.getElementById("hor-idioma").value,
+          nivel: document.getElementById("hor-nivel").value,
+          creadoEn: serverTimestamp()
+        });
+        e.target.reset();
+        msg.textContent = "Horario creado correctamente.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    onSnapshot(query(collection(db, "horarios"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-horarios");
+      const selectHor = document.getElementById("asig-horario");
+      selectHor.innerHTML = `<option value="">-- Sin bloque fijo / Personalizado --</option>`;
+      cont.innerHTML = "";
+
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No hay horarios creados todavía.</p>`;
+        return;
+      }
+
+      snap.forEach((docSnap) => {
+        const h = docSnap.data();
+        const etiqueta = `${h.nombre} (${h.dias} · ${h.horaInicio} - ${h.horaFin})`;
+
+        const opt = document.createElement("option");
+        opt.value = docSnap.id;
+        opt.textContent = etiqueta;
+        selectHor.appendChild(opt);
+
+        const item = document.createElement("div");
+        item.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-3 flex items-center justify-between gap-2";
+        item.innerHTML = `
+          <div>
+            <p class="font-extrabold text-yana-navy text-sm">${h.nombre} <span class="text-xs text-yana-gold">[${h.idioma} ${h.nivel}]</span></p>
+            <p class="text-slate-600">${h.dias} · ${h.horaInicio} a ${h.horaFin}</p>
+          </div>
+          <button class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg font-bold">
+            Eliminar
+          </button>
+        `;
+        item.querySelector("button").addEventListener("click", async () => {
+          if (!confirm(`¿Eliminar el horario "${h.nombre}"?`)) return;
+          await deleteDoc(doc(db, "horarios", docSnap.id));
+        });
+        cont.appendChild(item);
+      });
+    });
+
+    // =========================================================
+    // 4. CLASES PROGRAMADAS DE TODOS LOS DOCENTES Y ASISTENCIA TOTAL
+    // =========================================================
     function escucharAsistenciaClase(claseId, callback) {
       if (typeof profMod.observarAsistenciaDeClase === "function") {
         return profMod.observarAsistenciaDeClase(claseId, callback);
@@ -216,48 +997,127 @@
       });
     }
 
-    // 1. Guardar perfil de usuario en Firestore
-    document.getElementById("form-usuario").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("msg-usuario");
-      msg.textContent = "Guardando perfil...";
+    let unsubAsist = null;
+    onSnapshot(query(collection(db, "clases"), orderBy("fechaHora", "desc")), (snap) => {
+      document.getElementById("stat-clases").textContent = snap.size;
+      const cont = document.getElementById("lista-clases-admin");
+      cont.innerHTML = "";
 
-      try {
-        const uidInput = document.getElementById("usr-uid").value.trim();
-        const docId = uidInput || `perfil_${Date.now()}`;
-        const rol = document.getElementById("usr-rol").value;
-
-        await setDoc(doc(db, "usuarios", docId), {
-          uid: uidInput || null,
-          nombre: document.getElementById("usr-nombre").value.trim(),
-          email: document.getElementById("usr-email").value.trim().toLowerCase(),
-          rol,
-          idioma: document.getElementById("usr-idioma").value,
-          nivel: document.getElementById("usr-nivel").value,
-          estadoPago: document.getElementById("usr-pago").value,
-          activo: true,
-          actualizadoEn: serverTimestamp()
-        }, { merge: true });
-
-        e.target.reset();
-        msg.textContent = `Perfil guardado (ID: ${docId}).`;
-      } catch (err) {
-        msg.textContent = err.message;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No hay clases registradas.</p>`;
+        return;
       }
+
+      snap.forEach((docSnap) => {
+        const c = docSnap.data();
+        mapaClases[docSnap.id] = c;
+
+        const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+        const docNombre = c.profesorNombre || mapaUsuarios[c.profesorId]?.nombre || c.profesorId || "Sin asignar";
+
+        const item = document.createElement("div");
+        item.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2";
+        item.innerHTML = `
+          <div>
+            <p class="font-extrabold text-yana-navy text-sm">${c.titulo} <span class="text-xs text-yana-gold">[${c.idioma} ${c.nivel}]</span></p>
+            <p class="text-slate-600">Docente: <strong>${docNombre}</strong> · ${fechaStr} ${c.horarioTexto ? `· (${c.horarioTexto})` : ""}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-ver class="bg-yana-navy hover:bg-[#0d2b5e] text-white px-3 py-1.5 rounded-lg font-semibold">
+              Ver asistencia
+            </button>
+            <button data-del-clase class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1.5 rounded-lg font-bold">
+              Eliminar
+            </button>
+          </div>
+        `;
+
+        item.querySelector("[data-ver]").addEventListener("click", () => {
+          if (unsubAsist) unsubAsist();
+          document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
+
+          unsubAsist = escucharAsistenciaClase(docSnap.id, ({ profesor, estudiantes }) => {
+            const profDiv = document.getElementById("admin-asist-profesor");
+            if (profesor) {
+              const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
+              profDiv.innerHTML = `<strong>Docente (${docNombre}):</strong> Ingresó a las <strong>${hP}</strong> (${profesor.estado})`;
+            } else {
+              profDiv.innerHTML = `<strong>Docente (${docNombre}):</strong> Sin registro de ingreso a Zoom.`;
+            }
+
+            const ul = document.getElementById("admin-asist-estudiantes");
+            ul.innerHTML = estudiantes.length
+              ? estudiantes.map((est) => {
+                  const hE = est.horaIngreso?.toDate ? est.horaIngreso.toDate().toLocaleTimeString() : "";
+                  return `<li class="flex justify-between border-b border-slate-200 pb-1">
+                    <span>${est.nombreUsuario}</span>
+                    <span>${hE} · <strong>${est.estado}</strong></span>
+                  </li>`;
+                }).join("")
+              : `<li class="text-slate-500">Sin estudiantes registrados en esta clase.</li>`;
+          });
+        });
+
+        item.querySelector("[data-del-clase]").addEventListener("click", async () => {
+          if (!confirm(`¿Eliminar la clase "${c.titulo}"?`)) return;
+          await deleteDoc(doc(db, "clases", docSnap.id));
+        });
+
+        cont.appendChild(item);
+      });
     });
 
-    // 2. Escuchar pagos en tiempo real
-    const qPagos = query(collection(db, "pagos"), orderBy("creadoEn", "desc"));
-    onSnapshot(qPagos, (snap) => {
+    // Tabla de Asistencia Total en tiempo real
+    onSnapshot(query(collection(db, "asistencias"), orderBy("horaIngreso", "desc")), (snap) => {
+      const tbody = document.getElementById("tabla-asistencia-total");
+      tbody.innerHTML = "";
+
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-3 text-slate-500">No hay registros de asistencia todavía.</td></tr>`;
+        return;
+      }
+
+      snap.forEach((docSnap) => {
+        const a = docSnap.data();
+        const claseInfo = mapaClases[a.claseId] || {};
+        const docenteAsignado = claseInfo.profesorNombre || mapaUsuarios[claseInfo.profesorId]?.nombre || "-";
+        const horaStr = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "-";
+        const badgeEstado = a.estado === "a_tiempo"
+          ? "bg-emerald-100 text-emerald-800"
+          : "bg-amber-100 text-amber-800";
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-[#faf8f2]";
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-yana-navy">${a.tituloClase || claseInfo.titulo || a.claseId}</td>
+          <td class="p-3 text-slate-700">${docenteAsignado}</td>
+          <td class="p-3 font-semibold">${a.nombreUsuario || a.emailUsuario || a.usuarioId}</td>
+          <td class="p-3 uppercase text-[11px] font-bold">${a.rol || "estudiante"}</td>
+          <td class="p-3 text-slate-600">${horaStr}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full font-bold ${badgeEstado}">${a.estado}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    });
+
+    // =========================================================
+    // 5. VALIDACIÓN DE COBROS
+    // =========================================================
+    onSnapshot(query(collection(db, "pagos"), orderBy("creadoEn", "desc")), (snap) => {
       const cont = document.getElementById("lista-pagos");
       cont.innerHTML = "";
+      let pendientes = 0;
+
       if (snap.empty) {
         cont.innerHTML = `<p class="text-xs text-slate-500">No hay pagos registrados todavía.</p>`;
+        document.getElementById("stat-pagos-pendientes").textContent = "0";
         return;
       }
 
       snap.forEach((docSnap) => {
         const p = docSnap.data();
+        if (p.estado === "pendiente") pendientes++;
+
         const badgeColor =
           p.estado === "aprobado"
             ? "bg-emerald-100 text-emerald-800"
@@ -266,13 +1126,14 @@
             : "bg-[#e8cf90] text-yana-navy";
 
         const card = document.createElement("div");
-        card.className = "border border-yana-gold/50 bg-[#faf8f2] rounded-xl p-3.5 space-y-2 text-xs";
+        card.className = "border border-yana-gold/50 bg-[#faf8f2] rounded-xl p-4 space-y-2 text-xs";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="font-extrabold text-sm text-yana-navy">$${Number(p.monto || 0).toFixed(2)} · ${p.metodo || "pago"}</span>
             <span class="px-2.5 py-0.5 rounded-full font-bold ${badgeColor}">${p.estado}</span>
           </div>
           <p class="text-slate-700">Estudiante: <strong>${p.estudianteEmail || p.estudianteId}</strong></p>
+          <p class="text-slate-600">Concepto: ${p.concepto || "-"}</p>
           ${p.banco ? `<p class="text-slate-700">Banco: ${p.banco} · Ref: ${p.referencia || "-"}</p>` : ""}
           ${p.comprobanteUrl ? `<a href="${p.comprobanteUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-bold">Ver comprobante →</a>` : ""}
           <div class="flex gap-2 pt-1">
@@ -303,116 +1164,53 @@
         };
 
         card.querySelector("[data-aprobar]").addEventListener("click", async () => {
-          try {
-            await actualizarEstadoPago("aprobado");
-          } catch (err) {
-            alert(err.message);
-          }
+          try { await actualizarEstadoPago("aprobado"); } catch (err) { alert(err.message); }
         });
 
         card.querySelector("[data-rechazar]").addEventListener("click", async () => {
-          try {
-            await actualizarEstadoPago("rechazado");
-          } catch (err) {
-            alert(err.message);
-          }
+          try { await actualizarEstadoPago("rechazado"); } catch (err) { alert(err.message); }
         });
 
         cont.appendChild(card);
       });
+
+      document.getElementById("stat-pagos-pendientes").textContent = pendientes;
     });
 
-    // 3. Listar usuarios
-    onSnapshot(collection(db, "usuarios"), (snap) => {
-      const cont = document.getElementById("lista-usuarios");
+    // =========================================================
+    // 6. MENSAJES DE CONTACTO DE LA WEB
+    // =========================================================
+    onSnapshot(query(collection(db, "contactos"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-contactos");
       cont.innerHTML = "";
+
       if (snap.empty) {
-        cont.innerHTML = `<p class="text-slate-500">Sin usuarios en Firestore.</p>`;
-        return;
-      }
-
-      snap.forEach((docSnap) => {
-        const u = docSnap.data();
-        const row = document.createElement("div");
-        row.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2";
-        row.innerHTML = `
-          <div>
-            <p class="font-extrabold text-yana-navy">${u.nombre || "Sin nombre"} <span class="text-yana-gold">[${u.rol}]</span></p>
-            <p class="text-slate-600">${u.email || ""} · ${u.idioma || ""} ${u.nivel || ""}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-white border font-bold">Pago: ${u.estadoPago || "-"}</span>
-            <button data-toggle-pago class="bg-yana-navy hover:bg-[#0d2b5e] text-yana-gold px-2.5 py-1 rounded-lg font-bold">
-              Cambiar pago
-            </button>
-          </div>
-        `;
-
-        row.querySelector("[data-toggle-pago]").addEventListener("click", async () => {
-          const siguiente = u.estadoPago === "activo" ? "pendiente" : "activo";
-          await updateDoc(doc(db, "usuarios", docSnap.id), {
-            estadoPago: siguiente,
-            actualizadoEn: serverTimestamp()
-          });
-        });
-
-        cont.appendChild(row);
-      });
-    });
-
-    // 4. Clases y Asistencia General
-    let unsubAsist = null;
-    const qClases = query(collection(db, "clases"), orderBy("fechaHora", "desc"));
-    onSnapshot(qClases, (snap) => {
-      const cont = document.getElementById("lista-clases-admin");
-      cont.innerHTML = "";
-      if (snap.empty) {
-        cont.innerHTML = `<p class="text-xs text-slate-500">No hay clases registradas.</p>`;
+        cont.innerHTML = `<p class="text-slate-500">No hay mensajes de contacto aún.</p>`;
         return;
       }
 
       snap.forEach((docSnap) => {
         const c = docSnap.data();
-        const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
-        const item = document.createElement("div");
-        item.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs";
-        item.innerHTML = `
-          <div>
-            <p class="font-extrabold text-yana-navy">${c.titulo} <span class="text-yana-gold">[${c.idioma} ${c.nivel}]</span></p>
-            <p class="text-slate-600">${fechaStr}</p>
+        const fecha = c.creadoEn?.toDate ? c.creadoEn.toDate().toLocaleString() : "";
+        const telLimpio = (c.telefono || "").replace(/\D/g, "");
+
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-4 flex flex-wrap items-start justify-between gap-3";
+        card.innerHTML = `
+          <div class="space-y-1 max-w-2xl">
+            <p class="font-extrabold text-yana-navy text-sm">${c.nombre} <span class="text-xs font-normal text-slate-500">(${c.email} · ${c.telefono || "-"})</span></p>
+            <p class="text-[11px] font-bold text-yana-gold">Interés: ${c.interes || "General"} · ${fecha}</p>
+            <p class="text-slate-700">${c.mensaje}</p>
           </div>
-          <button class="bg-yana-navy hover:bg-[#0d2b5e] text-white px-3 py-1.5 rounded-lg font-semibold">
-            Ver asistencia
-          </button>
+          <div class="flex gap-2">
+            ${telLimpio ? `<a href="https://wa.me/${telLimpio}" target="_blank" rel="noopener" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold">WhatsApp</a>` : ""}
+            <button data-del-msg class="bg-rose-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Eliminar</button>
+          </div>
         `;
-
-        item.querySelector("button").addEventListener("click", () => {
-          if (unsubAsist) unsubAsist();
-          document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
-
-          unsubAsist = escucharAsistenciaClase(docSnap.id, ({ profesor, estudiantes }) => {
-            const profDiv = document.getElementById("admin-asist-profesor");
-            if (profesor) {
-              const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
-              profDiv.innerHTML = `<strong>Profesor:</strong> ${profesor.nombreUsuario} — <strong>${hP}</strong> (${profesor.estado})`;
-            } else {
-              profDiv.innerHTML = `<strong>Profesor:</strong> Sin registro de ingreso.`;
-            }
-
-            const ul = document.getElementById("admin-asist-estudiantes");
-            ul.innerHTML = estudiantes.length
-              ? estudiantes.map((est) => {
-                  const hE = est.horaIngreso?.toDate ? est.horaIngreso.toDate().toLocaleTimeString() : "";
-                  return `<li class="flex justify-between border-b border-slate-200 pb-1">
-                    <span>${est.nombreUsuario}</span>
-                    <span>${hE} · <strong>${est.estado}</strong></span>
-                  </li>`;
-                }).join("")
-              : `<li class="text-slate-500">Sin estudiantes registrados.</li>`;
-          });
+        card.querySelector("[data-del-msg]").addEventListener("click", async () => {
+          await deleteDoc(doc(db, "contactos", docSnap.id));
         });
-
-        cont.appendChild(item);
+        cont.appendChild(card);
       });
     });
   </script>
