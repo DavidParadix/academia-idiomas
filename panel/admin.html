@@ -638,6 +638,18 @@
       return { uid: nuevoUid, claveUsada: claveFinal };
     }
 
+
+    const tieneUidReal = uidFinal && !uidFinal.startsWith("prof_") && !uidFinal.startsWith("perfil_");
+
+if (!tieneUidReal) {
+  const creado = await crearAccesoAuthSiNoExiste(email, claveInput);
+  // Si antes existía un documento temporal prof_... o perfil_..., lo eliminamos para no duplicar
+  if (uidFinal && uidFinal !== creado.uid) {
+    await deleteDoc(doc(db, "usuarios", uidFinal)).catch(() => {});
+  }
+  uidFinal = creado.uid;
+  envioClaveMsg = ` · Clave de acceso: ${creado.claveUsada} (se envió enlace para cambiarla a ${email})`;
+}
     // =========================================================
     // NAVEGACIÓN DEL MENÚ INTERNO
     // =========================================================
