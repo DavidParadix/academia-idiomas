@@ -9,7 +9,7 @@ import {
   orderBy,
   onSnapshot,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 export async function generarMaterialConIA({ idioma, nivel, tema, tipoActividad, instruccionesExtra }) {
   const res = await fetch(`${API_BASE_URL}/api/ia-clase.php`, {
