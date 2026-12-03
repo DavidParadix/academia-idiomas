@@ -4,64 +4,85 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-function obtenerRaizProyecto() {
-  return window.location.pathname.includes("/panel/") ? ".." : ".";
-}
-
-function rutaPanelPorRol(rol) {
-  const raiz = obtenerRaizProyecto();
-  const mapas = {
-    admin: `${raiz}/panel/admin.html`,
-    profesor: `${raiz}/panel/profesor.html`,
-    estudiante: `${raiz}/panel/estudiante.html`
-  };
-  return mapas[rol] || `${raiz}/panel/estudiante.html`;
-}
+const RUTAS_POR_ROL = {
+  admin: "panel/admin.html",
+  profesor: "panel/profesor.html",
+  estudiante: "panel/estudiante.html"
+};
 
 export async function iniciarSesion(email, password) {
   const cred = await signInWithEmailAndPassword(auth, email, password);
-  const snap = await getDoc(doc(db, "usuarios", cred.user.uid));
+  const uid = cred.user.uid;
 
-  if (!snap.exists()) {
+  // 1. Buscar primero por ID de documento (usuarios/{uid})
+  let perfil = null;
+  const docSnap = await getDoc(doc(db, "usuarios", uid));
+  if (docSnap.exists()) {
+    perfil = docSnap.data();
+  } else {
+    // 2. Respaldo: buscar por campo 'uid' si el documento tiene otro ID
+    const q = query(collection(db, "usuarios"), where("uid", "==", uid));
+    const qSnap = await getDocs(q);
+    if (!qSnap.empty) {
+      perfil = qSnap.docs[0].data();
+    }
+  }
+
+  if (!perfil) {
+    await signOut(auth);
     throw new Error("El usuario no tiene perfil asignado en Firestore.");
   }
 
-  const { rol, activo } = snap.data();
-  if (activo === false) {
+  if (perfil.activo === false) {
     await signOut(auth);
-    throw new Error("Tu cuenta está suspendida. Contacta a la academia.");
+    throw new Error("Tu cuenta está inactiva. Contacta al administrador.");
   }
 
-  window.location.href = rutaPanelPorRol(rol);
+  const ruta = RUTAS_POR_ROL[perfil.rol];
+  if (!ruta) {
+    await signOut(auth);
+    throw new Error("Rol de usuario no reconocido.");
+  }
+
+  window.location.href = ruta;
 }
 
 export function protegerPanel(rolesPermitidos = []) {
-  const raiz = obtenerRaizProyecto();
-
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
-      window.location.href = `${raiz}/index.html`;
+      window.location.href = "../index.html";
       return;
     }
 
-    const snap = await getDoc(doc(db, "usuarios", user.uid));
-    if (!snap.exists()) {
-      window.location.href = `${raiz}/index.html`;
-      return;
+    let perfil = null;
+    const docSnap = await getDoc(doc(db, "usuarios", user.uid));
+    if (docSnap.exists()) {
+      perfil = docSnap.data();
+    } else {
+      const q = query(collection(db, "usuarios"), where("uid", "==", user.uid));
+      const qSnap = await getDocs(q);
+      if (!qSnap.empty) {
+        perfil = qSnap.docs[0].data();
+      }
     }
 
-    const userData = snap.data();
-    if (rolesPermitidos.length > 0 && !rolesPermitidos.includes(userData.rol)) {
-      window.location.href = rutaPanelPorRol(userData.rol);
+    if (!perfil || perfil.activo === false || !rolesPermitidos.includes(perfil.rol)) {
+      window.location.href = "../index.html";
     }
   });
 }
 
 export async function cerrarSesion() {
-  const raiz = obtenerRaizProyecto();
   await signOut(auth);
-  window.location.href = `${raiz}/index.html`;
+  window.location.href = "../index.html";
 }
