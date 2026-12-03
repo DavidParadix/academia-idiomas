@@ -740,6 +740,32 @@
 
     document.getElementById("filtro-rol-usuarios").addEventListener("change", renderListaUsuarios);
 
+
+   // Instancia secundaria de Auth para no cerrar la sesión de la administradora
+    const secondaryApp = initializeApp(
+      {
+        apiKey: "AIzaSyCBAYgMZ78ZvJYL58nCUQZmOoQHzX2wfos",
+        authDomain: "academia-ingles-63f5a.firebaseapp.com",
+        projectId: "academia-ingles-63f5a",
+        storageBucket: "academia-ingles-63f5a.firebasestorage.app",
+        messagingSenderId: "518108758424",
+        appId: "1:518108758424:web:b2800372b8cc189c246bed",
+        measurementId: "G-1RJ3YZYCXK"
+      },
+      "SecondaryAuth"
+    );
+    const secondaryAuth = getAuth(secondaryApp);
+    
+    function generarClaveTemporal() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#";
+      let pass = "Yana#";
+      for (let i = 0; i < 8; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return pass;
+    }
+    
+    
     // =========================================================
     // 2. GESTIÓN DE DOCENTES Y ASIGNACIÓN DE HORARIOS / CLASES
     // =========================================================
@@ -758,30 +784,54 @@
     formDocente.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-docente");
-      msg.textContent = "Guardando docente...";
-
+      msg.textContent = "Registrando docente y creando acceso...";
+    
       try {
         const idExistente = document.getElementById("doc-id").value.trim();
-        const uidInput = document.getElementById("doc-uid").value.trim();
-        const docId = idExistente || uidInput || `prof_${Date.now()}`;
-
-        await setDoc(doc(db, "usuarios", docId), {
-          uid: uidInput || idExistente || null,
-          nombre: document.getElementById("doc-nombre").value.trim(),
-          email: document.getElementById("doc-email").value.trim().toLowerCase(),
-          telefono: document.getElementById("doc-telefono").value.trim(),
-          rol: "profesor",
-          idioma: document.getElementById("doc-idioma").value,
-          nivel: "Todos",
-          estadoPago: "activo",
-          activo: true,
-          actualizadoEn: serverTimestamp()
-        }, { merge: true });
-
+        const nombre = document.getElementById("doc-nombre").value.trim();
+        const email = document.getElementById("doc-email").value.trim().toLowerCase();
+        const telefono = document.getElementById("doc-telefono").value.trim();
+        const idioma = document.getElementById("doc-idioma").value;
+        let uidFinal = document.getElementById("doc-uid").value.trim() || idExistente;
+        let envioClaveMsg = "";
+    
+        // Si es un docente nuevo sin UID, crear su cuenta en Firebase Authentication automáticamente
+        if (!uidFinal) {
+          const claveTemp = generarClaveTemporal();
+          const cred = await createUserWithEmailAndPassword(secondaryAuth, email, claveTemp);
+          uidFinal = cred.user.uid;
+    
+          await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
+          await signOut(secondaryAuth).catch(() => {});
+    
+          envioClaveMsg = ` · Clave temporal: ${claveTemp} (se envió enlace para cambiarla a ${email})`;
+        }
+    
+        await setDoc(
+          doc(db, "usuarios", uidFinal),
+          {
+            uid: uidFinal,
+            nombre,
+            email,
+            telefono,
+            rol: "profesor",
+            idioma,
+            nivel: "Todos",
+            estadoPago: "activo",
+            activo: true,
+            actualizadoEn: serverTimestamp()
+          },
+          { merge: true }
+        );
+    
         resetFormDocente();
-        msg.textContent = "Docente guardado correctamente.";
+        msg.textContent = `Docente registrado y habilitado para iniciar sesión${envioClaveMsg}.`;
       } catch (err) {
-        msg.textContent = err.message;
+        if (err.code === "auth/email-already-in-use") {
+          msg.textContent = "Ese correo ya existe en Authentication. Si sabes su UID, pégalo en el campo UID para vincularlo.";
+        } else {
+          msg.textContent = err.message;
+        }
       }
     });
 
