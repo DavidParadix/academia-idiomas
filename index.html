@@ -5,24 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YANA'S ACCENT METHOD ACADEMY | Train Your Ear · Speak Like a Native</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tipografías Editoriales Elegantes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --yana-navy: #071937;
-      --yana-navy-soft: #0d254e;
-      --yana-gold: #c59228;
-      --yana-gold-light: #e8cf90;
-      --yana-cream: #faf7f0;
+      --yana-navy: #17294D;
+      --yana-gold: #D6AF5C;
+      --yana-charcoal: #292929;
+      --yana-cream: #FAF7F0;
     }
 
     body {
       background-color: var(--yana-cream);
-      color: var(--yana-navy);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--yana-charcoal);
+      font-family: 'Montserrat', sans-serif;
       letter-spacing: 0.01em;
     }
 
@@ -30,13 +28,12 @@
       font-family: 'Playfair Display', serif;
     }
 
-    .bg-yana-navy { background-color: #071937 !important; }
-    .text-yana-navy { color: #071937 !important; }
-    .text-yana-gold { color: #c59228 !important; }
-    .bg-yana-gold { background-color: #c59228 !important; }
-    .border-yana-gold { border-color: rgba(197, 146, 40, 0.55); }
+    .bg-yana-navy { background-color: #17294D !important; }
+    .text-yana-navy { color: #17294D !important; }
+    .text-yana-gold { color: #D6AF5C !important; }
+    .bg-yana-gold { background-color: #D6AF5C !important; }
+    .border-yana-gold { border-color: rgba(214, 175, 92, 0.65); }
 
-    /* Transiciones suaves de vista */
     .vista-pagina { display: none; animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
     .vista-pagina.activa { display: block; }
     @keyframes fadeIn {
@@ -44,33 +41,31 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Estilo sutil para textos traducibles al pasar el ratón */
     [data-es] {
       position: relative;
       cursor: help;
-      border-bottom: 1px dashed rgba(197, 146, 40, 0.55);
+      border-bottom: 1px dashed rgba(214, 175, 92, 0.75);
       transition: background-color 0.2s ease, border-color 0.2s ease;
       border-radius: 3px;
     }
     [data-es]:hover {
-      background-color: rgba(197, 146, 40, 0.12);
-      border-bottom-color: #c59228;
+      background-color: rgba(214, 175, 92, 0.14);
+      border-bottom-color: #D6AF5C;
     }
 
-    /* Tooltip flotante elegante */
     #yana-translator-tooltip {
       position: fixed;
       z-index: 9999;
       max-width: 340px;
-      background: rgba(7, 25, 55, 0.97);
+      background: rgba(23, 41, 77, 0.98);
       backdrop-filter: blur(8px);
-      color: #faf7f0;
-      border: 1px solid #c59228;
+      color: #FAF7F0;
+      border: 1px solid #D6AF5C;
       border-radius: 14px;
       padding: 12px 16px;
       font-size: 0.8rem;
       line-height: 1.55;
-      box-shadow: 0 18px 38px -10px rgba(7, 25, 55, 0.45);
+      box-shadow: 0 18px 38px -10px rgba(23, 41, 77, 0.45);
       pointer-events: none;
       opacity: 0;
       transform: translateY(6px);
@@ -81,37 +76,35 @@
       transform: translateY(0);
     }
 
-    /* Scrollbar delicado */
     ::-webkit-scrollbar { width: 7px; }
-    ::-webkit-scrollbar-track { background: #faf7f0; }
-    ::-webkit-scrollbar-thumb { background: #d4b46a; border-radius: 10px; }
+    ::-webkit-scrollbar-track { background: #FAF7F0; }
+    ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#e8cf90] selection:text-[#071937]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
   <!-- Tooltip Flotante de Traducción Instantánea -->
   <div id="yana-translator-tooltip" role="tooltip">
-    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#e8cf90] font-semibold mb-1">
-      <span>🇪🇸 Spanish Translation</span>
+    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">
+      <span>🇪🇸 Traducción al Español</span>
     </div>
     <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
   </div>
 
   <!-- =========================================================
-       ENCABEZADO PRINCIPAL YANA (FONDO NAVY SÓLIDO + LOGO GRANDE)
+       ENCABEZADO PRINCIPAL
   ========================================================== -->
-  <header style="background-color: #071937;" class="bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#c59228]">
+  <header style="background-color: #17294D;" class="bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#D6AF5C]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-      
-      <!-- Logo YANA Ampliado -->
+
       <button type="button" data-nav="inicio" class="flex items-center gap-4 text-left group">
         <img src="./assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
-          class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#c59228] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
+          class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
         <div>
-          <span class="font-serif-editorial font-semibold text-base sm:text-xl tracking-wider block leading-snug text-[#e8cf90]">
+          <span class="font-serif-editorial font-semibold text-base sm:text-xl tracking-wider block leading-snug text-[#D6AF5C]">
             YANA'S ACCENT METHOD ACADEMY
           </span>
-          <span class="text-[11px] sm:text-xs tracking-[0.18em] uppercase text-slate-200 font-light block mt-0.5">
+          <span class="text-[11px] sm:text-xs tracking-[0.16em] uppercase text-slate-200 font-light block mt-0.5">
             Train Your Ear · Speak Like a Native
           </span>
         </div>
@@ -122,13 +115,13 @@
         <button type="button" data-nav="inicio" class="nav-link px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold shadow-xs transition">
           Home
         </button>
-        <button type="button" data-nav="nosotros" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
+        <button type="button" data-nav="nosotros" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#D6AF5C] transition">
           About Us
         </button>
-        <button type="button" data-nav="cursos" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
-          Courses &amp; Workshops
+        <button type="button" data-nav="cursos" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#D6AF5C] transition">
+          Programs &amp; Packages
         </button>
-        <button type="button" data-nav="contacto" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
+        <button type="button" data-nav="contacto" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#D6AF5C] transition">
           Contact
         </button>
       </nav>
@@ -136,18 +129,18 @@
       <!-- Botones de Cuenta (Escritorio) -->
       <div class="hidden sm:flex items-center gap-3">
         <button type="button" id="btn-abrir-registro"
-          class="text-xs sm:text-sm border border-[#e8cf90] text-[#e8cf90] hover:bg-[#c59228] hover:text-[#071937] hover:border-[#c59228] px-5 py-2.5 rounded-full font-medium tracking-wide transition">
+          class="text-xs sm:text-sm border border-[#D6AF5C] text-[#D6AF5C] hover:bg-[#D6AF5C] hover:text-[#17294D] px-5 py-2.5 rounded-full font-medium tracking-wide transition">
           Register
         </button>
         <button type="button" id="btn-abrir-login"
-          class="text-xs sm:text-sm bg-yana-gold hover:bg-[#dca734] text-yana-navy px-5 py-2.5 rounded-full font-semibold tracking-wide shadow-md transition">
+          class="text-xs sm:text-sm bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-5 py-2.5 rounded-full font-semibold tracking-wide shadow-md transition">
           Sign In
         </button>
       </div>
 
       <!-- Botón Hamburguesa (Móvil) -->
       <button type="button" id="btn-mobile-menu" aria-label="Open navigation menu"
-        class="lg:hidden p-2.5 rounded-xl border border-[#c59228] text-[#e8cf90] hover:bg-white/10 transition">
+        class="lg:hidden p-2.5 rounded-xl border border-[#D6AF5C] text-[#D6AF5C] hover:bg-white/10 transition">
         <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
@@ -158,23 +151,23 @@
     </div>
 
     <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu-panel" style="background-color: #051229;" class="hidden lg:hidden border-t border-[#c59228]/50 px-6 py-5 space-y-4">
+    <div id="mobile-menu-panel" style="background-color: #101e38;" class="hidden lg:hidden border-t border-[#D6AF5C]/50 px-6 py-5 space-y-4">
       <div class="flex flex-col space-y-2 text-sm">
         <button type="button" data-nav="inicio" class="nav-link text-left px-4 py-2.5 rounded-xl bg-yana-gold text-yana-navy font-semibold">
           Home
         </button>
         <button type="button" data-nav="nosotros" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
-          About Us &amp; Philosophy
+          About Us &amp; Identity
         </button>
         <button type="button" data-nav="cursos" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
-          Courses &amp; Workshops
+          Programs &amp; Packages
         </button>
         <button type="button" data-nav="contacto" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
           Contact
         </button>
       </div>
       <div class="pt-3 border-t border-white/15 grid grid-cols-2 gap-3">
-        <button type="button" class="abrir-registro-link w-full text-center text-xs border border-[#e8cf90] text-[#e8cf90] py-2.5 rounded-full font-medium">
+        <button type="button" class="abrir-registro-link w-full text-center text-xs border border-[#D6AF5C] text-[#D6AF5C] py-2.5 rounded-full font-medium">
           Register
         </button>
         <button type="button" id="mobile-btn-login" class="w-full text-center text-xs bg-yana-gold text-yana-navy py-2.5 rounded-full font-semibold">
@@ -193,53 +186,52 @@
          PÁGINA 1: HOME
     ======================================================== -->
     <section id="vista-inicio" class="vista-pagina activa">
-      
-      <!-- Barra sutil de ayuda de traducción -->
-      <div class="bg-[#f3ece0] border-b border-yana-gold py-2.5 px-6 text-center text-xs text-slate-700">
+
+      <div class="bg-[#f3ece0] border-b border-yana-gold py-2.5 px-6 text-center text-xs text-[#292929]">
         ✨ <span class="font-semibold text-yana-navy">Interactive Reading Tip:</span> Hover over (or tap) any underlined English text to view its instant Spanish translation.
       </div>
 
-      <!-- Hero Elegante y Aireado -->
-      <div style="background: linear-gradient(135deg, #071937 0%, #0b234b 50%, #071937 100%);" class="text-white py-16 sm:py-24 px-6 border-b border-yana-gold">
+      <!-- Hero Principal -->
+      <div style="background: linear-gradient(135deg, #17294D 0%, #203868 55%, #17294D 100%);" class="text-white py-16 sm:py-24 px-6 border-b border-yana-gold">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-block text-[11px] font-medium uppercase tracking-[0.2em] bg-white/10 text-[#e8cf90] border border-[#c59228]/60 px-4 py-1.5 rounded-full">
-              Languages with purpose · Learning with heart
+            <span class="inline-block text-[11px] font-medium uppercase tracking-[0.2em] bg-white/10 text-[#D6AF5C] border border-[#D6AF5C]/60 px-4 py-1.5 rounded-full">
+              Personalized English &amp; Spanish · Accent Method™
             </span>
-            
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.18] tracking-tight">
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.18] tracking-tight">
               <span data-es="Entrena tu oído · Habla como un nativo">
-                Train Your Ear · <span class="text-[#e8cf90] italic font-normal">Speak Like a Native</span>
+                Train Your Ear · <span class="text-[#D6AF5C] italic font-normal">Speak Like a Native</span>
               </span>
             </h1>
-            
-            <p data-es="Una academia de idiomas boutique con clases en vivo por Zoom, materiales personalizados asistidos por IA, seguimiento cercano para estudiantes y docentes, y un propósito humano que apoya el bienestar animal."
+
+            <p data-es="YANA'S ACCENT METHOD ACADEMY es una academia en línea de formación personalizada en inglés y español, con enfoque en escucha, fonética aplicada, pronunciación, prosodia y exposición a distintos acentos."
               class="text-slate-200 text-sm sm:text-base font-light leading-loose max-w-2xl">
-              A boutique language academy offering live Zoom classes, personalized AI-assisted study materials, dedicated progress tracking for teachers and students, and a heartfelt commitment to animal welfare.
+              An online academy providing personalized English and Spanish language education—integrating listening development, applied phonetics, pronunciation, prosody, and communicative practice across diverse accents.
             </p>
 
             <div class="flex flex-wrap gap-4 pt-3">
               <button type="button" data-nav="cursos"
-                class="bg-yana-gold hover:bg-[#dca734] text-yana-navy font-semibold px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide shadow-lg transition">
-                Explore English Programs
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide shadow-lg transition">
+                Explore Programs &amp; Packages
               </button>
               <button type="button" id="hero-btn-registro"
-                class="bg-white/10 hover:bg-white/20 text-white border border-[#e8cf90]/60 font-medium px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide transition">
-                Request Level Evaluation
+                class="bg-white/10 hover:bg-white/20 text-white border border-[#D6AF5C]/60 font-medium px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide transition">
+                Request Initial Assessment
               </button>
             </div>
           </div>
 
-          <!-- Tarjeta de Acceso Rápido (Virtual Campus) -->
+          <!-- Portal de Acceso -->
           <div class="lg:col-span-5">
-            <div class="bg-[#fcfaf5] text-yana-navy rounded-3xl shadow-2xl p-7 sm:p-9 border-2 border-[#c59228]">
+            <div class="bg-[#FAF7F0] text-yana-navy rounded-3xl shadow-2xl p-7 sm:p-9 border-2 border-[#D6AF5C]">
               <div class="mb-6">
                 <span class="text-[10px] uppercase tracking-[0.18em] text-yana-gold font-semibold">Virtual Campus</span>
                 <h2 class="text-2xl font-semibold text-yana-navy mt-1">Student &amp; Faculty Portal</h2>
-                <p data-es="Ingresa con tu cuenta de Estudiante, Profesor o Administrador para acceder a tus clases, evaluaciones y materiales."
+                <p data-es="Ingresa con tu cuenta de Estudiante, Profesor o Administrador para gestionar tus clases, planificaciones, materiales y evaluaciones."
                   class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                  Sign in with your Student, Teacher, or Administrator account to access your classes and materials.
+                  Sign in with your Student, Teacher, or Administrator account to access your classes, materials, and progress records.
                 </p>
               </div>
 
@@ -247,15 +239,15 @@
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
                   <input type="email" name="email" required placeholder="student@yanasacademy.com"
-                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
+                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D6AF5C]/40 focus:border-[#D6AF5C] focus:outline-none transition" />
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Password</label>
                   <input type="password" name="password" required placeholder="••••••••"
-                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
+                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#D6AF5C]/40 focus:border-[#D6AF5C] focus:outline-none transition" />
                 </div>
                 <button type="submit"
-                  class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3.5 rounded-xl text-sm tracking-wide shadow-md transition">
+                  class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3.5 rounded-xl text-sm tracking-wide shadow-md transition">
                   Enter Virtual Campus →
                 </button>
               </form>
@@ -275,174 +267,186 @@
 
       <!-- Franja YANA CARE -->
       <div class="bg-[#efe2c4] text-yana-navy py-3.5 px-6 text-center text-xs sm:text-sm font-medium border-b border-yana-gold">
-        <span data-es="YANA CARE · Con cada clase apoyas una educación consciente y el cuidado responsable de perritos rescatados (Yana y Liko).">
-          🐾 <strong>YANA CARE</strong> · Every class supports conscious education and the responsible care of rescued dogs (Yana &amp; Liko).
+        <span data-es="YANA CARE · Compromiso social responsable y transparente con el bienestar animal, inspirado en Yana y Liko.">
+          🐾 <strong>YANA CARE</strong> · Responsible, transparent commitment to animal welfare—inspired by Yana &amp; Liko.
         </span>
       </div>
 
-      <!-- 5 Pasos de la Experiencia YANA -->
-      <div class="max-w-7xl mx-auto px-6 py-20 space-y-14">
+      <!-- Accent Method™: PERCEIVE · PRODUCE · PERFORM -->
+      <div class="max-w-7xl mx-auto px-6 py-20 space-y-16">
         <div class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">The YANA Learning Experience</span>
-          <h2 class="text-3xl sm:text-4xl font-semibold text-yana-navy">A Human, Active &amp; Purposeful Journey</h2>
-          <p data-es="No concebimos una academia únicamente para transmitir contenidos, sino para valorar a las personas, acompañar sus procesos y ayudarles a descubrir su voz con confianza."
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">Methodological Framework</span>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-yana-navy">Accent Method™: Perceive · Produce · Perform</h2>
+          <p data-es="Nuestro marco formativo propio integra discriminación auditiva, fonética aplicada, articulación, acento léxico, ritmo, entonación, habla conectada y transferencia comunicativa real."
             class="text-xs sm:text-sm text-slate-600 leading-loose">
-            We do not envision an academy merely to deliver content, but to honor each person, guide their journey, and nurture genuine confidence.
+            Our educational training framework integrates auditory discrimination, applied phonetics, articulation, lexical stress, rhythm, intonation, connected speech, and real-life communicative transfer.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          <div class="bg-white p-7 rounded-3xl border border-yana-gold shadow-sm hover:shadow-md transition space-y-3">
-            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold">01 · RECOGNIZE</span>
-            <p data-es="Escuchamos al estudiante para identificar sus objetivos, nivel actual, necesidades, intereses, fortalezas y ritmo personal."
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-3xl border border-yana-gold shadow-sm space-y-3">
+            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold uppercase">01 · Perceive</span>
+            <h3 class="text-xl font-semibold text-yana-navy">Auditory Discrimination</h3>
+            <p data-es="Identificar sonidos, contrastes fonéticos, acento léxico, ritmo y entonación en distintos acentos."
               class="text-xs text-slate-600 leading-relaxed">
-              We listen attentively to identify your goals, current level, needs, interests, strengths, and personal pace.
+              Identify sounds, phonetic contrasts, lexical stress, rhythm, and intonation patterns across varied accents.
             </p>
           </div>
-          <div class="bg-white p-7 rounded-3xl border border-yana-gold shadow-sm hover:shadow-md transition space-y-3">
-            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold">02 · CONNECT</span>
-            <p data-es="Diseñamos experiencias, materiales y actividades vinculadas directamente con tu realidad y motivaciones."
+          <div class="bg-white p-8 rounded-3xl border border-yana-gold shadow-sm space-y-3">
+            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold uppercase">02 · Produce</span>
+            <h3 class="text-xl font-semibold text-yana-navy">Articulation &amp; Prosody</h3>
+            <p data-es="Desarrollar articulación, colocación, sonoridad, habla conectada y prosodia con práctica guiada."
               class="text-xs text-slate-600 leading-relaxed">
-              We craft experiences, study materials, and activities deeply connected to your real life and motivations.
+              Develop articulation, placement, voicing, connected speech, and prosody through guided practice.
             </p>
           </div>
-          <div class="bg-white p-7 rounded-3xl border border-yana-gold shadow-sm hover:shadow-md transition space-y-3">
-            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold">03 · TRAIN</span>
-            <p data-es="Practicamos listening, speaking, pronunciación, vocabulario, lectura, escritura y gramática integrada con énfasis comunicativo."
+          <div class="bg-white p-8 rounded-3xl border border-yana-gold shadow-sm space-y-3">
+            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold uppercase">03 · Perform</span>
+            <h3 class="text-xl font-semibold text-yana-navy">Communicative Transfer</h3>
+            <p data-es="Aplicar lo entrenado en conversaciones, presentaciones, entrevistas laborales, reuniones y contextos reales."
               class="text-xs text-slate-600 leading-relaxed">
-              We train listening, speaking, pronunciation, vocabulary, and integrated grammar with communicative focus.
+              Apply trained skills in conversations, presentations, interviews, meetings, and real-world interactions.
             </p>
           </div>
-          <div class="bg-white p-7 rounded-3xl border border-yana-gold shadow-sm hover:shadow-md transition space-y-3">
-            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold">04 · EVIDENCE</span>
-            <p data-es="Observamos tus avances mediante tareas, práctica guiada, cuestionarios, asistencia y retroalimentación cercana."
-              class="text-xs text-slate-600 leading-relaxed">
-              We track tangible progress through guided practice, tasks, attendance, and thoughtful feedback.
-            </p>
+        </div>
+
+        <!-- Student Care Cycle (7 etapas) -->
+        <div class="bg-white rounded-3xl p-8 sm:p-10 border border-yana-gold shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">Academic &amp; Administrative System</span>
+              <h3 class="text-2xl font-semibold text-yana-navy mt-1">Student Care Cycle</h3>
+            </div>
+            <p class="text-xs text-slate-500">Organized, personalized, and transparent progression without bureaucracy.</p>
           </div>
-          <div class="bg-white p-7 rounded-3xl border border-yana-gold shadow-sm hover:shadow-md transition space-y-3">
-            <span class="inline-block text-xs font-semibold tracking-widest text-yana-gold">05 · TRANSCEND</span>
-            <p data-es="Facilitamos la aplicación real del idioma en viajes, trabajo, entrevistas, reuniones y estudios internacionales."
-              class="text-xs text-slate-600 leading-relaxed">
-              We empower you to apply English in real contexts: travel, career interviews, meetings, and studies.
-            </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 text-xs">
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">1. Inquiry</p>
+              <p data-es="Recibir la consulta y clarificar el objetivo." class="text-slate-600 mt-1">Receive enquiry and clarify objectives.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">2. Recognize</p>
+              <p data-es="Diagnóstico inicial de necesidades, fortalezas y prioridades." class="text-slate-600 mt-1">Initial assessment of needs and strengths.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">3. Plan</p>
+              <p data-es="Acordar ruta de trabajo, frecuencia, programa y criterios." class="text-slate-600 mt-1">Agree on pathway, frequency, and program.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">4. Onboarding</p>
+              <p data-es="Confirmar horarios, pagos, condiciones y canales." class="text-slate-600 mt-1">Confirm schedules, terms, and channels.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">5. Training</p>
+              <p data-es="Desarrollar sesiones planificadas y práctica guiada." class="text-slate-600 mt-1">Deliver planned sessions and practice.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">6. Evidence</p>
+              <p data-es="Registrar muestras, observaciones y retroalimentación." class="text-slate-600 mt-1">Record samples, observations, and feedback.</p>
+            </div>
+            <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
+              <p class="font-bold text-yana-navy">7. Review</p>
+              <p data-es="Revisar objetivos, continuidad y ajustes." class="text-slate-600 mt-1">Review goals, continuity, and adjustments.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         PÁGINA 2: ABOUT US (FOUNDATIONAL E-BOOK PHILOSOPHY)
+         PÁGINA 2: ABOUT US (BRAND BOOK & IDENTITY)
     ======================================================== -->
     <section id="vista-nosotros" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#e8cf90] font-semibold">Foundational Philosophy · YANA</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Strategic Identity &amp; Brand Book</span>
           <h1 class="text-3xl sm:text-5xl font-semibold">About Us</h1>
-          <p data-es="Vocación educativa, rigor pedagógico, empatía y conciencia por la vida."
+          <p data-es="Formación lingüística personalizada y práctica con rigor pedagógico, honestidad y sensibilidad hacia la vida."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Educational vocation, pedagogical rigor, empathy, and respect for all living beings.
+            Personalized, practical language education grounded in pedagogical rigor, honesty, and care for life.
           </p>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
 
-        <!-- Origen y Trayectoria de la Fundadora -->
-        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-yana-gold shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-5 space-y-3">
-            <img src="./assets/fundadora-yana.jpeg" alt="Founder of YANA's Accent Method Academy"
-              class="w-full h-96 object-cover rounded-2xl border border-[#c59228]/60 shadow-md" />
-            <p data-es="YANA nace de más de dos décadas de trayectoria educativa y conciencia por la vida."
-              class="text-xs text-slate-500 text-center italic">
-              Born from over two decades of teaching vocation and reverence for life.
+        <!-- Propósito, Misión y Visión -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-yana-gold shadow-sm space-y-8">
+          <div class="space-y-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Purpose &amp; Essence</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">Why YANA'S ACCENT METHOD ACADEMY Exists</h2>
+            <p data-es="Ampliar la capacidad de comunicación de las personas mediante experiencias de aprendizaje rigurosas, prácticas y humanas, sustentadas en la empatía y el respeto por la vida."
+              class="text-sm text-slate-600 leading-loose">
+              <strong>Purpose:</strong> To broaden people's ability to communicate through rigorous, practical, and humane learning experiences, grounded in empathy and respect for life.
             </p>
           </div>
 
-          <div class="lg:col-span-7 space-y-5">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Our Origin &amp; Founder</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy leading-snug">
-              Over 20 Years Teaching with Vocation &amp; Pedagogical Rigor
-            </h2>
-            <p data-es="YANA se sustenta en la trayectoria de su fundadora, educadora con Licenciatura en Ciencias de la Educación y Maestría en Innovación y Gestión Educativa, con amplia experiencia como docente de inglés, coordinación de departamentos de idiomas y actualización continua vinculada a Cambridge."
-              class="text-sm text-slate-600 leading-loose">
-              YANA is built upon the career of its founder—an educator holding a Bachelor's degree in Educational Sciences and a Master's degree in Educational Innovation and Management, with extensive experience teaching English, leading language departments, and pursuing ongoing professional development including Cambridge-affiliated training.
-            </p>
-            <p data-es="Creemos firmemente que el estudiante no es una calificación ni una lista de ejercicios: es una persona con historia, emociones, fortalezas, ritmo y metas reales. Enseñar implica escuchar, observar, planificar y acompañar con respeto."
-              class="text-sm text-slate-600 leading-loose">
-              We firmly believe a student is never just a grade or a checklist of exercises, but a person with a story, emotions, strengths, rhythm, and real dreams. Teaching means listening, observing, planning, and guiding with dignity.
-            </p>
-          </div>
-        </div>
-
-        <!-- Misión y Visión -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-white rounded-3xl p-9 border-t-4 border-[#071937] border-x border-b border-yana-gold shadow-sm space-y-4">
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">
-              Our Reason for Being
-            </span>
-            <h3 class="text-2xl font-semibold text-yana-navy">Mission</h3>
-            <p data-es="Acompañar a las personas a descubrir, desarrollar y poner en práctica sus capacidades comunicativas mediante una enseñanza de idiomas personalizada, activa, honesta y humana, integrando tecnología y materiales asistidos por IA, mientras cultivamos una cultura de empatía y cuidado hacia los seres vivos."
-              class="text-sm text-slate-600 leading-loose">
-              To accompany individuals in discovering, developing, and applying their communicative abilities through personalized, active, honest, and humane language instruction—integrating AI-assisted resources while cultivating a culture of empathy and care toward living beings.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-3xl p-9 border-t-4 border-[#c59228] border-x border-b border-yana-gold shadow-sm space-y-4">
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest bg-yana-navy text-[#e8cf90] px-3.5 py-1 rounded-full">
-              Conscious Entrepreneurship
-            </span>
-            <h3 class="text-2xl font-semibold text-yana-navy">Vision</h3>
-            <p data-es="Consolidar a YANA como una academia referente en aprendizaje de idiomas con propósito, reconocida por su calidad pedagógica, honestidad, sostenibilidad responsable y compromiso con el bienestar humano y animal."
-              class="text-sm text-slate-600 leading-loose">
-              To establish YANA as a benchmark academy for purposeful language learning, renowned for pedagogical excellence, integrity, responsible sustainability, and commitment to both human growth and animal welfare.
-            </p>
-          </div>
-        </div>
-
-        <!-- Core Principles -->
-        <div class="space-y-8">
-          <div class="text-center max-w-xl mx-auto space-y-2">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">Guiding Principles</span>
-            <h3 class="text-2xl sm:text-3xl font-semibold text-yana-navy">What We Stand For</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
-              <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Vocation &amp; Professionalism</h4>
-              <p data-es="Enseñar con preparación, criterio pedagógico, responsabilidad y actualización constante." class="text-xs text-slate-600 leading-relaxed">
-                Teaching with thorough preparation, sound pedagogical judgment, responsibility, and continuous growth.
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+            <div class="bg-[#FAF7F0] rounded-2xl p-7 border-t-4 border-[#17294D] space-y-3">
+              <h3 class="text-xl font-semibold text-yana-navy">Mission</h3>
+              <p data-es="Brindar experiencias de aprendizaje de inglés y español que desarrollen escucha, pronunciación, interacción y uso contextual del idioma según los objetivos de cada estudiante."
+                class="text-xs sm:text-sm text-slate-600 leading-loose">
+                To provide English and Spanish learning experiences that develop listening, pronunciation, interaction, and contextual language use in accordance with each learner's goals.
               </p>
             </div>
-            <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
-              <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Humanity &amp; Respect</h4>
-              <p data-es="Acompañar sin humillar; escuchar y reconocer al estudiante como persona única." class="text-xs text-slate-600 leading-relaxed">
-                Guiding without judgment—listening attentively and honoring each learner's individuality.
-              </p>
-            </div>
-            <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
-              <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Honest Integrity</h4>
-              <p data-es="Comunicar con transparencia, evitar promesas mágicas o engañosas y actuar con coherencia." class="text-xs text-slate-600 leading-relaxed">
-                Communicating transparently without unrealistic promises, valuing steady, authentic progress.
+
+            <div class="bg-[#FAF7F0] rounded-2xl p-7 border-t-4 border-[#D6AF5C] space-y-3">
+              <h3 class="text-xl font-semibold text-yana-navy">Vision</h3>
+              <p data-es="Consolidar la academia como una institución en línea reconocida por su calidad pedagógica, su propio marco de entrenamiento auditivo y fonético, y una cultura institucional responsable."
+                class="text-xs sm:text-sm text-slate-600 leading-loose">
+                To establish the academy as a recognized online institution distinguished by pedagogical quality, its own auditory and phonetic training framework, and a responsible institutional culture.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- YANA CARE: Yana y Liko -->
-        <div class="bg-yana-navy text-white rounded-3xl p-8 sm:p-12 border border-[#c59228] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Valores -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+            <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Pedagogical Rigor</h4>
+            <p data-es="Preparación, criterio académico y práctica enfocada en evidencia." class="text-xs text-slate-600 leading-relaxed">
+              Thorough preparation, academic judgment, and evidence-linked practice.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+            <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Respect &amp; Empathy</h4>
+            <p data-es="Trato digno, escucha activa e inclusión para distintos contextos y edades." class="text-xs text-slate-600 leading-relaxed">
+              Dignified treatment, active listening, and inclusive support across contexts and ages.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+            <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Discipline &amp; Consistency</h4>
+            <p data-es="Constancia, responsabilidad y seguimiento continuo del proceso." class="text-xs text-slate-600 leading-relaxed">
+              Consistency, responsibility, and steady engagement with learning agreements.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+            <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Integrity &amp; Sustainability</h4>
+            <p data-es="Honestidad, transparencia y crecimiento sostenible de la institución." class="text-xs text-slate-600 leading-relaxed">
+              Honesty, transparency, and sustainable institutional oversight.
+            </p>
+          </div>
+        </div>
+
+        <!-- Narrativa de Yana y Liko + YANA CARE -->
+        <div class="bg-yana-navy text-white rounded-3xl p-8 sm:p-12 border border-[#D6AF5C] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-4">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e8cf90]">YANA CARE</span>
-            <h3 class="text-2xl sm:text-3xl font-semibold">Education &amp; Reverence for Life (Yana &amp; Liko)</h3>
-            <p data-es="Yana y Liko inspiran la sensibilidad de este proyecto y nos recuerdan que los animales son seres vivos que merecen protección, cuidado y condiciones dignas. A través de YANA CARE, contribuimos de forma responsable y transparente al apoyo y alimentación de perritos rescatados."
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6AF5C]">Yana, Liko &amp; YANA CARE</span>
+            <h3 class="text-2xl sm:text-3xl font-semibold">Compassion in Action &amp; Pet-Friendly Culture</h3>
+            <p data-es="Yana es la inspiración y el símbolo de la academia: fue adoptada por una familia que le brindó espacio y atención, y su energía y carácter afectuoso forman parte de nuestra identidad."
               class="text-sm text-slate-200 font-light leading-loose">
-              Yana and Liko inspire the heart of this academy, reminding us that animals deserve protection, tenderness, and dignified care. Through YANA CARE, our project contributes responsibly and transparently toward food, care, and shelter initiatives for rescued dogs.
+              Yana is the inspiration and symbol of the academy—adopted by a family that offered her the space and care she needed, bringing warmth and vitality to the brand's story.
+            </p>
+            <p data-es="Liko, su compañera, también fue adoptada tras ser encontrada dentro de un contenedor en situación de riesgo, y hoy vive en un hogar seguro. YANA CARE expresa nuestro compromiso transparente y proporcionado con el bienestar animal, dentro de una cultura respetuosa y pet-friendly."
+              class="text-sm text-slate-200 font-light leading-loose">
+              Her companion Liko was also adopted after being found inside a container at risk, and now lives in a safe, loving home. <strong>YANA CARE</strong> turns sensitivity toward animals into transparent, proportionate actions aligned with real capacity, within a respectful pet-friendly culture.
             </p>
           </div>
           <div class="lg:col-span-5 grid grid-cols-2 gap-4">
             <img src="./assets/yana-liko-cancha.jpg" alt="Yana and Liko outdoors"
-              class="w-full h-48 object-cover rounded-2xl border border-[#c59228]" />
-            <img src="./assets/yana-liko-casa.jpg" alt="Yana and Liko resting"
-              class="w-full h-48 object-cover rounded-2xl border border-[#c59228]" />
+              class="w-full h-48 object-cover rounded-2xl border border-[#D6AF5C]" />
+            <img src="./assets/yana-liko-casa.jpg" alt="Yana and Liko at home"
+              class="w-full h-48 object-cover rounded-2xl border border-[#D6AF5C]" />
           </div>
         </div>
 
@@ -450,189 +454,150 @@
     </section>
 
     <!-- =======================================================
-         PÁGINA 3: COURSES & WORKSHOPS + PLACEMENT EVALUATION
+         PÁGINA 3: PROGRAMS & INDICATIVE PACKAGES
     ======================================================== -->
     <section id="vista-cursos" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#e8cf90] font-semibold">Academic Programs</span>
-          <h1 class="text-3xl sm:text-5xl font-semibold">English Courses &amp; Workshops</h1>
-          <p data-es="Regístrate para tu evaluación inicial o elige un programa. Dentro de tu Aula Virtual podrás gestionar tu nivel asignado por la directora y realizar tu pago en línea."
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Portfolio &amp; Indicative Packages</span>
+          <h1 class="text-3xl sm:text-5xl font-semibold">Programs &amp; Monthly Packages</h1>
+          <p data-es="Ofrecemos formación personalizada en inglés y español, inglés profesional, preparación para exámenes externos, asesoría docente y sesiones de inmersión."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Register for your initial placement evaluation or select a program. Inside your Virtual Campus, your teacher will confirm your level and enable online enrollment.
+            Personalized English and Spanish training, Business English, external exam preparation, teacher advisory, and immersion sessions.
           </p>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-6 py-16 space-y-12">
+      <div class="max-w-7xl mx-auto px-6 py-16 space-y-14">
 
-        <!-- Banner de Evaluación de Nivel -->
-        <div class="bg-white border border-[#c59228] rounded-3xl p-7 sm:p-8 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div class="space-y-1.5 text-center lg:text-left max-w-3xl">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Personalized Level Placement</span>
-            <h2 class="text-xl sm:text-2xl font-semibold text-yana-navy">Not sure about your English level?</h2>
-            <p data-es="Al registrarte puedes solicitar nuestra Evaluación de Ubicación. Nuestra fundadora evaluará tu comprensión auditiva y expresión oral para ubicarte exactamente en el grupo ideal para ti."
-              class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              When registering, you may request a <strong>Placement Evaluation</strong>. Our academic director will assess your listening and speaking skills to place you in the exact level tailored to your goals.
+        <!-- Portafolio de Servicios -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">English &amp; Spanish Training</h3>
+            <p data-es="Formación individual en inglés y español adaptada a tus objetivos, contexto y ritmo."
+              class="text-xs text-slate-600 leading-relaxed">
+              Individual English and Spanish language training tailored to your goals, context, and pace.
             </p>
           </div>
-          <button type="button" data-curso="Placement Evaluation" data-nivel="Por Evaluar"
-            class="btn-inscribir-curso shrink-0 bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md transition">
-            Book Placement Evaluation →
-          </button>
+
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">Accent Method™ – Signature Programme</h3>
+            <p data-es="Programa insignia de entrenamiento fonético y auditivo (ciclo propuesto de 12 semanas sujeto a programación y disponibilidad)."
+              class="text-xs text-slate-600 leading-relaxed">
+              Signature phonetic and auditory training programme (proposed 12-week cycle subject to scheduling and availability).
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">Professional &amp; Business English</h3>
+            <p data-es="Comunicación para reuniones, presentaciones, entrevistas, negociación e intercambio intercultural."
+              class="text-xs text-slate-600 leading-relaxed">
+              Focused training for meetings, presentations, interviews, negotiation, and intercultural communication.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">Exam &amp; Certification Preparation</h3>
+            <p data-es="Preparación alineada con exámenes externos (la academia no administra ni emite certificados oficiales)."
+              class="text-xs text-slate-600 leading-relaxed">
+              Preparation aligned with external examinations; the academy does not administer or issue official certificates.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">Teacher &amp; Institutional Development</h3>
+            <p data-es="Asesoría pedagógica para docentes, colegios e instituciones educativas."
+              class="text-xs text-slate-600 leading-relaxed">
+              Pedagogical advisory and development services for teachers, schools, and educational organizations.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
+            <h3 class="text-lg font-semibold text-yana-navy">Native Speaker Immersion Lab</h3>
+            <p data-es="Clases magistrales y prácticas inmersivas sujetas a programación y cupos."
+              class="text-xs text-slate-600 leading-relaxed">
+              Masterclasses and immersion sessions subject to scheduling and availability.
+            </p>
+          </div>
         </div>
 
-        <!-- Grid de Cursos y Talleres -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          <!-- Curso A1 -->
-          <div class="bg-white rounded-3xl border border-yana-gold p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">Level A1 · Beginner</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$25 <span class="text-xs font-sans font-normal text-slate-400">/mo</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Foundational English (A1)</h3>
-              <p data-es="Bases sólidas de escucha, pronunciación y comunicación cotidiana con acompañamiento cercano en vivo."
-                class="text-xs text-slate-600 leading-loose">
-                Build strong foundations in listening, pronunciation, and everyday communication with warm, live guidance.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Live interactive Zoom sessions</li>
-                <li>✦ AI-assisted vocabulary &amp; study guides</li>
-                <li>✦ Guided speaking &amp; ear-training practice</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Foundational English (A1)" data-nivel="A1" data-precio="25"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-xs sm:text-sm transition">
-              Register &amp; Enroll ($25)
-            </button>
+        <!-- Tabla de Paquetes Indicativos -->
+        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 sm:p-10 shadow-sm space-y-5">
+          <div class="space-y-1">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Indicative Packages and Fees</span>
+            <h2 class="text-2xl font-semibold text-yana-navy">Monthly Packages (Billed Monthly · Paid in Advance)</h2>
+            <p data-es="Referencias indicativas sujetas a confirmación antes de publicación comercial definitiva. BASIC disponible para Inglés y Español; BUSINESS disponible solo para Inglés."
+              class="text-xs text-slate-600 leading-relaxed">
+              Indicative launch references subject to confirmation prior to final commercial publication. <strong>BASIC</strong> packages are available for <strong>English and Spanish</strong>; <strong>BUSINESS</strong> packages are available for <strong>English only</strong>.
+            </p>
           </div>
 
-          <!-- Curso A2 -->
-          <div class="bg-white rounded-3xl border border-yana-gold p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">Level A2 · Elementary</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$30 <span class="text-xs font-sans font-normal text-slate-400">/mo</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Elementary English (A2)</h3>
-              <p data-es="Amplía tu fluidez en conversaciones diarias, viajes, rutinas y comprensión auditiva natural."
-                class="text-xs text-slate-600 leading-loose">
-                Expand your fluency in daily conversations, travel scenarios, routines, and natural listening comprehension.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Live Zoom classes + attendance tracking</li>
-                <li>✦ Interactive AI dialogues &amp; exercises</li>
-                <li>✦ Personalized progress feedback</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Elementary English (A2)" data-nivel="A2" data-precio="30"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-xs sm:text-sm transition">
-              Register &amp; Enroll ($30)
-            </button>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-yana-navy text-[#D6AF5C]">
+                  <th class="py-3 px-4 rounded-tl-xl">Package</th>
+                  <th class="py-3 px-4">Duration</th>
+                  <th class="py-3 px-4">Frequency</th>
+                  <th class="py-3 px-4">Sessions / Month</th>
+                  <th class="py-3 px-4">Price (USD)</th>
+                  <th class="py-3 px-4 rounded-tr-xl">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BASIC 30 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
+                  <td class="py-3 px-4">30 min</td>
+                  <td class="py-3 px-4">4 days / week</td>
+                  <td class="py-3 px-4">16</td>
+                  <td class="py-3 px-4 font-semibold">$60</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 30" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BASIC 45 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
+                  <td class="py-3 px-4">45 min</td>
+                  <td class="py-3 px-4">4 days / week</td>
+                  <td class="py-3 px-4">16</td>
+                  <td class="py-3 px-4 font-semibold">$80</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 45" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BASIC 60 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
+                  <td class="py-3 px-4">60 min</td>
+                  <td class="py-3 px-4">4 days / week</td>
+                  <td class="py-3 px-4">16</td>
+                  <td class="py-3 px-4 font-semibold">$100</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 60" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 30 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
+                  <td class="py-3 px-4">30 min</td>
+                  <td class="py-3 px-4">5 days / week</td>
+                  <td class="py-3 px-4">20</td>
+                  <td class="py-3 px-4 font-semibold">$120</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 30" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 45 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
+                  <td class="py-3 px-4">45 min</td>
+                  <td class="py-3 px-4">5 days / week</td>
+                  <td class="py-3 px-4">20</td>
+                  <td class="py-3 px-4 font-semibold">$170</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 45" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+                <tr class="hover:bg-[#FAF7F0]">
+                  <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 60 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
+                  <td class="py-3 px-4">60 min</td>
+                  <td class="py-3 px-4">5 days / week</td>
+                  <td class="py-3 px-4">20</td>
+                  <td class="py-3 px-4 font-semibold">$220</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 60" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-
-          <!-- Curso B1 -->
-          <div class="bg-white rounded-3xl border-2 border-[#c59228] p-8 flex flex-col justify-between shadow-md relative">
-            <span class="absolute -top-3.5 right-6 bg-yana-gold text-yana-navy text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow-xs">
-              Most Popular
-            </span>
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-yana-navy text-[#e8cf90] px-3.5 py-1 rounded-full">Level B1 · Intermediate</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$35 <span class="text-xs font-sans font-normal text-slate-400">/mo</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Intermediate English (B1)</h3>
-              <p data-es="Entrena tu oído a distintos acentos y exprésate con seguridad en contextos laborales y académicos."
-                class="text-xs text-slate-600 leading-loose">
-                Train your ear to diverse accents and express your ideas with confidence in academic and workplace settings.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Live Zoom classes + attendance tracking</li>
-                <li>✦ Speaking, listening &amp; accent refinement</li>
-                <li>✦ Curated materials shared by your teacher</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Intermediate English (B1)" data-nivel="B1" data-precio="35"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-gold hover:bg-[#dca734] text-yana-navy font-semibold py-3 rounded-full text-xs sm:text-sm shadow-sm transition">
-              Register &amp; Enroll ($35)
-            </button>
-          </div>
-
-          <!-- Curso B2 -->
-          <div class="bg-white rounded-3xl border border-yana-gold p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">Level B2 · Upper-Int.</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$40 <span class="text-xs font-sans font-normal text-slate-400">/mo</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Upper-Intermediate English (B2)</h3>
-              <p data-es="Perfecciona tu argumentación, precisión léxica y comprensión natural en conversaciones complejas."
-                class="text-xs text-slate-600 leading-loose">
-                Refine argumentation, lexical precision, and effortless comprehension in nuanced conversations.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Live Zoom sessions + debate practice</li>
-                <li>✦ Advanced AI simulations &amp; readings</li>
-                <li>✦ Individualized coaching feedback</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Upper-Intermediate English (B2)" data-nivel="B2" data-precio="40"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-xs sm:text-sm transition">
-              Register &amp; Enroll ($40)
-            </button>
-          </div>
-
-          <!-- Taller 1: Accent & Speaking -->
-          <div class="bg-white rounded-3xl border border-yana-gold p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">Workshop · Accent</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$20 <span class="text-xs font-sans font-normal text-slate-400">/workshop</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Ear Training &amp; Accent Workshop</h3>
-              <p data-es="Sesiones enfocadas en pronunciación, ritmo, entonación y escucha activa de acentos en inglés."
-                class="text-xs text-slate-600 leading-loose">
-                Focused sessions on pronunciation, rhythm, intonation, and active listening across English accents.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Live pronunciation &amp; phonetic coaching</li>
-                <li>✦ Custom AI audio scripts &amp; drills</li>
-                <li>✦ Intimate small-group environment</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Ear Training & Accent Workshop" data-nivel="Por Evaluar" data-precio="20"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-xs sm:text-sm transition">
-              Register &amp; Enroll ($20)
-            </button>
-          </div>
-
-          <!-- Taller 2: Business & Interviews -->
-          <div class="bg-white rounded-3xl border border-yana-gold p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">Workshop · Executive</span>
-                <span class="text-xl font-serif-editorial font-semibold text-yana-navy">$35 <span class="text-xs font-sans font-normal text-slate-400">/workshop</span></span>
-              </div>
-              <h3 class="text-xl font-semibold text-yana-navy">Business &amp; Job Interviews Workshop</h3>
-              <p data-es="Prepárate para entrevistas laborales internacionales, reuniones ejecutivas y presentaciones con seguridad."
-                class="text-xs text-slate-600 leading-loose">
-                Prepare for international job interviews, executive meetings, and impactful presentations with poise.
-              </p>
-              <ul class="pt-2 space-y-2 text-xs text-slate-600 border-t border-slate-100">
-                <li>✦ Mock interviews &amp; real business cases</li>
-                <li>✦ Executive vocabulary tailored with AI</li>
-                <li>✦ Direct mentorship from our director</li>
-              </ul>
-            </div>
-            <button type="button" data-curso="Business & Interviews Workshop" data-nivel="Por Evaluar" data-precio="35"
-              class="btn-inscribir-curso mt-8 w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-xs sm:text-sm transition">
-              Register &amp; Enroll ($35)
-            </button>
-          </div>
-
         </div>
+
       </div>
     </section>
 
@@ -642,128 +607,83 @@
     <section id="vista-contacto" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#e8cf90] font-semibold">Get in Touch</span>
-          <h1 class="text-3xl sm:text-5xl font-semibold">Let's Connect</h1>
-          <p data-es="Conecta con nuestras redes oficiales, conoce nuestra ubicación o envíanos una consulta personalizada."
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Get in Touch</span>
+          <h1 class="text-3xl sm:text-5xl font-semibold">Contact &amp; Enquiries</h1>
+          <p data-es="Inicia tu consulta académica, solicita una evaluación diagnóstica o escríbenos por nuestros canales oficiales."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Connect with our official social channels, explore our location, or send us a direct inquiry.
+            Start your academic enquiry, request an initial diagnosis, or reach out through our channels.
           </p>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-6 py-16 space-y-12">
-
-        <!-- Banner Redes Sociales -->
-        <div style="background: linear-gradient(90deg, #071937 0%, #0e2a5a 50%, #071937 100%);" class="text-white rounded-3xl p-8 sm:p-10 border border-[#c59228] shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div class="space-y-1.5 text-center lg:text-left">
-            <span class="text-[11px] uppercase tracking-[0.2em] text-[#e8cf90] font-semibold">Official Channels</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold">Follow YANA's Accent Method Academy</h2>
-            <p data-es="Consejos diarios de pronunciación, clases demostrativas y novedades de YANA CARE."
-              class="text-xs sm:text-sm text-slate-300 font-light">
-              Daily pronunciation tips, sample lessons, and updates from YANA CARE.
+      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm overflow-hidden">
+          <iframe
+            title="YANA'S ACCENT METHOD ACADEMY Location"
+            src="https://www.google.com/maps?q=Loja,Ecuador&output=embed"
+            class="w-full h-80 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="p-7 space-y-3 text-xs">
+            <p class="font-semibold text-yana-navy text-base font-serif-editorial">Online Academy · Personalized Guidance</p>
+            <p data-es="Clases en línea personalizadas en inglés y español con seguimiento académico y registro de asistencia." class="text-slate-600 leading-relaxed">
+              Personalized online English and Spanish sessions with structured planning, evidence-based feedback, and attendance records.
             </p>
-          </div>
-
-          <div class="flex flex-wrap justify-center gap-3">
-            <a href="https://facebook.com" target="_blank" rel="noopener"
-              class="bg-yana-gold hover:bg-[#dca734] text-yana-navy px-5 py-2.5 rounded-full text-xs font-semibold transition">
-              Facebook
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
-              Instagram
-            </a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
-              TikTok
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
-              YouTube
-            </a>
           </div>
         </div>
 
-        <!-- Mapa + Formulario -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-6">
-            <div class="bg-white rounded-3xl border border-yana-gold shadow-sm overflow-hidden">
-              <iframe
-                title="YANA's Accent Method Academy Location"
-                src="https://www.google.com/maps?q=Loja,Ecuador&output=embed"
-                class="w-full h-80 border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
-              <div class="p-7 grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
-                <div class="space-y-1">
-                  <p class="font-semibold text-yana-navy text-sm font-serif-editorial">Location &amp; Modality</p>
-                  <p data-es="Loja, Ecuador · Clases interactivas en vivo vía Zoom con alcance internacional." class="text-slate-600 leading-relaxed">
-                    Loja, Ecuador · Live interactive Zoom classes accessible worldwide.
-                  </p>
-                </div>
-                <div class="space-y-1">
-                  <p class="font-semibold text-yana-navy text-sm font-serif-editorial">Academic Hours</p>
-                  <p data-es="Lunes a Sábado · Atención personalizada y seguimiento continuo." class="text-slate-600 leading-relaxed">
-                    Monday to Saturday · Personalized guidance and continuous student support.
-                  </p>
-                </div>
+        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-8 sm:p-10">
+          <h2 class="text-2xl font-semibold text-yana-navy">Send an Enquiry</h2>
+          <p data-es="Cuéntanos sobre tu objetivo (inglés o español, nivel, paquete o preparación) y nos pondremos en contacto."
+            class="text-xs text-slate-500 mt-1 mb-6">
+            Share your learning goals (English or Spanish, package interest, or schedule) and our team will respond.
+          </p>
+
+          <form id="form-contacto" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1.5">Full Name</label>
+                <input id="cont-nombre" type="text" required placeholder="Your full name"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1.5">Phone / WhatsApp</label>
+                <input id="cont-telefono" type="tel" required placeholder="+593 99 999 9999"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
             </div>
-          </div>
 
-          <div class="lg:col-span-6">
-            <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-8 sm:p-10">
-              <h2 class="text-2xl font-semibold text-yana-navy">Send Us a Message</h2>
-              <p data-es="Déjanos tus datos y consulta; nuestro equipo académico te responderá a la brevedad."
-                class="text-xs text-slate-500 mt-1 mb-6">
-                Leave your details and inquiry; our academic team will reach out promptly.
-              </p>
-
-              <form id="form-contacto" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-medium text-yana-navy mb-1.5">Full Name</label>
-                    <input id="cont-nombre" type="text" required placeholder="Your full name"
-                      class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-medium text-yana-navy mb-1.5">Phone / WhatsApp</label>
-                    <input id="cont-telefono" type="tel" required placeholder="+593 99 999 9999"
-                      class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
-                  <input id="cont-email" type="email" required placeholder="you@example.com"
-                    class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1.5">Program of Interest</label>
-                  <select id="cont-interes" class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none">
-                    <option value="Placement Evaluation">Initial Placement Evaluation (Teacher Assigns Level)</option>
-                    <option value="English Courses A1-B2">English Courses (A1 – B2)</option>
-                    <option value="Accent & Business Workshops">Accent, Ear Training &amp; Business Workshops</option>
-                    <option value="YANA CARE">YANA CARE Initiative</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
-                  <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your English goals or preferred schedule..."
-                    class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none"></textarea>
-                </div>
-
-                <button type="submit"
-                  class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3.5 rounded-full text-sm tracking-wide shadow-md transition">
-                  Send Message →
-                </button>
-              </form>
-              <p id="msg-contacto" class="text-xs font-medium text-emerald-700 mt-3 min-h-[1rem]"></p>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
+              <input id="cont-email" type="email" required placeholder="you@example.com"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
-          </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1.5">Area of Interest</label>
+              <select id="cont-interes" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="English / Spanish Training">English or Spanish Individual Training</option>
+                <option value="Accent Method Signature">Accent Method™ – Signature Programme</option>
+                <option value="Professional & Business English">Professional &amp; Business English</option>
+                <option value="Exam Preparation">Exam &amp; Certification Preparation</option>
+                <option value="Teacher & Institutional">Teacher &amp; Institutional Development</option>
+                <option value="YANA CARE">YANA CARE &amp; General Enquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
+              <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your goals, preferred language, and availability..."
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3.5 rounded-full text-sm tracking-wide shadow-md transition">
+              Send Message →
+            </button>
+          </form>
+          <p id="msg-contacto" class="text-xs font-medium text-emerald-700 mt-3 min-h-[1rem]"></p>
         </div>
       </div>
     </section>
@@ -771,76 +691,58 @@
   </main>
 
   <!-- =========================================================
-       FOOTER ELEGANTE YANA
+       FOOTER
   ========================================================== -->
-  <footer style="background-color: #071937;" class="bg-yana-navy text-slate-200 border-t-2 border-[#c59228] mt-16">
+  <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-200 border-t-2 border-[#D6AF5C] mt-16">
     <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
-      <!-- Marca -->
       <div class="space-y-4">
         <div class="flex items-center gap-3.5">
           <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Logo"
-            class="w-16 h-16 rounded-full object-cover border-2 border-[#c59228] bg-white shrink-0" />
+            class="w-16 h-16 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0" />
           <div>
-            <p class="font-serif-editorial font-semibold text-[#e8cf90] text-sm leading-tight">YANA'S ACCENT METHOD ACADEMY</p>
-            <p class="text-[11px] text-slate-300 mt-0.5">Languages with purpose · Learning with heart</p>
+            <p class="font-serif-editorial font-semibold text-[#D6AF5C] text-sm leading-tight">YANA'S ACCENT METHOD ACADEMY</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">Train Your Ear · Speak Like a Native</p>
           </div>
         </div>
-        <p data-es="Entrena tu oído · Habla como un nativo. Enseñanza de idiomas con propósito y apoyo a perritos rescatados."
+        <p data-es="Academia en línea de inglés y español con enfoque auditivo, fonético y prosódico, y compromiso responsable con YANA CARE."
           class="text-xs text-slate-300 font-light leading-relaxed">
-          Train Your Ear · Speak Like a Native. Purposeful language education supporting rescued dogs.
+          Online English and Spanish academy with auditory, phonetic, and prosodic training, and responsible YANA CARE commitment.
         </p>
-        <div class="flex items-center gap-2 pt-1">
-          <a href="https://facebook.com" target="_blank" rel="noopener"
-            class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-yana-gold hover:text-yana-navy text-xs font-medium transition">
-            Facebook
-          </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener"
-            class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-yana-gold hover:text-yana-navy text-xs font-medium transition">
-            Instagram
-          </a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener"
-            class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-yana-gold hover:text-yana-navy text-xs font-medium transition">
-            TikTok
-          </a>
-        </div>
       </div>
 
-      <!-- Navegación -->
       <div>
-        <h3 class="text-[#e8cf90] font-serif-editorial font-semibold text-base mb-4">Navigation</h3>
+        <h3 class="text-[#D6AF5C] font-serif-editorial font-semibold text-base mb-4">Navigation</h3>
         <ul class="space-y-2.5 text-xs text-slate-300">
-          <li><button type="button" data-nav="inicio" class="hover:text-[#e8cf90] transition">Home</button></li>
-          <li><button type="button" data-nav="nosotros" class="hover:text-[#e8cf90] transition">About Us, Mission &amp; Vision</button></li>
-          <li><button type="button" data-nav="cursos" class="hover:text-[#e8cf90] transition">Courses &amp; Workshops</button></li>
-          <li><button type="button" data-nav="contacto" class="hover:text-[#e8cf90] transition">Contact &amp; Location</button></li>
-          <li><button type="button" id="footer-btn-terms" class="hover:text-[#e8cf90] underline transition">Terms &amp; Conditions</button></li>
+          <li><button type="button" data-nav="inicio" class="hover:text-[#D6AF5C] transition">Home</button></li>
+          <li><button type="button" data-nav="nosotros" class="hover:text-[#D6AF5C] transition">About Us &amp; Identity</button></li>
+          <li><button type="button" data-nav="cursos" class="hover:text-[#D6AF5C] transition">Programs &amp; Packages</button></li>
+          <li><button type="button" data-nav="contacto" class="hover:text-[#D6AF5C] transition">Contact &amp; Enquiries</button></li>
+          <li><button type="button" id="footer-btn-terms" class="hover:text-[#D6AF5C] underline transition">Terms &amp; Commercial Policies</button></li>
         </ul>
       </div>
 
-      <!-- Enfoque Académico -->
       <div>
-        <h3 class="text-[#e8cf90] font-serif-editorial font-semibold text-base mb-4">Academic Focus</h3>
+        <h3 class="text-[#D6AF5C] font-serif-editorial font-semibold text-base mb-4">Accent Method™</h3>
         <ul class="space-y-2.5 text-xs text-slate-300 font-light">
-          <li>Initial Level Evaluation &amp; Placement</li>
-          <li>Live A1, A2, B1 &amp; B2 Zoom Programs</li>
-          <li>Accent, Ear Training &amp; Business Workshops</li>
-          <li>AI-Assisted Personalized Study Materials</li>
-          <li>YANA CARE · Animal Welfare Commitment</li>
+          <li>PERCEIVE · Auditory Discrimination</li>
+          <li>PRODUCE · Articulation &amp; Prosody</li>
+          <li>PERFORM · Communicative Practice</li>
+          <li>BASIC (English &amp; Spanish) · BUSINESS (English)</li>
+          <li>YANA CARE · Pet-Friendly Culture</li>
         </ul>
       </div>
 
-      <!-- Campus Virtual -->
       <div class="space-y-4">
-        <h3 class="text-[#e8cf90] font-serif-editorial font-semibold text-base">Virtual Campus</h3>
+        <h3 class="text-[#D6AF5C] font-serif-editorial font-semibold text-base">Virtual Campus</h3>
         <p class="text-xs text-slate-300 font-light leading-relaxed">
-          Register to schedule your placement evaluation, access live Zoom links, and manage your student portal.
+          Access your student, teacher, or administrator workspace.
         </p>
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" class="abrir-registro-link bg-yana-gold hover:bg-[#dca734] text-yana-navy text-xs font-semibold px-4 py-2.5 rounded-full transition">
+          <button type="button" class="abrir-registro-link bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs font-semibold px-4 py-2.5 rounded-full transition">
             Register
           </button>
-          <button type="button" id="footer-btn-login" class="border border-[#e8cf90] hover:bg-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
+          <button type="button" id="footer-btn-login" class="border border-[#D6AF5C] hover:bg-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
             Sign In
           </button>
         </div>
@@ -848,83 +750,78 @@
 
     </div>
 
-    <div style="background-color: #041024;" class="py-4 px-6 text-center text-[11px] text-slate-400 border-t border-slate-800">
-      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · © 2026 YANA's Accent Method Academy · Supporting rescued dogs with every class
+    <div style="background-color: #101e38;" class="py-4 px-6 text-center text-[11px] text-slate-400 border-t border-slate-800">
+      YANA'S ACCENT METHOD ACADEMY · TRAIN YOUR EAR · SPEAK LIKE A NATIVE · 2026
     </div>
   </footer>
 
   <!-- =========================================================
-       MODAL: STUDENT REGISTRATION (WITH PLACEMENT EVALUATION & TERMS)
+       MODAL: STUDENT REGISTRATION
   ========================================================== -->
   <div id="modal-registro" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#c59228] relative my-8">
+    <div class="bg-[#FAF7F0] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#D6AF5C] relative my-8">
       <button type="button" id="cerrar-modal-registro" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
 
       <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-        YANA Enrollment
+        YANA Enrolment
       </span>
       <h2 class="text-2xl font-semibold text-yana-navy mt-2">Student Registration</h2>
       <p class="text-xs text-slate-600 mb-5 leading-relaxed">
-        Create your student account to access your Virtual Campus, receive your level placement from our director, and complete enrollment.
+        Create your student account to start your initial assessment, pathway planning, and Virtual Campus access.
       </p>
 
       <form id="form-registro-estudiante" class="space-y-3.5">
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Full Name</label>
           <input id="reg-nombre" type="text" required placeholder="e.g., Sophia Martinez"
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
 
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
           <input id="reg-email" type="email" required placeholder="sophia@example.com"
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Level / Placement</label>
-            <select id="reg-nivel" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#c59228] focus:outline-none">
-              <option value="Por Evaluar">Placement Evaluation (Recommended)</option>
-              <option value="A1">English A1 ($25/mo)</option>
-              <option value="A2">English A2 ($30/mo)</option>
-              <option value="B1">English B1 ($35/mo)</option>
-              <option value="B2">English B2 ($40/mo)</option>
+            <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+            <select id="reg-idioma" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#D6AF5C] focus:outline-none">
+              <option value="Inglés">English</option>
+              <option value="Español">Spanish</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-medium text-yana-navy mb-1">Phone / WhatsApp</label>
             <input id="reg-telefono" type="tel" required placeholder="+593 99 999 9999"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Password (min. 6 characters)</label>
           <input id="reg-password" type="password" minlength="6" required placeholder="••••••••"
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
 
-        <!-- Aceptación de Términos y Condiciones -->
         <div class="pt-1">
           <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
-            <input id="reg-terminos" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-[#071937] focus:ring-[#c59228]" />
+            <input id="reg-terminos" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-[#17294D] focus:ring-[#D6AF5C]" />
             <span>
               I have read and accept YANA's Accent Method Academy
               <button type="button" id="link-terms-from-reg" class="text-yana-gold font-semibold underline hover:text-yana-navy">
-                Terms &amp; Conditions
-              </button>
-              and academic policies.
+                Terms &amp; Commercial Policies
+              </button>.
             </span>
           </label>
         </div>
 
-        <input id="reg-curso-nombre" type="hidden" value="Placement Evaluation" />
+        <input id="reg-curso-nombre" type="hidden" value="Individual Training" />
 
         <button id="btn-submit-registro" type="submit"
-          class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
+          class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
           Create Account &amp; Continue →
         </button>
       </form>
@@ -933,10 +830,10 @@
   </div>
 
   <!-- =========================================================
-       MODAL: SIGN IN (STUDENT, TEACHER & ADMIN PORTAL)
+       MODAL: SIGN IN
   ========================================================== -->
   <div id="modal-login" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#c59228] relative">
+    <div class="bg-[#FAF7F0] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#D6AF5C] relative">
       <button type="button" id="cerrar-modal-login" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
@@ -950,15 +847,15 @@
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
           <input type="email" name="email" required placeholder="name@yanasacademy.com"
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Password</label>
           <input type="password" name="password" required placeholder="••••••••"
-            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
         <button type="submit"
-          class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
+          class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
           Enter Dashboard →
         </button>
       </form>
@@ -967,51 +864,49 @@
   </div>
 
   <!-- =========================================================
-       MODAL: TERMS & CONDITIONS
+       MODAL: TERMS & COMMERCIAL POLICIES
   ========================================================== -->
   <div id="modal-terminos" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-2xl w-full p-7 sm:p-10 shadow-2xl border-2 border-[#c59228] relative max-h-[85vh] flex flex-col">
+    <div class="bg-[#FAF7F0] rounded-3xl max-w-2xl w-full p-7 sm:p-10 shadow-2xl border-2 border-[#D6AF5C] relative max-h-[85vh] flex flex-col">
       <button type="button" id="cerrar-modal-terminos" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
-      <span class="text-[10px] font-semibold uppercase tracking-widest text-yana-gold">Institutional Policies</span>
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-yana-gold">Institutional &amp; Commercial Policies</span>
       <h2 class="text-2xl font-semibold text-yana-navy mt-1 mb-4">Terms &amp; Conditions</h2>
-      
+
       <div class="overflow-y-auto pr-2 space-y-4 text-xs text-slate-600 leading-loose">
         <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">1. Pedagogical Commitment &amp; Honest Expectations</h3>
-          <p data-es="El aprendizaje de un idioma requiere constancia, práctica activa y disciplina. YANA garantiza rigor pedagógico, materiales estructurados y acompañamiento respetuoso, sin prometer resultados mágicos ni instantáneos.">
-            Language acquisition requires consistency, active practice, and discipline. YANA guarantees pedagogical rigor, structured study materials, and respectful mentorship without promising instant or unrealistic results.
+          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">1. Educational Framework &amp; Transparency</h3>
+          <p data-es="Accent Method™ es un marco formativo propio (no un tratamiento clínico ni un método con validación científica independiente). La academia ofrece preparación para exámenes externos y no emite certificados oficiales."
+            class="text-slate-600">
+            Accent Method™ is an educational training framework—not a clinical treatment or independently scientifically validated method. The academy prepares candidates for external examinations and does not issue official certificates.
           </p>
         </div>
         <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">2. Level Evaluation &amp; Placement</h3>
-          <p data-es="Todos los estudiantes nuevos pueden realizar una evaluación diagnóstica inicial para que la dirección académica les asigne el nivel (A1–B2) o taller más adecuado a sus objetivos reales.">
-            All incoming students may undergo an initial diagnostic evaluation so the academic director can assign the level (A1–B2) or workshop best suited to their communicative goals.
+          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">2. Monthly Billing &amp; Multi-Package Discount</h3>
+          <p data-es="Los paquetes se facturan mensualmente y se pagan por adelantado. El pago anticipado de dos o tres paquetes en una sola transacción puede calificar para un descuento total mínimo de USD 10."
+            class="text-slate-600">
+            Packages are billed monthly and paid in advance. Advance payment for two or three packages in a single transaction may qualify for a minimum total discount of USD 10.
           </p>
         </div>
         <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">3. Live Zoom Sessions, Attendance &amp; Rescheduling</h3>
-          <p data-es="Las clases en vivo se imparten vía Zoom en los horarios acordados. Se lleva un registro formal de asistencia y progreso. Cualquier reprogramación debe solicitarse con al menos 24 horas de anticipación.">
-            Live sessions are conducted via Zoom at scheduled times, with formal attendance and progress records maintained. Any rescheduling request must be submitted at least 24 hours in advance.
+          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">3. Make-Up Policy</h3>
+          <p data-es="Se permite un máximo de cuatro (4) recuperaciones por mes contratado, únicamente por fuerza mayor y con aviso oportuno. Deben realizarse dentro del mismo mes, no son acumulables ni transferibles y se coordinan según disponibilidad."
+            class="text-slate-600">
+            A maximum of four (4) make-up sessions is permitted per contracted month, solely in cases of force majeure and with timely notice. Make-ups must take place within the same month, are neither cumulative nor transferable, and are arranged subject to availability.
           </p>
         </div>
         <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">4. Enrollment, Payments &amp; Privacy</h3>
-          <p data-es="Los pagos mensuales o por taller se gestionan directamente desde el Aula Virtual del estudiante. Protegemos estrictamente la privacidad y los datos personales de nuestros estudiantes.">
-            Monthly tuition or workshop fees are managed directly through the student's Virtual Campus portal. Student personal data and academic records are kept strictly confidential.
-          </p>
-        </div>
-        <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">5. YANA CARE Social Purpose</h3>
-          <p data-es="YANA CARE destina de forma responsable y sostenible recursos para apoyar el cuidado y alimentación de perritos rescatados, manteniendo siempre la estabilidad académica del proyecto.">
-            YANA CARE responsibly allocates resources toward the care and nourishment of rescued dogs while preserving the academic sustainability of the academy.
+          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">4. Privacy &amp; YANA CARE</h3>
+          <p data-es="Los registros académicos y datos personales se resguardan con privacidad. YANA CARE realiza aportes proporcionales y transparentes al bienestar animal de acuerdo con la sostenibilidad real de la academia."
+            class="text-slate-600">
+            Student files and records are protected with restricted access. YANA CARE contributions are made proportionately and transparently in line with institutional capacity and sustainability.
           </p>
         </div>
       </div>
 
       <div class="pt-5 mt-4 border-t border-slate-200 flex justify-end">
-        <button type="button" id="btn-aceptar-terminos" class="bg-yana-navy text-[#e8cf90] text-xs font-semibold px-6 py-2.5 rounded-full">
+        <button type="button" id="btn-aceptar-terminos" class="bg-yana-navy text-[#D6AF5C] text-xs font-semibold px-6 py-2.5 rounded-full">
           Understood &amp; Close
         </button>
       </div>
@@ -1019,15 +914,15 @@
   </div>
 
   <!-- =========================================================
-       CHAT FLOTANTE TIPO BOT (EN INGLÉS)
+       BOT CONCIERGE
   ========================================================== -->
   <div class="fixed bottom-5 right-5 z-40">
-    <div id="fb-bot-ventana" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-[#c59228] overflow-hidden">
-      <div style="background-color: #071937;" class="text-white px-5 py-4 flex items-center justify-between border-b border-[#c59228]">
+    <div id="fb-bot-ventana" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-[#D6AF5C] overflow-hidden">
+      <div style="background-color: #17294D;" class="text-white px-5 py-4 flex items-center justify-between border-b border-[#D6AF5C]">
         <div class="flex items-center gap-3">
-          <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Assistant" class="w-10 h-10 rounded-full object-cover border border-[#c59228] bg-white" />
+          <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Assistant" class="w-10 h-10 rounded-full object-cover border border-[#D6AF5C] bg-white" />
           <div>
-            <p class="text-xs sm:text-sm font-serif-editorial font-semibold text-[#e8cf90] leading-none">YANA Concierge</p>
+            <p class="text-xs sm:text-sm font-serif-editorial font-semibold text-[#D6AF5C] leading-none">YANA Concierge</p>
             <p class="text-[11px] text-slate-300 mt-1 flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Online · Academic Support
             </p>
@@ -1036,29 +931,29 @@
         <button type="button" id="cerrar-fb-bot" class="text-white/80 hover:text-white text-xl leading-none px-1">&times;</button>
       </div>
 
-      <div id="fb-bot-mensajes" class="p-4 h-72 overflow-y-auto space-y-3 bg-[#fcfaf5] text-xs">
+      <div id="fb-bot-mensajes" class="p-4 h-72 overflow-y-auto space-y-3 bg-[#FAF7F0] text-xs">
         <div class="bg-white border border-yana-gold rounded-2xl rounded-tl-none p-3.5 text-slate-700 leading-relaxed shadow-2xs">
-          Hello! 🐾 Welcome to <strong>YANA's Accent Method Academy</strong>. How may we assist your English journey today?
+          Hello! 🐾 Welcome to <strong>YANA'S ACCENT METHOD ACADEMY</strong>. How may we help with your English or Spanish journey?
         </div>
       </div>
 
       <div class="p-3.5 bg-white border-t border-slate-100 space-y-2">
         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-1">Quick Topics</p>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-bot="evaluacion"
-            class="bot-opcion text-[11px] bg-[#faf4e3] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🎯 Level Evaluation
-          </button>
-          <button type="button" data-bot="cursos"
-            class="bot-opcion text-[11px] bg-[#faf4e3] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            📚 Courses &amp; Pricing
-          </button>
           <button type="button" data-bot="metodo"
-            class="bot-opcion text-[11px] bg-[#faf4e3] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🎧 Zoom &amp; AI Method
+            class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
+            🎧 Accent Method™
+          </button>
+          <button type="button" data-bot="paquetes"
+            class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
+            📚 Packages &amp; Fees
+          </button>
+          <button type="button" data-bot="politicas"
+            class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
+            📌 Make-Up Policy
           </button>
           <button type="button" data-bot="care"
-            class="bot-opcion text-[11px] bg-[#faf4e3] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
+            class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
             🐾 YANA CARE
           </button>
         </div>
@@ -1066,29 +961,20 @@
     </div>
 
     <button type="button" id="btn-toggle-fb-bot" aria-label="Open YANA Assistant"
-      class="ml-auto flex items-center gap-2 bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] border-2 border-[#c59228] px-5 py-3 rounded-full shadow-xl font-semibold text-xs tracking-wide transition">
+      class="ml-auto flex items-center gap-2 bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] border-2 border-[#D6AF5C] px-5 py-3 rounded-full shadow-xl font-semibold text-xs tracking-wide transition">
       <span>Ask YANA</span>
     </button>
   </div>
 
   <!-- =========================================================
-       SCRIPTS (FIREBASE + NAVEGACIÓN + HOVER TRANSLATOR)
+       SCRIPTS
   ========================================================== -->
   <script type="module">
     import { auth, db } from "./js/firebase-config.js";
     import { iniciarSesion } from "./js/auth.js";
-    import {
-      createUserWithEmailAndPassword
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import {
-      doc,
-      setDoc,
-      collection,
-      addDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { doc, setDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    // 0. TRADUCTOR INSTANTÁNEO AL PASAR EL RATÓN (HOVER / TAP)
     const tooltip = document.getElementById("yana-translator-tooltip");
     const tooltipText = document.getElementById("yana-translator-text");
 
@@ -1097,13 +983,8 @@
       let x = e.clientX + offset;
       let y = e.clientY + offset;
       const rect = tooltip.getBoundingClientRect();
-
-      if (x + rect.width > window.innerWidth - 12) {
-        x = e.clientX - rect.width - offset;
-      }
-      if (y + rect.height > window.innerHeight - 12) {
-        y = e.clientY - rect.height - offset;
-      }
+      if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - offset;
+      if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - offset;
       tooltip.style.left = `${Math.max(12, x)}px`;
       tooltip.style.top = `${Math.max(12, y)}px`;
     }
@@ -1115,9 +996,7 @@
         posicionarTooltip(e);
       });
       el.addEventListener("mousemove", posicionarTooltip);
-      el.addEventListener("mouseleave", () => {
-        tooltip.classList.remove("visible");
-      });
+      el.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
       el.addEventListener("click", () => {
         if (window.innerWidth < 1024) {
           tooltipText.textContent = el.getAttribute("data-es");
@@ -1134,7 +1013,6 @@
       });
     });
 
-    // 1. NAVEGACIÓN SPA Y MENÚ HAMBURGUESA MÓVIL
     const vistas = document.querySelectorAll(".vista-pagina");
     const navLinks = document.querySelectorAll(".nav-link");
     const mobileMenuPanel = document.getElementById("mobile-menu-panel");
@@ -1158,9 +1036,7 @@
 
     function mostrarVista(nombreVista) {
       vistas.forEach((v) => v.classList.remove("activa"));
-      const destino = document.getElementById(`vista-${nombreVista}`);
-      if (destino) destino.classList.add("activa");
-
+      document.getElementById(`vista-${nombreVista}`)?.classList.add("activa");
       navLinks.forEach((btn) => {
         if (btn.dataset.nav === nombreVista) {
           btn.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
@@ -1170,7 +1046,6 @@
           btn.classList.add("text-white");
         }
       });
-
       toggleMobileMenu(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1179,69 +1054,61 @@
       el.addEventListener("click", () => mostrarVista(el.dataset.nav));
     });
 
-    // 2. MODALES (REGISTRO, LOGIN Y TÉRMINOS Y CONDICIONES)
     const modalRegistro = document.getElementById("modal-registro");
     const modalLogin = document.getElementById("modal-login");
     const modalTerminos = document.getElementById("modal-terminos");
 
-    function abrirRegistro(cursoNombre = "Placement Evaluation", nivel = "Por Evaluar") {
+    function abrirRegistro(cursoNombre = "Individual Training") {
       document.getElementById("reg-curso-nombre").value = cursoNombre;
-      document.getElementById("reg-nivel").value = nivel;
       modalRegistro.classList.remove("hidden");
       modalRegistro.classList.add("flex");
       toggleMobileMenu(true);
     }
 
-    function cerrarRegistro() {
+    document.getElementById("btn-abrir-registro").addEventListener("click", () => abrirRegistro());
+    document.getElementById("hero-btn-registro").addEventListener("click", () => abrirRegistro());
+    document.querySelectorAll(".abrir-registro-link").forEach((b) => b.addEventListener("click", () => abrirRegistro()));
+    document.getElementById("cerrar-modal-registro").addEventListener("click", () => {
       modalRegistro.classList.add("hidden");
       modalRegistro.classList.remove("flex");
-    }
+    });
 
-    function abrirLogin() {
+    document.getElementById("btn-abrir-login").addEventListener("click", () => {
       modalLogin.classList.remove("hidden");
       modalLogin.classList.add("flex");
       toggleMobileMenu(true);
-    }
-
-    function cerrarLogin() {
+    });
+    document.getElementById("footer-btn-login").addEventListener("click", () => {
+      modalLogin.classList.remove("hidden");
+      modalLogin.classList.add("flex");
+    });
+    document.getElementById("mobile-btn-login").addEventListener("click", () => {
+      modalLogin.classList.remove("hidden");
+      modalLogin.classList.add("flex");
+      toggleMobileMenu(true);
+    });
+    document.getElementById("cerrar-modal-login").addEventListener("click", () => {
       modalLogin.classList.add("hidden");
       modalLogin.classList.remove("flex");
-    }
+    });
 
-    function abrirTerminos() {
+    const abrirTerminos = () => {
       modalTerminos.classList.remove("hidden");
       modalTerminos.classList.add("flex");
-    }
-
-    function cerrarTerminos() {
+    };
+    const cerrarTerminos = () => {
       modalTerminos.classList.add("hidden");
       modalTerminos.classList.remove("flex");
-    }
-
-    document.getElementById("btn-abrir-registro").addEventListener("click", () => abrirRegistro());
-    document.getElementById("hero-btn-registro").addEventListener("click", () => abrirRegistro());
-    document.querySelectorAll(".abrir-registro-link").forEach((b) =>
-      b.addEventListener("click", () => abrirRegistro())
-    );
-    document.getElementById("cerrar-modal-registro").addEventListener("click", cerrarRegistro);
-
-    document.getElementById("btn-abrir-login").addEventListener("click", abrirLogin);
-    document.getElementById("footer-btn-login").addEventListener("click", abrirLogin);
-    document.getElementById("mobile-btn-login").addEventListener("click", abrirLogin);
-    document.getElementById("cerrar-modal-login").addEventListener("click", cerrarLogin);
-
+    };
     document.getElementById("footer-btn-terms").addEventListener("click", abrirTerminos);
     document.getElementById("link-terms-from-reg").addEventListener("click", abrirTerminos);
     document.getElementById("cerrar-modal-terminos").addEventListener("click", cerrarTerminos);
     document.getElementById("btn-aceptar-terminos").addEventListener("click", cerrarTerminos);
 
     document.querySelectorAll(".btn-inscribir-curso").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        abrirRegistro(btn.dataset.curso, btn.dataset.nivel);
-      });
+      btn.addEventListener("click", () => abrirRegistro(btn.dataset.curso));
     });
 
-    // 3. REGISTRO DE ESTUDIANTE -> CREA CUENTA EN FIRESTORE Y REDIRIGE AL PANEL
     document.getElementById("form-registro-estudiante").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-registro");
@@ -1253,29 +1120,26 @@
       try {
         const nombre = document.getElementById("reg-nombre").value.trim();
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const idioma = document.getElementById("reg-idioma").value;
         const telefono = document.getElementById("reg-telefono").value.trim();
-        const nivel = document.getElementById("reg-nivel").value;
         const cursoNombre = document.getElementById("reg-curso-nombre").value;
         const password = document.getElementById("reg-password").value;
 
         const cred = await createUserWithEmailAndPassword(auth, email, password);
-
         await setDoc(doc(db, "usuarios", cred.user.uid), {
           uid: cred.user.uid,
           nombre,
           email,
           telefono,
           rol: "estudiante",
-          idioma: "Inglés",
-          nivel,
-          evaluacionPendiente: nivel === "Por Evaluar",
+          idioma,
+          nivel: "Por Evaluar",
           cursoInteres: cursoNombre,
           estadoPago: "pendiente",
           aceptoTerminos: true,
           activo: true,
           creadoEn: serverTimestamp()
         });
-
         window.location.href = "./panel/estudiante.html";
       } catch (err) {
         msg.textContent = err.message || "Error creating student account.";
@@ -1284,13 +1148,10 @@
       }
     });
 
-    // 4. LOGIN (ESTUDIANTE, PROFESOR O ADMINISTRADOR)
     async function manejarLogin(formEl, msgEl) {
       msgEl.textContent = "";
-      const email = formEl.email.value.trim();
-      const password = formEl.password.value;
       try {
-        await iniciarSesion(email, password);
+        await iniciarSesion(formEl.email.value.trim(), formEl.password.value);
       } catch (err) {
         msgEl.textContent = err.message || "Invalid email or password.";
       }
@@ -1300,13 +1161,11 @@
       e.preventDefault();
       manejarLogin(e.target, document.getElementById("msg-login-inicio"));
     });
-
     document.getElementById("form-login-modal").addEventListener("submit", (e) => {
       e.preventDefault();
       manejarLogin(e.target, document.getElementById("msg-login-modal"));
     });
 
-    // 5. FORMULARIO DE CONTACTO -> FIRESTORE ("contactos")
     document.getElementById("form-contacto").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-contacto");
@@ -1321,44 +1180,33 @@
           creadoEn: serverTimestamp()
         });
         e.target.reset();
-        msg.textContent = "Message sent! Thank you for contacting YANA's Accent Method Academy.";
+        msg.textContent = "Message sent! Thank you for contacting YANA'S ACCENT METHOD ACADEMY.";
       } catch (err) {
         msg.textContent = "Error sending message: " + err.message;
       }
     });
 
-    // 6. BOT CONCIERGE EN INGLÉS
     const botVentana = document.getElementById("fb-bot-ventana");
     const botMensajes = document.getElementById("fb-bot-mensajes");
-
-    document.getElementById("btn-toggle-fb-bot").addEventListener("click", () => {
-      botVentana.classList.toggle("hidden");
-    });
-
-    document.getElementById("cerrar-fb-bot").addEventListener("click", () => {
-      botVentana.classList.add("hidden");
-    });
+    document.getElementById("btn-toggle-fb-bot").addEventListener("click", () => botVentana.classList.toggle("hidden"));
+    document.getElementById("cerrar-fb-bot").addEventListener("click", () => botVentana.classList.add("hidden"));
 
     const respuestasBot = {
-      evaluacion: {
-        pregunta: "🎯 How does the Level Evaluation work?",
-        respuesta:
-          "Simply click <strong>Register</strong> and select <em>Placement Evaluation</em>. Our academic director will evaluate your listening and speaking skills and assign your exact level (A1–B2) inside your Virtual Campus."
-      },
-      cursos: {
-        pregunta: "📚 English Courses & Pricing",
-        respuesta:
-          "We offer live Zoom programs across levels A1 ($25), A2 ($30), B1 ($35), and B2 ($40/month), plus specialized Accent & Business workshops ($20–$35)."
-      },
       metodo: {
-        pregunta: "🎧 Zoom Classes & AI Study Method",
-        respuesta:
-          "We train your ear and confidence in live Zoom sessions supported by personalized AI-generated study guides, vocabulary drills, and attendance tracking."
+        pregunta: "🎧 Accent Method™",
+        respuesta: "Accent Method™ follows three stages: <strong>PERCEIVE</strong>, <strong>PRODUCE</strong>, and <strong>PERFORM</strong>, integrating listening, applied phonetics, pronunciation, prosody, and varied accents."
+      },
+      paquetes: {
+        pregunta: "📚 Packages & Fees",
+        respuesta: "Indicative monthly packages: <strong>BASIC</strong> (30/45/60 min · 16 sessions · $60/$80/$100 for English &amp; Spanish) and <strong>BUSINESS</strong> (30/45/60 min · 20 sessions · $120/$170/$220 for English only)."
+      },
+      politicas: {
+        pregunta: "📌 Make-Up Policy",
+        respuesta: "Up to <strong>4 make-up sessions</strong> per contracted month for force majeure with timely notice, within the same month (non-cumulative, non-transferable)."
       },
       care: {
-        pregunta: "🐾 What is YANA CARE?",
-        respuesta:
-          "Inspired by <strong>Yana and Liko</strong>, YANA CARE is our ethical commitment to supporting the care and nourishment of rescued dogs with every class."
+        pregunta: "🐾 YANA CARE",
+        respuesta: "Inspired by <strong>Yana and Liko</strong>, YANA CARE supports animal welfare proportionately and transparently in line with institutional sustainability."
       }
     };
 
@@ -1366,9 +1214,8 @@
       btn.addEventListener("click", () => {
         const item = respuestasBot[btn.dataset.bot];
         if (!item) return;
-
         const uBubble = document.createElement("div");
-        uBubble.className = "ml-auto max-w-[80%] bg-yana-navy text-[#e8cf90] rounded-2xl rounded-tr-none p-3 font-medium";
+        uBubble.className = "ml-auto max-w-[80%] bg-yana-navy text-[#D6AF5C] rounded-2xl rounded-tr-none p-3 font-medium";
         uBubble.textContent = item.pregunta;
         botMensajes.appendChild(uBubble);
 
@@ -1379,7 +1226,6 @@
           botMensajes.appendChild(bBubble);
           botMensajes.scrollTop = botMensajes.scrollHeight;
         }, 250);
-
         botMensajes.scrollTop = botMensajes.scrollHeight;
       });
     });
