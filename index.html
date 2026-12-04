@@ -30,11 +30,11 @@
       font-family: 'Playfair Display', serif;
     }
 
-    .bg-yana-navy { background-color: var(--yana-navy); }
-    .text-yana-navy { color: var(--yana-navy); }
-    .text-yana-gold { color: var(--yana-gold); }
-    .bg-yana-gold { background-color: var(--yana-gold); }
-    .border-yana-gold { border-color: rgba(197, 146, 40, 0.45); }
+    .bg-yana-navy { background-color: #071937 !important; }
+    .text-yana-navy { color: #071937 !important; }
+    .text-yana-gold { color: #c59228 !important; }
+    .bg-yana-gold { background-color: #c59228 !important; }
+    .border-yana-gold { border-color: rgba(197, 146, 40, 0.55); }
 
     /* Transiciones suaves de vista */
     .vista-pagina { display: none; animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -48,12 +48,12 @@
     [data-es] {
       position: relative;
       cursor: help;
-      border-bottom: 1px dashed rgba(197, 146, 40, 0.45);
+      border-bottom: 1px dashed rgba(197, 146, 40, 0.55);
       transition: background-color 0.2s ease, border-color 0.2s ease;
       border-radius: 3px;
     }
     [data-es]:hover {
-      background-color: rgba(197, 146, 40, 0.09);
+      background-color: rgba(197, 146, 40, 0.12);
       border-bottom-color: #c59228;
     }
 
@@ -98,37 +98,37 @@
   </div>
 
   <!-- =========================================================
-       ENCABEZADO PRINCIPAL YANA (CON MENÚ HAMBURGUESA MÓVIL)
+       ENCABEZADO PRINCIPAL YANA (FONDO NAVY SÓLIDO + LOGO GRANDE)
   ========================================================== -->
-  <header class="bg-yana-navy/95 backdrop-blur-md text-white sticky top-0 z-40 shadow-md border-b border-yana-gold">
+  <header style="background-color: #071937;" class="bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#c59228]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
       
-      <!-- Logo YANA -->
-      <button type="button" data-nav="inicio" class="flex items-center gap-3.5 text-left group">
+      <!-- Logo YANA Ampliado -->
+      <button type="button" data-nav="inicio" class="flex items-center gap-4 text-left group">
         <img src="./assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
-          class="w-12 h-12 rounded-full object-cover border border-[#c59228] bg-white shrink-0 shadow-sm group-hover:scale-105 transition duration-300" />
+          class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#c59228] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
         <div>
-          <span class="font-serif-editorial font-semibold text-sm sm:text-base tracking-wider block leading-snug text-[#e8cf90]">
+          <span class="font-serif-editorial font-semibold text-base sm:text-xl tracking-wider block leading-snug text-[#e8cf90]">
             YANA'S ACCENT METHOD ACADEMY
           </span>
-          <span class="text-[11px] tracking-widest uppercase text-slate-300 font-light">
+          <span class="text-[11px] sm:text-xs tracking-[0.18em] uppercase text-slate-200 font-light block mt-0.5">
             Train Your Ear · Speak Like a Native
           </span>
         </div>
       </button>
 
       <!-- Navegación Escritorio -->
-      <nav class="hidden lg:flex items-center gap-2 text-xs font-medium tracking-wide">
-        <button type="button" data-nav="inicio" class="nav-link px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
+      <nav class="hidden lg:flex items-center gap-2 text-xs sm:text-sm font-medium tracking-wide">
+        <button type="button" data-nav="inicio" class="nav-link px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold shadow-xs transition">
           Home
         </button>
-        <button type="button" data-nav="nosotros" class="nav-link px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 hover:text-[#e8cf90] transition">
+        <button type="button" data-nav="nosotros" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
           About Us
         </button>
-        <button type="button" data-nav="cursos" class="nav-link px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 hover:text-[#e8cf90] transition">
+        <button type="button" data-nav="cursos" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
           Courses &amp; Workshops
         </button>
-        <button type="button" data-nav="contacto" class="nav-link px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 hover:text-[#e8cf90] transition">
+        <button type="button" data-nav="contacto" class="nav-link px-4 py-2 rounded-full text-white hover:bg-white/15 hover:text-[#e8cf90] transition">
           Contact
         </button>
       </nav>
@@ -136,45 +136,45 @@
       <!-- Botones de Cuenta (Escritorio) -->
       <div class="hidden sm:flex items-center gap-3">
         <button type="button" id="btn-abrir-registro"
-          class="text-xs border border-[#c59228] text-[#e8cf90] hover:bg-[#c59228] hover:text-yana-navy px-4 py-2 rounded-full font-medium tracking-wide transition">
+          class="text-xs sm:text-sm border border-[#e8cf90] text-[#e8cf90] hover:bg-[#c59228] hover:text-[#071937] hover:border-[#c59228] px-5 py-2.5 rounded-full font-medium tracking-wide transition">
           Register
         </button>
         <button type="button" id="btn-abrir-login"
-          class="text-xs bg-yana-gold hover:bg-[#dca734] text-yana-navy px-5 py-2 rounded-full font-semibold tracking-wide shadow-sm transition">
+          class="text-xs sm:text-sm bg-yana-gold hover:bg-[#dca734] text-yana-navy px-5 py-2.5 rounded-full font-semibold tracking-wide shadow-md transition">
           Sign In
         </button>
       </div>
 
       <!-- Botón Hamburguesa (Móvil) -->
       <button type="button" id="btn-mobile-menu" aria-label="Open navigation menu"
-        class="lg:hidden p-2 rounded-xl border border-[#c59228]/50 text-[#e8cf90] hover:bg-white/10 transition">
+        class="lg:hidden p-2.5 rounded-xl border border-[#c59228] text-[#e8cf90] hover:bg-white/10 transition">
         <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
         <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
     <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu-panel" class="hidden lg:hidden bg-[#06142c] border-t border-yana-gold px-6 py-5 space-y-4">
+    <div id="mobile-menu-panel" style="background-color: #051229;" class="hidden lg:hidden border-t border-[#c59228]/50 px-6 py-5 space-y-4">
       <div class="flex flex-col space-y-2 text-sm">
         <button type="button" data-nav="inicio" class="nav-link text-left px-4 py-2.5 rounded-xl bg-yana-gold text-yana-navy font-semibold">
           Home
         </button>
-        <button type="button" data-nav="nosotros" class="nav-link text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10">
+        <button type="button" data-nav="nosotros" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
           About Us &amp; Philosophy
         </button>
-        <button type="button" data-nav="cursos" class="nav-link text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10">
+        <button type="button" data-nav="cursos" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
           Courses &amp; Workshops
         </button>
-        <button type="button" data-nav="contacto" class="nav-link text-left px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10">
+        <button type="button" data-nav="contacto" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
           Contact
         </button>
       </div>
-      <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-3">
-        <button type="button" class="abrir-registro-link w-full text-center text-xs border border-[#c59228] text-[#e8cf90] py-2.5 rounded-full font-medium">
+      <div class="pt-3 border-t border-white/15 grid grid-cols-2 gap-3">
+        <button type="button" class="abrir-registro-link w-full text-center text-xs border border-[#e8cf90] text-[#e8cf90] py-2.5 rounded-full font-medium">
           Register
         </button>
         <button type="button" id="mobile-btn-login" class="w-full text-center text-xs bg-yana-gold text-yana-navy py-2.5 rounded-full font-semibold">
@@ -195,16 +195,16 @@
     <section id="vista-inicio" class="vista-pagina activa">
       
       <!-- Barra sutil de ayuda de traducción -->
-      <div class="bg-[#f3ece0] border-b border-yana-gold py-2 px-6 text-center text-[11px] text-slate-600">
-        ✨ <span class="font-medium text-yana-navy">Interactive Reading Tip:</span> Hover over (or tap) any underlined English text to view its instant Spanish translation.
+      <div class="bg-[#f3ece0] border-b border-yana-gold py-2.5 px-6 text-center text-xs text-slate-700">
+        ✨ <span class="font-semibold text-yana-navy">Interactive Reading Tip:</span> Hover over (or tap) any underlined English text to view its instant Spanish translation.
       </div>
 
       <!-- Hero Elegante y Aireado -->
-      <div class="bg-gradient-to-br from-[#071937] via-[#0b234b] to-[#071937] text-white py-16 sm:py-24 px-6 border-b border-yana-gold">
+      <div style="background: linear-gradient(135deg, #071937 0%, #0b234b 50%, #071937 100%);" class="text-white py-16 sm:py-24 px-6 border-b border-yana-gold">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-block text-[11px] font-medium uppercase tracking-[0.2em] bg-white/5 text-[#e8cf90] border border-[#c59228]/50 px-4 py-1.5 rounded-full">
+            <span class="inline-block text-[11px] font-medium uppercase tracking-[0.2em] bg-white/10 text-[#e8cf90] border border-[#c59228]/60 px-4 py-1.5 rounded-full">
               Languages with purpose · Learning with heart
             </span>
             
@@ -215,7 +215,7 @@
             </h1>
             
             <p data-es="Una academia de idiomas boutique con clases en vivo por Zoom, materiales personalizados asistidos por IA, seguimiento cercano para estudiantes y docentes, y un propósito humano que apoya el bienestar animal."
-              class="text-slate-200/90 text-sm sm:text-base font-light leading-loose max-w-2xl">
+              class="text-slate-200 text-sm sm:text-base font-light leading-loose max-w-2xl">
               A boutique language academy offering live Zoom classes, personalized AI-assisted study materials, dedicated progress tracking for teachers and students, and a heartfelt commitment to animal welfare.
             </p>
 
@@ -225,7 +225,7 @@
                 Explore English Programs
               </button>
               <button type="button" id="hero-btn-registro"
-                class="bg-white/5 hover:bg-white/15 text-white border border-[#e8cf90]/50 font-medium px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide transition">
+                class="bg-white/10 hover:bg-white/20 text-white border border-[#e8cf90]/60 font-medium px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide transition">
                 Request Level Evaluation
               </button>
             </div>
@@ -233,12 +233,12 @@
 
           <!-- Tarjeta de Acceso Rápido (Virtual Campus) -->
           <div class="lg:col-span-5">
-            <div class="bg-[#fcfaf5] text-yana-navy rounded-3xl shadow-2xl p-7 sm:p-9 border border-[#c59228]/60">
+            <div class="bg-[#fcfaf5] text-yana-navy rounded-3xl shadow-2xl p-7 sm:p-9 border-2 border-[#c59228]">
               <div class="mb-6">
                 <span class="text-[10px] uppercase tracking-[0.18em] text-yana-gold font-semibold">Virtual Campus</span>
                 <h2 class="text-2xl font-semibold text-yana-navy mt-1">Student &amp; Faculty Portal</h2>
                 <p data-es="Ingresa con tu cuenta de Estudiante, Profesor o Administrador para acceder a tus clases, evaluaciones y materiales."
-                  class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  class="text-xs text-slate-600 mt-1.5 leading-relaxed">
                   Sign in with your Student, Teacher, or Administrator account to access your classes and materials.
                 </p>
               </div>
@@ -247,12 +247,12 @@
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
                   <input type="email" name="email" required placeholder="student@yanasacademy.com"
-                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
+                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Password</label>
                   <input type="password" name="password" required placeholder="••••••••"
-                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
+                    class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#c59228]/40 focus:border-[#c59228] focus:outline-none transition" />
                 </div>
                 <button type="submit"
                   class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3.5 rounded-xl text-sm tracking-wide shadow-md transition">
@@ -261,7 +261,7 @@
               </form>
               <p id="msg-login-inicio" class="text-xs text-rose-600 font-medium mt-2.5 min-h-[1rem]"></p>
 
-              <div class="mt-5 pt-4 border-t border-slate-200/80 text-center text-xs text-slate-500">
+              <div class="mt-5 pt-4 border-t border-slate-200 text-center text-xs text-slate-600">
                 New to YANA?
                 <button type="button" class="text-yana-gold font-semibold hover:underline abrir-registro-link ml-1">
                   Create your student profile
@@ -400,7 +400,7 @@
           </div>
         </div>
 
-        <!-- Core Principles (6 Pillars from E-Book) -->
+        <!-- Core Principles -->
         <div class="space-y-8">
           <div class="text-center max-w-xl mx-auto space-y-2">
             <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">Guiding Principles</span>
@@ -434,7 +434,7 @@
             <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#e8cf90]">YANA CARE</span>
             <h3 class="text-2xl sm:text-3xl font-semibold">Education &amp; Reverence for Life (Yana &amp; Liko)</h3>
             <p data-es="Yana y Liko inspiran la sensibilidad de este proyecto y nos recuerdan que los animales son seres vivos que merecen protección, cuidado y condiciones dignas. A través de YANA CARE, contribuimos de forma responsable y transparente al apoyo y alimentación de perritos rescatados."
-              class="text-sm text-slate-200/90 font-light leading-loose">
+              class="text-sm text-slate-200 font-light leading-loose">
               Yana and Liko inspire the heart of this academy, reminding us that animals deserve protection, tenderness, and dignified care. Through YANA CARE, our project contributes responsibly and transparently toward food, care, and shelter initiatives for rescued dogs.
             </p>
           </div>
@@ -466,7 +466,7 @@
 
       <div class="max-w-7xl mx-auto px-6 py-16 space-y-12">
 
-        <!-- Banner de Evaluación de Nivel (Placement Evaluation) -->
+        <!-- Banner de Evaluación de Nivel -->
         <div class="bg-white border border-[#c59228] rounded-3xl p-7 sm:p-8 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
           <div class="space-y-1.5 text-center lg:text-left max-w-3xl">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Personalized Level Placement</span>
@@ -654,7 +654,7 @@
       <div class="max-w-7xl mx-auto px-6 py-16 space-y-12">
 
         <!-- Banner Redes Sociales -->
-        <div class="bg-gradient-to-r from-[#071937] via-[#0e2a5a] to-[#071937] text-white rounded-3xl p-8 sm:p-10 border border-[#c59228] shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div style="background: linear-gradient(90deg, #071937 0%, #0e2a5a 50%, #071937 100%);" class="text-white rounded-3xl p-8 sm:p-10 border border-[#c59228] shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
           <div class="space-y-1.5 text-center lg:text-left">
             <span class="text-[11px] uppercase tracking-[0.2em] text-[#e8cf90] font-semibold">Official Channels</span>
             <h2 class="text-2xl sm:text-3xl font-semibold">Follow YANA's Accent Method Academy</h2>
@@ -670,15 +670,15 @@
               Facebook
             </a>
             <a href="https://instagram.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/50 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
+              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
               Instagram
             </a>
             <a href="https://tiktok.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/50 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
+              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
               TikTok
             </a>
             <a href="https://youtube.com" target="_blank" rel="noopener"
-              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/50 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
+              class="bg-white/10 hover:bg-white/20 border border-[#e8cf90]/60 text-white px-5 py-2.5 rounded-full text-xs font-medium transition">
               YouTube
             </a>
           </div>
@@ -725,24 +725,24 @@
                   <div>
                     <label class="block text-xs font-medium text-yana-navy mb-1.5">Full Name</label>
                     <input id="cont-nombre" type="text" required placeholder="Your full name"
-                      class="w-full bg-[#fcfaf5] border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+                      class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
                   </div>
                   <div>
                     <label class="block text-xs font-medium text-yana-navy mb-1.5">Phone / WhatsApp</label>
                     <input id="cont-telefono" type="tel" required placeholder="+593 99 999 9999"
-                      class="w-full bg-[#fcfaf5] border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+                      class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
                   </div>
                 </div>
 
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
                   <input id="cont-email" type="email" required placeholder="you@example.com"
-                    class="w-full bg-[#fcfaf5] border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+                    class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Program of Interest</label>
-                  <select id="cont-interes" class="w-full bg-[#fcfaf5] border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none">
+                  <select id="cont-interes" class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none">
                     <option value="Placement Evaluation">Initial Placement Evaluation (Teacher Assigns Level)</option>
                     <option value="English Courses A1-B2">English Courses (A1 – B2)</option>
                     <option value="Accent & Business Workshops">Accent, Ear Training &amp; Business Workshops</option>
@@ -753,7 +753,7 @@
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
                   <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your English goals or preferred schedule..."
-                    class="w-full bg-[#fcfaf5] border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none"></textarea>
+                    class="w-full bg-[#fcfaf5] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none"></textarea>
                 </div>
 
                 <button type="submit"
@@ -773,17 +773,17 @@
   <!-- =========================================================
        FOOTER ELEGANTE YANA
   ========================================================== -->
-  <footer class="bg-yana-navy text-slate-200 border-t border-[#c59228] mt-16">
+  <footer style="background-color: #071937;" class="bg-yana-navy text-slate-200 border-t-2 border-[#c59228] mt-16">
     <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
       <!-- Marca -->
       <div class="space-y-4">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3.5">
           <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Logo"
-            class="w-12 h-12 rounded-full object-cover border border-[#c59228] bg-white" />
+            class="w-16 h-16 rounded-full object-cover border-2 border-[#c59228] bg-white shrink-0" />
           <div>
             <p class="font-serif-editorial font-semibold text-[#e8cf90] text-sm leading-tight">YANA'S ACCENT METHOD ACADEMY</p>
-            <p class="text-[11px] text-slate-400">Languages with purpose · Learning with heart</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">Languages with purpose · Learning with heart</p>
           </div>
         </div>
         <p data-es="Entrena tu oído · Habla como un nativo. Enseñanza de idiomas con propósito y apoyo a perritos rescatados."
@@ -840,7 +840,7 @@
           <button type="button" class="abrir-registro-link bg-yana-gold hover:bg-[#dca734] text-yana-navy text-xs font-semibold px-4 py-2.5 rounded-full transition">
             Register
           </button>
-          <button type="button" id="footer-btn-login" class="border border-[#c59228] hover:bg-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
+          <button type="button" id="footer-btn-login" class="border border-[#e8cf90] hover:bg-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
             Sign In
           </button>
         </div>
@@ -848,7 +848,7 @@
 
     </div>
 
-    <div class="bg-[#041024] py-4 px-6 text-center text-[11px] text-slate-400 border-t border-slate-800/80">
+    <div style="background-color: #041024;" class="py-4 px-6 text-center text-[11px] text-slate-400 border-t border-slate-800">
       TRAIN YOUR EAR · SPEAK LIKE A NATIVE · © 2026 YANA's Accent Method Academy · Supporting rescued dogs with every class
     </div>
   </footer>
@@ -856,8 +856,8 @@
   <!-- =========================================================
        MODAL: STUDENT REGISTRATION (WITH PLACEMENT EVALUATION & TERMS)
   ========================================================== -->
-  <div id="modal-registro" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border border-[#c59228] relative my-8">
+  <div id="modal-registro" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#c59228] relative my-8">
       <button type="button" id="cerrar-modal-registro" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
@@ -866,7 +866,7 @@
         YANA Enrollment
       </span>
       <h2 class="text-2xl font-semibold text-yana-navy mt-2">Student Registration</h2>
-      <p class="text-xs text-slate-500 mb-5 leading-relaxed">
+      <p class="text-xs text-slate-600 mb-5 leading-relaxed">
         Create your student account to access your Virtual Campus, receive your level placement from our director, and complete enrollment.
       </p>
 
@@ -874,19 +874,19 @@
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Full Name</label>
           <input id="reg-nombre" type="text" required placeholder="e.g., Sophia Martinez"
-            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
         </div>
 
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
           <input id="reg-email" type="email" required placeholder="sophia@example.com"
-            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-yana-navy mb-1">Level / Placement</label>
-            <select id="reg-nivel" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#c59228] focus:outline-none">
+            <select id="reg-nivel" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#c59228] focus:outline-none">
               <option value="Por Evaluar">Placement Evaluation (Recommended)</option>
               <option value="A1">English A1 ($25/mo)</option>
               <option value="A2">English A2 ($30/mo)</option>
@@ -897,14 +897,14 @@
           <div>
             <label class="block text-xs font-medium text-yana-navy mb-1">Phone / WhatsApp</label>
             <input id="reg-telefono" type="tel" required placeholder="+593 99 999 9999"
-              class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Password (min. 6 characters)</label>
           <input id="reg-password" type="password" minlength="6" required placeholder="••••••••"
-            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#c59228] focus:outline-none" />
         </div>
 
         <!-- Aceptación de Términos y Condiciones -->
@@ -935,8 +935,8 @@
   <!-- =========================================================
        MODAL: SIGN IN (STUDENT, TEACHER & ADMIN PORTAL)
   ========================================================== -->
-  <div id="modal-login" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border border-[#c59228] relative">
+  <div id="modal-login" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#fcfaf5] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#c59228] relative">
       <button type="button" id="cerrar-modal-login" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
@@ -944,18 +944,18 @@
         Virtual Campus
       </span>
       <h2 class="text-2xl font-semibold text-yana-navy mt-2">Sign In</h2>
-      <p class="text-xs text-slate-500 mb-6">Access your Student, Teacher, or Administrator dashboard.</p>
+      <p class="text-xs text-slate-600 mb-6">Access your Student, Teacher, or Administrator dashboard.</p>
 
       <form id="form-login-modal" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
           <input type="email" name="email" required placeholder="name@yanasacademy.com"
-            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-medium text-yana-navy mb-1">Password</label>
           <input type="password" name="password" required placeholder="••••••••"
-            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#c59228] focus:outline-none" />
         </div>
         <button type="submit"
           class="w-full bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
@@ -969,8 +969,8 @@
   <!-- =========================================================
        MODAL: TERMS & CONDITIONS
   ========================================================== -->
-  <div id="modal-terminos" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#fcfaf5] rounded-3xl max-w-2xl w-full p-7 sm:p-10 shadow-2xl border border-[#c59228] relative max-h-[85vh] flex flex-col">
+  <div id="modal-terminos" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#fcfaf5] rounded-3xl max-w-2xl w-full p-7 sm:p-10 shadow-2xl border-2 border-[#c59228] relative max-h-[85vh] flex flex-col">
       <button type="button" id="cerrar-modal-terminos" class="absolute top-5 right-5 text-slate-400 hover:text-yana-navy text-2xl leading-none">
         &times;
       </button>
@@ -1022,10 +1022,10 @@
        CHAT FLOTANTE TIPO BOT (EN INGLÉS)
   ========================================================== -->
   <div class="fixed bottom-5 right-5 z-40">
-    <div id="fb-bot-ventana" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-[#c59228] overflow-hidden">
-      <div class="bg-yana-navy text-white px-5 py-4 flex items-center justify-between border-b border-[#c59228]/50">
+    <div id="fb-bot-ventana" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-[#c59228] overflow-hidden">
+      <div style="background-color: #071937;" class="text-white px-5 py-4 flex items-center justify-between border-b border-[#c59228]">
         <div class="flex items-center gap-3">
-          <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Assistant" class="w-9 h-9 rounded-full object-cover border border-[#c59228] bg-white" />
+          <img src="./assets/logo-yana-escudo.jpeg" alt="YANA Assistant" class="w-10 h-10 rounded-full object-cover border border-[#c59228] bg-white" />
           <div>
             <p class="text-xs sm:text-sm font-serif-editorial font-semibold text-[#e8cf90] leading-none">YANA Concierge</p>
             <p class="text-[11px] text-slate-300 mt-1 flex items-center gap-1.5">
@@ -1066,7 +1066,7 @@
     </div>
 
     <button type="button" id="btn-toggle-fb-bot" aria-label="Open YANA Assistant"
-      class="ml-auto flex items-center gap-2 bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] border border-[#c59228] px-5 py-3 rounded-full shadow-xl font-semibold text-xs tracking-wide transition">
+      class="ml-auto flex items-center gap-2 bg-yana-navy hover:bg-[#0d2b5e] text-[#e8cf90] border-2 border-[#c59228] px-5 py-3 rounded-full shadow-xl font-semibold text-xs tracking-wide transition">
       <span>Ask YANA</span>
     </button>
   </div>
@@ -1118,13 +1118,12 @@
       el.addEventListener("mouseleave", () => {
         tooltip.classList.remove("visible");
       });
-      // Soporte táctil en móvil
-      el.addEventListener("click", (e) => {
+      el.addEventListener("click", () => {
         if (window.innerWidth < 1024) {
           tooltipText.textContent = el.getAttribute("data-es");
           tooltip.classList.add("visible");
           tooltip.style.left = "50%";
-          tooltip.style.top = "82px";
+          tooltip.style.top = "95px";
           tooltip.style.transform = "translateX(-50%)";
           clearTimeout(window._yanaTipTimer);
           window._yanaTipTimer = setTimeout(() => {
@@ -1165,10 +1164,10 @@
       navLinks.forEach((btn) => {
         if (btn.dataset.nav === nombreVista) {
           btn.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
-          btn.classList.remove("text-slate-200");
+          btn.classList.remove("text-white");
         } else {
           btn.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold");
-          btn.classList.add("text-slate-200");
+          btn.classList.add("text-white");
         }
       });
 
@@ -1268,7 +1267,7 @@
           telefono,
           rol: "estudiante",
           idioma: "Inglés",
-          nivel, // "Por Evaluar" o el nivel elegido; la administradora/profesora lo asigna en su panel
+          nivel,
           evaluacionPendiente: nivel === "Por Evaluar",
           cursoInteres: cursoNombre,
           estadoPago: "pendiente",
