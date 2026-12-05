@@ -83,7 +83,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
-  <!-- Tooltip Flotante de Traducción Instantánea -->
+  <!-- Floating Instant Spanish Translation Tooltip -->
   <div id="yana-translator-tooltip" role="tooltip">
     <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">
       <span>🇪🇸 Traducción al Español</span>
@@ -92,7 +92,7 @@
   </div>
 
   <!-- =========================================================
-       ENCABEZADO PRINCIPAL
+       MAIN HEADER
   ========================================================== -->
   <header style="background-color: #17294D;" class="bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#D6AF5C]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
@@ -110,7 +110,7 @@
         </div>
       </button>
 
-      <!-- Navegación Escritorio -->
+      <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-2 text-xs sm:text-sm font-medium tracking-wide">
         <button type="button" data-nav="inicio" class="nav-link px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold shadow-xs transition">
           Home
@@ -126,11 +126,11 @@
         </button>
       </nav>
 
-      <!-- Botones de Cuenta (Escritorio) -->
+      <!-- Account Buttons (Desktop) -->
       <div class="hidden sm:flex items-center gap-3">
         <button type="button" id="btn-abrir-registro"
           class="text-xs sm:text-sm border border-[#D6AF5C] text-[#D6AF5C] hover:bg-[#D6AF5C] hover:text-[#17294D] px-5 py-2.5 rounded-full font-medium tracking-wide transition">
-          Register
+          Free Trial &amp; Register
         </button>
         <button type="button" id="btn-abrir-login"
           class="text-xs sm:text-sm bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-5 py-2.5 rounded-full font-semibold tracking-wide shadow-md transition">
@@ -138,7 +138,7 @@
         </button>
       </div>
 
-      <!-- Botón Hamburguesa (Móvil) -->
+      <!-- Hamburger Button (Mobile) -->
       <button type="button" id="btn-mobile-menu" aria-label="Open navigation menu"
         class="lg:hidden p-2.5 rounded-xl border border-[#D6AF5C] text-[#D6AF5C] hover:bg-white/10 transition">
         <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -150,14 +150,14 @@
       </button>
     </div>
 
-    <!-- Menú Desplegable Móvil -->
+    <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu-panel" style="background-color: #101e38;" class="hidden lg:hidden border-t border-[#D6AF5C]/50 px-6 py-5 space-y-4">
       <div class="flex flex-col space-y-2 text-sm">
         <button type="button" data-nav="inicio" class="nav-link text-left px-4 py-2.5 rounded-xl bg-yana-gold text-yana-navy font-semibold">
           Home
         </button>
         <button type="button" data-nav="nosotros" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
-          About Us &amp; Identity
+          About Us &amp; Founder
         </button>
         <button type="button" data-nav="cursos" class="nav-link text-left px-4 py-2.5 rounded-xl text-white hover:bg-white/10">
           Programs &amp; Packages
@@ -168,7 +168,7 @@
       </div>
       <div class="pt-3 border-t border-white/15 grid grid-cols-2 gap-3">
         <button type="button" class="abrir-registro-link w-full text-center text-xs border border-[#D6AF5C] text-[#D6AF5C] py-2.5 rounded-full font-medium">
-          Register
+          Free Trial
         </button>
         <button type="button" id="mobile-btn-login" class="w-full text-center text-xs bg-yana-gold text-yana-navy py-2.5 rounded-full font-semibold">
           Sign In
@@ -178,12 +178,12 @@
   </header>
 
   <!-- =========================================================
-       CONTENIDO POR PÁGINAS (SPA)
+       SPA PAGE CONTENT
   ========================================================== -->
   <main class="flex-1">
 
     <!-- =======================================================
-         PÁGINA 1: HOME
+         PAGE 1: HOME
     ======================================================== -->
     <section id="vista-inicio" class="vista-pagina activa">
 
@@ -191,7 +191,7 @@
         ✨ <span class="font-semibold text-yana-navy">Interactive Reading Tip:</span> Hover over (or tap) any underlined English text to view its instant Spanish translation.
       </div>
 
-      <!-- Hero Principal -->
+      <!-- Main Hero -->
       <div style="background: linear-gradient(135deg, #17294D 0%, #203868 55%, #17294D 100%);" class="text-white py-16 sm:py-24 px-6 border-b border-yana-gold">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -218,12 +218,12 @@
               </button>
               <button type="button" id="hero-btn-registro"
                 class="bg-white/10 hover:bg-white/20 text-white border border-[#D6AF5C]/60 font-medium px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-wide transition">
-                Request Initial Assessment
+                Book Free Trial &amp; Assessment
               </button>
             </div>
           </div>
 
-          <!-- Portal de Acceso -->
+          <!-- Access Portal -->
           <div class="lg:col-span-5">
             <div class="bg-[#FAF7F0] text-yana-navy rounded-3xl shadow-2xl p-7 sm:p-9 border-2 border-[#D6AF5C]">
               <div class="mb-6">
@@ -254,9 +254,9 @@
               <p id="msg-login-inicio" class="text-xs text-rose-600 font-medium mt-2.5 min-h-[1rem]"></p>
 
               <div class="mt-5 pt-4 border-t border-slate-200 text-center text-xs text-slate-600">
-                New to YANA?
+                Want a free evaluation class first?
                 <button type="button" class="text-yana-gold font-semibold hover:underline abrir-registro-link ml-1">
-                  Create your student profile
+                  Request your free trial
                 </button>
               </div>
             </div>
@@ -265,7 +265,7 @@
         </div>
       </div>
 
-      <!-- Franja YANA CARE -->
+      <!-- YANA CARE Strip -->
       <div class="bg-[#efe2c4] text-yana-navy py-3.5 px-6 text-center text-xs sm:text-sm font-medium border-b border-yana-gold">
         <span data-es="YANA CARE · Educación con propósito y compasión en acción: compromiso responsable y transparente con el bienestar animal.">
           🐾 <strong>YANA CARE</strong> · Education with purpose. Compassion in action—responsible, transparent support for animal welfare.
@@ -350,7 +350,7 @@
           </div>
         </div>
 
-        <!-- Student Care Cycle (7 etapas) -->
+        <!-- Student Care Cycle (7 Stages) -->
         <div class="bg-white rounded-3xl p-8 sm:p-10 border border-yana-gold shadow-sm space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -366,15 +366,15 @@
             </div>
             <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
               <p class="font-bold text-yana-navy">2. Recognize</p>
-              <p data-es="Diagnóstico inicial de necesidades, fortalezas y prioridades." class="text-slate-600 mt-1">Initial assessment of needs and strengths.</p>
+              <p data-es="Diagnóstico inicial y clase gratuita de evaluación." class="text-slate-600 mt-1">Initial assessment &amp; free trial evaluation.</p>
             </div>
             <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
               <p class="font-bold text-yana-navy">3. Plan</p>
-              <p data-es="Acordar ruta de trabajo, frecuencia, programa y criterios." class="text-slate-600 mt-1">Agree on pathway, frequency, and program.</p>
+              <p data-es="Acordar ruta, número de clases, moneda y descuento." class="text-slate-600 mt-1">Agree on sessions, currency &amp; discount.</p>
             </div>
             <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
               <p class="font-bold text-yana-navy">4. Onboarding</p>
-              <p data-es="Confirmar horarios, pagos, condiciones y canales." class="text-slate-600 mt-1">Confirm schedules, terms, and channels.</p>
+              <p data-es="Confirmar horarios, condiciones y canales." class="text-slate-600 mt-1">Confirm schedules, terms, and channels.</p>
             </div>
             <div class="bg-[#FAF7F0] p-4 rounded-2xl border border-yana-gold/50">
               <p class="font-bold text-yana-navy">5. Training</p>
@@ -394,12 +394,12 @@
     </section>
 
     <!-- =======================================================
-         PÁGINA 2: ABOUT US (BRAND BOOK & ACADEMIC SYSTEM)
+         PAGE 2: ABOUT US & FOUNDER TRAJECTORY
     ======================================================== -->
     <section id="vista-nosotros" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Strategic Identity &amp; Brand Book</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Strategic Identity &amp; Founder</span>
           <h1 class="text-3xl sm:text-5xl font-semibold">About Us</h1>
           <p data-es="Formación lingüística personalizada y práctica con rigor pedagógico, honestidad y sensibilidad hacia la vida."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
@@ -410,7 +410,55 @@
 
       <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
 
-        <!-- Propósito, Misión y Visión (con overflow-hidden para esquinas limpias) -->
+        <!-- Founder Trajectory Block (From Section 4 of Yana´s Academy.pdf) -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border-2 border-[#D6AF5C] shadow-md grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="w-full max-w-sm rounded-3xl overflow-hidden border-2 border-[#D6AF5C] shadow-lg bg-[#FAF7F0]">
+              <img src="./assets/fundadora-yana.jpeg" alt="Founder of YANA'S ACCENT METHOD ACADEMY"
+                onerror="this.onerror=null;this.src='./assets/logo-yana-escudo.jpeg';"
+                class="w-full h-80 sm:h-96 object-cover object-top" />
+            </div>
+            <p class="text-[11px] uppercase tracking-widest text-yana-gold font-semibold mt-3 text-center">
+              Founder · B.Ed. &amp; M.Ed. in Educational Innovation &amp; Management
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">
+              The Founder · Trajectory, Vocation &amp; Educational Vision
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">
+              Over Two Decades Dedicated to Purposeful Language Education
+            </h2>
+
+            <p data-es="YANA se sustenta en la trayectoria de su fundadora, una educadora cuya vocación por la enseñanza comenzó desde temprana edad y que ha dedicado más de dos décadas al trabajo educativo."
+              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              YANA is built upon the trajectory of its founder—an educator whose calling to teach began early in life and who has dedicated <strong>more than two decades</strong> to educational work.
+            </p>
+
+            <p data-es="Su formación incluye la Licenciatura en Ciencias de la Educación y una Maestría en Innovación y Gestión Educativa. Cuenta con experiencia como docente de inglés, trabajo en distintos niveles y coordinación de departamentos de idiomas en modalidades presenciales, híbridas y de acompañamiento individual, además de actualización continua, incluidos cursos vinculados con Cambridge."
+              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              Her academic background includes a <strong>Bachelor's degree in Educational Sciences (Licenciatura en Ciencias de la Educación)</strong> and a <strong>Master's degree in Educational Innovation and Management (Maestría en Innovación y Gestión Educativa)</strong>. Her career spans teaching English across diverse educational levels and coordinating language departments across in-person, hybrid, and one-to-one coaching settings, complemented by ongoing professional development, including Cambridge-related courses.
+            </p>
+
+            <p data-es="A lo largo de su trayectoria ha acompañado a estudiantes de distintas edades, profesiones, contextos y metas: desde necesidades personales y viajes hasta retos académicos, entrevistas laborales, comunicación profesional, reuniones, certificaciones y oportunidades de crecimiento."
+              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              Throughout her journey, she has guided learners of varying ages, professions, backgrounds, and goals—from personal communication and travel to academic demands, job interviews, workplace interaction, meetings, exam preparation, and career growth.
+            </p>
+
+            <blockquote data-es="El estudiante no es una calificación, un nivel o una lista de ejercicios: es una persona con fortalezas, dudas, intereses, emociones, ritmo y contexto. Enseñar exige escuchar, observar, planificar, acompañar, exigir con respeto y crear oportunidades reales de práctica."
+              class="bg-[#FAF7F0] border-l-4 border-[#D6AF5C] rounded-r-2xl p-4 text-xs sm:text-sm italic text-yana-navy leading-relaxed">
+              "A learner is never just a grade, a level, or a checklist of exercises—they are a whole person with strengths, doubts, interests, emotions, pace, and context. Teaching means listening, observing, planning, accompanying, holding high standards with respect, and designing meaningful opportunities to practice."
+            </blockquote>
+
+            <p data-es="Aporta a YANA criterio pedagógico, formación continua y una visión que privilegia el uso auténtico del idioma sin descuidar la estructura gramatical ni las demás habilidades."
+              class="text-xs sm:text-sm text-slate-600 leading-loose">
+              She brings to YANA seasoned teaching judgment, continuous learning, and a clear vision that prioritizes real-world language use while valuing grammatical structure and integrated communication skills.
+            </p>
+          </div>
+        </div>
+
+        <!-- Purpose, Mission & Vision -->
         <div class="bg-white rounded-3xl p-8 sm:p-12 border border-yana-gold shadow-sm space-y-8">
           <div class="space-y-2">
             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Purpose &amp; Essence</span>
@@ -446,7 +494,7 @@
           </div>
         </div>
 
-        <!-- Valores -->
+        <!-- Core Values -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
             <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Pedagogical Rigor</h4>
@@ -474,14 +522,14 @@
           </div>
         </div>
 
-        <!-- Diagnóstico Inicial, Plan Individual y Arquitectura de Sesión -->
+        <!-- Initial Diagnosis & Session Architecture -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div class="lg:col-span-6 bg-white rounded-3xl p-8 border border-yana-gold shadow-sm space-y-4">
             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Assessment &amp; Pathway</span>
             <h3 class="text-2xl font-semibold text-yana-navy">Initial Diagnosis &amp; Individual Plan</h3>
             <p data-es="La evaluación diagnóstica orienta la ruta de aprendizaje y permite ubicar al estudiante en su nivel interno sin presentarse como certificación oficial."
               class="text-xs text-slate-600 leading-relaxed">
-              The diagnostic assessment informs each student's learning pathway and internal level placement (not an official certification). It evaluates:
+              Every journey begins with a free trial &amp; diagnostic evaluation to inform your learning pathway and internal level placement (not an official certification). It reviews:
             </p>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 pt-1">
               <li>✦ Listening comprehension &amp; intelligibility</li>
@@ -533,7 +581,7 @@
           </div>
         </div>
 
-        <!-- Narrativa de Yana y Liko + YANA CARE -->
+        <!-- Yana, Liko & YANA CARE -->
         <div class="bg-yana-navy text-white rounded-3xl p-8 sm:p-12 border border-[#D6AF5C] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-4">
             <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6AF5C]">Yana, Liko &amp; YANA CARE</span>
@@ -559,23 +607,43 @@
     </section>
 
     <!-- =======================================================
-         PÁGINA 3: PROGRAMS & INDICATIVE PACKAGES
+         PAGE 3: PROGRAMS & TAILORED PACKAGES (NO FIXED PRICES)
     ======================================================== -->
     <section id="vista-cursos" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Portfolio &amp; Indicative Packages</span>
-          <h1 class="text-3xl sm:text-5xl font-semibold">Programs &amp; Monthly Packages</h1>
-          <p data-es="Ofrecemos formación personalizada en inglés y español, inglés profesional, preparación para exámenes externos, asesoría docente y sesiones de inmersión."
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Personalized Assessment First</span>
+          <h1 class="text-3xl sm:text-5xl font-semibold">Programs &amp; Packages</h1>
+          <p data-es="Comenzamos con una evaluación y una clase gratuita de prueba. Luego definimos juntos cuántas clases deseas, la tarifa personalizada según el diagnóstico y descuentos aplicables en tu moneda."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Personalized English and Spanish training, Business English, external exam preparation, teacher advisory, and immersion sessions.
+            Every learner starts with a diagnostic evaluation and a free trial class—then we tailor your class count, custom rate, and multi-class discounts in your local currency.
           </p>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-6 py-16 space-y-14">
 
-        <!-- Portafolio de Servicios -->
+        <!-- Free Trial & Custom Pricing Banner -->
+        <div class="bg-[#efe2c4] border-2 border-[#D6AF5C] rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Step 1 · Free Evaluation &amp; Trial Class
+            </span>
+            <h2 class="text-xl sm:text-2xl font-semibold text-yana-navy">
+              Tailored Quotes &amp; Multi-Currency Support Worldwide
+            </h2>
+            <p data-es="No publicamos precios cerrados ni una sola moneda porque primero evaluamos tu nivel en una clase gratuita, acordamos la cantidad de sesiones que necesitas y cotizamos con descuentos en tu moneda (EUR, ARS, RUB, USD, etc.)."
+              class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              We do not display fixed sticker prices or lock learners into a single currency. First, we evaluate your listening, speaking, and goals in a <strong>free trial class</strong>; next, we agree on the number of sessions you want and prepare a custom quote with eligible discounts in your preferred currency (<strong>EUR, ARS, RUB, USD</strong>, and other global currencies).
+            </p>
+          </div>
+          <button type="button" id="btn-solicitar-prueba-gratis"
+            class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-3.5 rounded-full text-xs sm:text-sm shrink-0 shadow-md transition">
+            Book Free Trial Class →
+          </button>
+        </div>
+
+        <!-- Program Portfolio -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-7 space-y-2 shadow-xs">
             <h3 class="text-lg font-semibold text-yana-navy">English &amp; Spanish Training</h3>
@@ -626,14 +694,14 @@
           </div>
         </div>
 
-        <!-- Tabla de Paquetes Indicativos -->
+        <!-- Package Formats Table (Without Fixed Prices or Single Currency) -->
         <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 sm:p-10 shadow-sm space-y-5">
           <div class="space-y-1">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Indicative Packages and Fees</span>
-            <h2 class="text-2xl font-semibold text-yana-navy">Monthly Packages (Billed Monthly · Paid in Advance)</h2>
-            <p data-es="Referencias indicativas sujetas a confirmación antes de publicación comercial definitiva. BASIC disponible para Inglés y Español; BUSINESS disponible solo para Inglés."
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Customizable Session Formats</span>
+            <h2 class="text-2xl font-semibold text-yana-navy">Package Structures (Quoted After Free Evaluation)</h2>
+            <p data-es="Selecciona el formato que prefieras para tu clase gratuita de diagnóstico. BASIC disponible para Inglés y Español; BUSINESS disponible solo para Inglés."
               class="text-xs text-slate-600 leading-relaxed">
-              Indicative launch references subject to confirmation prior to final commercial publication. <strong>BASIC</strong> packages are available for <strong>English and Spanish</strong>; <strong>BUSINESS</strong> packages are available for <strong>English only</strong>.
+              Choose the session format you would like to explore during your free diagnostic class. <strong>BASIC</strong> formats are available for <strong>English and Spanish</strong>; <strong>BUSINESS</strong> formats are available for <strong>English only</strong>. Final pricing, session count, discounts, and currency are confirmed after your evaluation.
             </p>
           </div>
 
@@ -641,69 +709,63 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-yana-navy text-[#D6AF5C]">
-                  <th class="py-3 px-4 rounded-tl-xl">Package</th>
-                  <th class="py-3 px-4">Duration</th>
-                  <th class="py-3 px-4">Frequency</th>
-                  <th class="py-3 px-4">Sessions / Month</th>
-                  <th class="py-3 px-4">Price (USD)</th>
-                  <th class="py-3 px-4 rounded-tr-xl">Action</th>
+                  <th class="py-3 px-4 rounded-tl-xl">Format</th>
+                  <th class="py-3 px-4">Session Length</th>
+                  <th class="py-3 px-4">Typical Cadence</th>
+                  <th class="py-3 px-4">Rate &amp; Currency</th>
+                  <th class="py-3 px-4 rounded-tr-xl">Next Step</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BASIC 30 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
                   <td class="py-3 px-4">30 min</td>
-                  <td class="py-3 px-4">4 days / week</td>
-                  <td class="py-3 px-4">16</td>
-                  <td class="py-3 px-4 font-semibold">$60</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 30" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Flexible / up to 4x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 30" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BASIC 45 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
                   <td class="py-3 px-4">45 min</td>
-                  <td class="py-3 px-4">4 days / week</td>
-                  <td class="py-3 px-4">16</td>
-                  <td class="py-3 px-4 font-semibold">$80</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 45" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Flexible / up to 4x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 45" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BASIC 60 <span class="text-[11px] font-normal text-slate-500">(EN / ES)</span></td>
                   <td class="py-3 px-4">60 min</td>
-                  <td class="py-3 px-4">4 days / week</td>
-                  <td class="py-3 px-4">16</td>
-                  <td class="py-3 px-4 font-semibold">$100</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 60" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Flexible / up to 4x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BASIC 60" class="btn-inscribir-curso bg-yana-navy text-[#D6AF5C] px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 30 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
                   <td class="py-3 px-4">30 min</td>
-                  <td class="py-3 px-4">5 days / week</td>
-                  <td class="py-3 px-4">20</td>
-                  <td class="py-3 px-4 font-semibold">$120</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 30" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Tailored / up to 5x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 30" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 45 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
                   <td class="py-3 px-4">45 min</td>
-                  <td class="py-3 px-4">5 days / week</td>
-                  <td class="py-3 px-4">20</td>
-                  <td class="py-3 px-4 font-semibold">$170</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 45" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Tailored / up to 5x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 45" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
                 <tr class="hover:bg-[#FAF7F0]">
                   <td class="py-3 px-4 font-bold text-yana-navy">BUSINESS 60 <span class="text-[11px] font-normal text-slate-500">(English only)</span></td>
                   <td class="py-3 px-4">60 min</td>
-                  <td class="py-3 px-4">5 days / week</td>
-                  <td class="py-3 px-4">20</td>
-                  <td class="py-3 px-4 font-semibold">$220</td>
-                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 60" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full text-xs font-semibold">Select</button></td>
+                  <td class="py-3 px-4">Tailored / up to 5x week</td>
+                  <td class="py-3 px-4 text-slate-600">Custom quote after free trial</td>
+                  <td class="py-3 px-4"><button type="button" data-curso="BUSINESS 60" class="btn-inscribir-curso bg-yana-gold text-yana-navy px-4 py-1.5 rounded-full text-xs font-semibold">Free Trial</button></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="bg-[#FAF7F0] rounded-2xl p-4 border border-yana-gold/50 text-xs text-slate-600 flex flex-wrap justify-between gap-3">
-            <span>✦ Advance payment for 2 or 3 packages in a single transaction may qualify for a minimum total discount of <strong>USD 10</strong>.</span>
+          <div data-es="Incluye clase gratuita de evaluación diagnóstica, plan según la cantidad de clases que elijas, descuentos especiales por paquetes múltiples y cotización en tu moneda."
+            class="bg-[#FAF7F0] rounded-2xl p-4 border border-yana-gold/50 text-xs text-slate-600 flex flex-wrap justify-between gap-3">
+            <span>✦ Starts with a <strong>free evaluation &amp; trial class</strong>; session count, discounts, and currency are tailored to your plan.</span>
             <span>✦ Up to <strong>4 make-up sessions</strong> per contracted month for force majeure with timely notice.</span>
           </div>
         </div>
@@ -712,16 +774,16 @@
     </section>
 
     <!-- =======================================================
-         PÁGINA 4: CONTACT
+         PAGE 4: CONTACT
     ======================================================== -->
     <section id="vista-contacto" class="vista-pagina">
       <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
         <div class="max-w-4xl mx-auto text-center space-y-3">
           <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Get in Touch</span>
           <h1 class="text-3xl sm:text-5xl font-semibold">Contact &amp; Enquiries</h1>
-          <p data-es="Inicia tu consulta académica, solicita una evaluación diagnóstica o escríbenos por nuestros canales oficiales."
+          <p data-es="Inicia tu consulta académica, solicita una evaluación diagnóstica gratuita o escríbenos por nuestros canales oficiales."
             class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Start your academic enquiry, request an initial diagnosis, or reach out through our channels.
+            Start your academic enquiry, book a free trial evaluation, or reach out through our channels.
           </p>
         </div>
       </div>
@@ -737,17 +799,17 @@
           </iframe>
           <div class="p-7 space-y-3 text-xs">
             <p class="font-semibold text-yana-navy text-base font-serif-editorial">Online Academy · Personalized Guidance</p>
-            <p data-es="Clases en línea personalizadas en inglés y español con seguimiento académico y registro de asistencia." class="text-slate-600 leading-relaxed">
-              Personalized online English and Spanish sessions with structured planning, evidence-based feedback, and attendance records.
+            <p data-es="Clases en línea personalizadas en inglés y español con evaluación gratuita previa, seguimiento académico y registro de asistencia." class="text-slate-600 leading-relaxed">
+              Personalized online English and Spanish sessions beginning with a free evaluation, structured planning, evidence-based feedback, and attendance records.
             </p>
           </div>
         </div>
 
         <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-8 sm:p-10">
           <h2 class="text-2xl font-semibold text-yana-navy">Send an Enquiry</h2>
-          <p data-es="Cuéntanos sobre tu objetivo (inglés o español, nivel, paquete o preparación) y nos pondremos en contacto."
+          <p data-es="Cuéntanos sobre tu objetivo (inglés o español, moneda preferida, cantidad de clases o evaluación gratuita) y nos pondremos en contacto."
             class="text-xs text-slate-500 mt-1 mb-6">
-            Share your learning goals (English or Spanish, package interest, or schedule) and our team will respond.
+            Share your goals (English or Spanish, preferred currency, desired class count, or free trial request) and our team will respond.
           </p>
 
           <form id="form-contacto" class="space-y-4">
@@ -773,6 +835,7 @@
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1.5">Area of Interest</label>
               <select id="cont-interes" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="Free Trial & Assessment">Free Trial Class &amp; Diagnostic Assessment</option>
                 <option value="English / Spanish Training">English or Spanish Individual Training</option>
                 <option value="Accent Method Signature">Accent Method™ – Signature Programme</option>
                 <option value="Professional & Business English">Professional &amp; Business English</option>
@@ -784,7 +847,7 @@
 
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
-              <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your goals, preferred language, and availability..."
+              <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your goals, preferred language, currency, and availability..."
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
             </div>
 
@@ -825,7 +888,7 @@
         <h3 class="text-[#D6AF5C] font-serif-editorial font-semibold text-base mb-4">Navigation</h3>
         <ul class="space-y-2.5 text-xs text-slate-300">
           <li><button type="button" data-nav="inicio" class="hover:text-[#D6AF5C] transition">Home</button></li>
-          <li><button type="button" data-nav="nosotros" class="hover:text-[#D6AF5C] transition">About Us &amp; Identity</button></li>
+          <li><button type="button" data-nav="nosotros" class="hover:text-[#D6AF5C] transition">About Us &amp; Founder</button></li>
           <li><button type="button" data-nav="cursos" class="hover:text-[#D6AF5C] transition">Programs &amp; Packages</button></li>
           <li><button type="button" data-nav="contacto" class="hover:text-[#D6AF5C] transition">Contact &amp; Enquiries</button></li>
           <li><button type="button" id="footer-btn-terms" class="hover:text-[#D6AF5C] underline transition">Terms &amp; Commercial Policies</button></li>
@@ -838,7 +901,7 @@
           <li>PERCEIVE · Auditory Discrimination</li>
           <li>PRODUCE · Articulation &amp; Prosody</li>
           <li>PERFORM · Communicative Practice</li>
-          <li>BASIC (English &amp; Spanish) · BUSINESS (English)</li>
+          <li>BASIC (EN/ES) · BUSINESS (EN)</li>
           <li>YANA CARE · Pet-Friendly Culture</li>
         </ul>
       </div>
@@ -846,11 +909,11 @@
       <div class="space-y-4">
         <h3 class="text-[#D6AF5C] font-serif-editorial font-semibold text-base">Virtual Campus</h3>
         <p class="text-xs text-slate-300 font-light leading-relaxed">
-          Access your student, teacher, or administrator workspace.
+          Book a free trial evaluation or sign in to your workspace.
         </p>
         <div class="flex flex-wrap gap-2.5">
           <button type="button" class="abrir-registro-link bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs font-semibold px-4 py-2.5 rounded-full transition">
-            Register
+            Free Trial
           </button>
           <button type="button" id="footer-btn-login" class="border border-[#D6AF5C] hover:bg-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
             Sign In
@@ -866,7 +929,7 @@
   </footer>
 
   <!-- =========================================================
-       MODAL: STUDENT REGISTRATION
+       MODAL: FREE TRIAL & STUDENT REGISTRATION
   ========================================================== -->
   <div id="modal-registro" class="fixed inset-0 bg-slate-950/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-[#FAF7F0] rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border-2 border-[#D6AF5C] relative my-8">
@@ -875,11 +938,12 @@
       </button>
 
       <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-        YANA Enrolment
+        Free Evaluation &amp; Enrolment
       </span>
-      <h2 class="text-2xl font-semibold text-yana-navy mt-2">Student Registration</h2>
-      <p class="text-xs text-slate-600 mb-5 leading-relaxed">
-        Create your student account to start your initial assessment, pathway planning, and Virtual Campus access.
+      <h2 class="text-2xl font-semibold text-yana-navy mt-2">Start With a Free Trial</h2>
+      <p data-es="Regístrate para coordinar tu clase gratuita de evaluación, definir la cantidad de sesiones y recibir una cotización personalizada en tu moneda."
+        class="text-xs text-slate-600 mb-5 leading-relaxed">
+        Create your student profile to book your free evaluation trial class, choose your preferred session plan, and receive a custom quote in your currency.
       </p>
 
       <form id="form-registro-estudiante" class="space-y-3.5">
@@ -904,10 +968,21 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Phone / WhatsApp</label>
-            <input id="reg-telefono" type="tel" required placeholder="+593 99 999 9999"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            <label class="block text-xs font-medium text-yana-navy mb-1">Preferred Currency</label>
+            <select id="reg-moneda" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#D6AF5C] focus:outline-none">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="ARS">ARS ($)</option>
+              <option value="RUB">RUB (₽)</option>
+              <option value="OTHER">Other / Local Currency</option>
+            </select>
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-yana-navy mb-1">Phone / WhatsApp</label>
+          <input id="reg-telefono" type="tel" required placeholder="+54 9 11 5555-5555"
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none" />
         </div>
 
         <div>
@@ -928,11 +1003,11 @@
           </label>
         </div>
 
-        <input id="reg-curso-nombre" type="hidden" value="Individual Training" />
+        <input id="reg-curso-nombre" type="hidden" value="Free Trial Evaluation" />
 
         <button id="btn-submit-registro" type="submit"
           class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3 rounded-full text-sm tracking-wide shadow-md transition">
-          Create Account &amp; Continue →
+          Request Free Trial &amp; Enter →
         </button>
       </form>
       <p id="msg-registro" class="text-xs text-rose-600 font-medium mt-2.5 min-h-[1rem]"></p>
@@ -993,10 +1068,10 @@
           </p>
         </div>
         <div>
-          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">2. Monthly Billing &amp; Multi-Package Discount</h3>
-          <p data-es="Los paquetes se facturan mensualmente y se pagan por adelantado. El pago anticipado de dos o tres paquetes en una sola transacción puede calificar para un descuento total mínimo de USD 10."
+          <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">2. Free Trial, Custom Quotes &amp; Discounts</h3>
+          <p data-es="Comenzamos con una evaluación y clase gratuita de prueba. Tras acordar la cantidad de clases, la tarifa, moneda y descuentos se definen de forma personalizada y se abonan por adelantado."
             class="text-slate-600">
-            Packages are billed monthly and paid in advance. Advance payment for two or three packages in a single transaction may qualify for a minimum total discount of USD 10. Referral benefits require approval and written terms.
+            Every learner begins with an assessment and free trial class. Once your desired number of sessions is agreed upon, your tailored rate, currency, and multi-session discounts are confirmed and paid in advance. Referral benefits require approval and written terms.
           </p>
         </div>
         <div>
@@ -1024,7 +1099,7 @@
   </div>
 
   <!-- =========================================================
-       BOT CONCIERGE
+       CONCIERGE BOT
   ========================================================== -->
   <div class="fixed bottom-5 right-5 z-40">
     <div id="fb-bot-ventana" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-[#D6AF5C] overflow-hidden">
@@ -1043,7 +1118,7 @@
 
       <div id="fb-bot-mensajes" class="p-4 h-72 overflow-y-auto space-y-3 bg-[#FAF7F0] text-xs">
         <div class="bg-white border border-yana-gold rounded-2xl rounded-tl-none p-3.5 text-slate-700 leading-relaxed shadow-2xs">
-          Hello! 🐾 Welcome to <strong>YANA'S ACCENT METHOD ACADEMY</strong>. How may we help with your English or Spanish journey?
+          Hello! 🐾 Welcome to <strong>YANA'S ACCENT METHOD ACADEMY</strong>. Start with a free evaluation class and a tailored plan in your currency.
         </div>
       </div>
 
@@ -1056,7 +1131,7 @@
           </button>
           <button type="button" data-bot="paquetes"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            📚 Packages &amp; Fees
+            🎁 Free Trial &amp; Quotes
           </button>
           <button type="button" data-bot="politicas"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
@@ -1168,7 +1243,7 @@
     const modalLogin = document.getElementById("modal-login");
     const modalTerminos = document.getElementById("modal-terminos");
 
-    function abrirRegistro(cursoNombre = "Individual Training") {
+    function abrirRegistro(cursoNombre = "Free Trial Evaluation") {
       document.getElementById("reg-curso-nombre").value = cursoNombre;
       modalRegistro.classList.remove("hidden");
       modalRegistro.classList.add("flex");
@@ -1177,6 +1252,7 @@
 
     document.getElementById("btn-abrir-registro").addEventListener("click", () => abrirRegistro());
     document.getElementById("hero-btn-registro").addEventListener("click", () => abrirRegistro());
+    document.getElementById("btn-solicitar-prueba-gratis").addEventListener("click", () => abrirRegistro("Free Trial Evaluation"));
     document.querySelectorAll(".abrir-registro-link").forEach((b) => b.addEventListener("click", () => abrirRegistro()));
     document.getElementById("cerrar-modal-registro").addEventListener("click", () => {
       modalRegistro.classList.add("hidden");
@@ -1231,6 +1307,7 @@
         const nombre = document.getElementById("reg-nombre").value.trim();
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
         const idioma = document.getElementById("reg-idioma").value;
+        const moneda = document.getElementById("reg-moneda").value;
         const telefono = document.getElementById("reg-telefono").value.trim();
         const cursoNombre = document.getElementById("reg-curso-nombre").value;
         const password = document.getElementById("reg-password").value;
@@ -1243,6 +1320,7 @@
           telefono,
           rol: "estudiante",
           idioma,
+          monedaPreferida: moneda,
           nivel: "Por Evaluar",
           cursoInteres: cursoNombre,
           estadoPago: "pendiente",
@@ -1254,7 +1332,7 @@
       } catch (err) {
         msg.textContent = err.message || "Error creating student account.";
         btn.disabled = false;
-        btn.textContent = "Create Account & Continue →";
+        btn.textContent = "Request Free Trial & Enter →";
       }
     });
 
@@ -1307,8 +1385,8 @@
         respuesta: "Accent Method™ follows three stages: <strong>PERCEIVE</strong>, <strong>PRODUCE</strong>, and <strong>PERFORM</strong>, integrating listening, applied phonetics, pronunciation, prosody, and varied accents."
       },
       paquetes: {
-        pregunta: "📚 Packages & Fees",
-        respuesta: "Indicative monthly packages: <strong>BASIC</strong> (30/45/60 min · 16 sessions · $60/$80/$100 for English &amp; Spanish) and <strong>BUSINESS</strong> (30/45/60 min · 20 sessions · $120/$170/$220 for English only)."
+        pregunta: "🎁 Free Trial & Quotes",
+        respuesta: "We start with a <strong>free evaluation &amp; trial class</strong>. After discussing your goals and desired number of sessions, we tailor your rate, discounts, and currency (<strong>EUR, ARS, RUB, USD</strong>, etc.)."
       },
       politicas: {
         pregunta: "📌 Make-Up Policy",
