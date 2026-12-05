@@ -41,7 +41,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Mobile-friendly horizontal tab strip without visible scrollbar */
     .mobile-tab-strip {
       display: flex;
       flex-wrap: nowrap;
@@ -51,13 +50,8 @@
       gap: 0.45rem;
       padding-bottom: 2px;
     }
-    .mobile-tab-strip::-webkit-scrollbar {
-      display: none;
-    }
-    .aula-tab {
-      flex: 0 0 auto;
-      white-space: nowrap;
-    }
+    .mobile-tab-strip::-webkit-scrollbar { display: none; }
+    .aula-tab { flex: 0 0 auto; white-space: nowrap; }
 
     [data-es] {
       position: relative;
@@ -94,6 +88,16 @@
       transform: translateY(0);
     }
 
+    /* Floating Renewal Toast (e.g., Session 7 of 8) */
+    #yana-renewal-toast {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 1.25rem;
+      z-index: 50;
+      max-width: 24rem;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
@@ -107,6 +111,34 @@
       <span>🇪🇸 Traducción al Español</span>
     </div>
     <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
+  </div>
+
+  <!-- Floating Renewal Reminder (Triggered at Session 7 of 8 or 1 before package end) -->
+  <div id="yana-renewal-toast" class="hidden bg-yana-navy text-white border-2 border-[#D6AF5C] rounded-2xl p-5 shadow-2xl space-y-3">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">⏳</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">Session Package Alert</span>
+      </div>
+      <button type="button" id="cerrar-renewal-toast" class="text-slate-300 hover:text-white text-lg leading-none">&times;</button>
+    </div>
+    <h4 id="renewal-titulo" class="font-serif-editorial text-base font-semibold text-[#D6AF5C]">
+      Your session package is almost complete!
+    </h4>
+    <p id="renewal-mensaje" data-es="Tu paquete de clases está por concluir. Habla con tu docente o contrata más sesiones para continuar sin interrupciones."
+      class="text-xs text-slate-200 leading-relaxed">
+      You are on session <strong id="renewal-sesion-actual">7</strong> of <strong id="renewal-sesion-total">8</strong>. Your current package is coming to an end—speak with your teacher or renew more sessions to keep your momentum going!
+    </p>
+    <div class="flex flex-wrap gap-2 pt-1">
+      <button type="button" id="btn-renewal-ir-pago"
+        class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full transition">
+        Renew Sessions →
+      </button>
+      <button type="button" id="btn-renewal-hablar-docente"
+        class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white text-xs px-3.5 py-2 rounded-full transition">
+        Talk to Teacher
+      </button>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -144,7 +176,7 @@
     </div>
 
     <!-- =========================================================
-         STUDENT CLASSROOM MENU (MOBILE HORIZONTAL SCROLL + DESKTOP)
+         STUDENT CLASSROOM MENU
     ========================================================== -->
     <nav style="background-color: #101e38;" class="border-t border-[#D6AF5C]/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5">
@@ -152,8 +184,11 @@
           <button type="button" data-tab="dashboard" class="aula-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
             🏠 Dashboard
           </button>
+          <button type="button" data-tab="evaluacion" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            🎯 Placement &amp; Free Trial
+          </button>
           <button type="button" data-tab="clases" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            🎥 Live Classes
+            🎥 Live Classes &amp; Schedule
           </button>
           <button type="button" data-tab="material" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
             📚 My Materials
@@ -165,7 +200,7 @@
             📝 Grades &amp; Attendance
           </button>
           <button type="button" data-tab="soporte" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            💳 Billing &amp; Support
+            💳 Level, Payment &amp; Support
           </button>
         </div>
       </div>
@@ -188,29 +223,61 @@
             Hello <span id="saludo-nombre">Student</span>,
           </p>
           <h1 class="text-xl sm:text-2xl font-semibold leading-snug">
-            Welcome back to YANA's Accent Method Academy
+            Welcome to YANA's Accent Method Academy
           </h1>
-          <p data-es="Continúa tu entrenamiento auditivo y de pronunciación hoy."
+          <p data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Zoom, activación de nivel, pago y elección de horarios."
             class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Continue your accent training and take your spoken fluency to the next level today · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Level A1 · English</span>
+            Follow your step-by-step journey: diagnostic assessment, free Zoom trial class, level activation, payment, and schedule selection · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button type="button" id="btn-ir-clase-vivo"
+            <button type="button" data-tab="evaluacion"
               class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
-              Join Live Class →
+              Start Placement &amp; Free Trial →
             </button>
-            <button type="button" data-tab="deberes"
+            <button type="button" id="btn-ir-clase-vivo"
               class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
-              Homework &amp; Practice
+              Join Live Class
             </button>
-            <button type="button" data-tab="material"
+            <button type="button" data-tab="soporte"
               class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
-              Study Materials
+              Level &amp; Payment
             </button>
           </div>
         </div>
         <img src="../assets/logo-yana-escudo.jpeg" alt="YANA Mascot"
           class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#D6AF5C] bg-white shadow-xl shrink-0" />
+      </div>
+
+      <!-- 5-Step Journey Tracker -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-yana-gold shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-yana-gold">Your Learning Journey</span>
+          <span id="journey-status-badge" class="text-xs font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">
+            Step 1: Diagnostic &amp; Free Trial
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div id="step-1-card" class="bg-[#FAF7F0] border-2 border-[#D6AF5C] rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">1. Diagnostic &amp; Trial</p>
+            <p class="text-slate-600 mt-0.5">Quiz, Listening, Speaking &amp; Reading + Free Zoom Class.</p>
+          </div>
+          <div id="step-2-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">2. Level &amp; Pricing</p>
+            <p class="text-slate-600 mt-0.5">Teacher shares your level &amp; rates on Zoom.</p>
+          </div>
+          <div id="step-3-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">3. Payment</p>
+            <p class="text-slate-600 mt-0.5">International card or local bank transfer.</p>
+          </div>
+          <div id="step-4-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">4. Validation &amp; Slots</p>
+            <p class="text-slate-600 mt-0.5">Admin validates payment; pick days &amp; hours.</p>
+          </div>
+          <div id="step-5-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">5. Session Quota</p>
+            <p class="text-slate-600 mt-0.5">Track sessions &amp; renew before completion.</p>
+          </div>
+        </div>
       </div>
 
       <div data-es="Con tu matrícula apoyas directamente el cuidado y rescate de perritos sin hogar mediante YANA Care."
@@ -220,15 +287,15 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Classes</p>
-          <h3 id="dash-proxima-clase" class="text-base font-semibold text-yana-navy">Loading next class...</h3>
-          <p id="dash-fecha-clase" class="text-xs text-slate-600">Check your schedule in Live Classes.</p>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Assigned Level &amp; Quota</p>
+          <h3 id="dash-nivel-cuota" class="text-base font-semibold text-yana-navy">Awaiting Teacher</h3>
+          <p id="dash-detalle-cuota" class="text-xs text-slate-600">Complete diagnostic &amp; free trial class first.</p>
         </div>
 
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Materials</p>
-          <h3 class="text-base font-semibold text-yana-navy">Guides, Slides &amp; Audio</h3>
-          <p id="dash-total-materiales" class="text-xs text-slate-600">Resources ready for home practice.</p>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Classes</p>
+          <h3 id="dash-proxima-clase" class="text-base font-semibold text-yana-navy">Loading next class...</h3>
+          <p id="dash-fecha-clase" class="text-xs text-slate-600">Check your schedule in Live Classes.</p>
         </div>
 
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
@@ -238,31 +305,336 @@
         </div>
 
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Tuition Status</p>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Tuition &amp; Access</p>
           <h3 id="dash-estado-pago" class="text-base font-semibold text-yana-navy">Status: Pending</h3>
-          <p class="text-xs text-slate-600">Manage payments in Billing &amp; Support.</p>
+          <p id="dash-subestado-pago" class="text-xs text-slate-600">Free Trial / Assessment stage</p>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 2: LIVE CLASSES + INTERNAL ZOOM CLASSROOM
+         TAB 2: PLACEMENT EVALUATION (QUIZ, LISTENING, SPEAKING, READING) + FREE TRIAL
+    ====================================================== -->
+    <section id="tab-evaluacion" class="seccion-aula space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Step 1 · Diagnostic &amp; Free Trial Experience
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy mt-2">
+              Initial English Placement Assessment &amp; Free Trial
+            </h2>
+            <p data-es="Completa este diagnóstico (cuestionario, escucha, habla y lectura) y únete a tu clase de prueba gratuita por Zoom para conocer cómo es el método."
+              class="text-xs sm:text-sm text-slate-600 mt-1">
+              Complete this diagnostic check (quiz, listening, speaking, and reading) and join your free Zoom trial class to experience how our classes work.
+            </p>
+          </div>
+          <span id="eval-estado-badge" class="self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-yana-navy text-[#D6AF5C]">
+            Status: Not Submitted Yet
+          </span>
+        </div>
+
+        <form id="form-evaluacion-diagnostica" class="space-y-8">
+
+          <!-- PART A: DIAGNOSTIC QUIZ (GRAMMAR, VOCABULARY & STRESS/PRONUNCIATION) -->
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz (Grammar, Usage &amp; Stress)</h3>
+              <span class="text-[11px] font-semibold text-yana-gold uppercase">4 Questions</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">1. Choose the sentence that sounds most natural in everyday English:</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="a" required class="text-[#17294D]" />
+                <span>"I've been living here for three years, and I really like the neighborhood."</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="b" class="text-[#17294D]" />
+                <span>"I am living here since three years, and I liking much the neighborhood."</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="c" class="text-[#17294D]" />
+                <span>"I live here since three years ago."</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">2. In connected speech, how does "What do you want to do?" often sound in casual native speech?</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="a" required class="text-[#17294D]" />
+                <span>Every single word is pronounced separately with equal heavy stress.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="b" class="text-[#17294D]" />
+                <span>Key content words carry stress while function words reduce smoothly (e.g., "Whaddaya wanna do?").</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="c" class="text-[#17294D]" />
+                <span>The final word always drops completely.</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">3. Select the best option to complete: "If I ______ more time this week, I would practice shadowing every evening."</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="a" required class="text-[#17294D]" />
+                <span>have</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="b" class="text-[#17294D]" />
+                <span>had</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="c" class="text-[#17294D]" />
+                <span>will have</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">4. What is your main goal for learning with YANA'S ACCENT METHOD ACADEMY?</p>
+              <select id="eval-objetivo" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:border-[#D6AF5C] focus:outline-none">
+                <option value="Listening & Native-like Accent">Train my ear &amp; sound more natural / clear</option>
+                <option value="Work, Interviews & Meetings">Workplace English, interviews &amp; presentations</option>
+                <option value="Everyday Conversation & Travel">Everyday conversation, confidence &amp; travel</option>
+                <option value="Exam & Academic Preparation">Exam &amp; academic preparation</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PART B: LISTENING EVALUATION (SPEECH SYNTHESIS / AUDIO + COMPREHENSION CHECK) -->
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Comprehension Check</h3>
+              <span class="text-[11px] font-semibold text-yana-gold uppercase">Ear Training</span>
+            </div>
+            <p data-es="Escucha el mensaje en inglés (puedes reproducirlo hasta 2 veces) y responde qué sugiere la hablante."
+              class="text-xs text-slate-600">
+              Listen to the English audio prompt below (play up to 2 times) and select what the speaker recommends.
+            </p>
+
+            <div class="bg-white rounded-2xl p-4 border border-yana-gold/40 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-yana-navy">🎧 Audio Sample #1 (Accent &amp; Clarity)</p>
+                <p id="listening-transcript-hidden" class="text-[11px] text-slate-400 italic">
+                  "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud."
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-play-listening"
+                  class="bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold text-xs px-4 py-2 rounded-full transition">
+                  ▶ Play Audio (<span id="listening-plays-left">2</span> left)
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">What does the speaker recommend?</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="a" required class="text-[#17294D]" />
+                <span>Memorizing hundreds of isolated dictionary definitions overnight.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="b" class="text-[#17294D]" />
+                <span>Spending ten focused minutes daily listening to natural phrases and repeating them aloud.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="c" class="text-[#17294D]" />
+                <span>Avoiding speaking until grammar rules are 100% memorized.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- PART C: READING EVALUATION (WITH OPTIONAL HOVER TRANSLATION & COMPREHENSION) -->
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Comprehension</h3>
+              <span class="text-[11px] font-semibold text-yana-gold uppercase">Reading Check</span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-yana-gold/40 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p data-es="Elena solía entender el inglés escrito bastante bien, pero dudaba al hablar en reuniones en vivo. Al enfocarse en el ritmo de las oraciones y en los sonidos clave en lugar de traducir palabra por palabra, ganó fluidez y seguridad en pocas semanas."
+                class="font-medium text-yana-navy">
+                "Elena used to understand written English fairly well, yet she hesitated when speaking in live meetings. Once she focused on sentence rhythm and key stressed sounds rather than translating word for word, her confidence and flow improved noticeably."
+              </p>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">According to the passage, what helped Elena improve her speaking confidence?</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="a" required class="text-[#17294D]" />
+                <span>Focusing on sentence rhythm and stressed sounds instead of translating word by word.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="b" class="text-[#17294D]" />
+                <span>Stopping all live meetings and only reading silently.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="c" class="text-[#17294D]" />
+                <span>Translating every single word mentally before speaking.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- PART D: SPEAKING EVALUATION (MICROPHONE VOICE RECORDING + SPOKEN NOTE) -->
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking &amp; Pronunciation Sample</h3>
+              <span class="text-[11px] font-semibold text-yana-gold uppercase">Voice Sample</span>
+            </div>
+
+            <p data-es="Graba un audio corto en inglés presentándote, contando tu meta y leyendo esta frase: 'I want to train my ear and speak English clearly with confidence.'"
+              class="text-xs text-slate-600 leading-relaxed">
+              Record a short voice note in English introducing yourself, sharing your goal, and reading this prompt aloud:
+              <strong class="text-yana-navy">"I want to train my ear and speak English clearly with confidence."</strong>
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="btn-grabar-voz"
+                class="bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold text-xs px-4 py-2.5 rounded-full transition">
+                🎙️ Record Voice Sample
+              </button>
+              <button type="button" id="btn-detener-voz" disabled
+                class="bg-rose-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2.5 rounded-full transition">
+                ⏹ Stop Recording
+              </button>
+              <span id="estado-grabacion" class="text-xs text-slate-600 font-medium">No recording yet</span>
+            </div>
+
+            <audio id="audio-preview-voz" controls class="hidden w-full max-w-md mt-2"></audio>
+
+            <div>
+              <label class="block text-xs font-semibold text-yana-navy mb-1">
+                Written Speaking Note (optional if microphone is unavailable)
+              </label>
+              <textarea id="eval-speaking-texto" rows="3" placeholder="Write a short paragraph in English about your background, goal, and what feels hardest when speaking..."
+                class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs focus:border-[#D6AF5C] focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p id="msg-evaluacion" class="text-xs font-semibold text-emerald-700"></p>
+            <button type="submit" id="btn-enviar-evaluacion"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3 rounded-full text-xs sm:text-sm shadow-md transition">
+              Submit Placement Assessment →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Free Trial Class Card (Experience how the class works on Zoom) -->
+      <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-white/10 text-[#D6AF5C] px-3 py-1 rounded-full">
+            Free Trial Class · Experience the Method
+          </span>
+          <h3 class="text-xl sm:text-2xl font-semibold text-[#D6AF5C]">
+            Join Your Free Trial Class on Zoom
+          </h3>
+          <p data-es="Prueba cómo es una clase real con tu profesora en Zoom: práctica en vivo, retroalimentación cercana y luego te indicará tu nivel y las opciones de precios."
+            class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Try out a live session on Zoom to experience how our classes feel in practice. Afterward, your teacher will tell you your level, recommend your session plan, and share pricing options during your session.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button type="button" id="btn-trial-ir-zoom"
+            class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs sm:text-sm px-5 py-3 rounded-full shadow-md transition">
+            Open Zoom Trial Room →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 3: LIVE CLASSES, SCHEDULE PREFERENCES & ZOOM CLASSROOM
     ====================================================== -->
     <section id="tab-clases" class="seccion-aula space-y-6">
+
+      <!-- Student Days & Hours Availability Selector (Active once payment is validated) -->
+      <div id="box-disponibilidad-horaria" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Step 4 · Choose Your Days &amp; Hours
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Preferred Days &amp; Time Slots</h2>
+            <p data-es="Una vez validado tu pago, selecciona los días y franjas horarias que puedes asistir para coordinar tus sesiones."
+              class="text-xs text-slate-600 mt-0.5">
+              Select the days and time windows you can attend so your teacher can schedule your paid sessions smoothly.
+            </p>
+          </div>
+          <span id="badge-estado-horario" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
+            Awaiting Payment Validation
+          </span>
+        </div>
+
+        <form id="form-preferencia-horarios" class="space-y-4">
+          <div>
+            <p class="text-xs font-semibold text-yana-navy mb-2">Available Days:</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Monday" class="dia-check" /> Monday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Tuesday" class="dia-check" /> Tuesday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Wednesday" class="dia-check" /> Wednesday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Thursday" class="dia-check" /> Thursday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Friday" class="dia-check" /> Friday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Saturday" class="dia-check" /> Saturday
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Preferred Time Window</label>
+              <select id="horario-franja" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
+                <option value="Morning (08:00 - 12:00)">Morning (08:00 – 12:00)</option>
+                <option value="Afternoon (12:00 - 17:00)">Afternoon (12:00 – 17:00)</option>
+                <option value="Evening (17:00 - 21:00)">Evening (17:00 – 21:00)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Specific Hours / Timezone Note</label>
+              <input id="horario-horas-detalle" type="text" placeholder="e.g., 18:00 - 19:30 (Local time)"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" id="btn-guardar-horario"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-2.5 px-5 rounded-full transition">
+                Save My Schedule
+              </button>
+            </div>
+          </div>
+          <p id="msg-horario" class="text-xs font-semibold text-emerald-700"></p>
+        </form>
+      </div>
+
+      <!-- Live Classes List -->
       <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
         <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
           Live Schedule
         </span>
         <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-1">My Live Classes</h2>
-        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia automáticamente y abre tu sesión en Zoom."
+        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia y actualiza el contador de sesiones de tu paquete."
           class="text-xs text-slate-600 mb-5">
-          Clicking Join Class automatically logs your attendance and launches Zoom.
+          Clicking Join Class logs your attendance and tracks your session package progress.
         </p>
         <div id="lista-clases-estudiante" class="space-y-3">
           <p class="text-xs text-slate-500">Loading classes...</p>
         </div>
       </div>
 
+      <!-- Zoom Classroom -->
       <div id="box-sala-zoom-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -299,7 +671,7 @@
     </section>
 
     <!-- =====================================================
-         TAB 3: MY STUDY MATERIALS
+         TAB 4: MY STUDY MATERIALS
     ====================================================== -->
     <section id="tab-material" class="seccion-aula space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
@@ -355,7 +727,7 @@
     </section>
 
     <!-- =====================================================
-         TAB 4: HOMEWORK & PRACTICE
+         TAB 5: HOMEWORK & PRACTICE
     ====================================================== -->
     <section id="tab-deberes" class="seccion-aula space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
@@ -374,7 +746,7 @@
     </section>
 
     <!-- =====================================================
-         TAB 5: GRADES & ATTENDANCE
+         TAB 6: GRADES & ATTENDANCE
     ====================================================== -->
     <section id="tab-progreso" class="seccion-aula space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -387,8 +759,10 @@
         </div>
 
         <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
-          <h2 class="text-xl font-semibold text-yana-navy">Attendance History</h2>
-          <p class="text-xs text-slate-600">Your check-ins logged upon joining live sessions.</p>
+          <h2 class="text-xl font-semibold text-yana-navy">Attendance &amp; Session Quota</h2>
+          <p id="resumen-cuota-sesiones" class="text-xs font-semibold text-yana-navy bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3">
+            Session package quota: Awaiting activation
+          </p>
           <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs">
             <li class="text-slate-500">Loading attendance...</li>
           </ul>
@@ -397,23 +771,68 @@
     </section>
 
     <!-- =====================================================
-         TAB 6: BILLING & SUPPORT
+         TAB 7: ASSIGNED LEVEL, PAYMENT FORM & SUPPORT
     ====================================================== -->
     <section id="tab-soporte" class="seccion-aula space-y-6">
-      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+
+      <!-- Activated Level & Session Quota Banner (Set by Teacher after Zoom Trial & Pricing) -->
+      <div id="box-nivel-activado" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Step 2 &amp; 3 · Teacher Level Activation &amp; Tuition Payment
+            </span>
+            <h2 class="text-xl sm:text-2xl font-semibold text-yana-navy mt-2">
+              Your Assigned Level &amp; Session Plan
+            </h2>
+          </div>
+          <span id="badge-activacion-nivel" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            Awaiting Teacher Level Activation
+          </span>
+        </div>
+
+        <p data-es="Tras tu clase de prueba en Zoom, tu profesora te indica tu nivel y las opciones de precios, y activa aquí tu nivel para que completes el pago."
+          class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          After your Zoom trial class, your teacher shares your level and pricing options during the session, then activates your level here so you can complete payment directly.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs pt-1">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Assigned Level</p>
+            <p id="info-nivel-asignado" class="text-base font-bold text-yana-navy mt-0.5">Pending</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Agreed Plan / Quote</p>
+            <p id="info-plan-acordado" class="text-base font-bold text-yana-navy mt-0.5">Set with Teacher</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Sessions &amp; Duration</p>
+            <p id="info-sesiones-plan" class="text-base font-bold text-yana-navy mt-0.5">8 × 45 min</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Admin Validation</p>
+            <p id="info-validacion-admin" class="text-base font-bold text-yana-navy mt-0.5">Pending</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Form (International Card OR National Bank Deposit/Transfer) -->
+      <div id="box-formulario-pago" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
         <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-          Tuition &amp; Receipts
+          International Card or National Bank Deposit
         </span>
-        <h2 data-es="Recuerda que al pagar 2 o 3 paquetes por adelantado en una sola transacción obtienes al menos USD 10 de descuento."
+        <h3 data-es="Selecciona tu método de pago: tarjeta internacional o depósito/transferencia bancaria nacional."
           class="text-xl font-semibold text-yana-navy mt-2 mb-4">
-          Course &amp; Monthly Tuition Payments
-        </h2>
+          Tuition Payment Form
+        </h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- International Card Payment -->
           <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
-            <h3 class="text-base font-semibold text-yana-navy">Pay Directly by Card</h3>
+            <h4 class="text-base font-semibold text-yana-navy">🌍 International Card Payment</h4>
+            <p class="text-xs text-slate-600">For international payments by debit or credit card.</p>
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Concept</label>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
               <input id="tarjeta-concepto" type="text" value="YANA Academy Tuition"
                 class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
             </div>
@@ -424,20 +843,22 @@
             </div>
             <button id="btn-pagar-tarjeta" type="button"
               class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Pay by Card →
+              Pay by International Card →
             </button>
           </div>
 
+          <!-- National Bank Deposit / Transfer -->
           <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
-            <h3 class="text-base font-semibold text-yana-navy">Report Bank Transfer</h3>
+            <h4 class="text-base font-semibold text-yana-navy">🏦 National Bank Deposit / Transfer</h4>
+            <p class="text-xs text-slate-600">Upload your deposit or bank transfer receipt for administrator validation.</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
-                <input id="transf-banco" type="text" required placeholder="e.g., Pichincha"
+                <input id="transf-banco" type="text" required placeholder="e.g., Banco Pichincha"
                   class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Receipt #</label>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Deposit / Receipt #</label>
                 <input id="transf-ref" type="text" required placeholder="e.g., 992817"
                   class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
@@ -457,7 +878,7 @@
             <input id="transf-concepto" type="hidden" value="YANA Academy Tuition" />
             <button type="submit"
               class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Submit Receipt
+              Submit Bank Receipt for Validation
             </button>
             <p id="msg-transf" class="text-xs text-emerald-700 font-semibold"></p>
           </form>
@@ -484,6 +905,7 @@
       doc,
       getDoc,
       setDoc,
+      updateDoc,
       query,
       where,
       orderBy,
@@ -534,7 +956,7 @@
 
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
 
-    // Classroom tab navigation with smooth mobile scroll-into-view
+    // Classroom tab navigation
     const tabs = document.querySelectorAll(".aula-tab");
     const secciones = document.querySelectorAll(".seccion-aula");
 
@@ -558,9 +980,113 @@
       el.addEventListener("click", () => activarTab(el.dataset.tab));
     });
 
+    // Renewal Toast controls (e.g. session 7 of 8)
+    const renewalToast = document.getElementById("yana-renewal-toast");
+    document.getElementById("cerrar-renewal-toast").addEventListener("click", () => {
+      renewalToast.classList.add("hidden");
+    });
+    document.getElementById("btn-renewal-ir-pago").addEventListener("click", () => {
+      renewalToast.classList.add("hidden");
+      activarTab("soporte");
+    });
+    document.getElementById("btn-renewal-hablar-docente").addEventListener("click", () => {
+      renewalToast.classList.add("hidden");
+      activarTab("clases");
+    });
+
+    function evaluarAlertaRenovacion(sesionesConsumidas, sesionesTotales, duracionMin) {
+      const total = Number(sesionesTotales) || 8;
+      const completadas = Number(sesionesConsumidas) || 0;
+      const sesionActual = Math.min(completadas + 1, total);
+
+      document.getElementById("resumen-cuota-sesiones").textContent =
+        `Session package quota: ${completadas} of ${total} sessions completed (${duracionMin || 45} min each).`;
+
+      // Show floating alert on session 7 of 8 (or whenever 1 session remains before completion)
+      if (total >= 2 && sesionActual >= total - 1 && completadas < total) {
+        document.getElementById("renewal-sesion-actual").textContent = String(sesionActual);
+        document.getElementById("renewal-sesion-total").textContent = String(total);
+        document.getElementById("renewal-titulo").textContent = completadas >= total - 1
+          ? `Final session (${sesionActual}/${total}) of your package!`
+          : `Session ${sesionActual} of ${total}: Your package is almost over!`;
+        document.getElementById("renewal-mensaje").textContent =
+          `You are on session ${sesionActual} of ${total} (${duracionMin || 45} min each). Your current package is coming to an end—speak with your teacher or renew more sessions to keep going.`;
+        renewalToast.classList.remove("hidden");
+      } else {
+        renewalToast.classList.add("hidden");
+      }
+    }
+
+    // Listening audio playback (up to 2 plays via Web Speech API)
+    let listeningPlaysRemaining = 2;
+    document.getElementById("btn-play-listening").addEventListener("click", () => {
+      if (listeningPlaysRemaining <= 0) {
+        alert("You have used both listening plays for this diagnostic sample.");
+        return;
+      }
+      listeningPlaysRemaining -= 1;
+      document.getElementById("listening-plays-left").textContent = String(listeningPlaysRemaining);
+
+      const phrase = "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud.";
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } else {
+        alert("Audio prompt: " + phrase);
+      }
+    });
+
+    // Speaking voice recording (MediaRecorder API)
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioDataUrl = null;
+
+    document.getElementById("btn-grabar-voz").addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data.size > 0) audioChunks.push(ev.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            audioDataUrl = reader.result;
+            const preview = document.getElementById("audio-preview-voz");
+            preview.src = audioDataUrl;
+            preview.classList.remove("hidden");
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach((t) => t.stop());
+          document.getElementById("estado-grabacion").textContent = "Recording ready to submit";
+        };
+        mediaRecorder.start();
+        document.getElementById("btn-grabar-voz").disabled = true;
+        document.getElementById("btn-detener-voz").disabled = false;
+        document.getElementById("estado-grabacion").textContent = "Recording in progress...";
+      } catch (err) {
+        document.getElementById("estado-grabacion").textContent =
+          "Microphone unavailable—you can write your speaking response below.";
+      }
+    });
+
+    document.getElementById("btn-detener-voz").addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      document.getElementById("btn-grabar-voz").disabled = false;
+      document.getElementById("btn-detener-voz").disabled = true;
+    });
+
     let primeraClase = null;
     let usuarioActual = null;
     let materialesCache = [];
+    let perfilActual = {};
 
     function abrirSalaZoomAlumno(clase) {
       if (!clase) return;
@@ -607,22 +1133,111 @@
 
     document.getElementById("filtro-tipo-material").addEventListener("change", renderMaterialesFiltrados);
 
+    function actualizarEstadoVisualPerfil(perfil, nombre, idioma) {
+      const nivelActivado = Boolean(perfil.nivelActivadoPorDocente || (perfil.nivel && perfil.nivel !== "Por Evaluar"));
+      const nivelTexto = perfil.nivel || "Pending";
+      const estadoPago = perfil.estadoPago || "pendiente";
+      const pagoValidado = Boolean(perfil.pagoValidadoPorAdmin || estadoPago === "pagado" || estadoPago === "validado");
+      const sesionesTotales = Number(perfil.sesionesContratadas) || 8;
+      const duracionMin = Number(perfil.duracionSesionMin) || 45;
+      const sesionesConsumidas = Number(perfil.sesionesConsumidas) || 0;
+
+      document.getElementById("meta-curso").textContent = nivelActivado
+        ? `Level ${nivelTexto} · ${idioma}`
+        : `Free Trial & Placement · ${idioma}`;
+
+      document.getElementById("dash-nivel-cuota").textContent = nivelActivado
+        ? `Level ${nivelTexto}`
+        : "Awaiting Teacher";
+      document.getElementById("dash-detalle-cuota").textContent = pagoValidado
+        ? `${sesionesConsumidas}/${sesionesTotales} sessions (${duracionMin} min each)`
+        : "Complete placement & trial class, then pay once level is active.";
+
+      document.getElementById("dash-estado-pago").textContent = `Status: ${estadoPago.toUpperCase()}`;
+      document.getElementById("dash-subestado-pago").textContent = pagoValidado
+        ? "Payment validated · Schedule & classes active"
+        : (nivelActivado ? "Level active · Ready for payment" : "Free Trial / Assessment stage");
+
+      // Step 2 & 3 card (Level & Payment)
+      document.getElementById("info-nivel-asignado").textContent = nivelActivado ? nivelTexto : "Pending Teacher";
+      document.getElementById("info-plan-acordado").textContent = perfil.planAcordado || "Set with Teacher on Zoom";
+      document.getElementById("info-sesiones-plan").textContent = `${sesionesTotales} × ${duracionMin} min`;
+      document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated ✓" : "Pending Admin Validation";
+
+      const badgeNivel = document.getElementById("badge-activacion-nivel");
+      if (nivelActivado) {
+        badgeNivel.textContent = `Level ${nivelTexto} Activated · Ready to Pay`;
+        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
+        document.getElementById("tarjeta-concepto").value = `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+        document.getElementById("transf-concepto").value = `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+      } else {
+        badgeNivel.textContent = "Awaiting Teacher Level Activation";
+        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900";
+      }
+
+      // Step 4 card (Days & Hours selection once payment is validated)
+      const badgeHorario = document.getElementById("badge-estado-horario");
+      const btnHorario = document.getElementById("btn-guardar-horario");
+      if (pagoValidado) {
+        badgeHorario.textContent = "Payment Validated · Choose Days & Hours";
+        badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
+        btnHorario.disabled = false;
+      } else {
+        badgeHorario.textContent = "Available once payment is validated";
+        badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600";
+        btnHorario.disabled = false;
+      }
+
+      // Pre-fill saved schedule preferences if present
+      if (Array.isArray(perfil.diasDisponibles)) {
+        document.querySelectorAll(".dia-check").forEach((chk) => {
+          chk.checked = perfil.diasDisponibles.includes(chk.value);
+        });
+      }
+      if (perfil.franjaHoraria) {
+        document.getElementById("horario-franja").value = perfil.franjaHoraria;
+      }
+      if (perfil.horasDetalle) {
+        document.getElementById("horario-horas-detalle").value = perfil.horasDetalle;
+      }
+
+      // Journey badge
+      const journeyBadge = document.getElementById("journey-status-badge");
+      if (pagoValidado) {
+        journeyBadge.textContent = `Step 4–5: Active (${sesionesConsumidas}/${sesionesTotales} sessions used)`;
+      } else if (nivelActivado) {
+        journeyBadge.textContent = `Step 3: Level ${nivelTexto} Active — Complete Payment`;
+      } else if (perfil.evaluacionCompletada) {
+        journeyBadge.textContent = "Step 2: Diagnostic Submitted — Join Free Trial & Get Level";
+      } else {
+        journeyBadge.textContent = "Step 1: Diagnostic & Free Trial";
+      }
+
+      evaluarAlertaRenovacion(sesionesConsumidas, sesionesTotales, duracionMin);
+    }
+
     onAuthStateChanged(auth, async (user) => {
       if (!user) return;
       usuarioActual = user;
 
       const snap = await getDoc(doc(db, "usuarios", user.uid));
       const perfil = snap.exists() ? snap.data() : {};
+      perfilActual = perfil;
       const nombre = perfil.nombre || user.email.split("@")[0];
       const idioma = perfil.idioma || "Inglés";
       const nivel = perfil.nivel || "A1";
-      const estadoPago = perfil.estadoPago || "pendiente";
 
       document.getElementById("nombre-usuario-top").textContent = nombre;
       document.getElementById("saludo-nombre").textContent = nombre;
       document.getElementById("inicial-usuario").textContent = nombre.charAt(0).toUpperCase();
-      document.getElementById("meta-curso").textContent = `Level ${nivel} · ${idioma}`;
-      document.getElementById("dash-estado-pago").textContent = `Status: ${estadoPago.toUpperCase()}`;
+
+      if (perfil.evaluacionCompletada) {
+        const evBadge = document.getElementById("eval-estado-badge");
+        evBadge.textContent = "Diagnostic Submitted ✓";
+        evBadge.className = "self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-emerald-100 text-emerald-900";
+      }
+
+      actualizarEstadoVisualPerfil(perfil, nombre, idioma);
 
       try {
         const retorno = await verificarRetornoTarjeta();
@@ -637,6 +1252,91 @@
         console.error(err);
       }
 
+      // Submit Placement Evaluation
+      document.getElementById("form-evaluacion-diagnostica").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btnEval = document.getElementById("btn-enviar-evaluacion");
+        const msgEval = document.getElementById("msg-evaluacion");
+        btnEval.disabled = true;
+        btnEval.textContent = "Saving assessment...";
+
+        const q1 = document.querySelector('input[name="q1"]:checked')?.value || "";
+        const q2 = document.querySelector('input[name="q2"]:checked')?.value || "";
+        const q3 = document.querySelector('input[name="q3"]:checked')?.value || "";
+        const listeningAns = document.querySelector('input[name="listening_ans"]:checked')?.value || "";
+        const readingAns = document.querySelector('input[name="reading_ans"]:checked')?.value || "";
+        const speakingTexto = document.getElementById("eval-speaking-texto").value.trim();
+        const objetivo = document.getElementById("eval-objetivo").value;
+
+        let autoScore = 0;
+        if (q1 === "a") autoScore += 1;
+        if (q2 === "b") autoScore += 1;
+        if (q3 === "b") autoScore += 1;
+        if (listeningAns === "b") autoScore += 1;
+        if (readingAns === "a") autoScore += 1;
+
+        try {
+          await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
+            estudianteId: user.uid,
+            estudianteNombre: nombre,
+            estudianteEmail: user.email,
+            idioma,
+            objetivo,
+            respuestasQuiz: { q1, q2, q3 },
+            respuestaListening: listeningAns,
+            respuestaReading: readingAns,
+            speakingTexto,
+            speakingAudioBase64: audioDataUrl || null,
+            puntajeObjetivoAuto: autoScore,
+            maxPuntajeObjetivoAuto: 5,
+            enviadoEn: serverTimestamp()
+          }, { merge: true });
+
+          await updateDoc(doc(db, "usuarios", user.uid), {
+            evaluacionCompletada: true,
+            objetivoAprendizaje: objetivo,
+            actualizadoEn: serverTimestamp()
+          });
+
+          const evBadge = document.getElementById("eval-estado-badge");
+          evBadge.textContent = "Diagnostic Submitted ✓";
+          evBadge.className = "self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-emerald-100 text-emerald-900";
+
+          msgEval.textContent = "Assessment submitted! Your teacher will review your listening, reading, speaking & quiz results and guide you during your free trial class.";
+        } catch (err) {
+          msgEval.textContent = "Error saving assessment: " + err.message;
+        } finally {
+          btnEval.disabled = false;
+          btnEval.textContent = "Submit Placement Assessment →";
+        }
+      });
+
+      // Save Preferred Days & Hours
+      document.getElementById("form-preferencia-horarios").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const dias = Array.from(document.querySelectorAll(".dia-check:checked")).map((c) => c.value);
+        const franjaHoraria = document.getElementById("horario-franja").value;
+        const horasDetalle = document.getElementById("horario-horas-detalle").value.trim();
+        const msgH = document.getElementById("msg-horario");
+
+        if (!dias.length) {
+          msgH.textContent = "Please select at least one day you are available.";
+          return;
+        }
+
+        try {
+          await updateDoc(doc(db, "usuarios", user.uid), {
+            diasDisponibles: dias,
+            franjaHoraria,
+            horasDetalle,
+            horarioActualizadoEn: serverTimestamp()
+          });
+          msgH.textContent = `Schedule preferences saved (${dias.join(", ")} · ${franjaHoraria}).`;
+        } catch (err) {
+          msgH.textContent = "Error saving schedule: " + err.message;
+        }
+      });
+
       // Live Classes
       const qClases = query(
         collection(db, "clases"),
@@ -649,7 +1349,7 @@
         const cont = document.getElementById("lista-clases-estudiante");
         cont.innerHTML = "";
         if (cSnap.empty) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${idioma} ${nivel}.</p>`;
+          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${idioma} ${nivel}. Use the Free Trial room or check your schedule.</p>`;
           document.getElementById("dash-proxima-clase").textContent = "No classes scheduled yet";
           return;
         }
@@ -714,8 +1414,6 @@
           }
         });
         materialesCache = lista;
-        document.getElementById("dash-total-materiales").textContent =
-          `${materialesCache.length} resource(s) available for you.`;
         renderMaterialesFiltrados();
       });
 
@@ -810,7 +1508,7 @@
         });
       });
 
-      // Student attendance
+      // Student attendance & session count check
       const qAsist = query(
         collection(db, "asistencias"),
         where("usuarioId", "==", user.uid),
@@ -819,6 +1517,11 @@
       onSnapshot(qAsist, (aSnap) => {
         const ul = document.getElementById("lista-asistencias-estudiante");
         ul.innerHTML = "";
+        const sesionesTotales = Number(perfilActual.sesionesContratadas) || 8;
+        const duracionMin = Number(perfilActual.duracionSesionMin) || 45;
+        const asistenciasCount = Number(perfilActual.sesionesConsumidas) || aSnap.size;
+        evaluarAlertaRenovacion(asistenciasCount, sesionesTotales, duracionMin);
+
         if (aSnap.empty) {
           ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`;
           return;
@@ -838,6 +1541,11 @@
           ul.appendChild(li);
         });
       });
+    });
+
+    document.getElementById("btn-trial-ir-zoom").addEventListener("click", () => {
+      activarTab("clases");
+      if (primeraClase) abrirSalaZoomAlumno(primeraClase);
     });
 
     document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
@@ -882,7 +1590,7 @@
           archivo: document.getElementById("transf-archivo").files[0]
         });
         e.target.reset();
-        msg.textContent = "Receipt submitted. Awaiting verification.";
+        msg.textContent = "Receipt submitted. Awaiting administrator validation.";
       } catch (err) {
         msg.textContent = err.message;
       }
