@@ -1,235 +1,353 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Aula - YANA Accent Lab Academy</title>
+  <title>Student Classroom - YANA'S ACCENT METHOD ACADEMY</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
   <style>
-    body { background-color: #f7f4eb; color: #0b1b36; }
-    .bg-yana-navy { background-color: #071937; }
-    .text-yana-navy { color: #071937; }
-    .text-yana-gold { color: #c59228; }
-    .bg-yana-gold { background-color: #c59228; }
-    .border-yana-gold { border-color: #d4a63a; }
-    .seccion-aula { display: none; animation: fadeIn 0.2s ease-in-out; }
+    :root {
+      --yana-navy: #17294D;
+      --yana-gold: #D6AF5C;
+      --yana-charcoal: #292929;
+      --yana-cream: #FAF7F0;
+    }
+
+    body {
+      background-color: var(--yana-cream);
+      color: var(--yana-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3, h4, .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .bg-yana-navy { background-color: #17294D !important; }
+    .text-yana-navy { color: #17294D !important; }
+    .text-yana-gold { color: #D6AF5C !important; }
+    .bg-yana-gold { background-color: #D6AF5C !important; }
+    .border-yana-gold { border-color: rgba(214, 175, 92, 0.65); }
+
+    .seccion-aula { display: none; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
     .seccion-aula.activa { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Mobile-friendly horizontal tab strip without visible scrollbar */
+    .mobile-tab-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.45rem;
+      padding-bottom: 2px;
+    }
+    .mobile-tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .aula-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    [data-es] {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dashed rgba(214, 175, 92, 0.75);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-radius: 3px;
+    }
+    [data-es]:hover {
+      background-color: rgba(214, 175, 92, 0.14);
+      border-bottom-color: #D6AF5C;
+    }
+
+    #yana-translator-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 340px;
+      background: rgba(23, 41, 77, 0.98);
+      backdrop-filter: blur(8px);
+      color: #FAF7F0;
+      border: 1px solid #D6AF5C;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      box-shadow: 0 18px 38px -10px rgba(23, 41, 77, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #yana-translator-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF7F0; }
+    ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
-  <!-- Barra superior estilo YANA -->
-  <header class="bg-yana-navy text-white border-b-2 border-yana-gold sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3">
-        <img src="../assets/logo-yana-escudo.jpeg" alt="YANA Accent Lab Academy"
-          class="w-12 h-12 rounded-full object-cover border-2 border-yana-gold bg-white" />
-        <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-wide block leading-tight text-yana-gold">
+  <!-- Floating Instant Translation Tooltip -->
+  <div id="yana-translator-tooltip" role="tooltip">
+    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">
+      <span>🇪🇸 Traducción al Español</span>
+    </div>
+    <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
+  </div>
+
+  <!-- =========================================================
+       TOP HEADER
+  ========================================================== -->
+  <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 sm:gap-4 group min-w-0">
+        <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
+          class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
+        <div class="min-w-0">
+          <span class="font-serif-editorial font-semibold text-xs sm:text-lg tracking-wider block leading-snug text-[#D6AF5C] truncate">
             YANA'S ACCENT METHOD ACADEMY
           </span>
-          <span class="text-[11px] text-slate-300">Train Your Ear · Speak Like a Native</span>
+          <span data-es="Entrena tu oído · Habla como un nativo" class="text-[11px] text-slate-300 block truncate">
+            Train Your Ear · Speak Like a Native
+          </span>
         </div>
       </a>
 
-      <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
-        <button type="button" data-tab="dashboard" class="aula-tab pb-1 border-b-2 border-yana-gold text-yana-gold">
-          Dashboard
-        </button>
-        <button type="button" data-tab="clases" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
-          Clases
-        </button>
-        <button type="button" data-tab="material" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
-          Material
-        </button>
-        <button type="button" data-tab="deberes" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
-          Deberes
-        </button>
-        <button type="button" data-tab="progreso" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
-          Notas y Asistencia
-        </button>
-        <button type="button" data-tab="soporte" class="aula-tab pb-1 border-b-2 border-transparent text-slate-200 hover:text-yana-gold">
-          Soporte
-        </button>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-yana-gold text-yana-navy font-extrabold flex items-center justify-center text-sm" id="inicial-usuario">
-          E
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="w-8 h-8 rounded-full bg-yana-gold text-yana-navy font-bold flex items-center justify-center text-sm shadow-xs" id="inicial-usuario">
+          S
         </div>
-        <span id="nombre-usuario-top" class="text-xs sm:text-sm font-semibold">Estudiante</span>
+        <span id="nombre-usuario-top" class="hidden sm:inline text-xs sm:text-sm font-medium text-slate-100">Student</span>
+        <a href="../index.html"
+          class="hidden md:inline-block text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
+          Website
+        </a>
         <button type="button" id="btn-salir"
-          class="text-xs bg-white/10 hover:bg-rose-600 text-white px-3 py-1.5 rounded-lg transition">
-          Salir
+          class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full shadow-md transition">
+          Sign Out
         </button>
       </div>
     </div>
+
+    <!-- =========================================================
+         STUDENT CLASSROOM MENU (MOBILE HORIZONTAL SCROLL + DESKTOP)
+    ========================================================== -->
+    <nav style="background-color: #101e38;" class="border-t border-[#D6AF5C]/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5">
+        <div class="mobile-tab-strip lg:flex-wrap text-xs font-medium">
+          <button type="button" data-tab="dashboard" class="aula-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
+            🏠 Dashboard
+          </button>
+          <button type="button" data-tab="clases" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            🎥 Live Classes
+          </button>
+          <button type="button" data-tab="material" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📚 My Materials
+          </button>
+          <button type="button" data-tab="deberes" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📌 Homework &amp; Practice
+          </button>
+          <button type="button" data-tab="progreso" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📝 Grades &amp; Attendance
+          </button>
+          <button type="button" data-tab="soporte" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            💳 Billing &amp; Support
+          </button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-7">
 
-    <!-- Aviso de pago -->
-    <div id="aviso-pago" class="hidden bg-amber-100 border border-yana-gold text-yana-navy px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+    <!-- Payment Return Alert -->
+    <div id="aviso-pago" class="hidden bg-[#efe2c4] border border-yana-gold text-yana-navy px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
     <!-- =====================================================
-         PESTAÑA 1: DASHBOARD
+         TAB 1: DASHBOARD
     ====================================================== -->
     <section id="tab-dashboard" class="seccion-aula activa space-y-6">
-      <div class="bg-gradient-to-r from-[#071937] via-[#0b2754] to-[#071937] text-white rounded-2xl p-6 sm:p-8 border-2 border-yana-gold shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+      <div style="background: linear-gradient(135deg, #17294D 0%, #203868 55%, #17294D 100%);"
+        class="text-white rounded-3xl p-6 sm:p-9 border-2 border-[#D6AF5C] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <p class="text-2xl sm:text-3xl font-extrabold text-yana-gold">
-            Hola <span id="saludo-nombre">Estudiante</span>,
+          <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#D6AF5C]">
+            Hello <span id="saludo-nombre">Student</span>,
           </p>
-          <h1 class="text-lg sm:text-2xl font-bold leading-snug">
+          <h1 class="text-xl sm:text-2xl font-semibold leading-snug">
             Welcome back to YANA's Accent Method Academy
           </h1>
-          <p class="text-xs sm:text-sm text-slate-200">
-            Continúa tu práctica de acento y lleva tu inglés al siguiente nivel hoy · <span id="meta-curso">Nivel A1 · Inglés</span>
+          <p data-es="Continúa tu entrenamiento auditivo y de pronunciación hoy."
+            class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Continue your accent training and take your spoken fluency to the next level today · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Level A1 · English</span>
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button type="button" id="btn-ir-clase-vivo"
-              class="bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
-              Entrar a mi clase en vivo →
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+              Join Live Class →
             </button>
             <button type="button" data-tab="deberes"
-              class="bg-white/10 hover:bg-white/20 border border-yana-gold/50 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Ver Deberes y Prácticas
+              class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Homework &amp; Practice
             </button>
             <button type="button" data-tab="material"
-              class="bg-white/10 hover:bg-white/20 border border-yana-gold/50 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Ver Mi Material
+              class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Study Materials
             </button>
           </div>
         </div>
-        <img src="../assets/logo-yana-escudo.jpeg" alt="YANA Mascota"
-          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-yana-gold shadow-xl shrink-0" />
+        <img src="../assets/logo-yana-escudo.jpeg" alt="YANA Mascot"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#D6AF5C] bg-white shadow-xl shrink-0" />
       </div>
 
-      <div class="bg-[#e8cf90] text-yana-navy rounded-xl px-5 py-3 text-center text-xs sm:text-sm font-bold border border-yana-gold">
-        🐾 Con tu pago ayudas a perritos de la calle — No solo aprendes inglés · También ayudas con propósito (YANA CARE)
+      <div data-es="Con tu matrícula apoyas directamente el cuidado y rescate de perritos sin hogar mediante YANA Care."
+        class="bg-[#efe2c4] text-yana-navy rounded-2xl px-5 py-3.5 text-center text-xs sm:text-sm font-semibold border border-yana-gold">
+        🐾 With your tuition, you help rescue street dogs — You don't just master English · You learn with purpose (YANA CARE)
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mis Clases</p>
-          <h3 id="dash-proxima-clase" class="text-base font-extrabold text-yana-navy">Cargando próxima clase...</h3>
-          <p id="dash-fecha-clase" class="text-xs text-slate-600">Revisa tu horario en la pestaña Clases.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Classes</p>
+          <h3 id="dash-proxima-clase" class="text-base font-semibold text-yana-navy">Loading next class...</h3>
+          <p id="dash-fecha-clase" class="text-xs text-slate-600">Check your schedule in Live Classes.</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mi Material</p>
-          <h3 class="text-base font-extrabold text-yana-navy">Guías, Slides y Recursos</h3>
-          <p id="dash-total-materiales" class="text-xs text-slate-600">Materiales listos para practicar en casa.</p>
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Materials</p>
+          <h3 class="text-base font-semibold text-yana-navy">Guides, Slides &amp; Audio</h3>
+          <p id="dash-total-materiales" class="text-xs text-slate-600">Resources ready for home practice.</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Deberes y Prácticas</p>
-          <h3 id="dash-total-deberes" class="text-base font-extrabold text-yana-navy">0 asignados</h3>
-          <p class="text-xs text-slate-600">Revisa consignas y envía tus prácticas.</p>
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Homework &amp; Practice</p>
+          <h3 id="dash-total-deberes" class="text-base font-semibold text-yana-navy">0 assigned</h3>
+          <p class="text-xs text-slate-600">Review instructions and submit your work.</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border-2 border-yana-gold/60 shadow-xs space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-yana-gold">Mi Pago</p>
-          <h3 id="dash-estado-pago" class="text-base font-extrabold text-yana-navy">Estado: Pendiente</h3>
-          <p class="text-xs text-slate-600">Gestiona tu pago en Soporte.</p>
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Tuition Status</p>
+          <h3 id="dash-estado-pago" class="text-base font-semibold text-yana-navy">Status: Pending</h3>
+          <p class="text-xs text-slate-600">Manage payments in Billing &amp; Support.</p>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         PESTAÑA 2: CLASES EN VIVO + SALA ZOOM INTERNA
+         TAB 2: LIVE CLASSES + INTERNAL ZOOM CLASSROOM
     ====================================================== -->
     <section id="tab-clases" class="seccion-aula space-y-6">
-      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs">
-        <h2 class="text-xl font-extrabold text-yana-navy mb-1">Mis Clases en Vivo / Live Classes</h2>
-        <p class="text-xs text-slate-600 mb-5">Al hacer clic en entrar, el sistema registra tu asistencia automáticamente y abre Zoom.</p>
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+        <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+          Live Schedule
+        </span>
+        <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-1">My Live Classes</h2>
+        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia automáticamente y abre tu sesión en Zoom."
+          class="text-xs text-slate-600 mb-5">
+          Clicking Join Class automatically logs your attendance and launches Zoom.
+        </p>
         <div id="lista-clases-estudiante" class="space-y-3">
-          <p class="text-xs text-slate-500">Cargando clases...</p>
+          <p class="text-xs text-slate-500">Loading classes...</p>
         </div>
       </div>
 
-      <div id="box-sala-zoom-alumno" class="bg-white rounded-2xl p-6 border-2 border-yana-gold/60 shadow-xs space-y-4">
+      <div id="box-sala-zoom-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider bg-yana-navy text-yana-gold px-2.5 py-1 rounded-full">
-              Vista de Clase
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Classroom View
             </span>
-            <h3 id="alumno-sala-titulo" class="text-lg font-extrabold text-yana-navy mt-2">Sala de Clase en Vivo</h3>
+            <h3 id="alumno-sala-titulo" class="text-lg font-semibold text-yana-navy mt-2">Live Class Room</h3>
           </div>
           <a id="alumno-link-zoom" href="#" target="_blank" rel="noopener"
-            class="bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold px-4 py-2 rounded-xl text-xs">
-            Abrir Reunión de Zoom ↗
+            class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs shadow-sm transition">
+            Open Zoom Meeting ↗
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-8 rounded-xl overflow-hidden border-2 border-yana-navy bg-[#041024] min-h-[340px] flex flex-col">
-            <div class="bg-yana-navy text-slate-200 px-4 py-2 text-[11px] flex justify-between">
-              <span>Aula YANA</span>
-              <span>Si Zoom no carga dentro del marco, usa "Abrir Reunión de Zoom ↗"</span>
+          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[340px] flex flex-col">
+            <div class="bg-yana-navy text-slate-200 px-4 py-2.5 text-[11px] flex flex-wrap justify-between gap-2">
+              <span class="font-semibold text-yana-gold">YANA Virtual Classroom</span>
+              <span data-es="Si Zoom no carga dentro del marco, usa Open Zoom Meeting ↗">
+                If Zoom does not load inside the frame, use "Open Zoom Meeting ↗"
+              </span>
             </div>
             <iframe id="alumno-zoom-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
               class="w-full flex-1 min-h-[300px] bg-white"></iframe>
           </div>
 
-          <div class="lg:col-span-4 bg-[#faf8f2] border border-yana-gold/50 rounded-xl p-4 space-y-2">
-            <h4 class="text-xs font-extrabold uppercase text-yana-navy">Mis Apuntes de la Clase</h4>
-            <textarea id="alumno-apuntes-clase" rows="10" placeholder="Anota vocabulario nuevo, sonidos o ejemplos de la clase..."
-              class="w-full border border-slate-300 rounded-lg p-2.5 text-xs bg-white"></textarea>
+          <div class="lg:col-span-4 bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
+            <h4 class="text-xs font-bold uppercase text-yana-navy">My Class Notes</h4>
+            <textarea id="alumno-apuntes-clase" rows="10" placeholder="Write down new vocabulary, sounds, or pronunciation examples..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none"></textarea>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         PESTAÑA 3: MI MATERIAL (CURSO, CLASE Y ASIGNADO A MÍ)
+         TAB 3: MY STUDY MATERIALS
     ====================================================== -->
     <section id="tab-material" class="seccion-aula space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-yana-navy">Mi Material</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Guías, presentaciones, recursos de tu clase y materiales asignados para ti.</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">My Study Materials</h2>
+          <p data-es="Guías, presentaciones, recursos de tu clase y materiales asignados personalmente para ti."
+            class="text-xs sm:text-sm text-slate-600">
+            Guides, slide decks, class resources, and materials assigned specifically to you.
+          </p>
         </div>
-        <select id="filtro-tipo-material" class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold bg-white">
-          <option value="todos">Todos los recursos</option>
-          <option value="presentacion">Presentaciones / Slides</option>
-          <option value="documento">Guías / Documentos</option>
+        <select id="filtro-tipo-material" class="border border-slate-300 rounded-full px-4 py-2 text-xs font-semibold bg-white text-yana-navy">
+          <option value="todos">All resources</option>
+          <option value="presentacion">Presentations / Slides</option>
+          <option value="documento">Guides / Documents</option>
           <option value="audio_video">Audio / Video</option>
-          <option value="enlace">Enlaces</option>
-          <option value="ia_guia">Guías IA</option>
-          <option value="ia_ejercicios">Ejercicios IA</option>
-          <option value="ia_dialogo">Diálogos IA</option>
-          <option value="ia_vocabulario">Vocabulario IA</option>
+          <option value="enlace">External Links</option>
+          <option value="ia_guia">AI Guides</option>
+          <option value="ia_ejercicios">AI Exercises</option>
+          <option value="ia_dialogo">AI Dialogues</option>
+          <option value="ia_vocabulario">AI Vocabulary</option>
         </select>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
-          <h3 class="text-base font-extrabold text-yana-navy">Recursos Compartidos y Asignados</h3>
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+          <h3 class="text-lg font-semibold text-yana-navy">Shared &amp; Assigned Resources</h3>
           <div id="lista-materiales" class="space-y-4">
-            <p class="text-xs text-slate-500">Cargando materiales...</p>
+            <p class="text-xs text-slate-500">Loading materials...</p>
           </div>
         </div>
 
-        <div class="lg:col-span-4 space-y-6">
-          <div class="bg-white rounded-2xl p-5 border-2 border-yana-navy shadow-xs">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="font-extrabold text-yana-gold text-sm">🐾 Tip de Yana</span>
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-white rounded-3xl p-6 border border-yana-navy shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-semibold text-yana-gold text-sm">🐾 Yana's Accent Tip</span>
               <img src="../assets/logo-yana-escudo.jpeg" alt="Yana" class="w-12 h-12 rounded-full object-cover border border-yana-gold" />
             </div>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Repite el audio o la lectura 3 veces en voz alta. La primera para entender, la segunda para imitar, la tercera para fluir. ¡Así mejorarás tu acento!
+            <p data-es="Repite el audio o la lectura 3 veces en voz alta: primero para comprender, luego para imitar y finalmente para fluir."
+              class="text-xs text-slate-700 leading-relaxed">
+              Repeat every audio or reading passage 3 times aloud: first to understand, second to shadow the rhythm, third to flow naturally.
             </p>
           </div>
 
-          <div class="bg-[#f3e3b3] rounded-2xl p-5 border border-yana-gold">
-            <p class="font-extrabold text-yana-navy text-sm mb-1">🐾 Con tu pago ayudas a perritos de la calle</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Inspirados en Yana y Liko, cada clase y avance impulsa una enseñanza consciente con empatía hacia los animales rescatados.
+          <div class="bg-[#efe2c4] rounded-3xl p-6 border border-yana-gold">
+            <p class="font-semibold text-yana-navy text-sm mb-1.5">🐾 Learning with Purpose (YANA CARE)</p>
+            <p data-es="Inspirados en Yana y Liko, cada clase impulsa una enseñanza consciente con empatía hacia los animales rescatados."
+              class="text-xs text-slate-700 leading-relaxed">
+              Inspired by Yana and Liko, every lesson supports rescue animals and conscious language education.
             </p>
           </div>
         </div>
@@ -237,100 +355,109 @@
     </section>
 
     <!-- =====================================================
-         PESTAÑA 4: DEBERES Y PRÁCTICAS
+         TAB 4: HOMEWORK & PRACTICE
     ====================================================== -->
     <section id="tab-deberes" class="seccion-aula space-y-6">
-      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
         <div>
-          <h2 class="text-2xl font-extrabold text-yana-navy">Mis Deberes y Prácticas</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Revisa las tareas y prácticas asignadas por tu profesor y envía tu respuesta o enlace.</p>
+          <h2 class="text-2xl font-semibold text-yana-navy">My Homework &amp; Practice</h2>
+          <p data-es="Revisa las consignas asignadas por tu docente y envía tu respuesta o enlace de grabación."
+            class="text-xs sm:text-sm text-slate-600">
+            Review assignments from your teacher and submit your written response or audio/Drive link.
+          </p>
         </div>
 
         <div id="lista-deberes-estudiante" class="space-y-4">
-          <p class="text-xs text-slate-500">Cargando deberes...</p>
+          <p class="text-xs text-slate-500">Loading assignments...</p>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         PESTAÑA 5: CALIFICACIONES Y ASISTENCIA
+         TAB 5: GRADES & ATTENDANCE
     ====================================================== -->
     <section id="tab-progreso" class="seccion-aula space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
-          <h2 class="text-xl font-extrabold text-yana-navy">Mis Calificaciones / Grades</h2>
-          <p class="text-xs text-slate-600">Notas y observaciones registradas por tu docente.</p>
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+          <h2 class="text-xl font-semibold text-yana-navy">My Grades</h2>
+          <p class="text-xs text-slate-600">Scores and feedback recorded by your instructor.</p>
           <div id="lista-calificaciones-estudiante" class="space-y-2.5 text-xs">
-            <p class="text-slate-500">Cargando calificaciones...</p>
+            <p class="text-slate-500">Loading grades...</p>
           </div>
         </div>
 
-        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border-2 border-yana-gold/70 space-y-4">
-          <h2 class="text-xl font-extrabold text-yana-navy">Registro de Asistencia / Attendance</h2>
-          <p class="text-xs text-slate-600">Tus ingresos registrados al entrar a las clases en vivo.</p>
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+          <h2 class="text-xl font-semibold text-yana-navy">Attendance History</h2>
+          <p class="text-xs text-slate-600">Your check-ins logged upon joining live sessions.</p>
           <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs">
-            <li class="text-slate-500">Cargando asistencias...</li>
+            <li class="text-slate-500">Loading attendance...</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         PESTAÑA 6: SOPORTE Y PAGOS
+         TAB 6: BILLING & SUPPORT
     ====================================================== -->
     <section id="tab-soporte" class="seccion-aula space-y-6">
-      <div class="bg-white rounded-2xl p-6 border-2 border-yana-gold/70">
-        <h2 class="text-xl font-extrabold text-yana-navy mb-4">Pagos de Mensualidad / Curso</h2>
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+        <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+          Tuition &amp; Receipts
+        </span>
+        <h2 data-es="Recuerda que al pagar 2 o 3 paquetes por adelantado en una sola transacción obtienes al menos USD 10 de descuento."
+          class="text-xl font-semibold text-yana-navy mt-2 mb-4">
+          Course &amp; Monthly Tuition Payments
+        </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="border rounded-xl p-5 space-y-3 bg-[#faf8f2]">
-            <h3 class="text-sm font-extrabold text-yana-navy">Pago directo con Tarjeta</h3>
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
+            <h3 class="text-base font-semibold text-yana-navy">Pay Directly by Card</h3>
             <div>
-              <label class="block text-xs font-semibold mb-1">Concepto</label>
-              <input id="tarjeta-concepto" type="text" value="Mensualidad YANA Academy"
-                class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+              <label class="block text-xs font-medium text-yana-navy mb-1">Concept</label>
+              <input id="tarjeta-concepto" type="text" value="YANA Academy Tuition"
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
               <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
-                class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+                class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
             </div>
             <button id="btn-pagar-tarjeta" type="button"
-              class="w-full bg-yana-navy hover:bg-[#0c295a] text-yana-gold font-extrabold py-2.5 rounded-xl text-sm transition">
-              Pagar con Tarjeta →
+              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+              Pay by Card →
             </button>
           </div>
 
-          <form id="form-transferencia" class="border rounded-xl p-5 space-y-3 bg-[#faf8f2]">
-            <h3 class="text-sm font-extrabold text-yana-navy">Reportar Transferencia Bancaria</h3>
-            <div class="grid grid-cols-2 gap-2">
+          <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
+            <h3 class="text-base font-semibold text-yana-navy">Report Bank Transfer</h3>
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Banco</label>
-                <input id="transf-banco" type="text" required placeholder="Ej. Pichincha"
-                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+                <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
+                <input id="transf-banco" type="text" required placeholder="e.g., Pichincha"
+                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">N° Comprobante</label>
-                <input id="transf-ref" type="text" required placeholder="Ej. 992817"
-                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+                <label class="block text-xs font-medium text-yana-navy mb-1">Receipt #</label>
+                <input id="transf-ref" type="text" required placeholder="e.g., 992817"
+                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Monto (USD)</label>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
                 <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
-                  class="w-full border rounded-lg px-3 py-2 text-sm bg-white" />
+                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Comprobante</label>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Receipt File</label>
                 <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
-                  class="w-full text-xs border rounded-lg p-1.5 bg-white" />
+                  class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" />
               </div>
             </div>
-            <input id="transf-concepto" type="hidden" value="Mensualidad YANA Academy" />
+            <input id="transf-concepto" type="hidden" value="YANA Academy Tuition" />
             <button type="submit"
-              class="w-full bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold py-2.5 rounded-xl text-sm transition">
-              Enviar Comprobante
+              class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+              Submit Receipt
             </button>
             <p id="msg-transf" class="text-xs text-emerald-700 font-semibold"></p>
           </form>
@@ -340,8 +467,10 @@
 
   </main>
 
-  <footer class="bg-yana-navy text-white text-center py-4 px-6 text-xs border-t-2 border-yana-gold">
-    TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA's Accent Method Academy · Ayudando a perritos con cada clase
+  <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
+    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · YANA'S ACCENT METHOD ACADEMY · AYUDANDO A PERRITOS CON CADA CLASE">
+      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA'S ACCENT METHOD ACADEMY · HELPING RESCUE DOGS WITH EVERY LESSON
+    </span>
   </footer>
 
   <script type="module">
@@ -363,12 +492,49 @@
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+    // Delegated hover translator for static and dynamically rendered [data-es] elements
+    const tooltip = document.getElementById("yana-translator-tooltip");
+    const tooltipText = document.getElementById("yana-translator-text");
+
+    function posicionarTooltip(e) {
+      const offset = 16;
+      let x = e.clientX + offset;
+      let y = e.clientY + offset;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - offset;
+      if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - offset;
+      tooltip.style.left = `${Math.max(12, x)}px`;
+      tooltip.style.top = `${Math.max(12, y)}px`;
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (!target) return;
+      tooltipText.textContent = target.getAttribute("data-es");
+      tooltip.classList.add("visible");
+      posicionarTooltip(e);
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) {
+        posicionarTooltip(e);
+      }
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (!target) return;
+      if (!e.relatedTarget || !target.contains(e.relatedTarget)) {
+        tooltip.classList.remove("visible");
+      }
+    });
+
     protegerPanel(["estudiante", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
 
-    // Pestañas del aula
+    // Classroom tab navigation with smooth mobile scroll-into-view
     const tabs = document.querySelectorAll(".aula-tab");
     const secciones = document.querySelectorAll(".seccion-aula");
 
@@ -378,11 +544,12 @@
 
       tabs.forEach((b) => {
         if (b.dataset.tab === nombre) {
-          b.classList.add("border-yana-gold", "text-yana-gold");
-          b.classList.remove("border-transparent", "text-slate-200");
+          b.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
+          b.classList.remove("text-slate-200");
+          b.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
         } else {
-          b.classList.remove("border-yana-gold", "text-yana-gold");
-          b.classList.add("border-transparent", "text-slate-200");
+          b.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold");
+          b.classList.add("text-slate-200");
         }
       });
     }
@@ -413,26 +580,26 @@
 
       cont.innerHTML = "";
       if (!filtrados.length) {
-        cont.innerHTML = `<p class="text-xs text-slate-500">No hay materiales para este filtro.</p>`;
+        cont.innerHTML = `<p class="text-xs text-slate-500">No materials match this filter.</p>`;
         return;
       }
 
       filtrados.forEach((m) => {
         const card = document.createElement("div");
-        card.className = "border border-yana-gold/50 rounded-xl p-4 bg-[#faf8f2] space-y-2";
+        card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2";
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <p class="text-sm font-extrabold text-yana-navy">${m.titulo}</p>
-            <span class="text-[11px] bg-yana-navy text-yana-gold font-bold px-2.5 py-0.5 rounded-full">
-              ${m.tipo || m.formato || "recurso"}
+            <p class="text-sm font-bold text-yana-navy">${m.titulo}</p>
+            <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full">
+              ${m.tipo || m.formato || "resource"}
             </span>
           </div>
           ${m.tituloClase || m.estudianteId ? `<p class="text-[11px] text-slate-600 font-semibold">
-            ${m.tituloClase ? `Clase: ${m.tituloClase}` : ""}
-            ${m.estudianteId ? ` · Asignado personalmente para ti` : ""}
+            ${m.tituloClase ? `Class: ${m.tituloClase}` : ""}
+            ${m.estudianteId ? ` · Assigned personally to you` : ""}
           </p>` : ""}
-          ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-xs font-extrabold text-yana-navy underline">Abrir presentación / recurso externo →</a>` : ""}
-          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3 rounded-lg border text-slate-700">${m.contenido}</pre>` : ""}
+          ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-yana-navy underline">Open presentation / external link →</a>` : ""}
+          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-700">${m.contenido}</pre>` : ""}
         `;
         cont.appendChild(card);
       });
@@ -454,8 +621,8 @@
       document.getElementById("nombre-usuario-top").textContent = nombre;
       document.getElementById("saludo-nombre").textContent = nombre;
       document.getElementById("inicial-usuario").textContent = nombre.charAt(0).toUpperCase();
-      document.getElementById("meta-curso").textContent = `Nivel ${nivel} · ${idioma}`;
-      document.getElementById("dash-estado-pago").textContent = `Estado de pago: ${estadoPago.toUpperCase()}`;
+      document.getElementById("meta-curso").textContent = `Level ${nivel} · ${idioma}`;
+      document.getElementById("dash-estado-pago").textContent = `Status: ${estadoPago.toUpperCase()}`;
 
       try {
         const retorno = await verificarRetornoTarjeta();
@@ -463,14 +630,14 @@
           const aviso = document.getElementById("aviso-pago");
           aviso.classList.remove("hidden");
           aviso.textContent = retorno.aprobado
-            ? "¡Pago con tarjeta aprobado! Tu acceso está activo."
-            : `Estado del pago con tarjeta: ${retorno.estadoTexto}`;
+            ? "Card payment approved! Your classroom access is active."
+            : `Card payment status: ${retorno.estadoTexto}`;
         }
       } catch (err) {
         console.error(err);
       }
 
-      // Clases en vivo
+      // Live Classes
       const qClases = query(
         collection(db, "clases"),
         where("idioma", "==", idioma),
@@ -482,8 +649,8 @@
         const cont = document.getElementById("lista-clases-estudiante");
         cont.innerHTML = "";
         if (cSnap.empty) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No hay clases programadas para ${idioma} ${nivel}.</p>`;
-          document.getElementById("dash-proxima-clase").textContent = "Sin clases programadas aún";
+          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${idioma} ${nivel}.</p>`;
+          document.getElementById("dash-proxima-clase").textContent = "No classes scheduled yet";
           return;
         }
 
@@ -498,18 +665,18 @@
           }
 
           const div = document.createElement("div");
-          div.className = "border border-yana-gold/50 bg-[#faf8f2] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3";
+          div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
           div.innerHTML = `
             <div>
-              <p class="text-sm font-extrabold text-yana-navy">${c.titulo}</p>
+              <p class="text-sm font-bold text-yana-navy">${c.titulo}</p>
               <p class="text-xs text-slate-600">${fechaStr}</p>
             </div>
             <div class="flex gap-2">
-              <button data-sala class="bg-yana-navy hover:bg-[#0c295a] text-white text-xs px-3.5 py-2 rounded-lg font-bold">
-                Ver en Sala
+              <button data-sala class="bg-yana-navy hover:bg-[#203868] text-white text-xs px-3.5 py-2 rounded-full font-semibold">
+                Load Room
               </button>
-              <button data-entrar class="bg-yana-gold hover:bg-[#dca734] text-yana-navy text-xs px-4 py-2 rounded-lg font-extrabold">
-                Entrar a Clase →
+              <button data-entrar class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">
+                Join Class →
               </button>
             </div>
           `;
@@ -523,7 +690,7 @@
             try {
               if (typeof entrarClaseFn === "function") {
                 const estado = await entrarClaseFn(c.id);
-                alert(`Tu asistencia quedó registrada (${estado}). Abriendo Zoom...`);
+                alert(`Your attendance has been logged (${estado}). Opening Zoom...`);
               }
               if (c.zoomUrl) window.open(c.zoomUrl, "_blank", "noopener");
             } catch (err) {
@@ -534,7 +701,7 @@
         });
       });
 
-      // Materiales compartidos o asignados directamente al estudiante
+      // Shared or personally assigned materials
       onSnapshot(query(collection(db, "materiales"), where("visibleParaEstudiantes", "==", true)), (mSnap) => {
         const lista = [];
         mSnap.forEach((docM) => {
@@ -548,11 +715,11 @@
         });
         materialesCache = lista;
         document.getElementById("dash-total-materiales").textContent =
-          `${materialesCache.length} recurso(s) disponible(s) para ti.`;
+          `${materialesCache.length} resource(s) available for you.`;
         renderMaterialesFiltrados();
       });
 
-      // Deberes y prácticas asignados al estudiante o a su nivel
+      // Homework and practice tasks
       onSnapshot(collection(db, "deberes"), (dSnap) => {
         const cont = document.getElementById("lista-deberes-estudiante");
         cont.innerHTML = "";
@@ -565,34 +732,34 @@
           }
         });
 
-        document.getElementById("dash-total-deberes").textContent = `${misDeberes.length} asignado(s)`;
+        document.getElementById("dash-total-deberes").textContent = `${misDeberes.length} assigned`;
 
         if (!misDeberes.length) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No tienes deberes o prácticas pendientes por ahora.</p>`;
+          cont.innerHTML = `<p class="text-xs text-slate-500">No homework or practice tasks assigned right now.</p>`;
           return;
         }
 
         misDeberes.forEach((deb) => {
           const card = document.createElement("div");
-          card.className = "border border-yana-gold/50 rounded-xl p-4 bg-[#faf8f2] space-y-2.5";
+          card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2.5";
           card.innerHTML = `
             <div class="flex flex-wrap justify-between items-center gap-2">
-              <p class="text-sm font-extrabold text-yana-navy">${deb.titulo}</p>
-              <span class="text-[11px] bg-yana-navy text-yana-gold font-bold px-2.5 py-0.5 rounded-full uppercase">
-                ${deb.tipo || "deber"}
+              <p class="text-sm font-bold text-yana-navy">${deb.titulo}</p>
+              <span class="text-[10px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full uppercase">
+                ${deb.tipo || "homework"}
               </span>
             </div>
             <p class="text-xs text-slate-600">
-              Clase: <strong>${deb.tituloClase || "General"}</strong>
-              ${deb.fechaLimite ? ` · Fecha límite: <strong>${deb.fechaLimite}</strong>` : ""}
+              Class: <strong>${deb.tituloClase || "General"}</strong>
+              ${deb.fechaLimite ? ` · Due date: <strong>${deb.fechaLimite}</strong>` : ""}
             </p>
-            <p class="text-xs text-slate-700 bg-white p-3 rounded-lg border">${deb.instrucciones}</p>
+            <p class="text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200">${deb.instrucciones}</p>
             <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <input type="text" placeholder="Escribe tu respuesta o pega enlace (audio, Drive, doc)..."
-                class="entrega-input flex-1 border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white" />
+              <input type="text" placeholder="Type your response or paste link (audio, Drive, doc)..."
+                class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none" />
               <button type="button"
-                class="btn-enviar-entrega bg-yana-gold hover:bg-[#dca734] text-yana-navy font-extrabold px-4 py-2 rounded-lg text-xs">
-                Enviar Entrega
+                class="btn-enviar-entrega bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">
+                Submit Work
               </button>
             </div>
             <p class="estado-entrega text-[11px] text-emerald-700 font-semibold"></p>
@@ -602,7 +769,7 @@
             const resp = card.querySelector(".entrega-input").value.trim();
             const estEl = card.querySelector(".estado-entrega");
             if (!resp) {
-              estEl.textContent = "Escribe una respuesta o enlace antes de enviar.";
+              estEl.textContent = "Please write a response or paste a link before submitting.";
               return;
             }
             await setDoc(doc(db, "entregas_deberes", `${deb.id}_${user.uid}`), {
@@ -613,37 +780,37 @@
               respuesta: resp,
               entregadoEn: serverTimestamp()
             }, { merge: true });
-            estEl.textContent = "Entrega guardada correctamente.";
+            estEl.textContent = "Submission saved successfully.";
           });
 
           cont.appendChild(card);
         });
       });
 
-      // Calificaciones del estudiante
+      // Student grades
       onSnapshot(query(collection(db, "calificaciones"), where("estudianteId", "==", user.uid)), (calSnap) => {
         const cont = document.getElementById("lista-calificaciones-estudiante");
         cont.innerHTML = "";
         if (calSnap.empty) {
-          cont.innerHTML = `<p class="text-slate-500">Aún no tienes calificaciones registradas.</p>`;
+          cont.innerHTML = `<p class="text-slate-500">No grades recorded yet.</p>`;
           return;
         }
         calSnap.forEach((docC) => {
           const c = docC.data();
           const div = document.createElement("div");
-          div.className = "border border-yana-gold/40 bg-[#faf8f2] rounded-xl p-3 flex justify-between items-center gap-3";
+          div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center gap-3";
           div.innerHTML = `
             <div>
-              <p class="font-extrabold text-yana-navy text-sm">${c.actividad}</p>
-              <p class="text-slate-600">${c.tituloClase || "Evaluación"} ${c.observacion ? `· "${c.observacion}"` : ""}</p>
+              <p class="font-bold text-yana-navy text-sm">${c.actividad}</p>
+              <p class="text-slate-600">${c.tituloClase || "Assessment"} ${c.observacion ? `· "${c.observacion}"` : ""}</p>
             </div>
-            <span class="bg-yana-navy text-yana-gold font-extrabold px-3 py-1 rounded-lg text-sm">${c.nota}</span>
+            <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${c.nota}</span>
           `;
           cont.appendChild(div);
         });
       });
 
-      // Asistencias del estudiante
+      // Student attendance
       const qAsist = query(
         collection(db, "asistencias"),
         where("usuarioId", "==", user.uid),
@@ -653,20 +820,20 @@
         const ul = document.getElementById("lista-asistencias-estudiante");
         ul.innerHTML = "";
         if (aSnap.empty) {
-          ul.innerHTML = `<li class="text-slate-500">Aún no tienes asistencias registradas.</li>`;
+          ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`;
           return;
         }
         aSnap.forEach((docA) => {
           const a = docA.data();
           const hora = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "";
           const li = document.createElement("li");
-          li.className = "border rounded-lg p-2.5 flex justify-between items-center bg-[#faf8f2]";
+          li.className = "border border-yana-gold/40 rounded-2xl p-3 flex justify-between items-center bg-[#FAF7F0]";
           li.innerHTML = `
             <div>
-              <p class="font-bold text-yana-navy">${a.tituloClase || "Clase en vivo"}</p>
+              <p class="font-bold text-yana-navy">${a.tituloClase || "Live Class"}</p>
               <p class="text-slate-500">${hora}</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800">${a.estado}</span>
+            <span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${a.estado}</span>
           `;
           ul.appendChild(li);
         });
@@ -683,7 +850,7 @@
       try {
         if (typeof entrarClaseFn === "function") {
           const estado = await entrarClaseFn(primeraClase.id);
-          alert(`Asistencia registrada (${estado}). Abriendo Zoom...`);
+          alert(`Attendance logged (${estado}). Opening Zoom...`);
         }
         if (primeraClase.zoomUrl) window.open(primeraClase.zoomUrl, "_blank", "noopener");
       } catch (err) {
@@ -705,7 +872,7 @@
     document.getElementById("form-transferencia").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-transf");
-      msg.textContent = "Subiendo comprobante...";
+      msg.textContent = "Uploading receipt...";
       try {
         await registrarTransferencia({
           banco: document.getElementById("transf-banco").value,
@@ -715,7 +882,7 @@
           archivo: document.getElementById("transf-archivo").files[0]
         });
         e.target.reset();
-        msg.textContent = "Comprobante enviado. Queda pendiente de revisión.";
+        msg.textContent = "Receipt submitted. Awaiting verification.";
       } catch (err) {
         msg.textContent = err.message;
       }
