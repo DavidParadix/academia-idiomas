@@ -41,22 +41,63 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Mobile-friendly horizontal tab strip without visible ugly scrollbar */
-    .mobile-tab-strip {
+    /* Sidebar colapsable en escritorio y barra horizontal en móvil */
+    .sidebar-vertical {
+      width: 100%;
+      transition: width 0.22s ease;
+    }
+    @media (min-width: 1024px) {
+      .sidebar-vertical {
+        width: 18rem;
+        flex-shrink: 0;
+      }
+      .sidebar-vertical.collapsed {
+        width: 5.25rem;
+      }
+      .sidebar-vertical.collapsed .nav-label,
+      .sidebar-vertical.collapsed .sidebar-section-title {
+        display: none;
+      }
+      .sidebar-vertical.collapsed .prof-tab {
+        justify-content: center;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+
+    .mobile-menu-row {
       display: flex;
+      flex-direction: row;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 0.45rem;
-      padding-bottom: 2px;
+      gap: 0.4rem;
     }
-    .mobile-tab-strip::-webkit-scrollbar {
-      display: none;
+    .mobile-menu-row::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 1024px) {
+      .mobile-menu-row {
+        flex-direction: column;
+        overflow-x: visible;
+        gap: 0.35rem;
+      }
     }
+
     .prof-tab {
       flex: 0 0 auto;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: left;
+    }
+    @media (min-width: 1024px) {
+      .prof-tab {
+        flex: unset;
+        white-space: normal;
+        width: 100%;
+      }
     }
 
     [data-es] {
@@ -94,7 +135,7 @@
       transform: translateY(0);
     }
 
-    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
@@ -113,19 +154,29 @@
        TOP HEADER
   ========================================================== -->
   <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="../index.html" class="flex items-center gap-3 sm:gap-4 group min-w-0">
-        <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
-          class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
-        <div class="min-w-0">
-          <span class="font-serif-editorial font-semibold text-xs sm:text-lg tracking-wider block leading-snug text-[#D6AF5C] truncate">
-            YANA'S ACCENT METHOD ACADEMY · FACULTY
-          </span>
-          <span id="info-profesor" class="text-[11px] text-slate-300 block truncate">Loading session...</span>
-        </div>
-      </a>
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-toggle-sidebar" type="button" title="Toggle vertical menu"
+          class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-sm font-bold">
+          ☰
+        </button>
+
+        <a href="../index.html" class="flex items-center gap-3 group min-w-0">
+          <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
+            class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
+          <div class="min-w-0">
+            <span class="font-serif-editorial font-semibold text-xs sm:text-base tracking-wider block leading-snug text-[#D6AF5C] truncate">
+              YANA'S ACCENT METHOD ACADEMY · FACULTY
+            </span>
+            <span id="info-profesor" class="text-[11px] text-slate-300 block truncate">Loading session...</span>
+          </div>
+        </a>
+      </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <span id="badge-tickets-admin" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+          Admin Sync: <strong id="count-admin-sync">0</strong>
+        </span>
         <a href="../index.html"
           class="text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
           View Website
@@ -136,601 +187,1013 @@
         </button>
       </div>
     </div>
-
-    <!-- =========================================================
-         TEACHER INTERNAL MENU (MOBILE HORIZONTAL SCROLL + DESKTOP)
-    ========================================================== -->
-    <nav style="background-color: #101e38;" class="border-t border-[#D6AF5C]/40">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5">
-        <div class="mobile-tab-strip lg:flex-wrap text-xs font-medium">
-          <button type="button" data-ptab="programar" class="prof-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
-            📅 Schedule Classes
-          </button>
-          <button type="button" data-ptab="clases" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            📚 My Classes &amp; Lesson Plans
-          </button>
-          <button type="button" data-ptab="zoom-sala" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            🎥 Internal Zoom Room
-          </button>
-          <button type="button" data-ptab="notas-asistencia" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            📝 Attendance &amp; Grades
-          </button>
-          <button type="button" data-ptab="ia" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            ✨ AI Teaching Assistant
-          </button>
-          <button type="button" data-ptab="materiales" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            📂 Class &amp; Student Materials
-          </button>
-          <button type="button" data-ptab="deberes" class="prof-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
-            📌 Homework &amp; Practice
-          </button>
-        </div>
-      </div>
-    </nav>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
+  <!-- =========================================================
+       SHELL: VERTICAL MENU (LEFT) + WORKSPACE (RIGHT)
+  ========================================================== -->
+  <div class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
 
-    <!-- =======================================================
-         1. SCHEDULE CLASSES
-    ======================================================== -->
-    <section id="vista-programar" class="prof-vista activa space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-            Live Sessions
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">Schedule a New Live Class (Zoom)</h2>
-
-          <form id="form-clase" class="space-y-3.5">
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Class Title</label>
-              <input id="clase-titulo" type="text" required placeholder="e.g., Pronunciation & Listening: TH Accent"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
-                <select id="clase-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="Inglés">English</option>
-                  <option value="Español">Spanish</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
-                <select id="clase-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="A1">A1</option>
-                  <option value="A2">A2</option>
-                  <option value="B1">B1</option>
-                  <option value="B2">B2</option>
-                  <option value="C1">C1</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Date &amp; Time</label>
-                <input id="clase-fecha" type="datetime-local" required
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-              <div>
-                <label data-es="Minutos de tolerancia antes de marcar ingreso tardío" class="block text-xs font-medium text-yana-navy mb-1">Grace Period (min)</label>
-                <input id="clase-tolerancia" type="number" value="5" min="0" max="60"
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Zoom Meeting Link</label>
-              <input id="clase-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-
-            <button type="submit"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
-              Save Live Class →
-            </button>
-          </form>
-          <p id="msg-clase" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
-
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-            Faculty Quick Guide
-          </span>
-          <h3 class="text-lg font-semibold text-yana-navy">Recommended Class Workflow</h3>
-          <ul class="space-y-2.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-            <li>Schedule the class with its Zoom link and check-in grace window.</li>
-            <li data-es="Sube tu plan de sesión en Mis Clases y Planificaciones antes de abrir la sala.">
-              Go to <strong>My Classes &amp; Lesson Plans</strong> to upload your session plan before starting.
-            </li>
-            <li data-es="Abre la Sala Zoom Interna para lanzar la sesión y registrar tu asistencia al instante.">
-              Open <strong>Internal Zoom Room</strong> to launch the meeting and log your attendance automatically.
-            </li>
-            <li data-es="Comparte diapositivas, recursos con IA y tareas desde Materiales y Deberes.">
-              Share slide decks, AI resources, and assignments in <strong>Class &amp; Student Materials</strong> and <strong>Homework &amp; Practice</strong>.
-            </li>
-          </ul>
-        </div>
+    <!-- VERTICAL TEACHER MENU -->
+    <aside id="sidebar-profesor" style="background-color: #101e38;"
+      class="sidebar-vertical text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#D6AF5C]/60 px-3 sm:px-4 py-3 lg:py-5 lg:min-h-[calc(100vh-80px)]">
+      <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
+        <span>Faculty Menu</span>
+        <span>YANA</span>
       </div>
-    </section>
 
-    <!-- =======================================================
-         2. MY CLASSES & LESSON PLANS
-    ======================================================== -->
-    <section id="vista-clases" class="prof-vista space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-            Assigned Sessions
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">My Scheduled Classes</h2>
+      <nav class="mobile-menu-row text-xs font-medium">
+        <button type="button" data-ptab="evaluaciones" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>🎯</span>
+          <span class="nav-label" data-es="Revisa el diagnóstico, asigna nivel y habilita el pago">Placement &amp; Level Activation</span>
+        </button>
 
-          <div id="lista-clases-profesor" class="space-y-2.5 max-h-[420px] overflow-y-auto text-xs">
-            <p class="text-slate-500">Loading classes...</p>
-          </div>
-        </div>
+        <button type="button" data-ptab="calendario" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>🗓️</span>
+          <span class="nav-label">Class Calendar &amp; Feedback</span>
+        </button>
 
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-            Lesson Planning
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Save / Upload Lesson Plan</h2>
+        <button type="button" data-ptab="programar" class="prof-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold transition">
+          <span>📅</span>
+          <span class="nav-label">Schedule Classes</span>
+        </button>
 
-          <form id="form-planificacion" class="space-y-3">
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Target Class</label>
-              <select id="plan-clase" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                <option value="">-- Select a class --</option>
+        <button type="button" data-ptab="clases" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>📚</span>
+          <span class="nav-label">My Classes &amp; Lesson Plans</span>
+        </button>
+
+        <button type="button" data-ptab="zoom-sala" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>🎥</span>
+          <span class="nav-label">Internal Zoom Room</span>
+        </button>
+
+        <button type="button" data-ptab="notas-asistencia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>📝</span>
+          <span class="nav-label" data-es="Planilla de calificaciones, Drive embebido y envío al Admin">Grades Sheet &amp; Admin Sync</span>
+        </button>
+
+        <button type="button" data-ptab="ia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>✨</span>
+          <span class="nav-label">AI Teaching Assistant</span>
+        </button>
+
+        <button type="button" data-ptab="materiales" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>📂</span>
+          <span class="nav-label">Class &amp; Student Materials</span>
+        </button>
+
+        <button type="button" data-ptab="deberes" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>📌</span>
+          <span class="nav-label">Homework &amp; Practice</span>
+        </button>
+
+        <button type="button" data-ptab="admin-enlace" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>🛡️</span>
+          <span class="nav-label" data-es="Reportes, incidencias, pagos y seguimiento con el Administrador">Admin Requests &amp; Reports</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 px-4 sm:px-7 py-7">
+
+      <!-- =======================================================
+           0. PLACEMENT EVALUATION & LEVEL ACTIVATION FOR PAYMENT
+      ======================================================== -->
+      <section id="vista-evaluaciones" class="prof-vista space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Left: Diagnostic Evaluation Results -->
+          <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  Diagnostic Results
+                </span>
+                <h2 class="text-xl font-semibold text-yana-navy mt-2">Student Placement Evaluations</h2>
+              </div>
+              <select id="filtro-eval-estado" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
+                <option value="todos">All Evaluations</option>
+                <option value="pendiente_revision">Pending Teacher Review</option>
+                <option value="nivel_activado">Level Activated (Ready to Pay)</option>
+                <option value="pagado_activo">Paid &amp; Active</option>
               </select>
             </div>
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Learning &amp; Phonetics / Accent Objective</label>
-              <input id="plan-objetivo" type="text" required placeholder="e.g., Master vowel reduction and question intonation"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Session Structure / Breakdown</label>
-              <textarea id="plan-detalle" rows="5" required placeholder="1. Warm-up (10 min)&#10;2. Accent &amp; Ear Training (20 min)&#10;3. Roleplay / Speaking Practice (20 min)&#10;4. Feedback &amp; Homework (10 min)"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Presentation / Resource Link (optional)</label>
-              <input id="plan-recurso" type="url" placeholder="https://docs.google.com/presentation/..."
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-            <button type="submit"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Save Lesson Plan →
-            </button>
-          </form>
-          <p id="msg-planificacion" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
-      </div>
 
-      <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-        <h3 class="text-lg font-semibold text-yana-navy mb-3">Saved Lesson Plans</h3>
-        <div id="lista-planificaciones" class="space-y-2.5 text-xs">
-          <p class="text-slate-500">No lesson plans saved yet.</p>
-        </div>
-      </div>
-    </section>
+            <div id="lista-evaluaciones-diagnosticas" class="space-y-3 max-h-[540px] overflow-y-auto text-xs">
+              <p class="text-slate-500">Loading diagnostic evaluations...</p>
+            </div>
+          </div>
 
-    <!-- =======================================================
-         3. INTERNAL ZOOM ROOM
-    ======================================================== -->
-    <section id="vista-zoom-sala" class="prof-vista space-y-6">
-      <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <!-- Right: Assign Level & Unlock Payment Flow -->
+          <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              Integrated Virtual Classroom
+              Level Placement &amp; Payment Unlock
             </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-2">Internal Zoom Meeting Room</h2>
-          </div>
+            <h2 class="text-xl font-semibold text-yana-navy mt-1">Assign Level &amp; Activate Student Plan</h2>
+            <p class="text-xs text-slate-600 leading-relaxed"
+              data-es="Al activar el nivel y el plan acordado en la clase de prueba, el estudiante podrá ver su nivel asignado, completar su pago y luego acceder a sus sesiones regulares.">
+              Once you evaluate the student and trial session, assign their CEFR level and agreed plan so they can pay and unlock regular classes.
+            </p>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="sala-clase-select" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-              <option value="">-- Choose a class --</option>
-            </select>
-            <button id="btn-registrar-asist-sala" type="button"
-              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">
-              Log My Attendance
-            </button>
-            <a id="btn-abrir-zoom-ext" href="#" target="_blank" rel="noopener"
-              class="bg-yana-navy hover:bg-[#203868] text-white font-semibold px-4 py-2 rounded-full text-xs">
-              Open External Zoom ↗
-            </a>
+            <form id="form-activar-nivel" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Student</label>
+                  <select id="act-estudiante" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- Select student --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Level</label>
+                  <select id="act-nivel" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2">A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper-Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Course / Track</label>
+                  <select id="act-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Inglés">English Accent &amp; Fluency</option>
+                    <option value="Español">Spanish</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Agreed Package</label>
+                  <select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="8x45_custom">8 Sessions × 45 min</option>
+                    <option value="16x30_60">16 Sessions / Month ($60)</option>
+                    <option value="16x45_80">16 Sessions × 45m / Month ($80)</option>
+                    <option value="16x60_100">16 Sessions × 60m / Month ($100)</option>
+                    <option value="20x30_120">20 Sessions / Month ($120)</option>
+                    <option value="20x45_170">20 Sessions × 45m / Month ($170)</option>
+                    <option value="20x60_220">20 Sessions × 60m / Month ($220)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Flow Stage / Status</label>
+                  <select id="act-estado-flujo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="habilitado_pago">Activate Level &amp; Enable Payment</option>
+                    <option value="activo_pagado">Paid &amp; Active (Classes Enabled)</option>
+                    <option value="bloqueado_pago">Blocked (Pending Payment)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Total Sessions Quota</label>
+                  <input id="act-sesiones-total" type="number" min="1" max="60" value="8"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Sessions Completed</label>
+                  <input id="act-sesiones-usadas" type="number" min="0" max="60" value="0"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Minutes / Session</label>
+                  <input id="act-duracion-min" type="number" min="15" max="120" step="5" value="45"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Teacher Diagnostic &amp; Accent Feedback</label>
+                <textarea id="act-feedback" rows="3" placeholder="e.g., Strong comprehension; needs work on vowel reduction and connected speech. Ready for B1 plan."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+                Save Level &amp; Enable Payment / Class Access →
+              </button>
+            </form>
+            <p id="msg-activar-nivel" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
           </div>
         </div>
 
-        <p id="msg-sala-zoom" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+        <!-- Student Placement & Quota Overview Table -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
+          <h3 class="text-lg font-semibold text-yana-navy">Students Level, Payment Status &amp; Session Quota</h3>
+          <div id="tabla-estudiantes-nivel" class="overflow-x-auto text-xs">
+            <p class="text-slate-500">Loading students...</p>
+          </div>
+        </div>
+      </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 space-y-2">
-            <div class="rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[420px] flex flex-col">
-              <div class="bg-yana-navy text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span id="sala-titulo-activa" class="font-semibold text-yana-gold">Select a class to load the room</span>
-                <span data-es="Si Zoom impide mostrar la sala incrustada, haz clic en Abrir en Zoom Externo." class="text-slate-300 text-[11px]">
-                  If Zoom blocks embedded frames, use "Open External Zoom"
-                </span>
-              </div>
-              <iframe id="zoom-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
-                class="w-full flex-1 min-h-[380px] bg-white"></iframe>
+      <!-- =======================================================
+           0B. CLASS CALENDAR & SESSION FEEDBACK (VIDEO FLOW)
+      ======================================================== -->
+      <section id="vista-calendario" class="prof-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Weekly Schedule
+              </span>
+              <h2 class="text-xl font-semibold text-yana-navy mt-2">Class Calendar &amp; Session Feedback</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button id="btn-cal-prev" type="button" class="px-3 py-1.5 rounded-full border border-slate-300 hover:bg-[#FAF7F0]">← Prev Week</button>
+              <span id="cal-rango-semana" class="font-semibold text-yana-navy px-2">Current Week</span>
+              <button id="btn-cal-next" type="button" class="px-3 py-1.5 rounded-full border border-slate-300 hover:bg-[#FAF7F0]">Next Week →</button>
             </div>
           </div>
 
-          <div class="lg:col-span-4 space-y-4">
-            <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
-              <h3 class="text-xs font-bold uppercase text-yana-navy">Live Class Attendance</h3>
-              <div id="sala-asist-profesor" class="text-xs bg-white border border-slate-200 p-2.5 rounded-xl">
-                Select a class to inspect attendance.
+          <div class="flex flex-wrap gap-3 text-[11px] bg-[#FAF7F0] p-3 rounded-2xl border border-yana-gold/40">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-200 border border-emerald-500"></span> Completed</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400"></span> Scheduled / Trial</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-400"></span> Recovery</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-400"></span> Missed / Unpaid Block</span>
+          </div>
+
+          <div id="grid-calendario-semanal" class="grid grid-cols-1 md:grid-cols-7 gap-3 text-xs"></div>
+        </div>
+
+        <!-- Session Feedback Drawer/Panel -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
+          <h3 class="text-lg font-semibold text-yana-navy">Class Completion &amp; Feedback Log</h3>
+          <form id="form-feedback-sesion" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Session / Class</label>
+              <select id="fb-clase-id" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                <option value="">-- Select class --</option>
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Status</label>
+              <select id="fb-estado" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs">
+                <option value="Completed">Completed</option>
+                <option value="Trial Completed">Trial Completed</option>
+                <option value="Recovery Completed">Recovery Completed</option>
+                <option value="Missed">Missed</option>
+              </select>
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Class Feedback (Warm-up, Focus, Pronunciation, Quiz)</label>
+              <textarea id="fb-texto" rows="2" required placeholder="e.g., Warm-up, Pronunciation Focus, Linking Sounds, Speaking Practice, Quiz..."
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2 text-xs"></textarea>
+            </div>
+            <div class="md:col-span-12">
+              <button type="submit" class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-5 py-2 rounded-full text-xs">
+                Save Class Feedback &amp; Update Quota →
+              </button>
+              <span id="msg-feedback-sesion" class="ml-3 text-xs text-emerald-700 font-semibold"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           1. SCHEDULE CLASSES
+      ======================================================== -->
+      <section id="vista-programar" class="prof-vista activa space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Live Sessions
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">Schedule a New Live Class (Zoom)</h2>
+
+            <form id="form-clase" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Class Title</label>
+                <input id="clase-titulo" type="text" required placeholder="e.g., Pronunciation & Listening: TH Accent"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
-              <ul id="sala-asist-estudiantes" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></ul>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+                  <select id="clase-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Inglés">English</option>
+                    <option value="Español">Spanish</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
+                  <select id="clase-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Session Type</label>
+                  <select id="clase-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Regular">Regular Class</option>
+                    <option value="Trial">Free Trial / Placement</option>
+                    <option value="Recovery">Recovery Class</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Date &amp; Time</label>
+                  <input id="clase-fecha" type="datetime-local" required
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label data-es="Minutos de tolerancia antes de marcar ingreso tardío" class="block text-xs font-medium text-yana-navy mb-1">Grace Period (min)</label>
+                  <input id="clase-tolerancia" type="number" value="5" min="0" max="60"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Zoom Meeting Link</label>
+                <input id="clase-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+                Save Live Class →
+              </button>
+            </form>
+            <p id="msg-clase" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Faculty Quick Guide
+            </span>
+            <h3 class="text-lg font-semibold text-yana-navy">Recommended Class Workflow</h3>
+            <ul class="space-y-2.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+              <li data-es="Revisa la evaluación diagnóstica y activa el nivel del alumno para habilitar su pago.">
+                Review diagnostic results in <strong>Placement &amp; Level Activation</strong> and unlock payment/regular classes.
+              </li>
+              <li>Schedule the class with its Zoom link and check-in grace window.</li>
+              <li data-es="Abre la Sala Zoom Interna para lanzar la sesión y registrar tu asistencia al instante.">
+                Open <strong>Internal Zoom Room</strong> to launch the meeting and log attendance automatically.
+              </li>
+              <li data-es="Usa la planilla de calificaciones o incrusta tu hoja de Google Drive sincronizada con el Administrador.">
+                Use the <strong>Grades Sheet &amp; Admin Sync</strong> tab or embed an editable Google Drive sheet connected to the Admin.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2. MY CLASSES & LESSON PLANS
+      ======================================================== -->
+      <section id="vista-clases" class="prof-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Assigned Sessions
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">My Scheduled Classes</h2>
+
+            <div id="lista-clases-profesor" class="space-y-2.5 max-h-[420px] overflow-y-auto text-xs">
+              <p class="text-slate-500">Loading classes...</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Lesson Planning
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Save / Upload Lesson Plan</h2>
+
+            <form id="form-planificacion" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Target Class</label>
+                <select id="plan-clase" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                  <option value="">-- Select a class --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Learning &amp; Phonetics / Accent Objective</label>
+                <input id="plan-objetivo" type="text" required placeholder="e.g., Master vowel reduction and question intonation"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Session Structure / Breakdown</label>
+                <textarea id="plan-detalle" rows="5" required placeholder="1. Warm-up (10 min)&#10;2. Accent &amp; Ear Training (20 min)&#10;3. Roleplay / Speaking Practice (20 min)&#10;4. Feedback &amp; Homework (10 min)"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Presentation / Resource Link (optional)</label>
+                <input id="plan-recurso" type="url" placeholder="https://docs.google.com/presentation/..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Save Lesson Plan →
+              </button>
+            </form>
+            <p id="msg-planificacion" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+          <h3 class="text-lg font-semibold text-yana-navy mb-3">Saved Lesson Plans</h3>
+          <div id="lista-planificaciones" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">No lesson plans saved yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. INTERNAL ZOOM ROOM
+      ======================================================== -->
+      <section id="vista-zoom-sala" class="prof-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Integrated Virtual Classroom
+              </span>
+              <h2 class="text-xl font-semibold text-yana-navy mt-2">Internal Zoom Meeting Room</h2>
             </div>
 
-            <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
-              <h3 class="text-xs font-bold uppercase text-yana-navy">In-Class Notepad</h3>
-              <textarea id="sala-notas" rows="6" placeholder="Jot down pronunciation notes, vocabulary, or review topics..."
-                class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="sala-clase-select" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                <option value="">-- Choose a class --</option>
+              </select>
+              <button id="btn-registrar-asist-sala" type="button"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">
+                Log My Attendance
+              </button>
+              <a id="btn-abrir-zoom-ext" href="#" target="_blank" rel="noopener"
+                class="bg-yana-navy hover:bg-[#203868] text-white font-semibold px-4 py-2 rounded-full text-xs">
+                Open External Zoom ↗
+              </a>
+            </div>
+          </div>
+
+          <p id="msg-sala-zoom" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 space-y-2">
+              <div class="rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[420px] flex flex-col">
+                <div class="bg-yana-navy text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span id="sala-titulo-activa" class="font-semibold text-yana-gold">Select a class to load the room</span>
+                  <span data-es="Si Zoom impide mostrar la sala incrustada, haz clic en Abrir en Zoom Externo." class="text-slate-300 text-[11px]">
+                    If Zoom blocks embedded frames, use "Open External Zoom"
+                  </span>
+                </div>
+                <iframe id="zoom-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
+                  class="w-full flex-1 min-h-[380px] bg-white"></iframe>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-4">
+              <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
+                <h3 class="text-xs font-bold uppercase text-yana-navy">Live Class Attendance</h3>
+                <div id="sala-asist-profesor" class="text-xs bg-white border border-slate-200 p-2.5 rounded-xl">
+                  Select a class to inspect attendance.
+                </div>
+                <ul id="sala-asist-estudiantes" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></ul>
+              </div>
+
+              <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
+                <h3 class="text-xs font-bold uppercase text-yana-navy">In-Class Notepad</h3>
+                <textarea id="sala-notas" rows="6" placeholder="Jot down pronunciation notes, vocabulary, or review topics..."
+                  class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =======================================================
-         4. ATTENDANCE & GRADES
-    ======================================================== -->
-    <section id="vista-notas-asistencia" class="prof-vista space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-            Zoom Attendance
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-1">Attendance Log by Class</h2>
-          <p data-es="Los ingresos desde la sala se registran automáticamente y también puedes marcar asistencia manual aquí." class="text-xs text-slate-600">
-            Session check-ins appear here automatically; you can also mark a student present manually.
+      <!-- =======================================================
+           4. ATTENDANCE, GRADES SHEET + GOOGLE DRIVE EMBED + ADMIN SYNC
+      ======================================================== -->
+      <section id="vista-notas-asistencia" class="prof-vista space-y-6">
+        <!-- Top Row: Attendance + Single Grade Entry -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Zoom Attendance
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-1">Attendance Log by Class</h2>
+            <p data-es="Los ingresos desde la sala se registran automáticamente y también puedes marcar asistencia manual aquí." class="text-xs text-slate-600">
+              Session check-ins appear here automatically; you can also mark a student present manually.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="asist-clase-filtro" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold">
+                <option value="">-- Class --</option>
+              </select>
+              <select id="asist-est-manual" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-2.5 py-2 text-xs">
+                <option value="">-- Student --</option>
+              </select>
+              <button id="btn-marcar-asist-manual" type="button"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-2 rounded-full text-xs">
+                Mark Present
+              </button>
+            </div>
+
+            <div id="panel-asistencia" class="border-t border-yana-gold/40 pt-3">
+              <div id="asistencia-profesor" class="text-xs bg-[#FAF7F0] border border-yana-gold/40 p-2.5 rounded-xl mb-2">
+                Select a class to view attendance details.
+              </div>
+              <ul id="asistencia-estudiantes" class="space-y-1.5 text-xs max-h-56 overflow-y-auto"></ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Academic Assessment · Admin Sync
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-1 mb-3">Record Student Grade</h2>
+
+            <form id="form-calificacion" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Student</label>
+                  <select id="cal-estudiante" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- Select student --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Class / Unit</label>
+                  <select id="cal-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- General / Assessment --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Activity or Rubric</label>
+                  <input id="cal-actividad" type="text" required placeholder="e.g., Speaking & Accent Test 1"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Score (e.g., out of 10 or 100)</label>
+                  <input id="cal-nota" type="number" step="0.1" min="0" max="100" required placeholder="e.g., 9.5"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Feedback / Observation</label>
+                <input id="cal-observacion" type="text" placeholder="e.g., Great fluency; refine final /θ/ articulation"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Save Grade &amp; Share with Admin →
+              </button>
+            </form>
+            <p id="msg-calificacion" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+        </div>
+
+        <!-- Spreadsheet-Style Grades & Session Control Matrix (Reference Image Style) -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Spreadsheet Matrix · Synced with Admin
+              </span>
+              <h3 class="text-lg font-semibold text-yana-navy mt-1">Monthly Student Grades &amp; Session Grid</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="bg-[#FAF7F0] border border-yana-gold/60 rounded-xl px-3 py-1.5">
+                Total Logged Marks: <strong id="grid-total-clases" class="text-yana-navy">0</strong>
+              </div>
+              <div class="bg-[#FAF7F0] border border-yana-gold/60 rounded-xl px-3 py-1.5">
+                Avg Grade: <strong id="grid-promedio-notas" class="text-yana-navy">0.0</strong>
+              </div>
+              <button id="btn-guardar-matriz-admin" type="button"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full">
+                Sync Grid with Admin
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600" data-es="Haz clic en cualquier celda de sesión/nota para alternar o editar su valor (ej. 9.5, 45A, 30P, OK) y sincronizarlo con el Administrador.">
+            Click any cell to edit a grade or session mark (e.g., <code>9.5</code>, <code>45A</code>, <code>30P</code>) and sync directly with the Admin.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <select id="asist-clase-filtro" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold">
-              <option value="">-- Class --</option>
-            </select>
-            <select id="asist-est-manual" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-2.5 py-2 text-xs">
-              <option value="">-- Student --</option>
-            </select>
-            <button id="btn-marcar-asist-manual" type="button"
-              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-2 rounded-full text-xs">
-              Mark Present
-            </button>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-yana-navy text-white">
+                  <th class="p-2.5 border-r border-white/15">ID / Code</th>
+                  <th class="p-2.5 border-r border-white/15">Student Name</th>
+                  <th class="p-2.5 border-r border-white/15">Plan / Level</th>
+                  <th class="p-2.5 border-r border-white/15">Type</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S1</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S2</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S3</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S4</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S5</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S6</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S7</th>
+                  <th class="p-2.5 border-r border-white/15 text-center">S8</th>
+                  <th class="p-2.5 text-center bg-[#101e38] text-[#D6AF5C]">Avg / Total</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-matriz-calificaciones"></tbody>
+            </table>
           </div>
-
-          <div id="panel-asistencia" class="border-t border-yana-gold/40 pt-3">
-            <div id="asistencia-profesor" class="text-xs bg-[#FAF7F0] border border-yana-gold/40 p-2.5 rounded-xl mb-2">
-              Select a class to view attendance details.
-            </div>
-            <ul id="asistencia-estudiantes" class="space-y-1.5 text-xs max-h-60 overflow-y-auto"></ul>
-          </div>
+          <p id="msg-matriz-admin" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
         </div>
 
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-            Academic Assessment
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-1 mb-3">Record Student Grade</h2>
-
-          <form id="form-calificacion" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Student</label>
-                <select id="cal-estudiante" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- Select student --</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Class / Unit</label>
-                <select id="cal-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- General / Assessment --</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Activity or Rubric</label>
-                <input id="cal-actividad" type="text" required placeholder="e.g., Speaking & Accent Test 1"
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Score (e.g., out of 10 or 100)</label>
-                <input id="cal-nota" type="number" step="0.1" min="0" max="100" required placeholder="e.g., 9.5"
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-            </div>
-
+        <!-- Embedded Editable Google Drive Sheet / Document Connected to Admin -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Feedback / Observation</label>
-              <input id="cal-observacion" type="text" placeholder="e.g., Great fluency; refine final /θ/ articulation"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                Google Drive Embed · Editable Inside Portal
+              </span>
+              <h3 class="text-lg font-semibold text-yana-navy mt-1">Google Drive Grades Sheet (Embedded Editor)</h3>
             </div>
+            <span class="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full font-semibold">
+              Visible to Administrator
+            </span>
+          </div>
 
-            <button type="submit"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Save Grade →
-            </button>
+          <p class="text-xs text-slate-600"
+            data-es="Pega el enlace de tu Google Sheet o archivo de Google Drive (asegúrate de tener permiso de edición con tu cuenta de Google). Podrás editarlo aquí mismo y el Administrador verá el enlace y las notas sincronizadas.">
+            Paste your Google Sheets / Google Drive link to edit it right here inside the portal while keeping it linked with the Administrator.
+          </p>
+
+          <form id="form-drive-sheet" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-4">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Sheet / Period Title</label>
+              <input id="drive-titulo" type="text" placeholder="e.g., December 2026 Grades & Attendance Sheet"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div class="md:col-span-6">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Google Drive / Google Sheets Link</label>
+              <input id="drive-url" type="url" required placeholder="https://docs.google.com/spreadsheets/d/..."
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div class="md:col-span-2 flex gap-1.5">
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2 px-3 rounded-full text-xs transition">
+                Load &amp; Save
+              </button>
+            </div>
           </form>
-          <p id="msg-calificacion" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
-      </div>
+          <p id="msg-drive-sheet" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
 
-      <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-        <h3 class="text-lg font-semibold text-yana-navy mb-3">Recorded Grades History</h3>
-        <div id="lista-calificaciones" class="space-y-2 text-xs">
-          <p class="text-slate-500">Loading grades...</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         5. AI TEACHING ASSISTANT
-    ======================================================== -->
-    <section id="vista-ia" class="prof-vista space-y-6">
-      <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-8">
-        <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-          AI Teaching Assistant
-        </span>
-        <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">
-          Generate Presentations, Guides, Lesson Plans, or Exercises with AI
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
-          <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
-            <select id="ia-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-              <option value="Inglés">English</option>
-              <option value="Español">Spanish</option>
-            </select>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl px-4 py-2.5 text-xs">
+            <span id="drive-estado-actual" class="text-slate-700 font-medium">No Google Drive sheet loaded yet.</span>
+            <a id="drive-enlace-externo" href="#" target="_blank" rel="noopener"
+              class="text-yana-navy underline font-semibold hidden">Open in Google Drive ↗</a>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
-            <select id="ia-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-              <option value="A1">A1</option>
-              <option value="A2">A2</option>
-              <option value="B1">B1</option>
-              <option value="B2">B2</option>
-              <option value="C1">C1</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Material Type</label>
-            <select id="ia-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-              <option value="ia_presentacion">Presentation Script / Slides</option>
-              <option value="ia_guia">Class &amp; Accent Guide</option>
-              <option value="ia_plan_clase">Lesson Plan &amp; Activity</option>
-              <option value="ia_ejercicios">Practice Exercises</option>
-              <option value="ia_dialogo">Dialogue / Conversation</option>
-              <option value="ia_vocabulario">Vocabulary &amp; Examples</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Topic</label>
-            <input id="ia-tema" type="text" placeholder="e.g., Job Interview or Linking Sounds"
-              class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-          </div>
-        </div>
 
-        <div class="mb-4">
-          <label class="block text-xs font-medium text-yana-navy mb-1">Additional Instructions (optional)</label>
-          <input id="ia-extra" type="text" placeholder="e.g., 6 slides with pronunciation examples and pair speaking activity"
-            class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <button id="btn-generar-ia" type="button"
-            class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition">
-            Generate with AI
-          </button>
-          <span id="estado-ia" class="text-xs text-slate-600 font-medium"></span>
-        </div>
-
-        <div class="mt-5 space-y-3 pt-5 border-t border-slate-200">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="md:col-span-2">
-              <label class="block text-xs font-medium text-yana-navy mb-1">Title to Save / Share</label>
-              <input id="ia-titulo-compartir" type="text" placeholder="Teaching resource title"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+          <div class="rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[520px] flex flex-col">
+            <div class="bg-yana-navy text-white px-4 py-2 flex items-center justify-between text-xs">
+              <span class="text-yana-gold font-semibold">Embedded Google Drive Editor</span>
+              <span class="text-[11px] text-slate-300">Changes made in Google Drive update automatically for Teacher &amp; Admin</span>
             </div>
+            <iframe id="iframe-google-drive" src="about:blank"
+              allow="autoplay; clipboard-write; encrypted-media"
+              class="w-full flex-1 min-h-[480px] bg-white"></iframe>
+          </div>
+        </div>
+
+        <!-- Recorded Grades History -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+          <h3 class="text-lg font-semibold text-yana-navy mb-3">Recorded Grades History (Synced with Admin)</h3>
+          <div id="lista-calificaciones" class="space-y-2 text-xs">
+            <p class="text-slate-500">Loading grades...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           5. AI TEACHING ASSISTANT
+      ======================================================== -->
+      <section id="vista-ia" class="prof-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-8">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+            AI Teaching Assistant
+          </span>
+          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">
+            Generate Presentations, Guides, Lesson Plans, or Exercises with AI
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Resource Visibility</label>
-              <select id="ia-destino" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                <option value="estudiantes">Students (Matching Level/Language)</option>
-                <option value="solo_docente">My Teacher Library Only</option>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+              <select id="ia-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="Inglés">English</option>
+                <option value="Español">Spanish</option>
               </select>
             </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
+              <select id="ia-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Material Type</label>
+              <select id="ia-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="ia_presentacion">Presentation Script / Slides</option>
+                <option value="ia_guia">Class &amp; Accent Guide</option>
+                <option value="ia_plan_clase">Lesson Plan &amp; Activity</option>
+                <option value="ia_ejercicios">Practice Exercises</option>
+                <option value="ia_dialogo">Dialogue / Conversation</option>
+                <option value="ia_vocabulario">Vocabulary &amp; Examples</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Topic</label>
+              <input id="ia-tema" type="text" placeholder="e.g., Job Interview or Linking Sounds"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-medium text-yana-navy mb-1">Generated Content (editable before publishing)</label>
-            <textarea id="ia-resultado" rows="10"
-              class="w-full border border-slate-300 rounded-2xl p-3.5 text-sm font-mono bg-[#FAF7F0] focus:border-[#D6AF5C] focus:outline-none"></textarea>
+          <div class="mb-4">
+            <label class="block text-xs font-medium text-yana-navy mb-1">Additional Instructions (optional)</label>
+            <input id="ia-extra" type="text" placeholder="e.g., 6 slides with pronunciation examples and pair speaking activity"
+              class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
           </div>
 
-          <button id="btn-compartir-ia" type="button"
-            class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm transition">
-            Publish Material →
-          </button>
-          <p id="msg-compartir" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         6. CLASS & STUDENT MATERIALS
-    ======================================================== -->
-    <section id="vista-materiales" class="prof-vista space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-            Learning Resources
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Upload Material for Class and/or Student</h2>
-
-          <form id="form-material-asignado" class="space-y-3">
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Material / Presentation Title</label>
-              <input id="mat-titulo" type="text" required placeholder="e.g., Week 3 Presentation - Phrasal Verbs"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Assign to Class</label>
-                <select id="mat-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- Any class in level --</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Assign to Specific Student</label>
-                <select id="mat-estudiante" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- All students in class/level --</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Format</label>
-                <select id="mat-formato" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="presentacion">Presentation / Slides</option>
-                  <option value="documento">Guide / Document</option>
-                  <option value="audio_video">Audio / Video</option>
-                  <option value="enlace">External Link</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
-                <select id="mat-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="Inglés">English</option>
-                  <option value="Español">Spanish</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
-                <select id="mat-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="A1">A1</option>
-                  <option value="A2">A2</option>
-                  <option value="B1">B1</option>
-                  <option value="B2">B2</option>
-                  <option value="C1">C1</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">File / Presentation Link (Google Drive, Slides, Canva, etc.)</label>
-              <input id="mat-url" type="url" placeholder="https://..."
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Resource Notes or Summary</label>
-              <textarea id="mat-contenido" rows="3" placeholder="Instructions or notes for the student..."
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
-            </div>
-
-            <button type="submit"
-              class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Assign &amp; Publish Material →
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btn-generar-ia" type="button"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Generate with AI
             </button>
-          </form>
-          <p id="msg-material-asignado" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
+            <span id="estado-ia" class="text-xs text-slate-600 font-medium"></span>
+          </div>
 
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <h3 class="text-lg font-semibold text-yana-navy mb-3">Recently Shared Materials</h3>
-          <div id="lista-materiales-prof" class="space-y-2.5 max-h-[520px] overflow-y-auto text-xs">
-            <p class="text-slate-500">Loading materials...</p>
+          <div class="mt-5 space-y-3 pt-5 border-t border-slate-200">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-medium text-yana-navy mb-1">Title to Save / Share</label>
+                <input id="ia-titulo-compartir" type="text" placeholder="Teaching resource title"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Resource Visibility</label>
+                <select id="ia-destino" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                  <option value="estudiantes">Students (Matching Level/Language)</option>
+                  <option value="solo_docente">My Teacher Library Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Generated Content (editable before publishing)</label>
+              <textarea id="ia-resultado" rows="10"
+                class="w-full border border-slate-300 rounded-2xl p-3.5 text-sm font-mono bg-[#FAF7F0] focus:border-[#D6AF5C] focus:outline-none"></textarea>
+            </div>
+
+            <button id="btn-compartir-ia" type="button"
+              class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Publish Material →
+            </button>
+            <p id="msg-compartir" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- =======================================================
-         7. HOMEWORK & PRACTICE
-    ======================================================== -->
-    <section id="vista-deberes" class="prof-vista space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-            Assignments &amp; Practice
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Assign Homework or Practice</h2>
+      <!-- =======================================================
+           6. CLASS & STUDENT MATERIALS
+      ======================================================== -->
+      <section id="vista-materiales" class="prof-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Learning Resources
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Upload Material for Class and/or Student</h2>
 
-          <form id="form-deber" class="space-y-3">
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Assignment Title</label>
-              <input id="deb-titulo" type="text" required placeholder="e.g., 1-min audio introducing your daily routine"
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
+            <form id="form-material-asignado" class="space-y-3">
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Class</label>
-                <select id="deb-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- General --</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Student</label>
-                <select id="deb-estudiante" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="">-- All --</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Type</label>
-                <select id="deb-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                  <option value="deber">Homework</option>
-                  <option value="practica_oral">Speaking / Accent Practice</option>
-                  <option value="practica_escrita">Writing Practice</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Due Date</label>
-                <input id="deb-fecha" type="date"
+                <label class="block text-xs font-medium text-yana-navy mb-1">Material / Presentation Title</label>
+                <input id="mat-titulo" type="text" required placeholder="e.g., Week 3 Presentation - Phrasal Verbs"
                   class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Assign to Class</label>
+                  <select id="mat-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- Any class in level --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Assign to Specific Student</label>
+                  <select id="mat-estudiante" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- All students in class/level --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Format</label>
+                  <select id="mat-formato" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="presentacion">Presentation / Slides</option>
+                    <option value="documento">Guide / Document</option>
+                    <option value="audio_video">Audio / Video</option>
+                    <option value="enlace">External Link</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+                  <select id="mat-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Inglés">English</option>
+                    <option value="Español">Spanish</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
+                  <select id="mat-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">File / Presentation Link (Google Drive, Slides, Canva, etc.)</label>
+                <input id="mat-url" type="url" placeholder="https://..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Resource Notes or Summary</label>
+                <textarea id="mat-contenido" rows="3" placeholder="Instructions or notes for the student..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Assign &amp; Publish Material →
+              </button>
+            </form>
+            <p id="msg-material-asignado" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <h3 class="text-lg font-semibold text-yana-navy mb-3">Recently Shared Materials</h3>
+            <div id="lista-materiales-prof" class="space-y-2.5 max-h-[520px] overflow-y-auto text-xs">
+              <p class="text-slate-500">Loading materials...</p>
             </div>
-
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Instructions</label>
-              <textarea id="deb-instrucciones" rows="4" required placeholder="Describe how the student should complete and submit the task..."
-                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
-            </div>
-
-            <button type="submit"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Publish Homework / Practice →
-            </button>
-          </form>
-          <p id="msg-deber" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
-          <h3 class="text-lg font-semibold text-yana-navy mb-3">Assigned Homework &amp; Practice</h3>
-          <div id="lista-deberes" class="space-y-2.5 max-h-[460px] overflow-y-auto text-xs">
-            <p class="text-slate-500">Loading homework...</p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </main>
+      <!-- =======================================================
+           7. HOMEWORK & PRACTICE
+      ======================================================== -->
+      <section id="vista-deberes" class="prof-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Assignments &amp; Practice
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Assign Homework or Practice</h2>
+
+            <form id="form-deber" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Assignment Title</label>
+                <input id="deb-titulo" type="text" required placeholder="e.g., 1-min audio introducing your daily routine"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Class</label>
+                  <select id="deb-clase" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- General --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Student</label>
+                  <select id="deb-estudiante" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- All --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Type</label>
+                  <select id="deb-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="deber">Homework</option>
+                    <option value="practica_oral">Speaking / Accent Practice</option>
+                    <option value="practica_escrita">Writing Practice</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Due Date</label>
+                  <input id="deb-fecha" type="date"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Instructions</label>
+                <textarea id="deb-instrucciones" rows="4" required placeholder="Describe how the student should complete and submit the task..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Publish Homework / Practice →
+              </button>
+            </form>
+            <p id="msg-deber" class="text-xs mt-2 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
+            <h3 class="text-lg font-semibold text-yana-navy mb-3">Assigned Homework &amp; Practice</h3>
+            <div id="lista-deberes" class="space-y-2.5 max-h-[460px] overflow-y-auto text-xs">
+              <p class="text-slate-500">Loading homework...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           8. ADMIN REQUESTS, ISSUES & PAYMENT/QUOTA ALERTS
+      ======================================================== -->
+      <section id="vista-admin-enlace" class="prof-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Admin Ticket &amp; Report
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-1">Send Request or Issue to Administrator</h2>
+
+            <form id="form-solicitud-admin" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Request Type *</label>
+                <select id="adm-tipo" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                  <option value="">Select type</option>
+                  <option value="Level Test">Level Test</option>
+                  <option value="Problemas en la clase">Problemas en la clase</option>
+                  <option value="Problemas financieros (Alumno)">Problemas financieros (Alumno)</option>
+                  <option value="Reactivación (Alumno)">Reactivación (Alumno)</option>
+                  <option value="Reclamos de alumnos">Reclamos de alumnos</option>
+                  <option value="Pausas y Bajas (Profesor)">Pausas y Bajas (Profesor)</option>
+                  <option value="Sueldo y Liquidación">Sueldo y Liquidación</option>
+                  <option value="Materiales">Materiales</option>
+                  <option value="Sistema">Sistema</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Related Student (optional)</label>
+                <select id="adm-estudiante" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                  <option value="">-- General / None --</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Message / Evidence Notes *</label>
+                <textarea id="adm-mensaje" rows="4" required placeholder="Describe the issue, payment block, level placement, or payroll/settlement note for the administrator..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Evidence / Drive Link (optional)</label>
+                <input id="adm-evidencia-url" type="url" placeholder="https://drive.google.com/... or screenshot/recording URL"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Send to Administrator →
+              </button>
+            </form>
+            <p id="msg-solicitud-admin" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
+            <h3 class="text-lg font-semibold text-yana-navy">Sent Tickets &amp; Admin Status</h3>
+            <div id="lista-solicitudes-admin" class="space-y-2.5 max-h-[500px] overflow-y-auto text-xs">
+              <p class="text-slate-500">Loading admin requests...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 
   <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
     <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · YANA'S ACCENT METHOD ACADEMY · COMPROMISO CON YANA CARE">
@@ -751,6 +1214,7 @@
       doc,
       addDoc,
       setDoc,
+      updateDoc,
       deleteDoc,
       query,
       where,
@@ -800,6 +1264,12 @@
     protegerPanel(["profesor", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
+    // Toggle vertical menu in desktop
+    const sidebarEl = document.getElementById("sidebar-profesor");
+    document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => {
+      sidebarEl.classList.toggle("collapsed");
+    });
+
     const pTabs = document.querySelectorAll(".prof-tab");
     const pVistas = document.querySelectorAll(".prof-vista");
 
@@ -823,14 +1293,49 @@
     let usuarioActual = null;
     let clasesCache = [];
     let estudiantesCache = [];
+    let evaluacionesCache = [];
+    let calificacionesCache = [];
     let desuscribirAsistencia = null;
+    let semanaOffset = 0;
+
+    // Editable in-memory grid state per student: { [studentId]: ["", "", ...] }
+    let matrizEdiciones = {};
 
     const crearClaseFn = profMod.crearClaseZoom;
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
     const observarAsistFn = profMod.observarAsistenciaDeClase;
 
+    function convertirLinkGoogleDriveEmbed(urlRaw) {
+      if (!urlRaw) return "";
+      const trimmed = urlRaw.trim();
+      // Google Sheets: /edit -> /edit?rm=minimal or keep /edit so teacher can edit
+      const sheetMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (sheetMatch) {
+        return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/edit?usp=sharing`;
+      }
+      // Google Docs / Slides / Drive file
+      const fileMatch = trimmed.match(/\/d\/([a-zA-Z0-9-_]+)/);
+      if (fileMatch) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      }
+      return trimmed;
+    }
+
+    function aplicarUrlDriveEnVisor(titulo, urlOriginal) {
+      const visor = document.getElementById("iframe-google-drive");
+      const estado = document.getElementById("drive-estado-actual");
+      const enlaceExt = document.getElementById("drive-enlace-externo");
+      const embedUrl = convertirLinkGoogleDriveEmbed(urlOriginal);
+      visor.src = embedUrl || "about:blank";
+      estado.innerHTML = `Active Sheet: <strong>${titulo || "Google Drive Sheet"}</strong>`;
+      if (urlOriginal) {
+        enlaceExt.href = urlOriginal;
+        enlaceExt.classList.remove("hidden");
+      }
+    }
+
     function refrescarSelectoresClases() {
-      const idsSelects = ["plan-clase", "sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase"];
+      const idsSelects = ["plan-clase", "sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase", "fb-clase-id"];
       idsSelects.forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -845,10 +1350,11 @@
         });
         if (previo) sel.value = previo;
       });
+      renderizarCalendarioSemanal();
     }
 
     function refrescarSelectoresEstudiantes() {
-      const idsSelects = ["asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante"];
+      const idsSelects = ["act-estudiante", "asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante", "adm-estudiante"];
       idsSelects.forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -858,12 +1364,420 @@
         estudiantesCache.forEach((est) => {
           const opt = document.createElement("option");
           opt.value = est.id;
-          opt.textContent = `${est.nombre || est.email} (${est.nivel || ""})`;
+          const estadoPago = est.estadoPago || est.estadoFlujo || "diagnostico";
+          opt.textContent = `${est.nombre || est.email} (${est.nivel || "Pending"}) · [${estadoPago}]`;
           sel.appendChild(opt);
         });
         if (previo) sel.value = previo;
       });
+      renderizarTablaEstudiantesNivel();
+      renderizarMatrizCalificaciones();
     }
+
+    function renderizarTablaEstudiantesNivel() {
+      const cont = document.getElementById("tabla-estudiantes-nivel");
+      if (!cont) return;
+      if (!estudiantesCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No students registered yet.</p>`;
+        return;
+      }
+
+      const rows = estudiantesCache.map((est, idx) => {
+        const usadas = Number(est.sesionesUsadas ?? 0);
+        const total = Number(est.sesionesTotal ?? 8);
+        const dur = Number(est.duracionMinutos ?? 45);
+        const alertaFinal = total > 0 && usadas >= total - 1;
+        const flujo = est.estadoFlujo || est.estadoPago || "pendiente_diagnostico";
+        const codigo = est.codigoAlumno || `ALU-${String(idx + 1).padStart(4, "0")}`;
+
+        return `<tr class="border-b border-slate-200 hover:bg-[#FAF7F0]">
+          <td class="p-2.5 font-mono font-semibold">${codigo}</td>
+          <td class="p-2.5 font-semibold text-yana-navy">${est.nombre || est.email}</td>
+          <td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${est.nivel || "Unassigned"}</span></td>
+          <td class="p-2.5">${est.paqueteNombre || "8 Sessions × 45 min"} (${dur}m)</td>
+          <td class="p-2.5 font-semibold ${alertaFinal ? "text-amber-700" : "text-slate-700"}">
+            ${usadas} / ${total} ${alertaFinal ? "⚠️ Near end" : ""}
+          </td>
+          <td class="p-2.5">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold ${
+              flujo === "activo_pagado" ? "bg-emerald-100 text-emerald-800" :
+              flujo === "habilitado_pago" ? "bg-amber-100 text-amber-800" :
+              flujo === "bloqueado_pago" ? "bg-rose-100 text-rose-800" :
+              "bg-slate-100 text-slate-700"
+            }">${flujo}</span>
+          </td>
+          <td class="p-2.5">
+            <button type="button" data-cargar-est="${est.id}"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-1 rounded-full">
+              Set Level / Plan
+            </button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      cont.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#FAF7F0] border-b border-yana-gold text-yana-navy">
+              <th class="p-2.5">ID</th>
+              <th class="p-2.5">Student</th>
+              <th class="p-2.5">Level</th>
+              <th class="p-2.5">Plan</th>
+              <th class="p-2.5">Quota</th>
+              <th class="p-2.5">Payment / Flow</th>
+              <th class="p-2.5">Action</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+
+      cont.querySelectorAll("[data-cargar-est]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const est = estudiantesCache.find((x) => x.id === btn.dataset.cargarEst);
+          if (!est) return;
+          document.getElementById("act-estudiante").value = est.id;
+          if (est.nivel) document.getElementById("act-nivel").value = est.nivel;
+          if (est.idioma) document.getElementById("act-idioma").value = est.idioma;
+          if (est.sesionesTotal) document.getElementById("act-sesiones-total").value = est.sesionesTotal;
+          if (est.sesionesUsadas !== undefined) document.getElementById("act-sesiones-usadas").value = est.sesionesUsadas;
+          if (est.duracionMinutos) document.getElementById("act-duracion-min").value = est.duracionMinutos;
+          if (est.estadoFlujo) document.getElementById("act-estado-flujo").value = est.estadoFlujo;
+          if (est.feedbackDiagnostico) document.getElementById("act-feedback").value = est.feedbackDiagnostico;
+          activarMenuProfesor("evaluaciones");
+        });
+      });
+    }
+
+    function renderizarEvaluacionesDiagnosticas() {
+      const cont = document.getElementById("lista-evaluaciones-diagnosticas");
+      if (!cont) return;
+      const filtro = document.getElementById("filtro-eval-estado")?.value || "todos";
+      const lista = evaluacionesCache.filter((ev) => filtro === "todos" || (ev.estado || "pendiente_revision") === filtro);
+
+      if (!lista.length) {
+        cont.innerHTML = `<p class="text-slate-500">No diagnostic evaluations found for this filter.</p>`;
+        return;
+      }
+
+      cont.innerHTML = "";
+      lista.forEach((ev) => {
+        const puntaje = ev.puntaje ?? ev.score ?? "N/A";
+        const nivelSugerido = ev.nivelSugerido || ev.nivelEstimado || "B1";
+        const fechaStr = ev.creadoEn?.toDate ? ev.creadoEn.toDate().toLocaleString() : "";
+
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-yana-navy text-sm">${ev.estudianteNombre || ev.estudianteEmail || "Student"}</p>
+              <p class="text-[11px] text-slate-600">${ev.idioma || "Inglés"} · Suggested: <strong>${nivelSugerido}</strong> · Score: <strong>${puntaje}</strong> ${fechaStr ? `· ${fechaStr}` : ""}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-yana-navy text-yana-gold">${ev.estado || "pendiente_revision"}</span>
+          </div>
+          ${ev.respuestasResumen ? `<p class="text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200">${ev.respuestasResumen}</p>` : ""}
+          ${ev.audioUrl ? `<audio controls src="${ev.audioUrl}" class="w-full h-8"></audio>` : ""}
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-evaluar-id="${ev.id}"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3.5 py-1.5 rounded-full text-xs">
+              Assign Level &amp; Unlock Payment →
+            </button>
+          </div>
+        `;
+
+        div.querySelector("[data-evaluar-id]").addEventListener("click", () => {
+          if (ev.estudianteId) {
+            document.getElementById("act-estudiante").value = ev.estudianteId;
+          }
+          if (["A1", "A2", "B1", "B2", "C1"].includes(nivelSugerido)) {
+            document.getElementById("act-nivel").value = nivelSugerido;
+          }
+          document.getElementById("act-estado-flujo").value = "habilitado_pago";
+          document.getElementById("act-feedback").value = `Placement score: ${puntaje}. Assigned level ${nivelSugerido} after review.`;
+        });
+
+        cont.appendChild(div);
+      });
+    }
+
+    function renderizarCalendarioSemanal() {
+      const grid = document.getElementById("grid-calendario-semanal");
+      const rangoEl = document.getElementById("cal-rango-semana");
+      if (!grid) return;
+
+      const base = new Date();
+      const diaSemana = base.getDay();
+      const diffLunes = diaSemana === 0 ? -6 : 1 - diaSemana;
+      const lunes = new Date(base);
+      lunes.setDate(base.getDate() + diffLunes + semanaOffset * 7);
+      lunes.setHours(0, 0, 0, 0);
+
+      const domingo = new Date(lunes);
+      domingo.setDate(lunes.getDate() + 6);
+
+      if (rangoEl) {
+        rangoEl.textContent = `${lunes.toLocaleDateString()} – ${domingo.toLocaleDateString()}`;
+      }
+
+      const nombresDias = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 7; i++) {
+        const diaActual = new Date(lunes);
+        diaActual.setDate(lunes.getDate() + i);
+        const ymd = diaActual.toISOString().slice(0, 10);
+
+        const clasesDia = clasesCache.filter((c) => {
+          const f = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+          if (!f) return false;
+          return f.toISOString().slice(0, 10) === ymd;
+        });
+
+        const col = document.createElement("div");
+        col.className = "bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3 min-h-[220px] flex flex-col gap-2";
+        col.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+            <span class="font-bold text-yana-navy">${nombresDias[i]}</span>
+            <span class="text-[11px] text-slate-600">${diaActual.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
+          </div>
+        `;
+
+        if (!clasesDia.length) {
+          col.innerHTML += `<p class="text-[11px] text-slate-400 italic my-auto text-center">No classes</p>`;
+        } else {
+          clasesDia.forEach((c) => {
+            const estAsociado = estudiantesCache.find((e) => e.id === c.estudianteId);
+            const bloqueadoPago = estAsociado && (estAsociado.estadoFlujo === "bloqueado_pago" || estAsociado.estadoPago === "bloqueado");
+            const estadoClase = c.estadoSesion || "Scheduled";
+
+            let estiloTarjeta = "bg-amber-100 border-amber-400 text-amber-950";
+            if (bloqueadoPago) estiloTarjeta = "bg-rose-100 border-rose-400 text-rose-950";
+            else if (estadoClase.toLowerCase().includes("completed")) estiloTarjeta = "bg-emerald-200 border-emerald-500 text-emerald-950";
+            else if (estadoClase.toLowerCase().includes("recovery")) estiloTarjeta = "bg-sky-100 border-sky-400 text-sky-950";
+
+            const horaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+            const card = document.createElement("div");
+            card.className = `border rounded-xl p-2.5 space-y-1 cursor-pointer hover:opacity-90 transition ${estiloTarjeta}`;
+            card.innerHTML = `
+              <div class="font-bold text-[11px]">${horaStr} · ${c.idioma} ${c.nivel}</div>
+              <div class="font-semibold text-xs leading-tight">${c.titulo}</div>
+              <div class="text-[10px] opacity-85">${bloqueadoPago ? "🔒 Blocked (Unpaid)" : estadoClase}</div>
+            `;
+            card.addEventListener("click", () => {
+              document.getElementById("fb-clase-id").value = c.id;
+              if (c.feedbackSesion) document.getElementById("fb-texto").value = c.feedbackSesion;
+            });
+            col.appendChild(card);
+          });
+        }
+
+        grid.appendChild(col);
+      }
+    }
+
+    document.getElementById("btn-cal-prev")?.addEventListener("click", () => {
+      semanaOffset -= 1;
+      renderizarCalendarioSemanal();
+    });
+    document.getElementById("btn-cal-next")?.addEventListener("click", () => {
+      semanaOffset += 1;
+      renderizarCalendarioSemanal();
+    });
+
+    document.getElementById("form-feedback-sesion")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const claseId = document.getElementById("fb-clase-id").value;
+      const estado = document.getElementById("fb-estado").value;
+      const texto = document.getElementById("fb-texto").value.trim();
+      const msg = document.getElementById("msg-feedback-sesion");
+      if (!claseId) return;
+
+      await updateDoc(doc(db, "clases", claseId), {
+        estadoSesion: estado,
+        feedbackSesion: texto,
+        retroalimentadoEn: serverTimestamp()
+      });
+
+      const clase = clasesCache.find((c) => c.id === claseId);
+      if (clase?.estudianteId && estado.toLowerCase().includes("completed")) {
+        const est = estudiantesCache.find((x) => x.id === clase.estudianteId);
+        if (est) {
+          const nuevasUsadas = Number(est.sesionesUsadas || 0) + 1;
+          await updateDoc(doc(db, "usuarios", est.id), { sesionesUsadas: nuevasUsadas });
+        }
+      }
+
+      msg.textContent = `Session updated (${estado}) and feedback saved.`;
+      e.target.reset();
+    });
+
+    function renderizarMatrizCalificaciones() {
+      const tbody = document.getElementById("cuerpo-matriz-calificaciones");
+      if (!tbody) return;
+
+      if (!estudiantesCache.length) {
+        tbody.innerHTML = `<tr><td colspan="13" class="p-4 text-center text-slate-500">No students available for the grades grid.</td></tr>`;
+        return;
+      }
+
+      let totalMarcas = 0;
+      let sumaNotas = 0;
+      let conteoNotas = 0;
+
+      tbody.innerHTML = "";
+      estudiantesCache.forEach((est, i) => {
+        if (!matrizEdiciones[est.id]) {
+          // Seed initial cells from recorded grades if available
+          const notasAlumno = calificacionesCache.filter((c) => c.estudianteId === est.id);
+          const celdas = Array(8).fill("");
+          notasAlumno.slice(0, 8).forEach((n, idx) => {
+            celdas[idx] = String(n.nota ?? "");
+          });
+          matrizEdiciones[est.id] = celdas;
+        }
+
+        const celdas = matrizEdiciones[est.id];
+        let filaSum = 0;
+        let filaCount = 0;
+
+        celdas.forEach((val) => {
+          const clean = String(val || "").trim();
+          if (clean !== "") {
+            totalMarcas += 1;
+            const num = parseFloat(clean);
+            if (!Number.isNaN(num)) {
+              filaSum += num;
+              filaCount += 1;
+              sumaNotas += num;
+              conteoNotas += 1;
+            }
+          }
+        });
+
+        const promedioFila = filaCount > 0 ? (filaSum / filaCount).toFixed(1) : "—";
+        const codigo = est.codigoAlumno || `AL${String(i + 1).padStart(4, "0")}`;
+
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-slate-200 hover:bg-[#FAF7F0]";
+        tr.innerHTML = `
+          <td class="p-2 font-mono text-[11px] border-r border-slate-200">${codigo}</td>
+          <td class="p-2 font-semibold text-yana-navy border-r border-slate-200">${est.nombre || est.email}</td>
+          <td class="p-2 border-r border-slate-200">${est.nivel || "—"} · ${est.paqueteNombre || "8x45m"}</td>
+          <td class="p-2 border-r border-slate-200">${est.estadoFlujo === "activo_pagado" ? "Regular" : "Trial/Pending"}</td>
+          ${celdas.map((val, colIdx) => `
+            <td class="p-1.5 border-r border-slate-200 text-center">
+              <input type="text" value="${val}" data-m-est="${est.id}" data-m-col="${colIdx}"
+                placeholder="—"
+                class="w-12 text-center bg-white border border-slate-300 focus:border-[#D6AF5C] rounded px-1 py-1 text-xs font-semibold" />
+            </td>
+          `).join("")}
+          <td class="p-2 text-center font-bold bg-[#FAF7F0] text-yana-navy">${promedioFila}</td>
+        `;
+
+        tr.querySelectorAll("input[data-m-est]").forEach((inp) => {
+          inp.addEventListener("change", (ev) => {
+            const sId = ev.target.dataset.mEst;
+            const cIdx = Number(ev.target.dataset.mCol);
+            matrizEdiciones[sId][cIdx] = ev.target.value.trim();
+            renderizarMatrizCalificaciones();
+          });
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("grid-total-clases").textContent = String(totalMarcas);
+      document.getElementById("grid-promedio-notas").textContent = conteoNotas > 0 ? (sumaNotas / conteoNotas).toFixed(1) : "0.0";
+    }
+
+    document.getElementById("btn-guardar-matriz-admin")?.addEventListener("click", async () => {
+      if (!usuarioActual) return;
+      const msg = document.getElementById("msg-matriz-admin");
+      msg.textContent = "Syncing grades matrix with Administrator...";
+
+      await setDoc(doc(db, "planillas_calificaciones_admin", usuarioActual.uid), {
+        profesorId: usuarioActual.uid,
+        profesorEmail: usuarioActual.email || "",
+        matriz: matrizEdiciones,
+        estadoAdmin: "pendiente_revision",
+        actualizadoEn: serverTimestamp()
+      }, { merge: true });
+
+      msg.textContent = "Grades matrix synced and visible to Administrator.";
+    });
+
+    // Google Drive embed form
+    document.getElementById("form-drive-sheet")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) return;
+      const titulo = document.getElementById("drive-titulo").value.trim() || "Grades & Attendance Drive Sheet";
+      const url = document.getElementById("drive-url").value.trim();
+      const msg = document.getElementById("msg-drive-sheet");
+
+      aplicarUrlDriveEnVisor(titulo, url);
+
+      await setDoc(doc(db, "planillas_drive_admin", usuarioActual.uid), {
+        profesorId: usuarioActual.uid,
+        profesorEmail: usuarioActual.email || "",
+        titulo,
+        urlOriginal: url,
+        urlEmbed: convertirLinkGoogleDriveEmbed(url),
+        estadoAdmin: "pendiente_revision",
+        actualizadoEn: serverTimestamp()
+      }, { merge: true });
+
+      msg.textContent = "Google Drive sheet loaded and shared with Administrator.";
+    });
+
+    // Placement & Level Activation form
+    document.getElementById("form-activar-nivel")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) return;
+      const estId = document.getElementById("act-estudiante").value;
+      const nivel = document.getElementById("act-nivel").value;
+      const idioma = document.getElementById("act-idioma").value;
+      const paquete = document.getElementById("act-paquete").value;
+      const paqueteNombre = document.getElementById("act-paquete").selectedOptions[0]?.textContent || paquete;
+      const estadoFlujo = document.getElementById("act-estado-flujo").value;
+      const sesionesTotal = Number(document.getElementById("act-sesiones-total").value || 8);
+      const sesionesUsadas = Number(document.getElementById("act-sesiones-usadas").value || 0);
+      const duracionMinutos = Number(document.getElementById("act-duracion-min").value || 45);
+      const feedbackDiagnostico = document.getElementById("act-feedback").value.trim();
+      const msg = document.getElementById("msg-activar-nivel");
+
+      await updateDoc(doc(db, "usuarios", estId), {
+        nivel,
+        idioma,
+        paqueteCodigo: paquete,
+        paqueteNombre,
+        estadoFlujo,
+        estadoPago: estadoFlujo === "activo_pagado" ? "pagado" : (estadoFlujo === "bloqueado_pago" ? "bloqueado" : "habilitado_para_pago"),
+        pagoHabilitado: estadoFlujo === "habilitado_pago" || estadoFlujo === "activo_pagado",
+        clasesHabilitadas: estadoFlujo === "activo_pagado",
+        sesionesTotal,
+        sesionesUsadas,
+        duracionMinutos,
+        feedbackDiagnostico,
+        evaluadoPor: usuarioActual.uid,
+        nivelActivadoEn: serverTimestamp()
+      });
+
+      const evalRelacionada = evaluacionesCache.find((ev) => ev.estudianteId === estId);
+      if (evalRelacionada) {
+        await updateDoc(doc(db, "evaluaciones_diagnosticas", evalRelacionada.id), {
+          estado: estadoFlujo === "activo_pagado" ? "pagado_activo" : "nivel_activado",
+          nivelAsignado: nivel,
+          feedbackDocente: feedbackDiagnostico,
+          revisadoPor: usuarioActual.uid,
+          revisadoEn: serverTimestamp()
+        });
+      }
+
+      msg.textContent = `Level ${nivel} saved for student. Flow status: ${estadoFlujo}.`;
+    });
+
+    document.getElementById("filtro-eval-estado")?.addEventListener("change", renderizarEvaluacionesDiagnosticas);
 
     function pintarAsistenciaEnContenedores(claseId, { profesor, estudiantes }) {
       const profTexto = profesor
@@ -976,6 +1890,7 @@
           titulo: document.getElementById("clase-titulo").value,
           idioma: document.getElementById("clase-idioma").value,
           nivel: document.getElementById("clase-nivel").value,
+          tipoSesion: document.getElementById("clase-tipo").value,
           fechaHoraISO: document.getElementById("clase-fecha").value,
           zoomUrl: document.getElementById("clase-zoom").value,
           toleranciaMinutos: document.getElementById("clase-tolerancia").value
@@ -1018,17 +1933,21 @@
 
       await addDoc(collection(db, "calificaciones"), {
         profesorId: usuarioActual.uid,
+        profesorEmail: usuarioActual.email || "",
         estudianteId: estId,
         estudianteNombre: est?.nombre || est?.email || "Student",
+        nivelEstudiante: est?.nivel || "",
         claseId,
         tituloClase: clase?.titulo || "General assessment",
         actividad: document.getElementById("cal-actividad").value.trim(),
         nota: Number(document.getElementById("cal-nota").value),
         observacion: document.getElementById("cal-observacion").value.trim(),
+        visibleParaAdmin: true,
+        estadoAdmin: "pendiente_revision",
         creadoEn: serverTimestamp()
       });
       e.target.reset();
-      msg.textContent = "Grade saved.";
+      msg.textContent = "Grade saved and synced with Administrator.";
     });
 
     document.getElementById("form-material-asignado").addEventListener("submit", async (e) => {
@@ -1085,6 +2004,29 @@
       msg.textContent = "Homework or practice published.";
     });
 
+    document.getElementById("form-solicitud-admin")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) return;
+      const estId = document.getElementById("adm-estudiante").value || null;
+      const est = estudiantesCache.find((x) => x.id === estId);
+      const msg = document.getElementById("msg-solicitud-admin");
+
+      await addDoc(collection(db, "solicitudes_admin"), {
+        profesorId: usuarioActual.uid,
+        profesorEmail: usuarioActual.email || "",
+        tipo: document.getElementById("adm-tipo").value,
+        estudianteId: estId,
+        estudianteNombre: est?.nombre || est?.email || "",
+        mensaje: document.getElementById("adm-mensaje").value.trim(),
+        evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(),
+        estado: "In progress",
+        creadoEn: serverTimestamp()
+      });
+
+      e.target.reset();
+      msg.textContent = "Request sent to Administrator.";
+    });
+
     document.getElementById("btn-generar-ia").addEventListener("click", async () => {
       const estado = document.getElementById("estado-ia");
       estado.textContent = "Generating content with AI...";
@@ -1125,10 +2067,19 @@
       }
     });
 
+    // Listen to students
     onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (snap) => {
       estudiantesCache = [];
       snap.forEach((d) => estudiantesCache.push({ id: d.id, ...d.data() }));
       refrescarSelectoresEstudiantes();
+      renderizarCalendarioSemanal();
+    });
+
+    // Listen to diagnostic evaluations
+    onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
+      evaluacionesCache = [];
+      snap.forEach((d) => evaluacionesCache.push({ id: d.id, ...d.data() }));
+      renderizarEvaluacionesDiagnosticas();
     });
 
     onAuthStateChanged(auth, (user) => {
@@ -1136,6 +2087,28 @@
       usuarioActual = user;
       document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
 
+      // Restore saved Google Drive sheet for this teacher/admin
+      onSnapshot(doc(db, "planillas_drive_admin", user.uid), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.titulo) document.getElementById("drive-titulo").value = data.titulo;
+        if (data.urlOriginal) {
+          document.getElementById("drive-url").value = data.urlOriginal;
+          aplicarUrlDriveEnVisor(data.titulo, data.urlOriginal);
+        }
+      });
+
+      // Restore saved grades matrix
+      onSnapshot(doc(db, "planillas_calificaciones_admin", user.uid), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.matriz) {
+          matrizEdiciones = { ...data.matriz, ...matrizEdiciones };
+          renderizarMatrizCalificaciones();
+        }
+      });
+
+      // Classes
       onSnapshot(
         query(collection(db, "clases"), where("profesorId", "==", user.uid), orderBy("fechaHora", "desc")),
         (snap) => {
@@ -1159,7 +2132,7 @@
             item.innerHTML = `
               <div>
                 <p class="text-sm font-bold text-yana-navy">${c.titulo} <span class="text-xs text-yana-gold">[${c.idioma} ${c.nivel}]</span></p>
-                <p class="text-xs text-slate-600">${fechaStr}</p>
+                <p class="text-xs text-slate-600">${fechaStr} ${c.estadoSesion ? `· <strong>${c.estadoSesion}</strong>` : ""}</p>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button data-sala class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-3.5 py-1.5 rounded-full">
@@ -1190,6 +2163,7 @@
         }
       );
 
+      // Lesson plans
       onSnapshot(query(collection(db, "planificaciones"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-planificaciones");
         cont.innerHTML = "";
@@ -1214,28 +2188,34 @@
         });
       });
 
+      // Grades (synced with Admin)
       onSnapshot(query(collection(db, "calificaciones"), where("profesorId", "==", user.uid)), (snap) => {
+        calificacionesCache = [];
         const cont = document.getElementById("lista-calificaciones");
         cont.innerHTML = "";
         if (snap.empty) {
           cont.innerHTML = `<p class="text-slate-500">No grades recorded yet.</p>`;
+          renderizarMatrizCalificaciones();
           return;
         }
         snap.forEach((d) => {
-          const c = d.data();
+          const c = { id: d.id, ...d.data() };
+          calificacionesCache.push(c);
           const div = document.createElement("div");
           div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
           div.innerHTML = `
             <div>
               <p class="font-bold text-yana-navy">${c.estudianteNombre} · <span class="text-yana-gold">${c.actividad}</span></p>
-              <p class="text-slate-600">${c.tituloClase} ${c.observacion ? `· "${c.observacion}"` : ""}</p>
+              <p class="text-slate-600">${c.tituloClase} ${c.observacion ? `· "${c.observacion}"` : ""} · <span class="text-emerald-700 font-semibold">Admin: ${c.estadoAdmin || "synced"}</span></p>
             </div>
             <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${c.nota}</span>
           `;
           cont.appendChild(div);
         });
+        renderizarMatrizCalificaciones();
       });
 
+      // Materials
       onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-materiales-prof");
         cont.innerHTML = "";
@@ -1260,6 +2240,7 @@
         });
       });
 
+      // Homework
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-deberes");
         cont.innerHTML = "";
@@ -1280,6 +2261,32 @@
             <p class="text-slate-700">${deb.instrucciones}</p>
           `;
           div.querySelector("button").addEventListener("click", () => deleteDoc(doc(db, "deberes", d.id)));
+          cont.appendChild(div);
+        });
+      });
+
+      // Admin requests & tickets
+      onSnapshot(query(collection(db, "solicitudes_admin"), where("profesorId", "==", user.uid)), (snap) => {
+        const cont = document.getElementById("lista-solicitudes-admin");
+        const countEl = document.getElementById("count-admin-sync");
+        if (countEl) countEl.textContent = String(snap.size);
+        cont.innerHTML = "";
+        if (snap.empty) {
+          cont.innerHTML = `<p class="text-slate-500">No requests sent to Administrator yet.</p>`;
+          return;
+        }
+        snap.forEach((d) => {
+          const s = d.data();
+          const div = document.createElement("div");
+          div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1";
+          div.innerHTML = `
+            <div class="flex justify-between items-center gap-2">
+              <p class="font-bold text-yana-navy text-sm">${s.tipo} ${s.estudianteNombre ? `· ${s.estudianteNombre}` : ""}</p>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">${s.estado || "In progress"}</span>
+            </div>
+            <p class="text-slate-700">${s.mensaje}</p>
+            ${s.evidenciaUrl ? `<a href="${s.evidenciaUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-semibold">View evidence →</a>` : ""}
+          `;
           cont.appendChild(div);
         });
       });
