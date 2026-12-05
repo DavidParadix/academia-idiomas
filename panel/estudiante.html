@@ -184,7 +184,8 @@
           <button type="button" data-tab="dashboard" class="aula-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
             🏠 Dashboard
           </button>
-          <button type="button" data-tab="evaluacion" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+          <!-- Trial/placement tab: automatically hidden once payment is validated for regular classes -->
+          <button type="button" id="nav-tab-evaluacion" data-tab="evaluacion" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
             🎯 Placement &amp; Free Trial
           </button>
           <button type="button" data-tab="clases" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
@@ -199,7 +200,7 @@
           <button type="button" data-tab="progreso" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
             📝 Grades &amp; Attendance
           </button>
-          <button type="button" data-tab="soporte" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+          <button type="button" id="nav-tab-soporte" data-tab="soporte" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
             💳 Level, Payment &amp; Support
           </button>
         </div>
@@ -219,18 +220,23 @@
       <div style="background: linear-gradient(135deg, #17294D 0%, #203868 55%, #17294D 100%);"
         class="text-white rounded-3xl p-6 sm:p-9 border-2 border-[#D6AF5C] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#D6AF5C]">
-            Hello <span id="saludo-nombre">Student</span>,
-          </p>
-          <h1 class="text-xl sm:text-2xl font-semibold leading-snug">
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#D6AF5C]">
+              Hello <span id="saludo-nombre">Student</span>,
+            </p>
+            <span id="badge-modo-sesion" class="text-[10px] font-bold uppercase tracking-widest bg-white/15 text-[#D6AF5C] border border-[#D6AF5C]/50 px-3 py-1 rounded-full">
+              Trial &amp; Placement Mode
+            </span>
+          </div>
+          <h1 id="hero-titulo-aula" class="text-xl sm:text-2xl font-semibold leading-snug">
             Welcome to YANA's Accent Method Academy
           </h1>
-          <p data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Zoom, activación de nivel, pago y elección de horarios."
+          <p id="hero-subtitulo-aula" data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Zoom, activación de nivel, pago y elección de horarios."
             class="text-xs sm:text-sm text-slate-200 leading-relaxed">
             Follow your step-by-step journey: diagnostic assessment, free Zoom trial class, level activation, payment, and schedule selection · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
-            <button type="button" data-tab="evaluacion"
+            <button type="button" id="btn-hero-accion-principal" data-tab="evaluacion"
               class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
               Start Placement &amp; Free Trial →
             </button>
@@ -238,7 +244,7 @@
               class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
               Join Live Class
             </button>
-            <button type="button" data-tab="soporte"
+            <button type="button" id="btn-hero-pago-o-horario" data-tab="soporte"
               class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
               Level &amp; Payment
             </button>
@@ -248,8 +254,8 @@
           class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#D6AF5C] bg-white shadow-xl shrink-0" />
       </div>
 
-      <!-- 5-Step Journey Tracker -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-yana-gold shadow-sm">
+      <!-- 5-Step Journey Tracker (Visible during Trial/Payment; transitions into Active Paid Classes Mode once paid & validated) -->
+      <div id="box-journey-tracker" class="bg-white rounded-3xl p-5 sm:p-6 border border-yana-gold shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="text-[11px] font-bold uppercase tracking-widest text-yana-gold">Your Learning Journey</span>
           <span id="journey-status-badge" class="text-xs font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">
@@ -267,7 +273,7 @@
           </div>
           <div id="step-3-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">3. Payment</p>
-            <p class="text-slate-600 mt-0.5">International card or local bank transfer.</p>
+            <p class="text-slate-600 mt-0.5">PayPal, international card, or local bank transfer.</p>
           </div>
           <div id="step-4-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">4. Validation &amp; Slots</p>
@@ -313,7 +319,7 @@
     </section>
 
     <!-- =====================================================
-         TAB 2: PLACEMENT EVALUATION (QUIZ, LISTENING, SPEAKING, READING) + FREE TRIAL
+         TAB 2: PLACEMENT EVALUATION + FREE TRIAL (PRE-PAYMENT STAGE)
     ====================================================== -->
     <section id="tab-evaluacion" class="seccion-aula space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-sm space-y-6">
@@ -337,7 +343,7 @@
 
         <form id="form-evaluacion-diagnostica" class="space-y-8">
 
-          <!-- PART A: DIAGNOSTIC QUIZ (GRAMMAR, VOCABULARY & STRESS/PRONUNCIATION) -->
+          <!-- PART A: DIAGNOSTIC QUIZ -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-5">
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz (Grammar, Usage &amp; Stress)</h3>
@@ -403,7 +409,7 @@
             </div>
           </div>
 
-          <!-- PART B: LISTENING EVALUATION (SPEECH SYNTHESIS / AUDIO + COMPREHENSION CHECK) -->
+          <!-- PART B: LISTENING EVALUATION -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Comprehension Check</h3>
@@ -446,7 +452,7 @@
             </div>
           </div>
 
-          <!-- PART C: READING EVALUATION (WITH OPTIONAL HOVER TRANSLATION & COMPREHENSION) -->
+          <!-- PART C: READING EVALUATION -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Comprehension</h3>
@@ -477,7 +483,7 @@
             </div>
           </div>
 
-          <!-- PART D: SPEAKING EVALUATION (MICROPHONE VOICE RECORDING + SPOKEN NOTE) -->
+          <!-- PART D: SPEAKING EVALUATION -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking &amp; Pronunciation Sample</h3>
@@ -523,7 +529,7 @@
         </form>
       </div>
 
-      <!-- Free Trial Class Card (Experience how the class works on Zoom) -->
+      <!-- Free Trial Class Card -->
       <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <span class="text-[10px] font-bold uppercase tracking-widest bg-white/10 text-[#D6AF5C] px-3 py-1 rounded-full">
@@ -551,7 +557,26 @@
     ====================================================== -->
     <section id="tab-clases" class="seccion-aula space-y-6">
 
-      <!-- Student Days & Hours Availability Selector (Active once payment is validated) -->
+      <!-- Active Paid Classes Mode Banner (Visible once payment is validated) -->
+      <div id="banner-clases-pagadas" class="hidden bg-[#efe2c4] border-2 border-[#D6AF5C] text-yana-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-[#D6AF5C] px-3 py-0.5 rounded-full">
+            Regular Paid Classes Active
+          </span>
+          <h2 class="text-lg font-semibold text-yana-navy mt-1">
+            Your Paid Course Sessions Are Open
+          </h2>
+          <p data-es="Tu pago fue validado: esta vista corresponde a tus clases regulares contratadas, distinta de la clase gratuita inicial."
+            class="text-xs text-slate-700">
+            Your payment is validated—you are now in your active paid session package (separate from your initial free trial session).
+          </p>
+        </div>
+        <span id="pill-cuota-clases" class="text-xs font-bold bg-yana-navy text-[#D6AF5C] px-4 py-2 rounded-full">
+          0 / 8 Sessions Used · 45 min
+        </span>
+      </div>
+
+      <!-- Student Days & Hours Availability Selector -->
       <div id="box-disponibilidad-horaria" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -771,16 +796,16 @@
     </section>
 
     <!-- =====================================================
-         TAB 7: ASSIGNED LEVEL, PAYMENT FORM & SUPPORT
+         TAB 7: ASSIGNED LEVEL, PAYMENT FORM (CARD, PAYPAL, BANK) & SUPPORT
     ====================================================== -->
     <section id="tab-soporte" class="seccion-aula space-y-6">
 
-      <!-- Activated Level & Session Quota Banner (Set by Teacher after Zoom Trial & Pricing) -->
+      <!-- Activated Level & Session Quota Banner -->
       <div id="box-nivel-activado" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-              Step 2 &amp; 3 · Teacher Level Activation &amp; Tuition Payment
+              Level Activation &amp; Tuition Plan
             </span>
             <h2 class="text-xl sm:text-2xl font-semibold text-yana-navy mt-2">
               Your Assigned Level &amp; Session Plan
@@ -791,7 +816,7 @@
           </span>
         </div>
 
-        <p data-es="Tras tu clase de prueba en Zoom, tu profesora te indica tu nivel y las opciones de precios, y activa aquí tu nivel para que completes el pago."
+        <p id="texto-guia-nivel-pago" data-es="Tras tu clase de prueba en Zoom, tu profesora te indica tu nivel y las opciones de precios, y activa aquí tu nivel para que completes el pago."
           class="text-xs sm:text-sm text-slate-600 leading-relaxed">
           After your Zoom trial class, your teacher shares your level and pricing options during the session, then activates your level here so you can complete payment directly.
         </p>
@@ -810,77 +835,117 @@
             <p id="info-sesiones-plan" class="text-base font-bold text-yana-navy mt-0.5">8 × 45 min</p>
           </div>
           <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
-            <p class="text-slate-500">Admin Validation</p>
+            <p class="text-slate-500">Payment &amp; Admin Status</p>
             <p id="info-validacion-admin" class="text-base font-bold text-yana-navy mt-0.5">Pending</p>
           </div>
         </div>
       </div>
 
-      <!-- Payment Form (International Card OR National Bank Deposit/Transfer) -->
-      <div id="box-formulario-pago" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
-        <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-          International Card or National Bank Deposit
-        </span>
-        <h3 data-es="Selecciona tu método de pago: tarjeta internacional o depósito/transferencia bancaria nacional."
-          class="text-xl font-semibold text-yana-navy mt-2 mb-4">
-          Tuition Payment Form
-        </h3>
+      <!-- Payment Form: International Card, PayPal & National Bank Deposit/Transfer -->
+      <div id="box-formulario-pago" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="badge-tipo-pago-seccion" class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              International Card · PayPal · National Bank Deposit
+            </span>
+            <h3 id="titulo-formulario-pago" data-es="Selecciona tu método de pago: tarjeta internacional, PayPal o depósito/transferencia bancaria nacional."
+              class="text-xl font-semibold text-yana-navy mt-2">
+              Tuition Payment Form
+            </h3>
+          </div>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- International Card Payment -->
-          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
-            <h4 class="text-base font-semibold text-yana-navy">🌍 International Card Payment</h4>
-            <p class="text-xs text-slate-600">For international payments by debit or credit card.</p>
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
-              <input id="tarjeta-concepto" type="text" value="YANA Academy Tuition"
-                class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
-              <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
-                class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- 1. International Card Payment -->
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <h4 class="text-base font-semibold text-yana-navy">💳 International Card</h4>
+              <p class="text-xs text-slate-600">Pay directly with your international debit or credit card.</p>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
+                <input id="tarjeta-concepto" type="text" value="YANA Academy Tuition"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                <input id="tarjeta-monto" type="number" step="0.01" min="1" value="25.00"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
             </div>
             <button id="btn-pagar-tarjeta" type="button"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Pay by International Card →
+              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition mt-2">
+              Pay by Card →
             </button>
           </div>
 
-          <!-- National Bank Deposit / Transfer -->
-          <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0]">
-            <h4 class="text-base font-semibold text-yana-navy">🏦 National Bank Deposit / Transfer</h4>
-            <p class="text-xs text-slate-600">Upload your deposit or bank transfer receipt for administrator validation.</p>
-            <div class="grid grid-cols-2 gap-2.5">
+          <!-- 2. PayPal Payment -->
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <h4 class="text-base font-semibold text-yana-navy">🅿️ PayPal</h4>
+              <p class="text-xs text-slate-600">Fast international checkout via PayPal or report your PayPal transaction reference.</p>
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
-                <input id="transf-banco" type="text" required placeholder="e.g., Banco Pichincha"
-                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
+                <input id="paypal-concepto" type="text" value="YANA Academy Tuition"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Deposit / Receipt #</label>
-                <input id="transf-ref" type="text" required placeholder="e.g., 992817"
-                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
-                <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
-                  class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                <input id="paypal-monto" type="number" step="0.01" min="1" value="25.00"
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Receipt File</label>
-                <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
-                  class="w-full text-xs border border-slate-300 rounded-xl p-1.5 bg-white" />
+                <label class="block text-xs font-medium text-yana-navy mb-1">PayPal Transaction ID (optional)</label>
+                <input id="paypal-ref" type="text" placeholder="e.g., 5TX88291KL..."
+                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+            </div>
+            <div class="space-y-2 pt-2">
+              <button id="btn-pagar-paypal" type="button"
+                class="w-full bg-[#003087] hover:bg-[#002266] text-white font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Pay with PayPal →
+              </button>
+              <p id="msg-paypal" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
+          </div>
+
+          <!-- 3. National Bank Deposit / Transfer -->
+          <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <h4 class="text-base font-semibold text-yana-navy">🏦 National Bank Deposit / Transfer</h4>
+              <p class="text-xs text-slate-600">Upload your deposit or bank transfer receipt for administrator validation.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
+                  <input id="transf-banco" type="text" required placeholder="e.g., Pichincha"
+                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Deposit / Receipt #</label>
+                  <input id="transf-ref" type="text" required placeholder="e.g., 992817"
+                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                  <input id="transf-monto" type="number" step="0.01" min="1" required value="25.00"
+                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Receipt File</label>
+                  <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
+                    class="w-full text-[11px] border border-slate-300 rounded-xl p-1.5 bg-white" />
+                </div>
               </div>
             </div>
             <input id="transf-concepto" type="hidden" value="YANA Academy Tuition" />
-            <button type="submit"
-              class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-              Submit Bank Receipt for Validation
-            </button>
-            <p id="msg-transf" class="text-xs text-emerald-700 font-semibold"></p>
+            <div class="space-y-1.5 pt-2">
+              <button type="submit"
+                class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Submit Bank Receipt
+              </button>
+              <p id="msg-transf" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
           </form>
         </div>
       </div>
@@ -906,6 +971,7 @@
       getDoc,
       setDoc,
       updateDoc,
+      addDoc,
       query,
       where,
       orderBy,
@@ -1001,8 +1067,9 @@
 
       document.getElementById("resumen-cuota-sesiones").textContent =
         `Session package quota: ${completadas} of ${total} sessions completed (${duracionMin || 45} min each).`;
+      document.getElementById("pill-cuota-clases").textContent =
+        `${completadas} / ${total} Sessions Used · ${duracionMin || 45} min`;
 
-      // Show floating alert on session 7 of 8 (or whenever 1 session remains before completion)
       if (total >= 2 && sesionActual >= total - 1 && completadas < total) {
         document.getElementById("renewal-sesion-actual").textContent = String(sesionActual);
         document.getElementById("renewal-sesion-total").textContent = String(total);
@@ -1142,6 +1209,57 @@
       const duracionMin = Number(perfil.duracionSesionMin) || 45;
       const sesionesConsumidas = Number(perfil.sesionesConsumidas) || 0;
 
+      // 1) Differentiate Trial/Placement Stage vs. Regular Paid Classes Stage
+      const navEval = document.getElementById("nav-tab-evaluacion");
+      const journeyTracker = document.getElementById("box-journey-tracker");
+      const bannerClasesPagadas = document.getElementById("banner-clases-pagadas");
+      const badgeModoSesion = document.getElementById("badge-modo-sesion");
+      const heroTitulo = document.getElementById("hero-titulo-aula");
+      const heroSubtitulo = document.getElementById("hero-subtitulo-aula");
+      const btnPrincipal = document.getElementById("btn-hero-accion-principal");
+      const btnPagoHorario = document.getElementById("btn-hero-pago-o-horario");
+      const navSoporte = document.getElementById("nav-tab-soporte");
+
+      if (pagoValidado) {
+        // Hide trial/placement menu once payment is validated so student focuses on regular classes
+        navEval.classList.add("hidden");
+        journeyTracker.classList.add("hidden");
+        bannerClasesPagadas.classList.remove("hidden");
+
+        badgeModoSesion.textContent = "Regular Paid Classes · Active";
+        heroTitulo.textContent = `Your Regular ${idioma} Classes · Level ${nivelTexto}`;
+        heroSubtitulo.textContent = `Active paid package (${sesionesTotales} × ${duracionMin} min sessions). Join your scheduled classes, choose your days & hours, and access your materials.`;
+        heroSubtitulo.setAttribute("data-es", "Tu pago está validado: estás en tus clases regulares pagadas, separadas de la clase gratuita inicial.");
+
+        btnPrincipal.textContent = "My Live Classes & Schedule →";
+        btnPrincipal.dataset.tab = "clases";
+
+        btnPagoHorario.textContent = "Renew / Extra Sessions";
+        btnPagoHorario.dataset.tab = "soporte";
+        navSoporte.textContent = "💳 Renew & Support";
+
+        // If user was on the trial tab when payment was validated, move straight to Live Classes
+        if (document.getElementById("tab-evaluacion").classList.contains("activa")) {
+          activarTab("clases");
+        }
+      } else {
+        // Pre-payment / Free trial & placement stage
+        navEval.classList.remove("hidden");
+        journeyTracker.classList.remove("hidden");
+        bannerClasesPagadas.classList.add("hidden");
+
+        badgeModoSesion.textContent = "Free Trial & Placement Mode";
+        heroTitulo.textContent = "Welcome to YANA's Accent Method Academy";
+        heroSubtitulo.textContent = `Follow your step-by-step journey: diagnostic assessment, free Zoom trial class, level activation, payment, and schedule selection · ${nivelActivado ? `Level ${nivelTexto}` : "Pending Assessment"} · ${idioma}`;
+
+        btnPrincipal.textContent = "Start Placement & Free Trial →";
+        btnPrincipal.dataset.tab = "evaluacion";
+
+        btnPagoHorario.textContent = "Level & Payment";
+        btnPagoHorario.dataset.tab = "soporte";
+        navSoporte.textContent = "💳 Level, Payment & Support";
+      }
+
       document.getElementById("meta-curso").textContent = nivelActivado
         ? `Level ${nivelTexto} · ${idioma}`
         : `Free Trial & Placement · ${idioma}`;
@@ -1150,45 +1268,52 @@
         ? `Level ${nivelTexto}`
         : "Awaiting Teacher";
       document.getElementById("dash-detalle-cuota").textContent = pagoValidado
-        ? `${sesionesConsumidas}/${sesionesTotales} sessions (${duracionMin} min each)`
+        ? `${sesionesConsumidas}/${sesionesTotales} paid sessions (${duracionMin} min each)`
         : "Complete placement & trial class, then pay once level is active.";
 
       document.getElementById("dash-estado-pago").textContent = `Status: ${estadoPago.toUpperCase()}`;
       document.getElementById("dash-subestado-pago").textContent = pagoValidado
-        ? "Payment validated · Schedule & classes active"
+        ? "Paid sessions active · Regular classroom mode"
         : (nivelActivado ? "Level active · Ready for payment" : "Free Trial / Assessment stage");
 
-      // Step 2 & 3 card (Level & Payment)
+      // Level & Payment details
       document.getElementById("info-nivel-asignado").textContent = nivelActivado ? nivelTexto : "Pending Teacher";
       document.getElementById("info-plan-acordado").textContent = perfil.planAcordado || "Set with Teacher on Zoom";
       document.getElementById("info-sesiones-plan").textContent = `${sesionesTotales} × ${duracionMin} min`;
-      document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated ✓" : "Pending Admin Validation";
+      document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated · Active" : "Pending Admin Validation";
 
       const badgeNivel = document.getElementById("badge-activacion-nivel");
-      if (nivelActivado) {
-        badgeNivel.textContent = `Level ${nivelTexto} Activated · Ready to Pay`;
+      const conceptoPlan = `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+
+      if (pagoValidado) {
+        badgeNivel.textContent = `Level ${nivelTexto} · Paid & Active (Renewal Option Below)`;
         badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
-        document.getElementById("tarjeta-concepto").value = `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
-        document.getElementById("transf-concepto").value = `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+        document.getElementById("titulo-formulario-pago").textContent = "Add More Sessions / Renewal Payment";
+      } else if (nivelActivado) {
+        badgeNivel.textContent = `Level ${nivelTexto} Activated · Ready to Pay`;
+        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900";
+        document.getElementById("titulo-formulario-pago").textContent = "Tuition Payment Form";
       } else {
         badgeNivel.textContent = "Awaiting Teacher Level Activation";
         badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900";
       }
 
-      // Step 4 card (Days & Hours selection once payment is validated)
+      if (nivelActivado) {
+        document.getElementById("tarjeta-concepto").value = conceptoPlan;
+        document.getElementById("paypal-concepto").value = conceptoPlan;
+        document.getElementById("transf-concepto").value = conceptoPlan;
+      }
+
+      // Schedule selection badge
       const badgeHorario = document.getElementById("badge-estado-horario");
-      const btnHorario = document.getElementById("btn-guardar-horario");
       if (pagoValidado) {
-        badgeHorario.textContent = "Payment Validated · Choose Days & Hours";
+        badgeHorario.textContent = "Paid Sessions Active · Choose Days & Hours";
         badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
-        btnHorario.disabled = false;
       } else {
         badgeHorario.textContent = "Available once payment is validated";
         badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600";
-        btnHorario.disabled = false;
       }
 
-      // Pre-fill saved schedule preferences if present
       if (Array.isArray(perfil.diasDisponibles)) {
         document.querySelectorAll(".dia-check").forEach((chk) => {
           chk.checked = perfil.diasDisponibles.includes(chk.value);
@@ -1201,10 +1326,9 @@
         document.getElementById("horario-horas-detalle").value = perfil.horasDetalle;
       }
 
-      // Journey badge
       const journeyBadge = document.getElementById("journey-status-badge");
       if (pagoValidado) {
-        journeyBadge.textContent = `Step 4–5: Active (${sesionesConsumidas}/${sesionesTotales} sessions used)`;
+        journeyBadge.textContent = `Active Paid Package (${sesionesConsumidas}/${sesionesTotales} sessions used)`;
       } else if (nivelActivado) {
         journeyBadge.textContent = `Step 3: Level ${nivelTexto} Active — Complete Payment`;
       } else if (perfil.evaluacionCompletada) {
@@ -1245,7 +1369,7 @@
           const aviso = document.getElementById("aviso-pago");
           aviso.classList.remove("hidden");
           aviso.textContent = retorno.aprobado
-            ? "Card payment approved! Your classroom access is active."
+            ? "Card payment approved! Your regular classroom access is active."
             : `Card payment status: ${retorno.estadoTexto}`;
         }
       } catch (err) {
@@ -1334,6 +1458,35 @@
           msgH.textContent = `Schedule preferences saved (${dias.join(", ")} · ${franjaHoraria}).`;
         } catch (err) {
           msgH.textContent = "Error saving schedule: " + err.message;
+        }
+      });
+
+      // PayPal checkout & payment record
+      document.getElementById("btn-pagar-paypal").addEventListener("click", async () => {
+        const concepto = document.getElementById("paypal-concepto").value.trim() || "YANA Academy Tuition";
+        const monto = Number(document.getElementById("paypal-monto").value) || 25;
+        const referencia = document.getElementById("paypal-ref").value.trim();
+        const msgPp = document.getElementById("msg-paypal");
+
+        try {
+          await addDoc(collection(db, "pagos"), {
+            estudianteId: user.uid,
+            estudianteNombre: nombre,
+            estudianteEmail: user.email,
+            metodo: "paypal",
+            concepto,
+            monto,
+            referencia: referencia || "PAYPAL-CHECKOUT",
+            estado: "pendiente_validacion",
+            creadoEn: serverTimestamp()
+          });
+
+          // Replace with your live PayPal.me or PayPal checkout link if desired
+          const paypalUrl = `https://www.paypal.com/paypalme/yanasacademy/${encodeURIComponent(monto)}`;
+          window.open(paypalUrl, "_blank", "noopener");
+          msgPp.textContent = "PayPal payment logged for administrator validation.";
+        } catch (err) {
+          msgPp.textContent = "Could not log PayPal payment: " + err.message;
         }
       });
 
