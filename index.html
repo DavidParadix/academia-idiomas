@@ -1036,11 +1036,50 @@
           <div>
             <label class="block text-xs font-medium text-yana-navy mb-1">Preferred Currency</label>
             <select id="reg-moneda" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-[#D6AF5C] focus:outline-none">
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="ARS">ARS ($)</option>
-              <option value="RUB">RUB (₽)</option>
-              <option value="OTHER">Other / Local Currency</option>
+              <optgroup label="Major &amp; Requested">
+                <option value="USD">USD ($) — US Dollar</option>
+                <option value="EUR">EUR (€) — Euro</option>
+                <option value="MXN">MXN ($) — Mexican Peso</option>
+                <option value="CAD">CAD (CA$) — Canadian Dollar</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+                <option value="RUB">RUB (₽) — Russian Ruble</option>
+                <option value="GBP">GBP (£) — British Pound</option>
+              </optgroup>
+              <optgroup label="Latin America">
+                <option value="ARS">ARS ($) — Argentine Peso</option>
+                <option value="BRL">BRL (R$) — Brazilian Real</option>
+                <option value="CLP">CLP ($) — Chilean Peso</option>
+                <option value="COP">COP ($) — Colombian Peso</option>
+                <option value="CRC">CRC (₡) — Costa Rican Colón</option>
+                <option value="DOP">DOP (RD$) — Dominican Peso</option>
+                <option value="GTQ">GTQ (Q) — Guatemalan Quetzal</option>
+                <option value="HNL">HNL (L) — Honduran Lempira</option>
+                <option value="NIO">NIO (C$) — Nicaraguan Córdoba</option>
+                <option value="PAB">PAB (B/.) — Panamanian Balboa</option>
+                <option value="PYG">PYG (₲) — Paraguayan Guaraní</option>
+                <option value="PEN">PEN (S/) — Peruvian Sol</option>
+                <option value="UYU">UYU ($U) — Uruguayan Peso</option>
+                <option value="VES">VES (Bs.) — Venezuelan Bolívar</option>
+              </optgroup>
+              <optgroup label="Other Countries &amp; Global">
+                <option value="JPY">JPY (¥) — Japanese Yen</option>
+                <option value="CNY">CNY (¥) — Chinese Yuan</option>
+                <option value="KRW">KRW (₩) — South Korean Won</option>
+                <option value="AUD">AUD (A$) — Australian Dollar</option>
+                <option value="NZD">NZD (NZ$) — New Zealand Dollar</option>
+                <option value="INR">INR (₹) — Indian Rupee</option>
+                <option value="AED">AED — UAE Dirham</option>
+                <option value="SAR">SAR — Saudi Riyal</option>
+                <option value="ZAR">ZAR (R) — South African Rand</option>
+                <option value="PLN">PLN (zł) — Polish Złoty</option>
+                <option value="SEK">SEK (kr) — Swedish Krona</option>
+                <option value="NOK">NOK (kr) — Norwegian Krone</option>
+                <option value="DKK">DKK (kr) — Danish Krone</option>
+                <option value="PHP">PHP (₱) — Philippine Peso</option>
+                <option value="SGD">SGD (S$) — Singapore Dollar</option>
+                <option value="HKD">HKD (HK$) — Hong Kong Dollar</option>
+                <option value="OTHER">OTHER — Other / Local Currency</option>
+              </optgroup>
             </select>
           </div>
         </div>
@@ -1373,7 +1412,9 @@
         const nombre = document.getElementById("reg-nombre").value.trim();
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
         const idioma = document.getElementById("reg-idioma").value;
-        const moneda = document.getElementById("reg-moneda").value;
+        const monedaSelect = document.getElementById("reg-moneda");
+        const moneda = monedaSelect.value;
+        const monedaEtiqueta = monedaSelect.options[monedaSelect.selectedIndex]?.textContent.trim() || moneda;
         const telefono = document.getElementById("reg-telefono").value.trim();
         const cursoNombre = document.getElementById("reg-curso-nombre").value;
         const password = document.getElementById("reg-password").value;
@@ -1387,6 +1428,7 @@
           rol: "estudiante",
           idioma,
           monedaPreferida: moneda,
+          monedaEtiqueta,
           nivel: "Por Evaluar",
           cursoInteres: cursoNombre,
           estadoPago: "pendiente",
