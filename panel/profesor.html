@@ -1027,7 +1027,73 @@
               <textarea id="ia-resultado" rows="10"
                 class="w-full border border-slate-300 rounded-2xl p-3.5 text-sm font-mono bg-[#FAF7F0] focus:border-[#D6AF5C] focus:outline-none"></textarea>
             </div>
+            
+			<!-- Interactive Slide Deck Preview & Download -->
+			<div id="ia-slider-preview-box" class="bg-[#101e38] text-white rounded-3xl border-2 border-[#D6AF5C] p-5 sm:p-6 space-y-4">
+			  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+				<div>
+				  <span class="text-[10px] uppercase tracking-widest text-[#D6AF5C] font-bold">Interactive Presentation Slider</span>
+				  <h3 id="ia-slide-deck-title" class="text-base sm:text-lg font-serif-editorial text-white">
+					Slide Preview Ready
+				  </h3>
+				</div>
+				<div class="flex flex-wrap items-center gap-2 text-xs">
+				  <button id="btn-descargar-ia-html" type="button"
+					class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3.5 py-1.5 rounded-full transition">
+					⬇ Download Interactive Slider (.html)
+				  </button>
+				  <button id="btn-descargar-ia-md" type="button"
+					class="bg-white/10 hover:bg-white/20 text-white border border-[#D6AF5C]/60 font-semibold px-3.5 py-1.5 rounded-full transition">
+					⬇ Download Text (.md)
+				  </button>
+				</div>
+			  </div>
 
+			  <!-- Active Slide Card -->
+			  <div id="ia-slide-stage" class="bg-[#FAF7F0] text-[#292929] rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-inner border border-[#D6AF5C]">
+				<div class="space-y-3">
+				  <div class="flex items-center justify-between gap-2">
+					<span id="ia-slide-tag" class="text-[11px] font-bold uppercase tracking-wider bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+					  Slide 1 / 1
+					</span>
+					<span id="ia-slide-meta" class="text-xs font-semibold text-slate-500">YANA'S ACCENT METHOD</span>
+				  </div>
+				  <h4 id="ia-slide-heading" class="text-xl sm:text-2xl font-serif-editorial font-bold text-yana-navy">
+					Generate a presentation or material with Gemini AI
+				  </h4>
+				  <ul id="ia-slide-bullets" class="space-y-2 text-sm text-slate-800 list-disc pl-5 leading-relaxed">
+					<li>Click <strong>Generate with Gemini AI</strong> to build slides automatically.</li>
+				  </ul>
+				</div>
+
+				<div id="ia-slide-footer-boxes" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 mt-4 border-t border-slate-200 text-xs">
+				  <div id="ia-slide-activity-box" class="bg-white p-3 rounded-xl border border-yana-gold/50 hidden">
+					<strong class="text-yana-navy block mb-0.5">🎯 Student Activity / Practice:</strong>
+					<span id="ia-slide-activity-text" class="text-slate-700"></span>
+				  </div>
+				  <div id="ia-slide-notes-box" class="bg-[#efe2c4]/60 p-3 rounded-xl border border-yana-gold/50 hidden">
+					<strong class="text-yana-navy block mb-0.5">👩‍🏫 Teacher Notes:</strong>
+					<span id="ia-slide-notes-text" class="text-slate-700"></span>
+				  </div>
+				</div>
+			  </div>
+
+			  <!-- Slider Controls -->
+			  <div class="flex flex-wrap items-center justify-between gap-3">
+				<button id="btn-slide-prev" type="button"
+				  class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold transition">
+				  ← Previous Slide
+				</button>
+				<div id="ia-slide-dots" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+				<button id="btn-slide-next" type="button"
+				  class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-4 py-2 rounded-full text-xs font-semibold transition">
+				  Next Slide →
+				</button>
+			  </div>
+			</div>
+						
+			
+			
             <button id="btn-compartir-ia" type="button"
               class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm transition">
               Publish Material →
