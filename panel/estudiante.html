@@ -88,7 +88,6 @@
       transform: translateY(0);
     }
 
-    /* Floating Renewal Toast (e.g., Session 7 of 8) */
     #yana-renewal-toast {
       position: fixed;
       bottom: 5.5rem;
@@ -113,7 +112,7 @@
     <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
   </div>
 
-  <!-- Floating Renewal Reminder (Triggered at Session 7 of 8 or 1 before package end) -->
+  <!-- Floating Renewal Reminder -->
   <div id="yana-renewal-toast" class="hidden bg-yana-navy text-white border-2 border-[#D6AF5C] rounded-2xl p-5 shadow-2xl space-y-3">
     <div class="flex items-start justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -184,7 +183,6 @@
           <button type="button" data-tab="dashboard" class="aula-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
             🏠 Dashboard
           </button>
-          <!-- Trial/placement tab: automatically hidden once payment is validated for regular classes -->
           <button type="button" id="nav-tab-evaluacion" data-tab="evaluacion" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
             🎯 Placement &amp; Free Trial
           </button>
@@ -231,9 +229,9 @@
           <h1 id="hero-titulo-aula" class="text-xl sm:text-2xl font-semibold leading-snug">
             Welcome to YANA's Accent Method Academy
           </h1>
-          <p id="hero-subtitulo-aula" data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Zoom, activación de nivel, pago y elección de horarios."
+          <p id="hero-subtitulo-aula" data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Google Meet, activación de nivel, pago y elección de horarios."
             class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Follow your step-by-step journey: diagnostic assessment, free Zoom trial class, level activation, payment, and schedule selection · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
+            Follow your step-by-step journey: diagnostic assessment, free Google Meet trial class, level activation, payment, and schedule selection · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button type="button" id="btn-hero-accion-principal" data-tab="evaluacion"
@@ -254,7 +252,7 @@
           class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#D6AF5C] bg-white shadow-xl shrink-0" />
       </div>
 
-      <!-- 5-Step Journey Tracker (Visible during Trial/Payment; transitions into Active Paid Classes Mode once paid & validated) -->
+      <!-- 5-Step Journey Tracker -->
       <div id="box-journey-tracker" class="bg-white rounded-3xl p-5 sm:p-6 border border-yana-gold shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="text-[11px] font-bold uppercase tracking-widest text-yana-gold">Your Learning Journey</span>
@@ -265,11 +263,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
           <div id="step-1-card" class="bg-[#FAF7F0] border-2 border-[#D6AF5C] rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">1. Diagnostic &amp; Trial</p>
-            <p class="text-slate-600 mt-0.5">Quiz, Listening, Speaking &amp; Reading + Free Zoom Class.</p>
+            <p class="text-slate-600 mt-0.5">Quiz, Listening, Speaking &amp; Reading + Free Google Meet Class.</p>
           </div>
           <div id="step-2-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">2. Level &amp; Pricing</p>
-            <p class="text-slate-600 mt-0.5">Teacher shares your level &amp; rates on Zoom.</p>
+            <p class="text-slate-600 mt-0.5">Teacher shares your level &amp; rates on Google Meet.</p>
           </div>
           <div id="step-3-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">3. Payment</p>
@@ -331,9 +329,9 @@
             <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy mt-2">
               Initial English Placement Assessment &amp; Free Trial
             </h2>
-            <p data-es="Completa este diagnóstico (cuestionario, escucha, habla y lectura) y únete a tu clase de prueba gratuita por Zoom para conocer cómo es el método."
+            <p data-es="Completa este diagnóstico (cuestionario, escucha, habla y lectura) y únete a tu clase de prueba gratuita por Google Meet para conocer cómo es el método."
               class="text-xs sm:text-sm text-slate-600 mt-1">
-              Complete this diagnostic check (quiz, listening, speaking, and reading) and join your free Zoom trial class to experience how our classes work.
+              Complete this diagnostic check (quiz, listening, speaking, and reading) and join your free Google Meet trial class to experience how our classes work.
             </p>
           </div>
           <span id="eval-estado-badge" class="self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-yana-navy text-[#D6AF5C]">
@@ -536,28 +534,28 @@
             Free Trial Class · Experience the Method
           </span>
           <h3 class="text-xl sm:text-2xl font-semibold text-[#D6AF5C]">
-            Join Your Free Trial Class on Zoom
+            Join Your Free Trial Class on Google Meet
           </h3>
-          <p data-es="Prueba cómo es una clase real con tu profesora en Zoom: práctica en vivo, retroalimentación cercana y luego te indicará tu nivel y las opciones de precios."
+          <p data-es="Prueba cómo es una clase real con tu profesora en Google Meet: práctica en vivo, retroalimentación cercana y luego te indicará tu nivel y las opciones de precios."
             class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Try out a live session on Zoom to experience how our classes feel in practice. Afterward, your teacher will tell you your level, recommend your session plan, and share pricing options during your session.
+            Try out a live session on Google Meet to experience how our classes feel in practice. Afterward, your teacher will tell you your level, recommend your session plan, and share pricing options during your session.
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <button type="button" id="btn-trial-ir-zoom"
+          <button type="button" id="btn-trial-ir-meet"
             class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs sm:text-sm px-5 py-3 rounded-full shadow-md transition">
-            Open Zoom Trial Room →
+            Open Google Meet Trial Room →
           </button>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 3: LIVE CLASSES, SCHEDULE PREFERENCES & ZOOM CLASSROOM
+         TAB 3: LIVE CLASSES, SCHEDULE PREFERENCES & GOOGLE MEET CLASSROOM
     ====================================================== -->
     <section id="tab-clases" class="seccion-aula space-y-6">
 
-      <!-- Active Paid Classes Mode Banner (Visible once payment is validated) -->
+      <!-- Active Paid Classes Mode Banner -->
       <div id="banner-clases-pagadas" class="hidden bg-[#efe2c4] border-2 border-[#D6AF5C] text-yana-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-0.5">
           <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-[#D6AF5C] px-3 py-0.5 rounded-full">
@@ -647,42 +645,42 @@
       <!-- Live Classes List -->
       <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
         <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-          Live Schedule
+          Live Schedule · Google Meet
         </span>
         <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-1">My Live Classes</h2>
-        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia y actualiza el contador de sesiones de tu paquete."
+        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia, abre Google Meet y actualiza el contador de sesiones de tu paquete."
           class="text-xs text-slate-600 mb-5">
-          Clicking Join Class logs your attendance and tracks your session package progress.
+          Clicking Join Class logs your attendance, opens Google Meet, and tracks your session package progress.
         </p>
         <div id="lista-clases-estudiante" class="space-y-3">
           <p class="text-xs text-slate-500">Loading classes...</p>
         </div>
       </div>
 
-      <!-- Zoom Classroom -->
-      <div id="box-sala-zoom-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+      <!-- Google Meet Classroom -->
+      <div id="box-sala-meet-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              Classroom View
+              Google Meet Classroom View
             </span>
             <h3 id="alumno-sala-titulo" class="text-lg font-semibold text-yana-navy mt-2">Live Class Room</h3>
           </div>
-          <a id="alumno-link-zoom" href="#" target="_blank" rel="noopener"
+          <a id="alumno-link-meet" href="#" target="_blank" rel="noopener noreferrer"
             class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs shadow-sm transition">
-            Open Zoom Meeting ↗
+            Open Google Meet ↗
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[340px] flex flex-col">
             <div class="bg-yana-navy text-slate-200 px-4 py-2.5 text-[11px] flex flex-wrap justify-between gap-2">
-              <span class="font-semibold text-yana-gold">YANA Virtual Classroom</span>
-              <span data-es="Si Zoom no carga dentro del marco, usa Open Zoom Meeting ↗">
-                If Zoom does not load inside the frame, use "Open Zoom Meeting ↗"
+              <span class="font-semibold text-yana-gold">YANA Google Meet Classroom</span>
+              <span data-es="Google Meet suele abrirse en pestaña nueva; usa Open Google Meet ↗ si no aparece dentro del marco.">
+                Google Meet usually opens in a new tab; use "Open Google Meet ↗" if needed
               </span>
             </div>
-            <iframe id="alumno-zoom-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
+            <iframe id="alumno-meet-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
               class="w-full flex-1 min-h-[300px] bg-white"></iframe>
           </div>
 
@@ -713,6 +711,7 @@
           <option value="documento">Guides / Documents</option>
           <option value="audio_video">Audio / Video</option>
           <option value="enlace">External Links</option>
+          <option value="ia_plan_clase">AI Lesson Plans</option>
           <option value="ia_guia">AI Guides</option>
           <option value="ia_ejercicios">AI Exercises</option>
           <option value="ia_dialogo">AI Dialogues</option>
@@ -796,11 +795,10 @@
     </section>
 
     <!-- =====================================================
-         TAB 7: ASSIGNED LEVEL, PAYMENT FORM (CARD, PAYPAL, BANK) & SUPPORT
+         TAB 7: ASSIGNED LEVEL, PAYMENT FORM & SUPPORT
     ====================================================== -->
     <section id="tab-soporte" class="seccion-aula space-y-6">
 
-      <!-- Activated Level & Session Quota Banner -->
       <div id="box-nivel-activado" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -816,9 +814,9 @@
           </span>
         </div>
 
-        <p id="texto-guia-nivel-pago" data-es="Tras tu clase de prueba en Zoom, tu profesora te indica tu nivel y las opciones de precios, y activa aquí tu nivel para que completes el pago."
+        <p id="texto-guia-nivel-pago" data-es="Tras tu clase de prueba en Google Meet, tu profesora te indica tu nivel y las opciones de precios, y activa aquí tu nivel para que completes el pago."
           class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          After your Zoom trial class, your teacher shares your level and pricing options during the session, then activates your level here so you can complete payment directly.
+          After your Google Meet trial class, your teacher shares your level and pricing options during your session, then activates your level here so you can complete payment directly.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs pt-1">
@@ -962,7 +960,7 @@
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
-    import * as profMod from "../js/profesor.js";
+    import { entrarClaseYRegistrarAsistencia } from "../js/profesor.js";
     import { registrarTransferencia } from "../js/pagos.js";
     import { iniciarPagoTarjeta, verificarRetornoTarjeta } from "../js/pagos-tarjeta.js";
     import {
@@ -980,7 +978,20 @@
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    // Delegated hover translator for static and dynamically rendered [data-es] elements
+    function escapeHTML(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function obtenerUrlReunion(clase = {}) {
+      return (clase.meetUrl || clase.zoomUrl || "").trim();
+    }
+
+    // Delegated hover translator
     const tooltip = document.getElementById("yana-translator-tooltip");
     const tooltipText = document.getElementById("yana-translator-text");
 
@@ -1020,9 +1031,6 @@
     protegerPanel(["estudiante", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
-    const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
-
-    // Classroom tab navigation
     const tabs = document.querySelectorAll(".aula-tab");
     const secciones = document.querySelectorAll(".seccion-aula");
 
@@ -1046,7 +1054,7 @@
       el.addEventListener("click", () => activarTab(el.dataset.tab));
     });
 
-    // Renewal Toast controls (e.g. session 7 of 8)
+    // Renewal Toast controls
     const renewalToast = document.getElementById("yana-renewal-toast");
     document.getElementById("cerrar-renewal-toast").addEventListener("click", () => {
       renewalToast.classList.add("hidden");
@@ -1084,7 +1092,7 @@
       }
     }
 
-    // Listening audio playback (up to 2 plays via Web Speech API)
+    // Listening audio playback
     let listeningPlaysRemaining = 2;
     document.getElementById("btn-play-listening").addEventListener("click", () => {
       if (listeningPlaysRemaining <= 0) {
@@ -1106,7 +1114,7 @@
       }
     });
 
-    // Speaking voice recording (MediaRecorder API)
+    // Speaking voice recording
     let mediaRecorder = null;
     let audioChunks = [];
     let audioDataUrl = null;
@@ -1155,13 +1163,17 @@
     let materialesCache = [];
     let perfilActual = {};
 
-    function abrirSalaZoomAlumno(clase) {
+    function abrirSalaMeetAlumno(clase) {
       if (!clase) return;
-      document.getElementById("alumno-sala-titulo").textContent = `${clase.titulo} · ${clase.idioma} ${clase.nivel}`;
-      const linkZoom = document.getElementById("alumno-link-zoom");
-      linkZoom.href = clase.zoomUrl || "#";
-      const iframe = document.getElementById("alumno-zoom-iframe");
-      if (clase.zoomUrl) iframe.src = clase.zoomUrl;
+      const urlReunion = obtenerUrlReunion(clase);
+      document.getElementById("alumno-sala-titulo").textContent =
+        `${clase.titulo || "Live Class"} · ${clase.idioma || ""} ${clase.nivel || ""}`.trim();
+      const linkMeet = document.getElementById("alumno-link-meet");
+      linkMeet.href = urlReunion || "#";
+      const iframe = document.getElementById("alumno-meet-iframe");
+      if (urlReunion && !urlReunion.includes("meet.google.com")) {
+        iframe.src = urlReunion;
+      }
     }
 
     function renderMaterialesFiltrados() {
@@ -1178,21 +1190,22 @@
       }
 
       filtrados.forEach((m) => {
+        const tipoEtiqueta = m.tipo || m.formato || "resource";
         const card = document.createElement("div");
         card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2";
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <p class="text-sm font-bold text-yana-navy">${m.titulo}</p>
+            <p class="text-sm font-bold text-yana-navy">${escapeHTML(m.titulo)}</p>
             <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full">
-              ${m.tipo || m.formato || "resource"}
+              ${escapeHTML(tipoEtiqueta)}
             </span>
           </div>
-          ${m.tituloClase || m.estudianteId ? `<p class="text-[11px] text-slate-600 font-semibold">
-            ${m.tituloClase ? `Class: ${m.tituloClase}` : ""}
+          ${(m.tituloClase || m.estudianteId) ? `<p class="text-[11px] text-slate-600 font-semibold">
+            ${m.tituloClase ? `Class: ${escapeHTML(m.tituloClase)}` : ""}
             ${m.estudianteId ? ` · Assigned personally to you` : ""}
           </p>` : ""}
-          ${m.url ? `<a href="${m.url}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-yana-navy underline">Open presentation / external link →</a>` : ""}
-          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-700">${m.contenido}</pre>` : ""}
+          ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-yana-navy underline">Open presentation / external link →</a>` : ""}
+          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-700">${escapeHTML(m.contenido)}</pre>` : ""}
         `;
         cont.appendChild(card);
       });
@@ -1209,7 +1222,6 @@
       const duracionMin = Number(perfil.duracionSesionMin) || 45;
       const sesionesConsumidas = Number(perfil.sesionesConsumidas) || 0;
 
-      // 1) Differentiate Trial/Placement Stage vs. Regular Paid Classes Stage
       const navEval = document.getElementById("nav-tab-evaluacion");
       const journeyTracker = document.getElementById("box-journey-tracker");
       const bannerClasesPagadas = document.getElementById("banner-clases-pagadas");
@@ -1221,7 +1233,6 @@
       const navSoporte = document.getElementById("nav-tab-soporte");
 
       if (pagoValidado) {
-        // Hide trial/placement menu once payment is validated so student focuses on regular classes
         navEval.classList.add("hidden");
         journeyTracker.classList.add("hidden");
         bannerClasesPagadas.classList.remove("hidden");
@@ -1238,19 +1249,17 @@
         btnPagoHorario.dataset.tab = "soporte";
         navSoporte.textContent = "💳 Renew & Support";
 
-        // If user was on the trial tab when payment was validated, move straight to Live Classes
         if (document.getElementById("tab-evaluacion").classList.contains("activa")) {
           activarTab("clases");
         }
       } else {
-        // Pre-payment / Free trial & placement stage
         navEval.classList.remove("hidden");
         journeyTracker.classList.remove("hidden");
         bannerClasesPagadas.classList.add("hidden");
 
         badgeModoSesion.textContent = "Free Trial & Placement Mode";
         heroTitulo.textContent = "Welcome to YANA's Accent Method Academy";
-        heroSubtitulo.textContent = `Follow your step-by-step journey: diagnostic assessment, free Zoom trial class, level activation, payment, and schedule selection · ${nivelActivado ? `Level ${nivelTexto}` : "Pending Assessment"} · ${idioma}`;
+        heroSubtitulo.textContent = `Follow your step-by-step journey: diagnostic assessment, free Google Meet trial class, level activation, payment, and schedule selection · ${nivelActivado ? `Level ${nivelTexto}` : "Pending Assessment"} · ${idioma}`;
 
         btnPrincipal.textContent = "Start Placement & Free Trial →";
         btnPrincipal.dataset.tab = "evaluacion";
@@ -1269,16 +1278,15 @@
         : "Awaiting Teacher";
       document.getElementById("dash-detalle-cuota").textContent = pagoValidado
         ? `${sesionesConsumidas}/${sesionesTotales} paid sessions (${duracionMin} min each)`
-        : "Complete placement & trial class, then pay once level is active.";
+        : "Complete placement & free trial class first, then pay once level is active.";
 
       document.getElementById("dash-estado-pago").textContent = `Status: ${estadoPago.toUpperCase()}`;
       document.getElementById("dash-subestado-pago").textContent = pagoValidado
         ? "Paid sessions active · Regular classroom mode"
         : (nivelActivado ? "Level active · Ready for payment" : "Free Trial / Assessment stage");
 
-      // Level & Payment details
       document.getElementById("info-nivel-asignado").textContent = nivelActivado ? nivelTexto : "Pending Teacher";
-      document.getElementById("info-plan-acordado").textContent = perfil.planAcordado || "Set with Teacher on Zoom";
+      document.getElementById("info-plan-acordado").textContent = perfil.planAcordado || "Set with Teacher on Google Meet";
       document.getElementById("info-sesiones-plan").textContent = `${sesionesTotales} × ${duracionMin} min`;
       document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated · Active" : "Pending Admin Validation";
 
@@ -1304,7 +1312,6 @@
         document.getElementById("transf-concepto").value = conceptoPlan;
       }
 
-      // Schedule selection badge
       const badgeHorario = document.getElementById("badge-estado-horario");
       if (pagoValidado) {
         badgeHorario.textContent = "Paid Sessions Active · Choose Days & Hours";
@@ -1481,9 +1488,8 @@
             creadoEn: serverTimestamp()
           });
 
-          // Replace with your live PayPal.me or PayPal checkout link if desired
           const paypalUrl = `https://www.paypal.com/paypalme/yanasacademy/${encodeURIComponent(monto)}`;
-          window.open(paypalUrl, "_blank", "noopener");
+          window.open(paypalUrl, "_blank", "noopener,noreferrer");
           msgPp.textContent = "PayPal payment logged for administrator validation.";
         } catch (err) {
           msgPp.textContent = "Could not log PayPal payment: " + err.message;
@@ -1502,7 +1508,7 @@
         const cont = document.getElementById("lista-clases-estudiante");
         cont.innerHTML = "";
         if (cSnap.empty) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${idioma} ${nivel}. Use the Free Trial room or check your schedule.</p>`;
+          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${escapeHTML(idioma)} ${escapeHTML(nivel)}. Use the Free Trial room or check your schedule.</p>`;
           document.getElementById("dash-proxima-clase").textContent = "No classes scheduled yet";
           return;
         }
@@ -1510,42 +1516,45 @@
         cSnap.forEach((d, idx) => {
           const c = { id: d.id, ...d.data() };
           const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+          const urlReunion = obtenerUrlReunion(c);
+
           if (idx === 0) {
             primeraClase = c;
             document.getElementById("dash-proxima-clase").textContent = c.titulo;
             document.getElementById("dash-fecha-clase").textContent = fechaStr;
-            abrirSalaZoomAlumno(c);
+            abrirSalaMeetAlumno(c);
           }
 
           const div = document.createElement("div");
           div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
           div.innerHTML = `
             <div>
-              <p class="text-sm font-bold text-yana-navy">${c.titulo}</p>
-              <p class="text-xs text-slate-600">${fechaStr}</p>
+              <p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo)}</p>
+              <p class="text-xs text-slate-600">${escapeHTML(fechaStr)}${c.tipoSesion ? ` · ${escapeHTML(c.tipoSesion)}` : ""}</p>
             </div>
             <div class="flex gap-2">
-              <button data-sala class="bg-yana-navy hover:bg-[#203868] text-white text-xs px-3.5 py-2 rounded-full font-semibold">
+              <button type="button" data-sala class="bg-yana-navy hover:bg-[#203868] text-white text-xs px-3.5 py-2 rounded-full font-semibold">
                 Load Room
               </button>
-              <button data-entrar class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">
+              <button type="button" data-entrar class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">
                 Join Class →
               </button>
             </div>
           `;
 
           div.querySelector("[data-sala]").addEventListener("click", () => {
-            abrirSalaZoomAlumno(c);
+            abrirSalaMeetAlumno(c);
           });
 
           div.querySelector("[data-entrar]").addEventListener("click", async () => {
-            abrirSalaZoomAlumno(c);
+            abrirSalaMeetAlumno(c);
             try {
-              if (typeof entrarClaseFn === "function") {
-                const estado = await entrarClaseFn(c.id);
-                alert(`Your attendance has been logged (${estado}). Opening Zoom...`);
+              if (typeof entrarClaseYRegistrarAsistencia === "function") {
+                const estado = await entrarClaseYRegistrarAsistencia(c.id);
+                alert(`Your attendance has been logged (${estado}). Opening Google Meet...`);
+              } else if (urlReunion) {
+                window.open(urlReunion, "_blank", "noopener,noreferrer");
               }
-              if (c.zoomUrl) window.open(c.zoomUrl, "_blank", "noopener");
             } catch (err) {
               alert(err.message);
             }
@@ -1595,16 +1604,16 @@
           card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2.5";
           card.innerHTML = `
             <div class="flex flex-wrap justify-between items-center gap-2">
-              <p class="text-sm font-bold text-yana-navy">${deb.titulo}</p>
+              <p class="text-sm font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p>
               <span class="text-[10px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full uppercase">
-                ${deb.tipo || "homework"}
+                ${escapeHTML(deb.tipo || "homework")}
               </span>
             </div>
             <p class="text-xs text-slate-600">
-              Class: <strong>${deb.tituloClase || "General"}</strong>
-              ${deb.fechaLimite ? ` · Due date: <strong>${deb.fechaLimite}</strong>` : ""}
+              Class: <strong>${escapeHTML(deb.tituloClase || "General")}</strong>
+              ${deb.fechaLimite ? ` · Due date: <strong>${escapeHTML(deb.fechaLimite)}</strong>` : ""}
             </p>
-            <p class="text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200">${deb.instrucciones}</p>
+            <p class="text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200">${escapeHTML(deb.instrucciones)}</p>
             <div class="flex flex-col sm:flex-row gap-2 pt-1">
               <input type="text" placeholder="Type your response or paste link (audio, Drive, doc)..."
                 class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none" />
@@ -1652,10 +1661,10 @@
           div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center gap-3";
           div.innerHTML = `
             <div>
-              <p class="font-bold text-yana-navy text-sm">${c.actividad}</p>
-              <p class="text-slate-600">${c.tituloClase || "Assessment"} ${c.observacion ? `· "${c.observacion}"` : ""}</p>
+              <p class="font-bold text-yana-navy text-sm">${escapeHTML(c.actividad)}</p>
+              <p class="text-slate-600">${escapeHTML(c.tituloClase || "Assessment")} ${c.observacion ? `· "${escapeHTML(c.observacion)}"` : ""}</p>
             </div>
-            <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${c.nota}</span>
+            <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${escapeHTML(c.nota)}</span>
           `;
           cont.appendChild(div);
         });
@@ -1686,19 +1695,19 @@
           li.className = "border border-yana-gold/40 rounded-2xl p-3 flex justify-between items-center bg-[#FAF7F0]";
           li.innerHTML = `
             <div>
-              <p class="font-bold text-yana-navy">${a.tituloClase || "Live Class"}</p>
-              <p class="text-slate-500">${hora}</p>
+              <p class="font-bold text-yana-navy">${escapeHTML(a.tituloClase || "Live Class")}</p>
+              <p class="text-slate-500">${escapeHTML(hora)}</p>
             </div>
-            <span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${a.estado}</span>
+            <span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHTML(a.estado)}</span>
           `;
           ul.appendChild(li);
         });
       });
     });
 
-    document.getElementById("btn-trial-ir-zoom").addEventListener("click", () => {
+    document.getElementById("btn-trial-ir-meet").addEventListener("click", () => {
       activarTab("clases");
-      if (primeraClase) abrirSalaZoomAlumno(primeraClase);
+      if (primeraClase) abrirSalaMeetAlumno(primeraClase);
     });
 
     document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
@@ -1707,13 +1716,15 @@
         return;
       }
       activarTab("clases");
-      abrirSalaZoomAlumno(primeraClase);
+      abrirSalaMeetAlumno(primeraClase);
       try {
-        if (typeof entrarClaseFn === "function") {
-          const estado = await entrarClaseFn(primeraClase.id);
-          alert(`Attendance logged (${estado}). Opening Zoom...`);
+        if (typeof entrarClaseYRegistrarAsistencia === "function") {
+          const estado = await entrarClaseYRegistrarAsistencia(primeraClase.id);
+          alert(`Attendance logged (${estado}). Opening Google Meet...`);
+        } else {
+          const url = obtenerUrlReunion(primeraClase);
+          if (url) window.open(url, "_blank", "noopener,noreferrer");
         }
-        if (primeraClase.zoomUrl) window.open(primeraClase.zoomUrl, "_blank", "noopener");
       } catch (err) {
         alert(err.message);
       }
