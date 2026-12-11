@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher Portal - YANA'S ACCENT METHOD ACADEMY</title>
+  <title>Teacher Portal - LIYA ACCENT METHOD </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,7 +166,7 @@
             class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
           <div class="min-w-0">
             <span class="font-serif-editorial font-semibold text-xs sm:text-base tracking-wider block leading-snug text-[#D6AF5C] truncate">
-              YANA'S ACCENT METHOD ACADEMY · FACULTY
+              LIYA ACCENT METHOD · FACULTY
             </span>
             <span id="info-profesor" class="text-[11px] text-slate-300 block truncate">Loading session...</span>
           </div>
@@ -174,9 +174,16 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <span id="badge-tickets-admin" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+        <span id="badge-gemini-header" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+          Gemini AI: <strong id="estado-gemini-header">Pending Key</strong>
+        </span>
+        <span id="badge-tickets-admin" class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
           Admin Sync: <strong id="count-admin-sync">0</strong>
         </span>
+        <a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer"
+          class="text-xs border border-[#D6AF5C]/80 hover:bg-white/10 text-[#D6AF5C] px-3.5 py-2 rounded-full font-semibold transition">
+          + New Meet
+        </a>
         <a href="../index.html"
           class="text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
           View Website
@@ -223,9 +230,9 @@
           <span class="nav-label">My Classes &amp; Lesson Plans</span>
         </button>
 
-        <button type="button" data-ptab="zoom-sala" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-ptab="meet-sala" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
           <span>🎥</span>
-          <span class="nav-label">Internal Zoom Room</span>
+          <span class="nav-label">Google Meet Classroom</span>
         </button>
 
         <button type="button" data-ptab="notas-asistencia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
@@ -235,7 +242,7 @@
 
         <button type="button" data-ptab="ia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
           <span>✨</span>
-          <span class="nav-label">AI Teaching Assistant</span>
+          <span class="nav-label">Gemini AI Teaching Assistant</span>
         </button>
 
         <button type="button" data-ptab="materiales" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
@@ -328,12 +335,12 @@
                   <label class="block text-xs font-medium text-yana-navy mb-1">Agreed Package</label>
                   <select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
                     <option value="8x45_custom">8 Sessions × 45 min</option>
-                    <option value="16x30_60">16 Sessions / Month </option>
-                    <option value="16x45_80">16 Sessions × 45m / Month </option>
-                    <option value="16x60_100">16 Sessions × 60m / Month </option>
-                    <option value="20x30_120">20 Sessions / Month </option>
-                    <option value="20x45_170">20 Sessions × 45m / Month </option>
-                    <option value="20x60_220">20 Sessions × 60m / Month </option>
+                    <option value="16x30_60">16 Sessions / Month</option>
+                    <option value="16x45_80">16 Sessions × 45m / Month</option>
+                    <option value="16x60_100">16 Sessions × 60m / Month</option>
+                    <option value="20x30_120">20 Sessions / Month</option>
+                    <option value="20x45_170">20 Sessions × 45m / Month</option>
+                    <option value="20x60_220">20 Sessions × 60m / Month</option>
                   </select>
                 </div>
                 <div>
@@ -389,7 +396,7 @@
       </section>
 
       <!-- =======================================================
-           0B. CLASS CALENDAR & SESSION FEEDBACK (VIDEO FLOW)
+           0B. CLASS CALENDAR & SESSION FEEDBACK
       ======================================================== -->
       <section id="vista-calendario" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
@@ -452,15 +459,15 @@
       </section>
 
       <!-- =======================================================
-           1. SCHEDULE CLASSES
+           1. SCHEDULE CLASSES (GOOGLE MEET)
       ======================================================== -->
       <section id="vista-programar" class="prof-vista activa space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-              Live Sessions
+              Live Sessions · Google Meet
             </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">Schedule a New Live Class (Zoom)</h2>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">Schedule a New Live Class (Google Meet)</h2>
 
             <form id="form-clase" class="space-y-3.5">
               <div>
@@ -511,14 +518,20 @@
               </div>
 
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Zoom Meeting Link</label>
-                <input id="clase-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label class="block text-xs font-medium text-yana-navy">Google Meet Meeting Link</label>
+                  <a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer"
+                    class="text-[11px] font-semibold text-yana-navy underline hover:text-[#b58d39]">
+                    + Create Google Meet link
+                  </a>
+                </div>
+                <input id="clase-meet" type="url" required placeholder="https://meet.google.com/xxx-yyyy-zzz"
                   class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
 
               <button type="submit"
                 class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
-                Save Live Class →
+                Save Live Class (Google Meet) →
               </button>
             </form>
             <p id="msg-clase" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
@@ -533,12 +546,12 @@
               <li data-es="Revisa la evaluación diagnóstica y activa el nivel del alumno para habilitar su pago.">
                 Review diagnostic results in <strong>Placement &amp; Level Activation</strong> and unlock payment/regular classes.
               </li>
-              <li>Schedule the class with its Zoom link and check-in grace window.</li>
-              <li data-es="Abre la Sala Zoom Interna para lanzar la sesión y registrar tu asistencia al instante.">
-                Open <strong>Internal Zoom Room</strong> to launch the meeting and log attendance automatically.
+              <li>Schedule the class with its <strong>Google Meet</strong> link and check-in grace window.</li>
+              <li data-es="Abre la Sala Google Meet para lanzar la sesión y registrar tu asistencia al instante.">
+                Open <strong>Google Meet Classroom</strong> to launch the meeting and log attendance automatically.
               </li>
-              <li data-es="Usa la planilla de calificaciones o incrusta tu hoja de Google Drive sincronizada con el Administrador.">
-                Use the <strong>Grades Sheet &amp; Admin Sync</strong> tab or embed an editable Google Drive sheet connected to the Admin.
+              <li data-es="Activa tu clave de Gemini AI para generar planes Accent Method™, ejercicios de acento y retroalimentación al instante.">
+                Activate your <strong>Gemini AI</strong> API key to generate Accent Method™ plans, drills, and student feedback.
               </li>
             </ul>
           </div>
@@ -607,16 +620,16 @@
       </section>
 
       <!-- =======================================================
-           3. INTERNAL ZOOM ROOM
+           3. GOOGLE MEET CLASSROOM
       ======================================================== -->
-      <section id="vista-zoom-sala" class="prof-vista space-y-6">
+      <section id="vista-meet-sala" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-                Integrated Virtual Classroom
+                Integrated Virtual Classroom · Google Meet
               </span>
-              <h2 class="text-xl font-semibold text-yana-navy mt-2">Internal Zoom Meeting Room</h2>
+              <h2 class="text-xl font-semibold text-yana-navy mt-2">Google Meet Classroom</h2>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -627,26 +640,51 @@
                 class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">
                 Log My Attendance
               </button>
-              <a id="btn-abrir-zoom-ext" href="#" target="_blank" rel="noopener"
+              <a id="btn-abrir-meet-ext" href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer"
                 class="bg-yana-navy hover:bg-[#203868] text-white font-semibold px-4 py-2 rounded-full text-xs">
-                Open External Zoom ↗
+                Open Google Meet ↗
               </a>
             </div>
           </div>
 
-          <p id="msg-sala-zoom" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+          <p id="msg-sala-meet" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-8 space-y-2">
               <div class="rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[420px] flex flex-col">
                 <div class="bg-yana-navy text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span id="sala-titulo-activa" class="font-semibold text-yana-gold">Select a class to load the room</span>
-                  <span data-es="Si Zoom impide mostrar la sala incrustada, haz clic en Abrir en Zoom Externo." class="text-slate-300 text-[11px]">
-                    If Zoom blocks embedded frames, use "Open External Zoom"
+                  <span id="sala-titulo-activa" class="font-semibold text-yana-gold">Select a class to load Google Meet</span>
+                  <span data-es="Google Meet se abre de forma segura en ventana externa o vista de sala." class="text-slate-300 text-[11px]">
+                    Launch Google Meet in a full tab for best camera, mic &amp; screen-share stability
                   </span>
                 </div>
-                <iframe id="zoom-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
-                  class="w-full flex-1 min-h-[380px] bg-white"></iframe>
+
+                <div class="flex-1 bg-[#FAF7F0] p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4">
+                  <div class="w-16 h-16 rounded-2xl bg-yana-navy text-yana-gold flex items-center justify-center text-2xl font-bold shadow-md">
+                    🎥
+                  </div>
+                  <div class="space-y-1 max-w-md">
+                    <p class="text-base font-serif-editorial font-semibold text-yana-navy" id="sala-meet-nombre-clase">
+                      Ready for Your Google Meet Session
+                    </p>
+                    <p id="sala-meet-url-texto" class="text-xs font-mono text-slate-600 break-all bg-white px-3 py-2 rounded-xl border border-slate-200">
+                      https://meet.google.com/new
+                    </p>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                      Google Meet blocks iframe embedding by security policy; click <strong>Launch Google Meet Session</strong> to open the room and record your attendance.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <a id="btn-lanzar-meet-principal" href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer"
+                      class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition">
+                      Launch Google Meet Session ↗
+                    </a>
+                    <button id="btn-copiar-meet-sala" type="button"
+                      class="bg-white hover:bg-[#efe2c4] text-yana-navy border border-yana-gold font-semibold px-4 py-3 rounded-full text-xs transition">
+                      Copy Meet Link
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -677,7 +715,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              Zoom Attendance
+              Google Meet Attendance
             </span>
             <h2 class="text-xl font-semibold text-yana-navy mt-1">Attendance Log by Class</h2>
             <p data-es="Los ingresos desde la sala se registran automáticamente y también puedes marcar asistencia manual aquí." class="text-xs text-slate-600">
@@ -755,7 +793,7 @@
           </div>
         </div>
 
-        <!-- Spreadsheet-Style Grades & Session Control Matrix (Reference Image Style) -->
+        <!-- Spreadsheet-Style Grades & Session Control Matrix -->
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -777,7 +815,7 @@
               </button>
             </div>
           </div>
-          <p class="text-xs text-slate-600" data-es="Haz clic en cualquier celda de sesión/nota para alternar o editar su valor (ej. 9.5, 45A, 30P, OK) y sincronizarlo con el Administrador.">
+          <p class="text-xs text-slate-600" data-es="Haz clic en cualquier celda de sesión/nota para editar su valor (ej. 9.5, 45A, 30P) y sincronizarlo con el Administrador.">
             Click any cell to edit a grade or session mark (e.g., <code>9.5</code>, <code>45A</code>, <code>30P</code>) and sync directly with the Admin.
           </p>
 
@@ -872,18 +910,53 @@
       </section>
 
       <!-- =======================================================
-           5. AI TEACHING ASSISTANT
+           5. GEMINI AI TEACHING ASSISTANT
       ======================================================== -->
       <section id="vista-ia" class="prof-vista space-y-6">
-        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-8">
-          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-            AI Teaching Assistant
-          </span>
-          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">
-            Generate Presentations, Guides, Lesson Plans, or Exercises with AI
-          </h2>
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                Gemini AI Teaching Assistant · Accent Method™
+              </span>
+              <h2 class="text-xl font-semibold text-yana-navy mt-2">
+                Generate Presentations, Guides, Lesson Plans, or Exercises with Gemini AI
+              </h2>
+            </div>
+            <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-1 rounded-full">
+              Model: gemini-2.5-flash
+            </span>
+          </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+          <!-- Gemini API Key Setup -->
+          <div class="bg-[#FAF7F0] border border-yana-gold/60 rounded-2xl p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-gemini-api-key" class="text-xs font-semibold text-yana-navy">
+                🔑 Gemini API Key (Required to activate live Gemini AI)
+              </label>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                class="text-[11px] text-yana-navy underline hover:text-[#b58d39]">
+                Get Gemini API Key ↗
+              </a>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="input-gemini-api-key" type="password" placeholder="Paste your Gemini API Key (AIzaSy...)"
+                class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              <button id="btn-guardar-gemini-key" type="button"
+                class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-5 py-2 rounded-xl text-xs transition shrink-0">
+                Save &amp; Activate Gemini
+              </button>
+              <button id="btn-borrar-gemini-key" type="button"
+                class="bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-medium px-4 py-2 rounded-xl text-xs transition shrink-0">
+                Clear
+              </button>
+            </div>
+            <p id="msg-gemini-key" class="text-[11px] text-slate-600">
+              Saved locally in this browser (<code>localStorage</code>) so your key is never hardcoded in public files.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
               <select id="ia-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
@@ -906,7 +979,7 @@
               <select id="ia-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
                 <option value="ia_presentacion">Presentation Script / Slides</option>
                 <option value="ia_guia">Class &amp; Accent Guide</option>
-                <option value="ia_plan_clase">Lesson Plan &amp; Activity</option>
+                <option value="ia_plan_clase">Lesson Plan &amp; Activity (Perceive · Produce · Perform)</option>
                 <option value="ia_ejercicios">Practice Exercises</option>
                 <option value="ia_dialogo">Dialogue / Conversation</option>
                 <option value="ia_vocabulario">Vocabulary &amp; Examples</option>
@@ -919,7 +992,7 @@
             </div>
           </div>
 
-          <div class="mb-4">
+          <div>
             <label class="block text-xs font-medium text-yana-navy mb-1">Additional Instructions (optional)</label>
             <input id="ia-extra" type="text" placeholder="e.g., 6 slides with pronunciation examples and pair speaking activity"
               class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
@@ -928,7 +1001,7 @@
           <div class="flex flex-wrap items-center gap-3">
             <button id="btn-generar-ia" type="button"
               class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition">
-              Generate with AI
+              ✨ Generate with Gemini AI
             </button>
             <span id="estado-ia" class="text-xs text-slate-600 font-medium"></span>
           </div>
@@ -1205,10 +1278,7 @@
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
     import * as profMod from "../js/profesor.js";
-    import {
-      generarMaterialConIA,
-      compartirMaterialConAlumnos
-    } from "../js/ia-materiales.js";
+    import { compartirMaterialConAlumnos } from "../js/ia-materiales.js";
     import {
       collection,
       doc,
@@ -1223,6 +1293,9 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
+    const GEMINI_MODEL = "gemini-2.5-flash";
 
     // Delegated hover translator for static and dynamically rendered [data-es] elements
     const tooltip = document.getElementById("yana-translator-tooltip");
@@ -1290,6 +1363,98 @@
 
     pTabs.forEach((b) => b.addEventListener("click", () => activarMenuProfesor(b.dataset.ptab)));
 
+    // Gemini API Key management
+    const inputGeminiKey = document.getElementById("input-gemini-api-key");
+    const msgGeminiKey = document.getElementById("msg-gemini-key");
+    const estadoGeminiHeader = document.getElementById("estado-gemini-header");
+
+    function obtenerGeminiKey() {
+      return (localStorage.getItem(GEMINI_STORAGE_KEY) || inputGeminiKey?.value || "").trim();
+    }
+
+    function refrescarEstadoGemini() {
+      const activa = Boolean(obtenerGeminiKey());
+      if (estadoGeminiHeader) {
+        estadoGeminiHeader.textContent = activa ? "Active" : "Pending Key";
+      }
+    }
+
+    function cargarGeminiKeyInicial() {
+      const guardada = localStorage.getItem(GEMINI_STORAGE_KEY) || "";
+      if (inputGeminiKey && guardada) {
+        inputGeminiKey.value = guardada;
+      }
+      refrescarEstadoGemini();
+    }
+
+    document.getElementById("btn-guardar-gemini-key")?.addEventListener("click", () => {
+      const key = (inputGeminiKey?.value || "").trim();
+      if (!key) {
+        msgGeminiKey.textContent = "Please paste a valid Gemini API Key first.";
+        return;
+      }
+      localStorage.setItem(GEMINI_STORAGE_KEY, key);
+      refrescarEstadoGemini();
+      msgGeminiKey.textContent = "Gemini AI activated in this browser and ready to generate materials.";
+    });
+
+    document.getElementById("btn-borrar-gemini-key")?.addEventListener("click", () => {
+      localStorage.removeItem(GEMINI_STORAGE_KEY);
+      if (inputGeminiKey) inputGeminiKey.value = "";
+      refrescarEstadoGemini();
+      msgGeminiKey.textContent = "Gemini API Key cleared from local storage.";
+    });
+
+    cargarGeminiKeyInicial();
+
+    async function llamarGeminiDirecto({ idioma, nivel, tipoActividad, tema, instruccionesExtra }) {
+      const apiKey = obtenerGeminiKey();
+      if (!apiKey) {
+        throw new Error("Please save your Gemini API Key above first to activate Gemini AI.");
+      }
+
+      const systemPrompt = [
+        "You are an expert language coach and curriculum designer for YANA'S ACCENT METHOD ACADEMY (Train Your Ear · Speak Like a Native).",
+        "Follow the Accent Method™ framework: PERCEIVE (auditory discrimination), PRODUCE (articulation, phonetics, stress, rhythm, intonation, connected speech), and PERFORM (real-life communicative transfer).",
+        "Respond cleanly, practically, and ready for a live online class."
+      ].join(" ");
+
+      const userPrompt = [
+        `Target Language: ${idioma}`,
+        `Student Level: ${nivel}`,
+        `Resource Type: ${tipoActividad}`,
+        `Topic: ${tema || "Accent & Communicative Fluency"}`,
+        instruccionesExtra ? `Extra Instructions: ${instruccionesExtra}` : ""
+      ].filter(Boolean).join("\n");
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }]
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data?.error?.message || "Gemini API request failed.");
+      }
+
+      const texto = data?.candidates?.[0]?.content?.parts
+        ?.map((p) => p.text || "")
+        .join("")
+        .trim();
+
+      if (!texto) {
+        throw new Error("Gemini returned an empty response.");
+      }
+
+      const tituloSugerido = `${tema || "Accent Method Session"} · ${idioma} (${nivel})`;
+      return { tituloSugerido, contenido: texto };
+    }
+
     let usuarioActual = null;
     let clasesCache = [];
     let estudiantesCache = [];
@@ -1301,19 +1466,21 @@
     // Editable in-memory grid state per student: { [studentId]: ["", "", ...] }
     let matrizEdiciones = {};
 
-    const crearClaseFn = profMod.crearClaseZoom;
+    const crearClaseFn = profMod.crearClaseGoogleMeet || profMod.crearClaseZoom;
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
     const observarAsistFn = profMod.observarAsistenciaDeClase;
+
+    function obtenerUrlMeetClase(clase) {
+      return clase?.meetUrl || clase?.zoomUrl || "https://meet.google.com/new";
+    }
 
     function convertirLinkGoogleDriveEmbed(urlRaw) {
       if (!urlRaw) return "";
       const trimmed = urlRaw.trim();
-      // Google Sheets: /edit -> /edit?rm=minimal or keep /edit so teacher can edit
       const sheetMatch = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
       if (sheetMatch) {
         return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/edit?usp=sharing`;
       }
-      // Google Docs / Slides / Drive file
       const fileMatch = trimmed.match(/\/d\/([a-zA-Z0-9-_]+)/);
       if (fileMatch) {
         return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
@@ -1628,7 +1795,6 @@
       tbody.innerHTML = "";
       estudiantesCache.forEach((est, i) => {
         if (!matrizEdiciones[est.id]) {
-          // Seed initial cells from recorded grades if available
           const notasAlumno = calificacionesCache.filter((c) => c.estudianteId === est.id);
           const celdas = Array(8).fill("");
           notasAlumno.slice(0, 8).forEach((n, idx) => {
@@ -1782,7 +1948,7 @@
     function pintarAsistenciaEnContenedores(claseId, { profesor, estudiantes }) {
       const profTexto = profesor
         ? `<strong>Teacher:</strong> ${profesor.nombreUsuario || "Faculty"} — Joined at <strong>${profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : ""}</strong> (${profesor.estado})`
-        : `<strong>Teacher:</strong> No Zoom check-in recorded yet.`;
+        : `<strong>Teacher:</strong> No Google Meet check-in recorded yet.`;
 
       const estHtml = estudiantes.length
         ? estudiantes.map((est) => {
@@ -1813,29 +1979,46 @@
       });
     }
 
-    function cargarSalaZoomInterna(claseId) {
+    function cargarSalaMeet(claseId) {
       const clase = clasesCache.find((c) => c.id === claseId);
-      const iframe = document.getElementById("zoom-iframe");
-      const btnExt = document.getElementById("btn-abrir-zoom-ext");
+      const btnExt = document.getElementById("btn-abrir-meet-ext");
+      const btnMain = document.getElementById("btn-lanzar-meet-principal");
       const tituloEl = document.getElementById("sala-titulo-activa");
+      const nombreClaseEl = document.getElementById("sala-meet-nombre-clase");
+      const urlTextoEl = document.getElementById("sala-meet-url-texto");
 
       if (!clase) {
-        iframe.src = "about:blank";
-        btnExt.href = "#";
-        tituloEl.textContent = "Select a class to load the room";
+        tituloEl.textContent = "Select a class to load Google Meet";
+        nombreClaseEl.textContent = "Ready for Your Google Meet Session";
+        urlTextoEl.textContent = "https://meet.google.com/new";
+        if (btnExt) btnExt.href = "https://meet.google.com/new";
+        if (btnMain) btnMain.href = "https://meet.google.com/new";
         return;
       }
 
+      const meetUrl = obtenerUrlMeetClase(clase);
       tituloEl.textContent = `${clase.titulo} · ${clase.idioma} ${clase.nivel}`;
-      btnExt.href = clase.zoomUrl || "#";
-      if (clase.zoomUrl) {
-        iframe.src = clase.zoomUrl;
-      }
+      nombreClaseEl.textContent = `${clase.titulo} (${clase.idioma} ${clase.nivel})`;
+      urlTextoEl.textContent = meetUrl;
+      if (btnExt) btnExt.href = meetUrl;
+      if (btnMain) btnMain.href = meetUrl;
       seleccionarClaseParaAsistencia(claseId);
     }
 
     document.getElementById("sala-clase-select").addEventListener("change", (e) => {
-      cargarSalaZoomInterna(e.target.value);
+      cargarSalaMeet(e.target.value);
+    });
+
+    document.getElementById("btn-copiar-meet-sala")?.addEventListener("click", async () => {
+      const url = document.getElementById("sala-meet-url-texto")?.textContent?.trim();
+      const msg = document.getElementById("msg-sala-meet");
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        msg.textContent = `Copied Google Meet link: ${url}`;
+      } catch {
+        msg.textContent = `Google Meet link: ${url}`;
+      }
     });
 
     document.getElementById("asist-clase-filtro").addEventListener("change", (e) => {
@@ -1844,14 +2027,14 @@
 
     document.getElementById("btn-registrar-asist-sala").addEventListener("click", async () => {
       const claseId = document.getElementById("sala-clase-select").value;
-      const msg = document.getElementById("msg-sala-zoom");
+      const msg = document.getElementById("msg-sala-meet");
       if (!claseId) {
         msg.textContent = "Please select a class first.";
         return;
       }
       try {
         const estado = await entrarClaseFn(claseId);
-        msg.textContent = `Attendance logged (${estado}).`;
+        msg.textContent = `Google Meet attendance logged (${estado}).`;
         seleccionarClaseParaAsistencia(claseId);
       } catch (err) {
         msg.textContent = err.message;
@@ -1884,19 +2067,21 @@
     document.getElementById("form-clase").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-clase");
-      msg.textContent = "Saving class...";
+      msg.textContent = "Saving Google Meet class...";
       try {
+        const meetUrl = document.getElementById("clase-meet").value.trim();
         await crearClaseFn({
           titulo: document.getElementById("clase-titulo").value,
           idioma: document.getElementById("clase-idioma").value,
           nivel: document.getElementById("clase-nivel").value,
           tipoSesion: document.getElementById("clase-tipo").value,
           fechaHoraISO: document.getElementById("clase-fecha").value,
-          zoomUrl: document.getElementById("clase-zoom").value,
+          meetUrl,
+          zoomUrl: meetUrl,
           toleranciaMinutos: document.getElementById("clase-tolerancia").value
         });
         e.target.reset();
-        msg.textContent = "Class scheduled successfully.";
+        msg.textContent = "Google Meet class scheduled successfully.";
       } catch (err) {
         msg.textContent = err.message;
       }
@@ -2029,18 +2214,23 @@
 
     document.getElementById("btn-generar-ia").addEventListener("click", async () => {
       const estado = document.getElementById("estado-ia");
-      estado.textContent = "Generating content with AI...";
+      estado.textContent = "Generating with Gemini AI...";
+      const payload = {
+        idioma: document.getElementById("ia-idioma").value,
+        nivel: document.getElementById("ia-nivel").value,
+        tipoActividad: document.getElementById("ia-tipo").value,
+        tema: document.getElementById("ia-tema").value,
+        instruccionesExtra: document.getElementById("ia-extra").value
+      };
+
       try {
-        const res = await generarMaterialConIA({
-          idioma: document.getElementById("ia-idioma").value,
-          nivel: document.getElementById("ia-nivel").value,
-          tipoActividad: document.getElementById("ia-tipo").value,
-          tema: document.getElementById("ia-tema").value,
-          instruccionesExtra: document.getElementById("ia-extra").value
-        });
+        const res = obtenerGeminiKey()
+          ? await llamarGeminiDirecto(payload)
+          : await profMod.generarMaterialConIA(payload);
+
         document.getElementById("ia-titulo-compartir").value = res.tituloSugerido;
         document.getElementById("ia-resultado").value = res.contenido;
-        estado.textContent = "Ready to review and publish.";
+        estado.textContent = "Generated with Gemini AI. Ready to review and publish.";
       } catch (err) {
         estado.textContent = err.message;
       }
@@ -2136,7 +2326,7 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button data-sala class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-3.5 py-1.5 rounded-full">
-                  Zoom Room
+                  Google Meet
                 </button>
                 <button data-ver class="bg-yana-navy hover:bg-[#203868] text-white font-semibold text-xs px-3.5 py-1.5 rounded-full">
                   Attendance
@@ -2146,8 +2336,8 @@
 
             item.querySelector("[data-sala]").addEventListener("click", () => {
               document.getElementById("sala-clase-select").value = c.id;
-              cargarSalaZoomInterna(c.id);
-              activarMenuProfesor("zoom-sala");
+              cargarSalaMeet(c.id);
+              activarMenuProfesor("meet-sala");
             });
 
             item.querySelector("[data-ver]").addEventListener("click", () => {
