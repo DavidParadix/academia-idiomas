@@ -23,7 +23,6 @@ function resolverUrlMeet(datos = {}) {
 
 /**
  * Crea una clase en vivo con enlace de Google Meet en Firestore.
- * Acepta { titulo, idioma, nivel, tipoSesion, fechaHoraISO, meetUrl, zoomUrl, toleranciaMinutos }
  */
 export async function crearClaseGoogleMeet(datos) {
   const user = auth.currentUser;
@@ -44,10 +43,12 @@ export async function crearClaseGoogleMeet(datos) {
     idioma: datos.idioma,
     nivel: datos.nivel,
     tipoSesion: datos.tipoSesion || "Regular",
+    estudianteId: datos.estudianteId || null,
+    estudianteNombre: datos.estudianteNombre || "",
     profesorId: user.uid,
     fechaHora: fechaProgramada,
     meetUrl,
-    zoomUrl: meetUrl, // Compatibilidad si algún lector antiguo consulta zoomUrl
+    zoomUrl: meetUrl,
     plataforma: "google_meet",
     toleranciaMinutos: Number(datos.toleranciaMinutos ?? 5),
     estado: "programada",
@@ -58,9 +59,6 @@ export async function crearClaseGoogleMeet(datos) {
   return docRef.id;
 }
 
-/**
- * Alias compatible con llamadas previas a crearClaseZoom
- */
 export async function crearClaseZoom(datos) {
   return crearClaseGoogleMeet(datos);
 }
@@ -135,9 +133,6 @@ export async function entrarClaseYRegistrarAsistencia(claseId) {
   return estadoAsistencia;
 }
 
-/**
- * Escucha en tiempo real la asistencia de una clase específica
- */
 export function observarAsistenciaDeClase(claseId, callback) {
   const q = query(
     collection(db, "asistencias"),
@@ -159,12 +154,62 @@ export function observarAsistenciaDeClase(claseId, callback) {
 }
 
 /**
- * Genera materiales didácticos con Gemini AI usando la API Key almacenada en localStorage
+ * Convierte cualquier texto plano o Markdown en un arreglo de diapositivas (slides)
+ * para que cualquier material pueda verse en el slider y descargarse.
+ */
+export function parsearTextoASlides(texto = "", tituloBase = "Teaching Resource") {
+  const limpio = String(texto || "").trim();
+  if (!limpio) {
+    return [{
+      etiqueta: "Slide 1",
+      titulo: tituloBase,
+      bullets: ["No content available yet."],
+      actividad: "",
+      notasDocente: ""
+    }];
+  }
+
+  const bloques = limpio
+    .split(/\n(?=#{1,3}\s+|Slide\s+\d+|Diapositiva\s+\d+|---)/i)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  if (bloques.length <= 1) {
+    const parrafos = limpio.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+    return parrafos.map((p, idx) => {
+      const lineas = p.split("\n").map((l) => l.replace(/^[-*•#]+\s*/, "").trim()).filter(Boolean);
+      return {
+        etiqueta: `Slide ${idx + 1}`,
+        titulo: idx === 0 ? tituloBase : (lineas[0] || `Part ${idx + 1}`),
+        bullets: lineas.length > 1 ? lineas.slice(1) : lineas,
+        actividad: "",
+        notasDocente: ""
+      };
+    });
+  }
+
+  return bloques.map((bloque, idx) => {
+    const lineas = bloque.split("\n").map((l) => l.trim()).filter((l) => l && l !== "---");
+    const tituloLinea = (lineas[0] || `Slide ${idx + 1}`).replace(/^#{1,3}\s*/, "");
+    const bullets = lineas.slice(1).map((l) => l.replace(/^[-*•]\s*/, ""));
+    return {
+      etiqueta: `Slide ${idx + 1}`,
+      titulo: tituloLinea,
+      bullets: bullets.length ? bullets : [tituloLinea],
+      actividad: "",
+      notasDocente: ""
+    };
+  });
+}
+
+/**
+ * Genera una presentación o material interactivo estructurado en diapositivas (slides)
+ * usando Gemini AI y devolviendo tanto el JSON de slides como su texto editable.
  */
 export async function generarMaterialConGemini({
   idioma = "Inglés",
   nivel = "B1",
-  tipoActividad = "ia_plan_clase",
+  tipoActividad = "ia_presentacion",
   tema = "Accent & Fluency",
   instruccionesExtra = ""
 }) {
@@ -174,21 +219,30 @@ export async function generarMaterialConGemini({
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const prompt = [
-    `Create a practical teaching resource for YANA'S ACCENT METHOD ACADEMY.`,
-    `Language: ${idioma}`,
+
+  const systemPrompt = [
+    "You are an expert language coach and curriculum designer for YANA'S ACCENT METHOD ACADEMY (Train Your Ear · Speak Like a Native).",
+    "Structure resources using the Accent Method™ framework: PERCEIVE (auditory discrimination), PRODUCE (articulation, phonetics, stress, rhythm, intonation, connected speech), and PERFORM (real-life communicative transfer).",
+    "Return ONLY valid JSON with no markdown fences and no extra commentary.",
+    'JSON schema: { "titulo": "string", "subtitulo": "string", "slides": [ { "etiqueta": "string", "titulo": "string", "bullets": ["string"], "actividad": "string", "notasDocente": "string" } ] }',
+    "Generate between 5 and 8 rich, clear slides tailored to the requested material type."
+  ].join(" ");
+
+  const userPrompt = [
+    `Target Language: ${idioma}`,
     `CEFR Level: ${nivel}`,
     `Material Type: ${tipoActividad}`,
-    `Topic: ${tema}`,
-    instruccionesExtra ? `Extra Instructions: ${instruccionesExtra}` : "",
-    `Structure using Accent Method™ stages (Perceive, Produce, Perform) where applicable.`
+    `Topic: ${tema || "Accent & Communicative Fluency"}`,
+    instruccionesExtra ? `Extra Instructions: ${instruccionesExtra}` : ""
   ].filter(Boolean).join("\n");
 
   const resp = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }]
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      generationConfig: { responseMimeType: "application/json" },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }]
     })
   });
 
@@ -197,17 +251,54 @@ export async function generarMaterialConGemini({
     throw new Error(data?.error?.message || "Error al consultar Gemini AI.");
   }
 
-  const contenido = data?.candidates?.[0]?.content?.parts
+  const rawText = data?.candidates?.[0]?.content?.parts
     ?.map((p) => p.text || "")
     .join("")
     .trim();
 
-  if (!contenido) {
+  if (!rawText) {
     throw new Error("Gemini AI no devolvió contenido.");
   }
 
+  let parsed = null;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    const cleanJson = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+    try {
+      parsed = JSON.parse(cleanJson);
+    } catch {
+      parsed = null;
+    }
+  }
+
+  const tituloSugerido = parsed?.titulo || `${tema} · ${idioma} (${nivel})`;
+  const slides = Array.isArray(parsed?.slides) && parsed.slides.length
+    ? parsed.slides.map((s, idx) => ({
+        etiqueta: s.etiqueta || `Slide ${idx + 1}`,
+        titulo: s.titulo || `Slide ${idx + 1}`,
+        bullets: Array.isArray(s.bullets) ? s.bullets : [],
+        actividad: s.actividad || "",
+        notasDocente: s.notasDocente || ""
+      }))
+    : parsearTextoASlides(rawText, tituloSugerido);
+
+  const contenido = slides
+    .map((s, idx) => {
+      const lines = [
+        `## ${s.etiqueta || `Slide ${idx + 1}`}: ${s.titulo}`,
+        ...(s.bullets || []).map((b) => `- ${b}`),
+        s.actividad ? `Practice / Activity: ${s.actividad}` : "",
+        s.notasDocente ? `Teacher Notes: ${s.notasDocente}` : ""
+      ].filter(Boolean);
+      return lines.join("\n");
+    })
+    .join("\n\n---\n\n");
+
   return {
-    tituloSugerido: `${tema} · ${idioma} (${nivel})`,
+    tituloSugerido,
+    subtitulo: parsed?.subtitulo || `${idioma} · Level ${nivel} · LIYA ACCENT METHOD`,
+    slides,
     contenido
   };
 }
