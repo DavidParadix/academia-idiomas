@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher Portal - LIYA ACCENT METHOD </title>
+  <title>Teacher Portal - LIYA ACCENT METHOD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sidebar colapsable en escritorio y barra horizontal en móvil */
     .sidebar-vertical {
       width: 100%;
       transition: width 0.22s ease;
@@ -162,7 +161,7 @@
         </button>
 
         <a href="../index.html" class="flex items-center gap-3 group min-w-0">
-          <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
+          <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY"
             class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
           <div class="min-w-0">
             <span class="font-serif-editorial font-semibold text-xs sm:text-base tracking-wider block leading-snug text-[#D6AF5C] truncate">
@@ -206,13 +205,13 @@
       class="sidebar-vertical text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#D6AF5C]/60 px-3 sm:px-4 py-3 lg:py-5 lg:min-h-[calc(100vh-80px)]">
       <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
         <span>Faculty Menu</span>
-        <span>YANA</span>
+        <span>LIYA</span>
       </div>
 
       <nav class="mobile-menu-row text-xs font-medium">
         <button type="button" data-ptab="evaluaciones" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
           <span>🎯</span>
-          <span class="nav-label" data-es="Revisa el diagnóstico, asigna nivel y habilita el pago">Placement &amp; Level Activation</span>
+          <span class="nav-label" data-es="Revisa el diagnóstico, asigna nivel y plan acordado">Placement &amp; Level Activation</span>
         </button>
 
         <button type="button" data-ptab="calendario" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
@@ -257,7 +256,7 @@
 
         <button type="button" data-ptab="admin-enlace" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
           <span>🛡️</span>
-          <span class="nav-label" data-es="Reportes, incidencias, pagos y seguimiento con el Administrador">Admin Requests &amp; Reports</span>
+          <span class="nav-label" data-es="Reportes, incidencias y seguimiento con el Administrador">Admin Requests &amp; Reports</span>
         </button>
       </nav>
     </aside>
@@ -266,7 +265,7 @@
     <main class="flex-1 min-w-0 px-4 sm:px-7 py-7">
 
       <!-- =======================================================
-           0. PLACEMENT EVALUATION & LEVEL ACTIVATION FOR PAYMENT
+           0. PLACEMENT EVALUATION & LEVEL / PLAN ACTIVATION
       ======================================================== -->
       <section id="vista-evaluaciones" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
@@ -292,15 +291,15 @@
             </div>
           </div>
 
-          <!-- Right: Assign Level & Unlock Payment Flow -->
+          <!-- Right: Assign Level & Agreed Plan (Without Prices) -->
           <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              Level Placement &amp; Payment Unlock
+              Level Placement &amp; Plan Assignment
             </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-1">Assign Level &amp; Activate Student Plan</h2>
+            <h2 class="text-xl font-semibold text-yana-navy mt-1">Assign Level &amp; Agreed Student Plan</h2>
             <p class="text-xs text-slate-600 leading-relaxed"
-              data-es="Al activar el nivel y el plan acordado en la clase de prueba, el estudiante podrá ver su nivel asignado, completar su pago y luego acceder a sus sesiones regulares.">
-              Once you evaluate the student and trial session, assign their CEFR level and agreed plan so they can pay and unlock regular classes.
+              data-es="Asigna el nivel y el plan acordado con el alumno (sin gestión de precios, ya que los precios los maneja administración).">
+              Assign the student's CEFR level and agreed plan (pricing and approvals are managed by Administration).
             </p>
 
             <form id="form-activar-nivel" class="space-y-3.5">
@@ -332,15 +331,14 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Agreed Package</label>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Agreed Plan</label>
                   <select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                    <option value="8x45_custom">8 Sessions × 45 min</option>
-                    <option value="16x30_60">16 Sessions / Month</option>
-                    <option value="16x45_80">16 Sessions × 45m / Month</option>
-                    <option value="16x60_100">16 Sessions × 60m / Month</option>
-                    <option value="20x30_120">20 Sessions / Month</option>
-                    <option value="20x45_170">20 Sessions × 45m / Month</option>
-                    <option value="20x60_220">20 Sessions × 60m / Month</option>
+                    <option value="LIYA Core Training">LIYA Core Training</option>
+                    <option value="LIYA Extended Training">LIYA Extended Training</option>
+                    <option value="LIYA Intensive Training">LIYA Intensive Training</option>
+                    <option value="LIYA Business Core">LIYA Business Core</option>
+                    <option value="LIYA Business Extended">LIYA Business Extended</option>
+                    <option value="LIYA Business Intensive">LIYA Business Intensive</option>
                   </select>
                 </div>
                 <div>
@@ -379,16 +377,16 @@
 
               <button type="submit"
                 class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
-                Save Level &amp; Enable Payment / Class Access →
+                Save Level &amp; Assigned Plan →
               </button>
             </form>
             <p id="msg-activar-nivel" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
           </div>
         </div>
 
-        <!-- Student Placement & Quota Overview Table -->
+        <!-- Student Placement, Plan & Quota Overview Table (No Prices) -->
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
-          <h3 class="text-lg font-semibold text-yana-navy">Students Level, Payment Status &amp; Session Quota</h3>
+          <h3 class="text-lg font-semibold text-yana-navy">Students Level, Assigned Plan &amp; Session Quota</h3>
           <div id="tabla-estudiantes-nivel" class="overflow-x-auto text-xs">
             <p class="text-slate-500">Loading students...</p>
           </div>
@@ -424,7 +422,6 @@
           <div id="grid-calendario-semanal" class="grid grid-cols-1 md:grid-cols-7 gap-3 text-xs"></div>
         </div>
 
-        <!-- Session Feedback Drawer/Panel -->
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
           <h3 class="text-lg font-semibold text-yana-navy">Class Completion &amp; Feedback Log</h3>
           <form id="form-feedback-sesion" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
@@ -543,8 +540,8 @@
             </span>
             <h3 class="text-lg font-semibold text-yana-navy">Recommended Class Workflow</h3>
             <ul class="space-y-2.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
-              <li data-es="Revisa la evaluación diagnóstica y activa el nivel del alumno para habilitar su pago.">
-                Review diagnostic results in <strong>Placement &amp; Level Activation</strong> and unlock payment/regular classes.
+              <li data-es="Revisa la evaluación diagnóstica y asigna el nivel y plan acordado al alumno.">
+                Review diagnostic results in <strong>Placement &amp; Level Activation</strong> and assign the level and agreed plan.
               </li>
               <li>Schedule the class with its <strong>Google Meet</strong> link and check-in grace window.</li>
               <li data-es="Abre la Sala Google Meet para lanzar la sesión y registrar tu asistencia al instante.">
@@ -711,7 +708,6 @@
            4. ATTENDANCE, GRADES SHEET + GOOGLE DRIVE EMBED + ADMIN SYNC
       ======================================================== -->
       <section id="vista-notas-asistencia" class="prof-vista space-y-6">
-        <!-- Top Row: Attendance + Single Grade Entry -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
@@ -815,8 +811,8 @@
               </button>
             </div>
           </div>
-          <p class="text-xs text-slate-600" data-es="Haz clic en cualquier celda de sesión/nota para editar su valor (ej. 9.5, 45A, 30P) y sincronizarlo con el Administrador.">
-            Click any cell to edit a grade or session mark (e.g., <code>9.5</code>, <code>45A</code>, <code>30P</code>) and sync directly with the Admin.
+          <p class="text-xs text-slate-600" data-es="Haz clic en cualquier celda de sesión/nota para editar su valor y sincronizarlo con el Administrador.">
+            Click any cell to edit a grade or session mark and sync directly with the Admin.
           </p>
 
           <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -859,7 +855,7 @@
           </div>
 
           <p class="text-xs text-slate-600"
-            data-es="Pega el enlace de tu Google Sheet o archivo de Google Drive (asegúrate de tener permiso de edición con tu cuenta de Google). Podrás editarlo aquí mismo y el Administrador verá el enlace y las notas sincronizadas.">
+            data-es="Pega el enlace de tu Google Sheet o archivo de Google Drive para editarlo aquí mismo y mantenerlo sincronizado con el Administrador.">
             Paste your Google Sheets / Google Drive link to edit it right here inside the portal while keeping it linked with the Administrator.
           </p>
 
@@ -928,7 +924,6 @@
             </span>
           </div>
 
-          <!-- Gemini API Key Setup -->
           <div class="bg-[#FAF7F0] border border-yana-gold/60 rounded-2xl p-4 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="input-gemini-api-key" class="text-xs font-semibold text-yana-navy">
@@ -1049,14 +1044,13 @@
                 </div>
               </div>
 
-              <!-- Active Slide Card -->
               <div id="ia-slide-stage" class="bg-[#FAF7F0] text-[#292929] rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-inner border border-[#D6AF5C]">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <span id="ia-slide-tag" class="text-[11px] font-bold uppercase tracking-wider bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
                       Slide 1 / 1
                     </span>
-                    <span id="ia-slide-meta" class="text-xs font-semibold text-slate-500">YANA'S ACCENT METHOD</span>
+                    <span id="ia-slide-meta" class="text-xs font-semibold text-slate-500">LIYA ACCENT METHOD</span>
                   </div>
                   <h4 id="ia-slide-heading" class="text-xl sm:text-2xl font-serif-editorial font-bold text-yana-navy">
                     Generate a presentation or material with Gemini AI
@@ -1078,7 +1072,6 @@
                 </div>
               </div>
 
-              <!-- Slider Controls -->
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <button id="btn-slide-prev" type="button"
                   class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold transition">
@@ -1265,7 +1258,7 @@
       </section>
 
       <!-- =======================================================
-           8. ADMIN REQUESTS, ISSUES & PAYMENT/QUOTA ALERTS
+           8. ADMIN REQUESTS, ISSUES & ALERTS
       ======================================================== -->
       <section id="vista-admin-enlace" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1302,7 +1295,7 @@
 
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">Message / Evidence Notes *</label>
-                <textarea id="adm-mensaje" rows="4" required placeholder="Describe the issue, payment block, level placement, or payroll/settlement note for the administrator..."
+                <textarea id="adm-mensaje" rows="4" required placeholder="Describe the issue, plan assignment, level placement, or payroll/settlement note for the administrator..."
                   class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm"></textarea>
               </div>
 
@@ -1333,8 +1326,8 @@
   </div>
 
   <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
-    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · YANA'S ACCENT METHOD ACADEMY · COMPROMISO CON YANA CARE">
-      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA'S ACCENT METHOD ACADEMY · YANA CARE COMMITMENT
+    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · LIYA ACCENT METHOD ACADEMY · COMPROMISO CON LIYA CARE">
+      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · LIYA ACCENT METHOD ACADEMY · LIYA CARE COMMITMENT
     </span>
   </footer>
 
@@ -1361,7 +1354,15 @@
     const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
     const GEMINI_MODEL = "gemini-2.5-flash";
 
-    // Delegated hover translator for static and dynamically rendered [data-es] elements
+    const PLANES_NOMBRES_BASE = [
+      "LIYA Core Training",
+      "LIYA Extended Training",
+      "LIYA Intensive Training",
+      "LIYA Business Core",
+      "LIYA Business Extended",
+      "LIYA Business Intensive"
+    ];
+
     const tooltip = document.getElementById("yana-translator-tooltip");
     const tooltipText = document.getElementById("yana-translator-text");
 
@@ -1401,7 +1402,6 @@
     protegerPanel(["profesor", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
-    // Toggle vertical menu in desktop
     const sidebarEl = document.getElementById("sidebar-profesor");
     document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => {
       sidebarEl.classList.toggle("collapsed");
@@ -1427,7 +1427,6 @@
 
     pTabs.forEach((b) => b.addEventListener("click", () => activarMenuProfesor(b.dataset.ptab)));
 
-    // Gemini API Key management
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
     const msgGeminiKey = document.getElementById("msg-gemini-key");
     const estadoGeminiHeader = document.getElementById("estado-gemini-header");
@@ -1471,12 +1470,9 @@
 
     cargarGeminiKeyInicial();
 
-    // =========================================================
-    // INTERACTIVE SLIDE DECK STATE, PARSER, RENDERER & EXPORTER
-    // =========================================================
     let iaSlidesState = {
       deckTitle: "Slide Preview Ready",
-      meta: "YANA'S ACCENT METHOD",
+      meta: "LIYA ACCENT METHOD",
       slides: [
         {
           title: "Generate a presentation or material with Gemini AI",
@@ -1567,7 +1563,7 @@
 
       document.getElementById("ia-slide-deck-title").textContent = iaSlidesState.deckTitle || "Interactive Slide Deck";
       document.getElementById("ia-slide-tag").textContent = `Slide ${iaSlidesState.currentIndex + 1} / ${total}`;
-      document.getElementById("ia-slide-meta").textContent = iaSlidesState.meta || "YANA'S ACCENT METHOD";
+      document.getElementById("ia-slide-meta").textContent = iaSlidesState.meta || "LIYA ACCENT METHOD";
       document.getElementById("ia-slide-heading").textContent = slide.title;
 
       const ul = document.getElementById("ia-slide-bullets");
@@ -1626,14 +1622,14 @@
     });
 
     document.getElementById("ia-resultado")?.addEventListener("input", (e) => {
-      const titulo = document.getElementById("ia-titulo-compartir")?.value || "YANA'S ACCENT METHOD Deck";
+      const titulo = document.getElementById("ia-titulo-compartir")?.value || "LIYA ACCENT METHOD Deck";
       iaSlidesState.deckTitle = titulo;
       iaSlidesState.slides = parsearContenidoASlides(e.target.value, titulo);
       renderizarSliderIA();
     });
 
     document.getElementById("ia-titulo-compartir")?.addEventListener("input", (e) => {
-      iaSlidesState.deckTitle = e.target.value || "YANA'S ACCENT METHOD Deck";
+      iaSlidesState.deckTitle = e.target.value || "LIYA ACCENT METHOD Deck";
       document.getElementById("ia-slide-deck-title").textContent = iaSlidesState.deckTitle;
     });
 
@@ -1650,15 +1646,15 @@
     }
 
     document.getElementById("btn-descargar-ia-md")?.addEventListener("click", () => {
-      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "yana-accent-material").trim();
-      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "yana-material";
+      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "liya-accent-material").trim();
+      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "liya-material";
       const texto = document.getElementById("ia-resultado")?.value || "";
       descargarArchivoTexto(`${slug}.md`, `# ${titulo}\n\n${texto}`, "text/markdown;charset=utf-8");
     });
 
     document.getElementById("btn-descargar-ia-html")?.addEventListener("click", () => {
-      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "YANA'S ACCENT METHOD Presentation").trim();
-      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "yana-slides";
+      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "LIYA ACCENT METHOD Presentation").trim();
+      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "liya-slides";
       const slidesJson = JSON.stringify(iaSlidesState.slides);
       const htmlAutocontenido = `<!DOCTYPE html>
 <html lang="en">
@@ -1686,7 +1682,7 @@
 <body>
   <header>
     <h1>${titulo.replace(/</g, "&lt;")}</h1>
-    <span style="font-size:12px;color:#cbd5e1;">YANA'S ACCENT METHOD ACADEMY</span>
+    <span style="font-size:12px;color:#cbd5e1;">LIYA ACCENT METHOD ACADEMY</span>
   </header>
   <main>
     <div class="card">
@@ -1732,7 +1728,7 @@
       }
 
       const systemPrompt = [
-        "You are an expert language coach and curriculum designer for YANA'S ACCENT METHOD ACADEMY (Train Your Ear · Speak Like a Native).",
+        "You are an expert language coach and curriculum designer for LIYA ACCENT METHOD ACADEMY (Train Your Ear · Speak Like a Native).",
         "Follow the Accent Method™ framework: PERCEIVE (auditory discrimination), PRODUCE (articulation, phonetics, stress, rhythm, intonation, connected speech), and PERFORM (real-life communicative transfer).",
         "Return ONLY valid JSON with this exact schema:",
         '{"deckTitle":"string","slides":[{"title":"string","bullets":["string"],"activity":"string","notes":"string"}]}',
@@ -1810,11 +1806,44 @@
     let estudiantesCache = [];
     let evaluacionesCache = [];
     let calificacionesCache = [];
+    let planesNombresCache = [...PLANES_NOMBRES_BASE];
     let desuscribirAsistencia = null;
     let semanaOffset = 0;
-
-    // Editable in-memory grid state per student: { [studentId]: ["", "", ...] }
     let matrizEdiciones = {};
+
+    function poblarSelectorPlanesProfesor() {
+      const sel = document.getElementById("act-paquete");
+      if (!sel) return;
+      const previo = sel.value;
+      sel.innerHTML = "";
+      planesNombresCache.forEach((nombrePlan) => {
+        const opt = document.createElement("option");
+        opt.value = nombrePlan;
+        opt.textContent = nombrePlan;
+        sel.appendChild(opt);
+      });
+      if (previo && planesNombresCache.includes(previo)) {
+        sel.value = previo;
+      }
+    }
+
+    poblarSelectorPlanesProfesor();
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      if (!snap.empty) {
+        const nombres = [];
+        snap.forEach((d) => {
+          const data = d.data();
+          if (data.nombre && (data.estadoAprobacion || "aprobado") === "aprobado" && data.activo !== false) {
+            nombres.push(data.nombre);
+          }
+        });
+        if (nombres.length) {
+          planesNombresCache = nombres;
+          poblarSelectorPlanesProfesor();
+        }
+      }
+    });
 
     const crearClaseFn = profMod.crearClaseGoogleMeet || profMod.crearClaseZoom;
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
@@ -1881,8 +1910,8 @@
         estudiantesCache.forEach((est) => {
           const opt = document.createElement("option");
           opt.value = est.id;
-          const estadoPago = est.estadoPago || est.estadoFlujo || "diagnostico";
-          opt.textContent = `${est.nombre || est.email} (${est.nivel || "Pending"}) · [${estadoPago}]`;
+          const planEtiqueta = est.paqueteNombre || est.planAcordado || "No plan";
+          opt.textContent = `${est.nombre || est.email} (${est.nivel || "Pending"}) · ${planEtiqueta}`;
           sel.appendChild(opt);
         });
         if (previo) sel.value = previo;
@@ -1900,18 +1929,19 @@
       }
 
       const rows = estudiantesCache.map((est, idx) => {
-        const usadas = Number(est.sesionesUsadas ?? 0);
-        const total = Number(est.sesionesTotal ?? 8);
-        const dur = Number(est.duracionMinutos ?? 45);
+        const usadas = Number(est.sesionesConsumidas ?? est.sesionesUsadas ?? 0);
+        const total = Number(est.sesionesContratadas ?? est.sesionesTotal ?? 8);
+        const dur = Number(est.duracionSesionMin ?? est.duracionMinutos ?? 45);
         const alertaFinal = total > 0 && usadas >= total - 1;
         const flujo = est.estadoFlujo || est.estadoPago || "pendiente_diagnostico";
         const codigo = est.codigoAlumno || `ALU-${String(idx + 1).padStart(4, "0")}`;
+        const planAsignado = est.paqueteNombre || est.planAcordado || "Assigned by Admin / Teacher";
 
         return `<tr class="border-b border-slate-200 hover:bg-[#FAF7F0]">
           <td class="p-2.5 font-mono font-semibold">${codigo}</td>
           <td class="p-2.5 font-semibold text-yana-navy">${est.nombre || est.email}</td>
           <td class="p-2.5"><span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${est.nivel || "Unassigned"}</span></td>
-          <td class="p-2.5">${est.paqueteNombre || "8 Sessions × 45 min"} (${dur}m)</td>
+          <td class="p-2.5 font-medium text-yana-navy">${planAsignado} <span class="text-slate-500">(${dur}m)</span></td>
           <td class="p-2.5 font-semibold ${alertaFinal ? "text-amber-700" : "text-slate-700"}">
             ${usadas} / ${total} ${alertaFinal ? "⚠️ Near end" : ""}
           </td>
@@ -1939,9 +1969,9 @@
               <th class="p-2.5">ID</th>
               <th class="p-2.5">Student</th>
               <th class="p-2.5">Level</th>
-              <th class="p-2.5">Plan</th>
+              <th class="p-2.5">Assigned Plan</th>
               <th class="p-2.5">Quota</th>
-              <th class="p-2.5">Payment / Flow</th>
+              <th class="p-2.5">Flow Status</th>
               <th class="p-2.5">Action</th>
             </tr>
           </thead>
@@ -1956,9 +1986,16 @@
           document.getElementById("act-estudiante").value = est.id;
           if (est.nivel) document.getElementById("act-nivel").value = est.nivel;
           if (est.idioma) document.getElementById("act-idioma").value = est.idioma;
-          if (est.sesionesTotal) document.getElementById("act-sesiones-total").value = est.sesionesTotal;
-          if (est.sesionesUsadas !== undefined) document.getElementById("act-sesiones-usadas").value = est.sesionesUsadas;
-          if (est.duracionMinutos) document.getElementById("act-duracion-min").value = est.duracionMinutos;
+          const planVal = est.paqueteNombre || est.planAcordado;
+          if (planVal && planesNombresCache.includes(planVal)) {
+            document.getElementById("act-paquete").value = planVal;
+          }
+          const tot = est.sesionesContratadas ?? est.sesionesTotal;
+          const usa = est.sesionesConsumidas ?? est.sesionesUsadas;
+          const dur = est.duracionSesionMin ?? est.duracionMinutos;
+          if (tot) document.getElementById("act-sesiones-total").value = tot;
+          if (usa !== undefined) document.getElementById("act-sesiones-usadas").value = usa;
+          if (dur) document.getElementById("act-duracion-min").value = dur;
           if (est.estadoFlujo) document.getElementById("act-estado-flujo").value = est.estadoFlujo;
           if (est.feedbackDiagnostico) document.getElementById("act-feedback").value = est.feedbackDiagnostico;
           activarMenuProfesor("evaluaciones");
@@ -1979,9 +2016,9 @@
 
       cont.innerHTML = "";
       lista.forEach((ev) => {
-        const puntaje = ev.puntaje ?? ev.score ?? "N/A";
+        const puntaje = ev.puntaje ?? ev.puntajeObjetivoAuto ?? ev.score ?? "N/A";
         const nivelSugerido = ev.nivelSugerido || ev.nivelEstimado || "B1";
-        const fechaStr = ev.creadoEn?.toDate ? ev.creadoEn.toDate().toLocaleString() : "";
+        const fechaStr = (ev.creadoEn || ev.enviadoEn)?.toDate ? (ev.creadoEn || ev.enviadoEn).toDate().toLocaleString() : "";
 
         const div = document.createElement("div");
         div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
@@ -1998,7 +2035,7 @@
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" data-evaluar-id="${ev.id}"
               class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3.5 py-1.5 rounded-full text-xs">
-              Assign Level &amp; Unlock Payment →
+              Assign Level &amp; Plan →
             </button>
           </div>
         `;
@@ -2120,8 +2157,12 @@
       if (clase?.estudianteId && estado.toLowerCase().includes("completed")) {
         const est = estudiantesCache.find((x) => x.id === clase.estudianteId);
         if (est) {
-          const nuevasUsadas = Number(est.sesionesUsadas || 0) + 1;
-          await updateDoc(doc(db, "usuarios", est.id), { sesionesUsadas: nuevasUsadas });
+          const prevUsadas = Number(est.sesionesConsumidas ?? est.sesionesUsadas ?? 0);
+          const nuevasUsadas = prevUsadas + 1;
+          await updateDoc(doc(db, "usuarios", est.id), {
+            sesionesConsumidas: nuevasUsadas,
+            sesionesUsadas: nuevasUsadas
+          });
         }
       }
 
@@ -2173,13 +2214,14 @@
 
         const promedioFila = filaCount > 0 ? (filaSum / filaCount).toFixed(1) : "—";
         const codigo = est.codigoAlumno || `AL${String(i + 1).padStart(4, "0")}`;
+        const planEtiqueta = est.paqueteNombre || est.planAcordado || "Plan";
 
         const tr = document.createElement("tr");
         tr.className = "border-b border-slate-200 hover:bg-[#FAF7F0]";
         tr.innerHTML = `
           <td class="p-2 font-mono text-[11px] border-r border-slate-200">${codigo}</td>
           <td class="p-2 font-semibold text-yana-navy border-r border-slate-200">${est.nombre || est.email}</td>
-          <td class="p-2 border-r border-slate-200">${est.nivel || "—"} · ${est.paqueteNombre || "8x45m"}</td>
+          <td class="p-2 border-r border-slate-200">${est.nivel || "—"} · ${planEtiqueta}</td>
           <td class="p-2 border-r border-slate-200">${est.estadoFlujo === "activo_pagado" ? "Regular" : "Trial/Pending"}</td>
           ${celdas.map((val, colIdx) => `
             <td class="p-1.5 border-r border-slate-200 text-center">
@@ -2223,7 +2265,6 @@
       msg.textContent = "Grades matrix synced and visible to Administrator.";
     });
 
-    // Google Drive embed form
     document.getElementById("form-drive-sheet")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!usuarioActual) return;
@@ -2246,15 +2287,14 @@
       msg.textContent = "Google Drive sheet loaded and shared with Administrator.";
     });
 
-    // Placement & Level Activation form
+    // Placement & Plan Activation form (Plan only, no pricing fields)
     document.getElementById("form-activar-nivel")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!usuarioActual) return;
       const estId = document.getElementById("act-estudiante").value;
       const nivel = document.getElementById("act-nivel").value;
       const idioma = document.getElementById("act-idioma").value;
-      const paquete = document.getElementById("act-paquete").value;
-      const paqueteNombre = document.getElementById("act-paquete").selectedOptions[0]?.textContent || paquete;
+      const paqueteNombre = document.getElementById("act-paquete").value;
       const estadoFlujo = document.getElementById("act-estado-flujo").value;
       const sesionesTotal = Number(document.getElementById("act-sesiones-total").value || 8);
       const sesionesUsadas = Number(document.getElementById("act-sesiones-usadas").value || 0);
@@ -2265,14 +2305,17 @@
       await updateDoc(doc(db, "usuarios", estId), {
         nivel,
         idioma,
-        paqueteCodigo: paquete,
         paqueteNombre,
+        planAcordado: paqueteNombre,
         estadoFlujo,
         estadoPago: estadoFlujo === "activo_pagado" ? "pagado" : (estadoFlujo === "bloqueado_pago" ? "bloqueado" : "habilitado_para_pago"),
         pagoHabilitado: estadoFlujo === "habilitado_pago" || estadoFlujo === "activo_pagado",
         clasesHabilitadas: estadoFlujo === "activo_pagado",
+        sesionesContratadas: sesionesTotal,
         sesionesTotal,
+        sesionesConsumidas: sesionesUsadas,
         sesionesUsadas,
+        duracionSesionMin: duracionMinutos,
         duracionMinutos,
         feedbackDiagnostico,
         evaluadoPor: usuarioActual.uid,
@@ -2284,13 +2327,14 @@
         await updateDoc(doc(db, "evaluaciones_diagnosticas", evalRelacionada.id), {
           estado: estadoFlujo === "activo_pagado" ? "pagado_activo" : "nivel_activado",
           nivelAsignado: nivel,
+          planAsignado: paqueteNombre,
           feedbackDocente: feedbackDiagnostico,
           revisadoPor: usuarioActual.uid,
           revisadoEn: serverTimestamp()
         });
       }
 
-      msg.textContent = `Level ${nivel} saved for student. Flow status: ${estadoFlujo}.`;
+      msg.textContent = `Level ${nivel} and plan "${paqueteNombre}" saved for student.`;
     });
 
     document.getElementById("filtro-eval-estado")?.addEventListener("change", renderizarEvaluacionesDiagnosticas);
@@ -2615,7 +2659,6 @@
       }
     });
 
-    // Listen to students
     onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (snap) => {
       estudiantesCache = [];
       snap.forEach((d) => estudiantesCache.push({ id: d.id, ...d.data() }));
@@ -2623,7 +2666,6 @@
       renderizarCalendarioSemanal();
     });
 
-    // Listen to diagnostic evaluations
     onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
       evaluacionesCache = [];
       snap.forEach((d) => evaluacionesCache.push({ id: d.id, ...d.data() }));
@@ -2635,7 +2677,6 @@
       usuarioActual = user;
       document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
 
-      // Restore saved Google Drive sheet for this teacher/admin
       onSnapshot(doc(db, "planillas_drive_admin", user.uid), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
@@ -2646,7 +2687,6 @@
         }
       });
 
-      // Restore saved grades matrix
       onSnapshot(doc(db, "planillas_calificaciones_admin", user.uid), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
@@ -2656,7 +2696,6 @@
         }
       });
 
-      // Classes
       onSnapshot(
         query(collection(db, "clases"), where("profesorId", "==", user.uid), orderBy("fechaHora", "desc")),
         (snap) => {
@@ -2711,7 +2750,6 @@
         }
       );
 
-      // Lesson plans
       onSnapshot(query(collection(db, "planificaciones"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-planificaciones");
         cont.innerHTML = "";
@@ -2736,7 +2774,6 @@
         });
       });
 
-      // Grades (synced with Admin)
       onSnapshot(query(collection(db, "calificaciones"), where("profesorId", "==", user.uid)), (snap) => {
         calificacionesCache = [];
         const cont = document.getElementById("lista-calificaciones");
@@ -2763,7 +2800,6 @@
         renderizarMatrizCalificaciones();
       });
 
-      // Materials
       onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-materiales-prof");
         cont.innerHTML = "";
@@ -2788,7 +2824,6 @@
         });
       });
 
-      // Homework
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-deberes");
         cont.innerHTML = "";
@@ -2813,7 +2848,6 @@
         });
       });
 
-      // Admin requests & tickets
       onSnapshot(query(collection(db, "solicitudes_admin"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-solicitudes-admin");
         const countEl = document.getElementById("count-admin-sync");
