@@ -1891,5 +1891,33 @@
       }
     });
   </script>
+  <script>
+    import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) return;
+  const qPurpose = query(
+    collection(db, "solicitudes_institucionales"),
+    where("liyaPurpose.becaEstudianteUid", "==", user.uid)
+  );
+  onSnapshot(qPurpose, (snap) => {
+    const box = document.getElementById("bloque-institucional-rol");
+    if (!box) return;
+    if (snap.empty) {
+      box.innerHTML = "";
+      return;
+    }
+    snap.forEach((d) => {
+      const s = d.data();
+      box.innerHTML = `
+        <div class="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy">
+          <p class="font-bold">LIYA Purpose · Sponsored Training (3 Months)</p>
+          <p>Institution: <strong>${s.institucion || ""}</strong> · Status: <strong>${s.liyaPurpose?.estadoApadrinamiento || "activo"}</strong></p>
+        </div>
+      `;
+    });
+  });
+});
+</script>
 </body>
 </html>
