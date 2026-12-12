@@ -1027,73 +1027,71 @@
               <textarea id="ia-resultado" rows="10"
                 class="w-full border border-slate-300 rounded-2xl p-3.5 text-sm font-mono bg-[#FAF7F0] focus:border-[#D6AF5C] focus:outline-none"></textarea>
             </div>
-            
-			<!-- Interactive Slide Deck Preview & Download -->
-			<div id="ia-slider-preview-box" class="bg-[#101e38] text-white rounded-3xl border-2 border-[#D6AF5C] p-5 sm:p-6 space-y-4">
-			  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
-				<div>
-				  <span class="text-[10px] uppercase tracking-widest text-[#D6AF5C] font-bold">Interactive Presentation Slider</span>
-				  <h3 id="ia-slide-deck-title" class="text-base sm:text-lg font-serif-editorial text-white">
-					Slide Preview Ready
-				  </h3>
-				</div>
-				<div class="flex flex-wrap items-center gap-2 text-xs">
-				  <button id="btn-descargar-ia-html" type="button"
-					class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3.5 py-1.5 rounded-full transition">
-					⬇ Download Interactive Slider (.html)
-				  </button>
-				  <button id="btn-descargar-ia-md" type="button"
-					class="bg-white/10 hover:bg-white/20 text-white border border-[#D6AF5C]/60 font-semibold px-3.5 py-1.5 rounded-full transition">
-					⬇ Download Text (.md)
-				  </button>
-				</div>
-			  </div>
 
-			  <!-- Active Slide Card -->
-			  <div id="ia-slide-stage" class="bg-[#FAF7F0] text-[#292929] rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-inner border border-[#D6AF5C]">
-				<div class="space-y-3">
-				  <div class="flex items-center justify-between gap-2">
-					<span id="ia-slide-tag" class="text-[11px] font-bold uppercase tracking-wider bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-					  Slide 1 / 1
-					</span>
-					<span id="ia-slide-meta" class="text-xs font-semibold text-slate-500">YANA'S ACCENT METHOD</span>
-				  </div>
-				  <h4 id="ia-slide-heading" class="text-xl sm:text-2xl font-serif-editorial font-bold text-yana-navy">
-					Generate a presentation or material with Gemini AI
-				  </h4>
-				  <ul id="ia-slide-bullets" class="space-y-2 text-sm text-slate-800 list-disc pl-5 leading-relaxed">
-					<li>Click <strong>Generate with Gemini AI</strong> to build slides automatically.</li>
-				  </ul>
-				</div>
+            <!-- Interactive Slide Deck Preview & Download -->
+            <div id="ia-slider-preview-box" class="bg-[#101e38] text-white rounded-3xl border-2 border-[#D6AF5C] p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-[#D6AF5C] font-bold">Interactive Presentation Slider</span>
+                  <h3 id="ia-slide-deck-title" class="text-base sm:text-lg font-serif-editorial text-white">
+                    Slide Preview Ready
+                  </h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <button id="btn-descargar-ia-html" type="button"
+                    class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3.5 py-1.5 rounded-full transition">
+                    ⬇ Download Interactive Slider (.html)
+                  </button>
+                  <button id="btn-descargar-ia-md" type="button"
+                    class="bg-white/10 hover:bg-white/20 text-white border border-[#D6AF5C]/60 font-semibold px-3.5 py-1.5 rounded-full transition">
+                    ⬇ Download Text (.md)
+                  </button>
+                </div>
+              </div>
 
-				<div id="ia-slide-footer-boxes" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 mt-4 border-t border-slate-200 text-xs">
-				  <div id="ia-slide-activity-box" class="bg-white p-3 rounded-xl border border-yana-gold/50 hidden">
-					<strong class="text-yana-navy block mb-0.5">🎯 Student Activity / Practice:</strong>
-					<span id="ia-slide-activity-text" class="text-slate-700"></span>
-				  </div>
-				  <div id="ia-slide-notes-box" class="bg-[#efe2c4]/60 p-3 rounded-xl border border-yana-gold/50 hidden">
-					<strong class="text-yana-navy block mb-0.5">👩‍🏫 Teacher Notes:</strong>
-					<span id="ia-slide-notes-text" class="text-slate-700"></span>
-				  </div>
-				</div>
-			  </div>
+              <!-- Active Slide Card -->
+              <div id="ia-slide-stage" class="bg-[#FAF7F0] text-[#292929] rounded-2xl p-6 sm:p-8 min-h-[260px] flex flex-col justify-between shadow-inner border border-[#D6AF5C]">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="ia-slide-tag" class="text-[11px] font-bold uppercase tracking-wider bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                      Slide 1 / 1
+                    </span>
+                    <span id="ia-slide-meta" class="text-xs font-semibold text-slate-500">YANA'S ACCENT METHOD</span>
+                  </div>
+                  <h4 id="ia-slide-heading" class="text-xl sm:text-2xl font-serif-editorial font-bold text-yana-navy">
+                    Generate a presentation or material with Gemini AI
+                  </h4>
+                  <ul id="ia-slide-bullets" class="space-y-2 text-sm text-slate-800 list-disc pl-5 leading-relaxed">
+                    <li>Click <strong>Generate with Gemini AI</strong> to build slides automatically.</li>
+                  </ul>
+                </div>
 
-			  <!-- Slider Controls -->
-			  <div class="flex flex-wrap items-center justify-between gap-3">
-				<button id="btn-slide-prev" type="button"
-				  class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold transition">
-				  ← Previous Slide
-				</button>
-				<div id="ia-slide-dots" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-				<button id="btn-slide-next" type="button"
-				  class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-4 py-2 rounded-full text-xs font-semibold transition">
-				  Next Slide →
-				</button>
-			  </div>
-			</div>
-						
-			
-			
+                <div id="ia-slide-footer-boxes" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 mt-4 border-t border-slate-200 text-xs">
+                  <div id="ia-slide-activity-box" class="bg-white p-3 rounded-xl border border-yana-gold/50 hidden">
+                    <strong class="text-yana-navy block mb-0.5">🎯 Student Activity / Practice:</strong>
+                    <span id="ia-slide-activity-text" class="text-slate-700"></span>
+                  </div>
+                  <div id="ia-slide-notes-box" class="bg-[#efe2c4]/60 p-3 rounded-xl border border-yana-gold/50 hidden">
+                    <strong class="text-yana-navy block mb-0.5">👩‍🏫 Teacher Notes:</strong>
+                    <span id="ia-slide-notes-text" class="text-slate-700"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slider Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="btn-slide-prev" type="button"
+                  class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold transition">
+                  ← Previous Slide
+                </button>
+                <div id="ia-slide-dots" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+                <button id="btn-slide-next" type="button"
+                  class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-4 py-2 rounded-full text-xs font-semibold transition">
+                  Next Slide →
+                </button>
+              </div>
+            </div>
+
             <button id="btn-compartir-ia" type="button"
               class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm transition">
               Publish Material →
@@ -1473,6 +1471,260 @@
 
     cargarGeminiKeyInicial();
 
+    // =========================================================
+    // INTERACTIVE SLIDE DECK STATE, PARSER, RENDERER & EXPORTER
+    // =========================================================
+    let iaSlidesState = {
+      deckTitle: "Slide Preview Ready",
+      meta: "YANA'S ACCENT METHOD",
+      slides: [
+        {
+          title: "Generate a presentation or material with Gemini AI",
+          bullets: ["Click Generate with Gemini AI to build slides automatically."],
+          activity: "",
+          notes: ""
+        }
+      ],
+      currentIndex: 0
+    };
+
+    function parsearContenidoASlides(textoRaw, tituloDeck = "") {
+      const limpio = String(textoRaw || "").trim();
+      if (!limpio) {
+        return [{
+          title: tituloDeck || "Empty Slide",
+          bullets: ["No content yet."],
+          activity: "",
+          notes: ""
+        }];
+      }
+
+      const bloques = limpio
+        .split(/\n(?=##\s+|Slide\s+\d+\s*[:.-])/i)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      const slides = bloques.map((bloque, idx) => {
+        const lineas = bloque.split("\n").map((l) => l.trim()).filter(Boolean);
+        let titulo = `Slide ${idx + 1}`;
+        if (lineas[0]) {
+          titulo = lineas[0].replace(/^#+\s*/, "").replace(/^\*\*|\*\*$/g, "").trim();
+        }
+
+        const bullets = [];
+        let activity = "";
+        let notes = "";
+
+        lineas.slice(1).forEach((l) => {
+          const cleanLine = l.replace(/^[-*•]\s*/, "").replace(/^\d+\.\s*/, "").trim();
+          if (/^(student\s*activity|activity|practice|ejercicio|actividad)\s*:/i.test(cleanLine)) {
+            activity = cleanLine.replace(/^[^:]+:\s*/i, "").trim();
+          } else if (/^(teacher\s*notes?|notes?|notas?\s*del\s*docente)\s*:/i.test(cleanLine)) {
+            notes = cleanLine.replace(/^[^:]+:\s*/i, "").trim();
+          } else if (cleanLine) {
+            bullets.push(cleanLine.replace(/\*\*/g, ""));
+          }
+        });
+
+        if (!bullets.length) {
+          bullets.push("Key Accent Method™ focus points for live practice.");
+        }
+
+        return { title: titulo, bullets, activity, notes };
+      });
+
+      return slides.length ? slides : [{
+        title: tituloDeck || "Slide 1",
+        bullets: [limpio],
+        activity: "",
+        notes: ""
+      }];
+    }
+
+    function formatearSlidesATexto(slides, deckTitle = "") {
+      return slides.map((s, idx) => {
+        const lines = [
+          `## Slide ${idx + 1}: ${s.title}`,
+          ...(s.bullets || []).map((b) => `- ${b}`),
+          s.activity ? `- Student Activity: ${s.activity}` : "",
+          s.notes ? `- Teacher Notes: ${s.notes}` : ""
+        ].filter(Boolean);
+        return lines.join("\n");
+      }).join("\n\n");
+    }
+
+    function renderizarSliderIA() {
+      const total = iaSlidesState.slides.length || 1;
+      if (iaSlidesState.currentIndex >= total) iaSlidesState.currentIndex = total - 1;
+      if (iaSlidesState.currentIndex < 0) iaSlidesState.currentIndex = 0;
+
+      const slide = iaSlidesState.slides[iaSlidesState.currentIndex] || {
+        title: "Slide",
+        bullets: [],
+        activity: "",
+        notes: ""
+      };
+
+      document.getElementById("ia-slide-deck-title").textContent = iaSlidesState.deckTitle || "Interactive Slide Deck";
+      document.getElementById("ia-slide-tag").textContent = `Slide ${iaSlidesState.currentIndex + 1} / ${total}`;
+      document.getElementById("ia-slide-meta").textContent = iaSlidesState.meta || "YANA'S ACCENT METHOD";
+      document.getElementById("ia-slide-heading").textContent = slide.title;
+
+      const ul = document.getElementById("ia-slide-bullets");
+      ul.innerHTML = "";
+      (slide.bullets || []).forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        ul.appendChild(li);
+      });
+
+      const actBox = document.getElementById("ia-slide-activity-box");
+      const actTxt = document.getElementById("ia-slide-activity-text");
+      if (slide.activity) {
+        actTxt.textContent = slide.activity;
+        actBox.classList.remove("hidden");
+      } else {
+        actBox.classList.add("hidden");
+      }
+
+      const notesBox = document.getElementById("ia-slide-notes-box");
+      const notesTxt = document.getElementById("ia-slide-notes-text");
+      if (slide.notes) {
+        notesTxt.textContent = slide.notes;
+        notesBox.classList.remove("hidden");
+      } else {
+        notesBox.classList.add("hidden");
+      }
+
+      const dotsCont = document.getElementById("ia-slide-dots");
+      dotsCont.innerHTML = "";
+      iaSlidesState.slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.title = `Slide ${i + 1}`;
+        dot.className = i === iaSlidesState.currentIndex
+          ? "w-6 h-2.5 rounded-full bg-yana-gold transition"
+          : "w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition";
+        dot.addEventListener("click", () => {
+          iaSlidesState.currentIndex = i;
+          renderizarSliderIA();
+        });
+        dotsCont.appendChild(dot);
+      });
+    }
+
+    document.getElementById("btn-slide-prev")?.addEventListener("click", () => {
+      if (!iaSlidesState.slides.length) return;
+      iaSlidesState.currentIndex = (iaSlidesState.currentIndex - 1 + iaSlidesState.slides.length) % iaSlidesState.slides.length;
+      renderizarSliderIA();
+    });
+
+    document.getElementById("btn-slide-next")?.addEventListener("click", () => {
+      if (!iaSlidesState.slides.length) return;
+      iaSlidesState.currentIndex = (iaSlidesState.currentIndex + 1) % iaSlidesState.slides.length;
+      renderizarSliderIA();
+    });
+
+    document.getElementById("ia-resultado")?.addEventListener("input", (e) => {
+      const titulo = document.getElementById("ia-titulo-compartir")?.value || "YANA'S ACCENT METHOD Deck";
+      iaSlidesState.deckTitle = titulo;
+      iaSlidesState.slides = parsearContenidoASlides(e.target.value, titulo);
+      renderizarSliderIA();
+    });
+
+    document.getElementById("ia-titulo-compartir")?.addEventListener("input", (e) => {
+      iaSlidesState.deckTitle = e.target.value || "YANA'S ACCENT METHOD Deck";
+      document.getElementById("ia-slide-deck-title").textContent = iaSlidesState.deckTitle;
+    });
+
+    function descargarArchivoTexto(nombreArchivo, contenido, mimeType) {
+      const blob = new Blob([contenido], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nombreArchivo;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btn-descargar-ia-md")?.addEventListener("click", () => {
+      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "yana-accent-material").trim();
+      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "yana-material";
+      const texto = document.getElementById("ia-resultado")?.value || "";
+      descargarArchivoTexto(`${slug}.md`, `# ${titulo}\n\n${texto}`, "text/markdown;charset=utf-8");
+    });
+
+    document.getElementById("btn-descargar-ia-html")?.addEventListener("click", () => {
+      const titulo = (document.getElementById("ia-titulo-compartir")?.value || "YANA'S ACCENT METHOD Presentation").trim();
+      const slug = titulo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "yana-slides";
+      const slidesJson = JSON.stringify(iaSlidesState.slides);
+      const htmlAutocontenido = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${titulo.replace(/</g, "&lt;")}</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #101e38; color: #FAF7F0; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: #17294D; border-bottom: 2px solid #D6AF5C; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 1.1rem; color: #D6AF5C; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .card { background: #FAF7F0; color: #292929; border: 2px solid #D6AF5C; border-radius: 24px; max-width: 900px; width: 100%; padding: 36px; box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+    .badge { display: inline-block; background: #17294D; color: #D6AF5C; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+    h2 { color: #17294D; font-size: 1.75rem; margin: 16px 0; }
+    ul { font-size: 1.05rem; line-height: 1.7; padding-left: 22px; }
+    .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #ddd; font-size: 0.9rem; }
+    .box { background: #fff; border: 1px solid #D6AF5C; border-radius: 14px; padding: 12px 16px; }
+    .box.notes { background: #efe2c4; }
+    footer { padding: 16px 24px; display: flex; justify-content: center; gap: 14px; }
+    button { background: #D6AF5C; color: #17294D; border: none; font-weight: 700; padding: 10px 22px; border-radius: 999px; cursor: pointer; }
+    button.sec { background: rgba(255,255,255,0.15); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${titulo.replace(/</g, "&lt;")}</h1>
+    <span style="font-size:12px;color:#cbd5e1;">YANA'S ACCENT METHOD ACADEMY</span>
+  </header>
+  <main>
+    <div class="card">
+      <span class="badge" id="counter">Slide 1</span>
+      <h2 id="title"></h2>
+      <ul id="bullets"></ul>
+      <div class="boxes" id="boxes"></div>
+    </div>
+  </main>
+  <footer>
+    <button class="sec" onclick="prev()">← Previous</button>
+    <button onclick="next()">Next →</button>
+  </footer>
+  <script>
+    const slides = ${slidesJson};
+    let idx = 0;
+    function render() {
+      const s = slides[idx];
+      document.getElementById('counter').textContent = 'Slide ' + (idx + 1) + ' / ' + slides.length;
+      document.getElementById('title').textContent = s.title;
+      const ul = document.getElementById('bullets');
+      ul.innerHTML = '';
+      (s.bullets || []).forEach(b => { const li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
+      const boxes = document.getElementById('boxes');
+      boxes.innerHTML = '';
+      if (s.activity) boxes.innerHTML += '<div class="box"><strong>🎯 Student Activity:</strong><br>' + s.activity + '</div>';
+      if (s.notes) boxes.innerHTML += '<div class="box notes"><strong>👩‍🏫 Teacher Notes:</strong><br>' + s.notes + '</div>';
+    }
+    function prev() { idx = (idx - 1 + slides.length) % slides.length; render(); }
+    function next() { idx = (idx + 1) % slides.length; render(); }
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+    render();
+  <\/script>
+</body>
+</html>`;
+      descargarArchivoTexto(`${slug}.html`, htmlAutocontenido, "text/html;charset=utf-8");
+    });
+
     async function llamarGeminiDirecto({ idioma, nivel, tipoActividad, tema, instruccionesExtra }) {
       const apiKey = obtenerGeminiKey();
       if (!apiKey) {
@@ -1482,7 +1734,9 @@
       const systemPrompt = [
         "You are an expert language coach and curriculum designer for YANA'S ACCENT METHOD ACADEMY (Train Your Ear · Speak Like a Native).",
         "Follow the Accent Method™ framework: PERCEIVE (auditory discrimination), PRODUCE (articulation, phonetics, stress, rhythm, intonation, connected speech), and PERFORM (real-life communicative transfer).",
-        "Respond cleanly, practically, and ready for a live online class."
+        "Return ONLY valid JSON with this exact schema:",
+        '{"deckTitle":"string","slides":[{"title":"string","bullets":["string"],"activity":"string","notes":"string"}]}',
+        "Create between 5 and 8 clear, practical, visually structured slides ready for a live online class."
       ].join(" ");
 
       const userPrompt = [
@@ -1499,7 +1753,10 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: "user", parts: [{ text: userPrompt }] }]
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json"
+          }
         })
       });
 
@@ -1508,18 +1765,45 @@
         throw new Error(data?.error?.message || "Gemini API request failed.");
       }
 
-      const texto = data?.candidates?.[0]?.content?.parts
+      const textoRaw = data?.candidates?.[0]?.content?.parts
         ?.map((p) => p.text || "")
         .join("")
         .trim();
 
-      if (!texto) {
+      if (!textoRaw) {
         throw new Error("Gemini returned an empty response.");
       }
 
       const tituloSugerido = `${tema || "Accent Method Session"} · ${idioma} (${nivel})`;
-      return { tituloSugerido, contenido: texto };
+      try {
+        const limpioJson = textoRaw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(limpioJson);
+        const slides = Array.isArray(parsed.slides) && parsed.slides.length
+          ? parsed.slides.map((s, i) => ({
+              title: s.title || `Slide ${i + 1}`,
+              bullets: Array.isArray(s.bullets) ? s.bullets : [String(s.bullets || "")],
+              activity: s.activity || "",
+              notes: s.notes || ""
+            }))
+          : parsearContenidoASlides(textoRaw, tituloSugerido);
+
+        const deckTitle = parsed.deckTitle || tituloSugerido;
+        return {
+          tituloSugerido: deckTitle,
+          contenido: formatearSlidesATexto(slides, deckTitle),
+          slides
+        };
+      } catch {
+        const slides = parsearContenidoASlides(textoRaw, tituloSugerido);
+        return {
+          tituloSugerido,
+          contenido: textoRaw,
+          slides
+        };
+      }
     }
+
+    renderizarSliderIA();
 
     let usuarioActual = null;
     let clasesCache = [];
@@ -2280,7 +2564,7 @@
 
     document.getElementById("btn-generar-ia").addEventListener("click", async () => {
       const estado = document.getElementById("estado-ia");
-      estado.textContent = "Generating with Gemini AI...";
+      estado.textContent = "Generating slides with Gemini AI...";
       const payload = {
         idioma: document.getElementById("ia-idioma").value,
         nivel: document.getElementById("ia-nivel").value,
@@ -2296,7 +2580,14 @@
 
         document.getElementById("ia-titulo-compartir").value = res.tituloSugerido;
         document.getElementById("ia-resultado").value = res.contenido;
-        estado.textContent = "Generated with Gemini AI. Ready to review and publish.";
+
+        iaSlidesState.deckTitle = res.tituloSugerido;
+        iaSlidesState.meta = `${payload.idioma} · Level ${payload.nivel}`;
+        iaSlidesState.slides = res.slides || parsearContenidoASlides(res.contenido, res.tituloSugerido);
+        iaSlidesState.currentIndex = 0;
+        renderizarSliderIA();
+
+        estado.textContent = `Generated ${iaSlidesState.slides.length} interactive slides with Gemini AI. Ready to preview, download, or publish.`;
       } catch (err) {
         estado.textContent = err.message;
       }
@@ -2313,11 +2604,12 @@
           nivel: document.getElementById("ia-nivel").value,
           tipo: document.getElementById("ia-tipo").value,
           contenido: document.getElementById("ia-resultado").value,
+          slides: iaSlidesState.slides,
           visibleParaEstudiantes: destino === "estudiantes"
         });
         msg.textContent = destino === "estudiantes"
-          ? "Material published and visible to students."
-          : "Material saved to your teacher library.";
+          ? "Material & interactive slides published and visible to students."
+          : "Material & slides saved to your teacher library.";
       } catch (err) {
         msg.textContent = err.message;
       }
