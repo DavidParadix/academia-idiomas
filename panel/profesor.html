@@ -2874,34 +2874,37 @@
       });
     });
   </script>
-  <script>
-
-    import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+ <script>
+  import { collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 onAuthStateChanged(auth, (user) => {
   if (!user) return;
-  const qPurpose = query(
-    collection(db, "solicitudes_institucionales"),
-    where("liyaPurpose.becaEstudianteUid", "==", user.uid)
+  const qAsig = query(
+    collection(db, "asignaciones_institucionales"),
+    where("profesorId", "==", user.uid),
+    orderBy("creadoEn", "desc")
   );
-  onSnapshot(qPurpose, (snap) => {
+  onSnapshot(qAsig, (snap) => {
     const box = document.getElementById("bloque-institucional-rol");
     if (!box) return;
     if (snap.empty) {
-      box.innerHTML = "";
+      box.innerHTML = `<p class="text-xs text-slate-500">No institutional visits, trainings, or replacements assigned yet.</p>`;
       return;
     }
+    box.innerHTML = "";
     snap.forEach((d) => {
-      const s = d.data();
-      box.innerHTML = `
-        <div class="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy">
-          <p class="font-bold">LIYA Purpose · Sponsored Training (3 Months)</p>
-          <p>Institution: <strong>${s.institucion || ""}</strong> · Status: <strong>${s.liyaPurpose?.estadoApadrinamiento || "activo"}</strong></p>
-        </div>
+      const a = d.data();
+      const card = document.createElement("div");
+      card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 text-xs space-y-1";
+      card.innerHTML = `
+        <p class="font-bold text-yana-navy">${a.tipoActividad || "Institutional Activity"} · <span class="text-yana-gold">${a.institucion || ""}</span></p>
+        <p class="text-slate-600">Period / Location: <strong>${a.fechaPeriodo || "-"}</strong></p>
+        <p class="text-slate-700">${a.notasAcademicas || ""}</p>
       `;
+      box.appendChild(card);
     });
   });
 });
-  </script>
+ </script>
 </body>
 </html>
