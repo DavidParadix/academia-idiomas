@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal - YANA'S ACCENT METHOD ACADEMY</title>
+  <title>Admin Portal - LIYA ACCENT METHOD ACADEMY</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,11 +162,11 @@
         </button>
 
         <a href="../index.html" class="flex items-center gap-3 group min-w-0">
-          <img src="../assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
+          <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY"
             class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
           <div class="min-w-0">
             <span class="font-serif-editorial font-semibold text-xs sm:text-base tracking-wider block leading-snug text-[#D6AF5C] truncate">
-              YANA'S ACCENT METHOD ACADEMY · ADMIN
+              LIYA ACCENT METHOD ACADEMY · ADMIN
             </span>
             <span id="info-admin" class="text-[11px] text-slate-300 block truncate">Loading session...</span>
           </div>
@@ -199,7 +199,7 @@
       class="sidebar-vertical text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#D6AF5C]/60 px-3 sm:px-4 py-3 lg:py-5 lg:min-h-[calc(100vh-80px)]">
       <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
         <span>Admin Menu</span>
-        <span>YANA</span>
+        <span>LIYA</span>
       </div>
 
       <nav class="mobile-menu-row text-xs font-medium">
@@ -210,7 +210,12 @@
 
         <button type="button" data-tab="usuarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
           <span>👥</span>
-          <span class="nav-label" data-es="Gestiona estudiantes, niveles activados, cuotas y cuentas">Users, Levels &amp; Quotas</span>
+          <span class="nav-label" data-es="Gestiona estudiantes, precios aprobados, niveles, cuotas y cuentas">Students, Pricing &amp; Quotas</span>
+        </button>
+
+        <button type="button" data-tab="planes-precios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+          <span>🏷️</span>
+          <span class="nav-label" data-es="Crea, edita, elimina y aprueba planes y precios mensuales">Plans &amp; Pricing Catalog</span>
         </button>
 
         <button type="button" data-tab="docentes" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
@@ -264,9 +269,9 @@
             <p data-es="Cuentas de estudiantes registradas en la plataforma" class="text-xs text-slate-500 mt-1">Registered learner accounts</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
-            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Teachers</p>
-            <p id="stat-docentes" class="text-3xl font-bold text-yana-navy mt-1">0</p>
-            <p data-es="Docentes activos disponibles para asignar horarios y clases" class="text-xs text-slate-500 mt-1">Active faculty available for assignment</p>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Active Plans</p>
+            <p id="stat-planes-activos" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p data-es="Planes de entrenamiento y business configurados en el catálogo" class="text-xs text-slate-500 mt-1">Configured training &amp; business plans</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Pending Payments</p>
@@ -282,18 +287,18 @@
 
         <div class="bg-white rounded-3xl p-7 border border-yana-gold shadow-sm">
           <h2 class="text-xl font-semibold text-yana-navy mb-1.5">Quick Administration Actions</h2>
-          <p data-es="Selecciona una acción frecuente para gestionar alumnos, docentes, calificaciones, tickets, horarios, cobros o consultas." class="text-xs text-slate-600 mb-5">
-            Select a frequent administrative task to manage learners, faculty, grades, tickets, schedules, billing, or enquiries:
+          <p data-es="Selecciona una acción frecuente para gestionar precios/planes, aprobar estudiantes, asignar docentes o revisar tickets y calificaciones." class="text-xs text-slate-600 mb-5">
+            Select a frequent administrative task to manage student pricing, approve plans, assign faculty, or review tickets and grades:
           </p>
           <div class="flex flex-wrap gap-3">
             <button type="button" data-tab="usuarios" class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-5 py-2.5 rounded-full text-xs font-semibold transition">
-              + Register / Control Student
+              + Approve Student Price &amp; Level
             </button>
-            <button type="button" data-tab="docentes" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-5 py-2.5 rounded-full text-xs font-semibold transition">
-              + Create Teacher &amp; Assign Class
+            <button type="button" data-tab="planes-precios" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              + Create / Edit Plans &amp; Prices
             </button>
-            <button type="button" data-tab="calificaciones-sync" class="border border-yana-navy text-yana-navy hover:bg-[#FAF7F0] px-5 py-2.5 rounded-full text-xs font-semibold transition">
-              Inspect Grades &amp; Drive Sheets
+            <button type="button" data-tab="cobros" class="border border-yana-navy text-yana-navy hover:bg-[#FAF7F0] px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              Validate Payments &amp; Receipts
             </button>
             <button type="button" data-tab="tickets-prof" class="border border-[#D6AF5C] text-yana-navy hover:bg-[#FAF7F0] px-5 py-2.5 rounded-full text-xs font-semibold transition">
               Review Faculty Tickets
@@ -303,21 +308,21 @@
       </section>
 
       <!-- =======================================================
-           2. VIEW: USERS, LEVELS, PAYMENT FLOW & QUOTAS
+           2. VIEW: STUDENTS, CUSTOM PRICING, APPROVAL & QUOTAS
       ======================================================== -->
       <section id="vista-usuarios" class="admin-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
           <div class="flex items-start justify-between gap-4 mb-4">
             <div>
               <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-                User, Level &amp; Quota Control
+                Student Pricing Approval &amp; Quota Control
               </span>
               <h2 id="titulo-form-usuario" class="text-xl font-semibold text-yana-navy mt-2">
-                Register or Edit User / Student Profile &amp; Plan
+                Create, Edit or Approve Student Plan, Price &amp; Quota
               </h2>
-              <p data-es="Desde aquí puedes activar el nivel de un estudiante, habilitar o bloquear su pago/clases y ajustar su cuota de sesiones."
+              <p data-es="Aprueba el plan del estudiante, define o edita su precio mensual (USD) personalizado o del catálogo, asigna nivel y controla su cuota de sesiones."
                 class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Manage student accounts, CEFR levels, payment unlock/block status, and session quotas in sync with the teacher portal.
+                Approve student plans, set or override monthly USD prices, assign CEFR levels, and manage session quotas.
               </p>
             </div>
             <button type="button" id="btn-limpiar-usuario" class="hidden text-xs text-rose-600 font-semibold underline">
@@ -369,23 +374,48 @@
                 <option value="C1">C1</option>
               </select>
             </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Plan (Auto-fills Price &amp; Duration)</label>
+              <select id="usr-plan-select" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                <option value="">-- Custom / Manual Price --</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Approved Price (USD)</label>
+              <input id="usr-precio-usd" type="number" step="0.01" min="0" value="85"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-yana-navy focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Price Approval</label>
+              <select id="usr-aprobacion-precio" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                <option value="aprobado">Approved</option>
+                <option value="pendiente_aprobacion">Pending Approval</option>
+                <option value="rechazado">Rejected</option>
+              </select>
+            </div>
+
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Flow / Payment Stage</label>
               <select id="usr-flujo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
                 <option value="pendiente_diagnostico">Pending Diagnostic</option>
-                <option value="habilitado_pago">Level Activated (Ready to Pay)</option>
+                <option value="habilitado_pago">Price Approved (Ready to Pay)</option>
                 <option value="activo_pagado">Paid &amp; Active (Classes Enabled)</option>
                 <option value="bloqueado_pago">Blocked (Pending Payment)</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Sessions Quota (Total)</label>
-              <input id="usr-sesiones-total" type="number" min="1" max="60" value="8"
+              <input id="usr-sesiones-total" type="number" min="1" max="80" value="8"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Sessions Used</label>
-              <input id="usr-sesiones-usadas" type="number" min="0" max="60" value="0"
+              <input id="usr-sesiones-usadas" type="number" min="0" max="80" value="0"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Min / Session</label>
+              <input id="usr-duracion-min" type="number" min="15" max="120" step="5" value="45"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
             <div>
@@ -395,27 +425,27 @@
                 <option value="false">Suspended</option>
               </select>
             </div>
-
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Initial Password</label>
               <input id="usr-password" type="text" minlength="6" placeholder="Auto if blank"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
+
             <div class="md:col-span-2">
               <label class="block text-xs font-medium text-yana-navy mb-1">Auth UID (optional)</label>
               <input id="usr-uid" type="text" placeholder="Auto if existing"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono focus:border-[#D6AF5C] focus:outline-none" />
             </div>
-            <div class="md:col-span-3">
-              <label class="block text-xs font-medium text-yana-navy mb-1">Package / Notes</label>
-              <input id="usr-paquete" type="text" placeholder="e.g., 8 Sessions × 45 min · B1"
+            <div class="md:col-span-4">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Plan Label / Pricing Notes</label>
+              <input id="usr-paquete" type="text" placeholder="e.g., LIYA Extended Training · 45 min · USD 85/month"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
 
             <div class="md:col-span-6 pt-1">
               <button type="submit"
                 class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
-                Save Profile &amp; Enable Access →
+                Save Student, Approve Price &amp; Sync Access →
               </button>
             </div>
           </form>
@@ -425,7 +455,7 @@
         <!-- Users List -->
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="text-lg font-semibold text-yana-navy">Complete Directory of Users &amp; Students</h3>
+            <h3 class="text-lg font-semibold text-yana-navy">Complete Directory of Users, Approved Prices &amp; Quotas</h3>
             <select id="filtro-rol-usuarios" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-1.5 text-xs font-semibold text-yana-navy">
               <option value="todos">All roles</option>
               <option value="estudiante">Students only</option>
@@ -444,6 +474,117 @@
           <h3 class="text-lg font-semibold text-yana-navy mb-3">Diagnostic Evaluations Submitted by Students</h3>
           <div id="lista-evaluaciones-admin" class="space-y-2.5 text-xs">
             <p class="text-slate-500">Loading evaluations...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2B. VIEW: PLANS & PRICING CATALOG (CREATE, EDIT, DELETE, APPROVE)
+      ======================================================== -->
+      <section id="vista-planes-precios" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Create / Edit Plan Form -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Plans &amp; Pricing Manager
+              </span>
+              <button type="button" id="btn-cancelar-plan" class="hidden text-xs text-rose-600 font-semibold underline">
+                Cancel edit
+              </button>
+            </div>
+            <h2 id="titulo-form-plan" class="text-xl font-semibold text-yana-navy">
+              Create or Edit Training Plan &amp; Price
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed"
+              data-es="Crea nuevos planes, modifica precios mensuales o duraciones, y aprueba el catálogo para que los estudiantes y docentes trabajen con valores vigentes.">
+              Create new training or business plans, update monthly USD prices, or edit existing tiers in Firestore.
+            </p>
+
+            <form id="form-plan-precio" class="space-y-3">
+              <input type="hidden" id="plan-doc-id" value="" />
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Plan Name *</label>
+                <input id="plan-nombre" type="text" required placeholder="e.g., LIYA Extended Training"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Category</label>
+                  <select id="plan-categoria" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Entrenamiento personalizado">1. Entrenamiento personalizado</option>
+                    <option value="Entrenamiento Business">2. Entrenamiento Business</option>
+                    <option value="Programa Especial">3. Programa Especial</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Monthly Price (USD) *</label>
+                  <input id="plan-precio-usd" type="number" step="0.01" min="0" required placeholder="85"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-yana-navy focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Duration (min)</label>
+                  <input id="plan-duracion-min" type="number" min="15" max="180" step="5" required value="45"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Sessions / Month</label>
+                  <input id="plan-sesiones-mes" type="number" min="1" max="60" required value="8"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Approval Status</label>
+                  <select id="plan-aprobado" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="aprobado">Approved</option>
+                    <option value="borrador">Draft / Pending</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Languages / Focus Note</label>
+                <input id="plan-alcance" type="text" placeholder="e.g., Disponibles para inglés y español / Comunicación profesional"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit"
+                  class="flex-1 bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 px-5 rounded-full text-xs sm:text-sm shadow-md transition">
+                  Save &amp; Approve Plan →
+                </button>
+                <button type="button" id="btn-restaurar-planes-base"
+                  class="border border-yana-gold text-yana-navy hover:bg-[#FAF7F0] font-semibold py-2.5 px-4 rounded-full text-xs transition">
+                  Seed LIYA Defaults
+                </button>
+              </div>
+            </form>
+            <p id="msg-plan-precio" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <!-- Plans Catalog Table -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  Active Pricing Table
+                </span>
+                <h3 class="text-lg font-semibold text-yana-navy mt-1">
+                  LIYA Accent Method — Approved Plans &amp; Monthly Prices
+                </h3>
+              </div>
+              <span class="text-[11px] bg-[#FAF7F0] border border-yana-gold/60 text-yana-navy font-semibold px-3 py-1 rounded-full">
+                Multi-plan bundle: min. USD 10 discount (2–3 plans)
+              </span>
+            </div>
+
+            <div id="lista-planes-catalogo" class="space-y-3 text-xs">
+              <p class="text-slate-500">Loading plans...</p>
+            </div>
           </div>
         </div>
       </section>
@@ -513,7 +654,7 @@
             <p id="msg-docente" class="text-xs mt-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold hidden"></p>
           </div>
 
-          <!-- Assign Schedule & Zoom Class Form -->
+          <!-- Assign Schedule & Class Form -->
           <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
               Academic Assignment
@@ -563,8 +704,8 @@
                     class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Zoom Session Link</label>
-                  <input id="asig-zoom" type="url" required placeholder="https://us05web.zoom.us/j/..."
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Google Meet / Classroom Link</label>
+                  <input id="asig-zoom" type="url" required placeholder="https://meet.google.com/xxx-yyyy-zzz"
                     class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
                 </div>
               </div>
@@ -795,8 +936,8 @@
   </div>
 
   <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
-    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · YANA'S ACCENT METHOD ACADEMY · COMPROMISO CON YANA CARE">
-      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · YANA'S ACCENT METHOD ACADEMY · YANA CARE COMMITMENT
+    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · LIYA ACCENT METHOD ACADEMY · COMPROMISO CON LIYA CARE">
+      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · LIYA ACCENT METHOD ACADEMY · LIYA CARE COMMITMENT
     </span>
   </footer>
 
@@ -830,6 +971,75 @@
       serverTimestamp,
       Timestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const PLANES_BASE_LIYA = [
+      {
+        codigo: "liya_core_30",
+        nombre: "LIYA Core Training",
+        categoria: "Entrenamiento personalizado",
+        duracionMinutos: 30,
+        sesionesMes: 8,
+        precioMensualUsd: 65,
+        alcance: "Disponibles para inglés y español.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      },
+      {
+        codigo: "liya_extended_45",
+        nombre: "LIYA Extended Training",
+        categoria: "Entrenamiento personalizado",
+        duracionMinutos: 45,
+        sesionesMes: 8,
+        precioMensualUsd: 85,
+        alcance: "Disponibles para inglés y español.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      },
+      {
+        codigo: "liya_intensive_60",
+        nombre: "LIYA Intensive Training",
+        categoria: "Entrenamiento personalizado",
+        duracionMinutos: 60,
+        sesionesMes: 8,
+        precioMensualUsd: 105,
+        alcance: "Disponibles para inglés y español.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      },
+      {
+        codigo: "liya_business_core_30",
+        nombre: "LIYA Business Core",
+        categoria: "Entrenamiento Business",
+        duracionMinutos: 30,
+        sesionesMes: 8,
+        precioMensualUsd: 120,
+        alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      },
+      {
+        codigo: "liya_business_extended_45",
+        nombre: "LIYA Business Extended",
+        categoria: "Entrenamiento Business",
+        duracionMinutos: 45,
+        sesionesMes: 8,
+        precioMensualUsd: 170,
+        alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      },
+      {
+        codigo: "liya_business_intensive_60",
+        nombre: "LIYA Business Intensive",
+        categoria: "Entrenamiento Business",
+        duracionMinutos: 60,
+        sesionesMes: 8,
+        precioMensualUsd: 220,
+        alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.",
+        estadoAprobacion: "aprobado",
+        activo: true
+      }
+    ];
 
     // Delegated hover translator for static and dynamically rendered [data-es] elements
     const tooltip = document.getElementById("yana-translator-tooltip");
@@ -964,6 +1174,7 @@
     const mapaUsuarios = {};
     const mapaClases = {};
     let listaUsuariosCache = [];
+    let planesCatalogoCache = [...PLANES_BASE_LIYA];
 
     function autocompletarUidPorCorreo(emailValor, targetUidInput) {
       const correoLimpio = (emailValor || "").trim().toLowerCase();
@@ -977,7 +1188,192 @@
     }
 
     // =========================================================
-    // 1. USERS, LEVELS, PAYMENT FLOW & QUOTAS
+    // 0. PLANS & PRICING CATALOG (CREATE, EDIT, DELETE, APPROVE)
+    // =========================================================
+    const formPlanPrecio = document.getElementById("form-plan-precio");
+    const btnCancelarPlan = document.getElementById("btn-cancelar-plan");
+    const msgPlanPrecio = document.getElementById("msg-plan-precio");
+
+    function resetFormPlan() {
+      formPlanPrecio.reset();
+      document.getElementById("plan-doc-id").value = "";
+      document.getElementById("plan-duracion-min").value = "45";
+      document.getElementById("plan-sesiones-mes").value = "8";
+      document.getElementById("plan-aprobado").value = "aprobado";
+      document.getElementById("titulo-form-plan").textContent = "Create or Edit Training Plan & Price";
+      btnCancelarPlan.classList.add("hidden");
+    }
+
+    btnCancelarPlan?.addEventListener("click", resetFormPlan);
+
+    function sincronizarSelectorPlanesEstudiante() {
+      const sel = document.getElementById("usr-plan-select");
+      if (!sel) return;
+      const previo = sel.value;
+      sel.innerHTML = `<option value="">-- Custom / Manual Price --</option>`;
+      planesCatalogoCache.forEach((pl, idx) => {
+        const val = pl.id || pl.codigo || `plan_${idx}`;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = `${pl.nombre} (${pl.duracionMinutos}m · USD ${Number(pl.precioMensualUsd || 0).toFixed(0)}/mo)`;
+        sel.appendChild(opt);
+      });
+      if (previo) sel.value = previo;
+    }
+
+    document.getElementById("usr-plan-select")?.addEventListener("change", (e) => {
+      const elegido = planesCatalogoCache.find((p) => (p.id || p.codigo) === e.target.value);
+      if (!elegido) return;
+      document.getElementById("usr-precio-usd").value = Number(elegido.precioMensualUsd || 0);
+      document.getElementById("usr-duracion-min").value = Number(elegido.duracionMinutos || 45);
+      document.getElementById("usr-sesiones-total").value = Number(elegido.sesionesMes || 8);
+      document.getElementById("usr-paquete").value = `${elegido.nombre} · ${elegido.duracionMinutos} min · USD ${Number(elegido.precioMensualUsd || 0).toFixed(0)}/mo`;
+    });
+
+    function renderizarCatalogoPlanes() {
+      const cont = document.getElementById("lista-planes-catalogo");
+      const statPlanes = document.getElementById("stat-planes-activos");
+      if (statPlanes) {
+        statPlanes.textContent = String(planesCatalogoCache.filter((p) => p.activo !== false).length);
+      }
+      sincronizarSelectorPlanesEstudiante();
+
+      if (!cont) return;
+      if (!planesCatalogoCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No plans configured yet.</p>`;
+        return;
+      }
+
+      cont.innerHTML = "";
+      planesCatalogoCache.forEach((pl) => {
+        const aprobado = (pl.estadoAprobacion || "aprobado") === "aprobado";
+        const precioFmt = `USD ${Number(pl.precioMensualUsd || 0).toFixed(2)}`;
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-yana-navy text-sm">${pl.nombre}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${precioFmt}/mo</span>
+              <span class="px-2.5 py-0.5 rounded-full font-semibold ${aprobado ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">
+                ${aprobado ? "Approved" : "Pending"}
+              </span>
+            </div>
+            <p class="text-slate-600">${pl.categoria || "Entrenamiento personalizado"} · <strong>${pl.duracionMinutos || 45} min</strong> · ${pl.sesionesMes || 8} sessions/mo</p>
+            ${pl.alcance ? `<p class="text-[11px] text-slate-500">${pl.alcance}</p>` : ""}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-aprobar-plan class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full font-semibold">
+              ${aprobado ? "Set Draft" : "Approve"}
+            </button>
+            <button type="button" data-editar-plan class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">
+              Edit Price/Plan
+            </button>
+            <button type="button" data-eliminar-plan class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">
+              Delete
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-aprobar-plan]").addEventListener("click", async () => {
+          const nuevoEstado = aprobado ? "borrador" : "aprobado";
+          if (pl.id) {
+            await updateDoc(doc(db, "planes_academia", pl.id), {
+              estadoAprobacion: nuevoEstado,
+              actualizadoEn: serverTimestamp()
+            });
+          } else {
+            await addDoc(collection(db, "planes_academia"), {
+              ...pl,
+              estadoAprobacion: nuevoEstado,
+              creadoEn: serverTimestamp()
+            });
+          }
+        });
+
+        card.querySelector("[data-editar-plan]").addEventListener("click", () => {
+          document.getElementById("plan-doc-id").value = pl.id || "";
+          document.getElementById("plan-nombre").value = pl.nombre || "";
+          document.getElementById("plan-categoria").value = pl.categoria || "Entrenamiento personalizado";
+          document.getElementById("plan-precio-usd").value = Number(pl.precioMensualUsd || 0);
+          document.getElementById("plan-duracion-min").value = Number(pl.duracionMinutos || 45);
+          document.getElementById("plan-sesiones-mes").value = Number(pl.sesionesMes || 8);
+          document.getElementById("plan-aprobado").value = pl.estadoAprobacion || "aprobado";
+          document.getElementById("plan-alcance").value = pl.alcance || "";
+          document.getElementById("titulo-form-plan").textContent = `Editing plan: ${pl.nombre}`;
+          btnCancelarPlan.classList.remove("hidden");
+        });
+
+        card.querySelector("[data-eliminar-plan]").addEventListener("click", async () => {
+          if (!confirm(`Delete plan "${pl.nombre}"?`)) return;
+          if (pl.id) {
+            await deleteDoc(doc(db, "planes_academia", pl.id));
+          } else {
+            planesCatalogoCache = planesCatalogoCache.filter((x) => x.nombre !== pl.nombre);
+            renderizarCatalogoPlanes();
+          }
+        });
+
+        cont.appendChild(card);
+      });
+    }
+
+    formPlanPrecio?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const docId = document.getElementById("plan-doc-id").value.trim();
+      const payload = {
+        nombre: document.getElementById("plan-nombre").value.trim(),
+        categoria: document.getElementById("plan-categoria").value,
+        precioMensualUsd: Number(document.getElementById("plan-precio-usd").value || 0),
+        duracionMinutos: Number(document.getElementById("plan-duracion-min").value || 45),
+        sesionesMes: Number(document.getElementById("plan-sesiones-mes").value || 8),
+        estadoAprobacion: document.getElementById("plan-aprobado").value,
+        alcance: document.getElementById("plan-alcance").value.trim(),
+        activo: true,
+        actualizadoEn: serverTimestamp()
+      };
+
+      if (docId) {
+        await updateDoc(doc(db, "planes_academia", docId), payload);
+        msgPlanPrecio.textContent = `Plan "${payload.nombre}" updated (USD ${payload.precioMensualUsd.toFixed(2)}).`;
+      } else {
+        await addDoc(collection(db, "planes_academia"), {
+          ...payload,
+          creadoEn: serverTimestamp()
+        });
+        msgPlanPrecio.textContent = `Plan "${payload.nombre}" created and saved to catalog.`;
+      }
+      resetFormPlan();
+    });
+
+    document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async () => {
+      if (!confirm("Seed the 6 official LIYA Core / Business plans into Firestore?")) return;
+      for (const pl of PLANES_BASE_LIYA) {
+        const existe = planesCatalogoCache.some((x) => x.nombre.toLowerCase() === pl.nombre.toLowerCase());
+        if (!existe) {
+          await addDoc(collection(db, "planes_academia"), {
+            ...pl,
+            creadoEn: serverTimestamp(),
+            actualizadoEn: serverTimestamp()
+          });
+        }
+      }
+      msgPlanPrecio.textContent = "Official LIYA training & business plans synced to Firestore.";
+    });
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      if (snap.empty) {
+        planesCatalogoCache = [...PLANES_BASE_LIYA];
+      } else {
+        const docs = [];
+        snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
+        planesCatalogoCache = docs;
+      }
+      renderizarCatalogoPlanes();
+    });
+
+    // =========================================================
+    // 1. STUDENTS, CUSTOM PRICING, APPROVAL & QUOTAS
     // =========================================================
     const formUsuario = document.getElementById("form-usuario");
     const btnLimpiarUsuario = document.getElementById("btn-limpiar-usuario");
@@ -990,7 +1386,12 @@
     function resetFormUsuario() {
       formUsuario.reset();
       document.getElementById("usr-doc-id").value = "";
-      document.getElementById("titulo-form-usuario").textContent = "Register or Edit User / Student Profile & Plan";
+      document.getElementById("usr-precio-usd").value = "85";
+      document.getElementById("usr-sesiones-total").value = "8";
+      document.getElementById("usr-sesiones-usadas").value = "0";
+      document.getElementById("usr-duracion-min").value = "45";
+      document.getElementById("usr-aprobacion-precio").value = "aprobado";
+      document.getElementById("titulo-form-usuario").textContent = "Create, Edit or Approve Student Plan, Price & Quota";
       btnLimpiarUsuario.classList.add("hidden");
     }
 
@@ -998,7 +1399,7 @@
 
     formUsuario.addEventListener("submit", async (e) => {
       e.preventDefault();
-      mostrarAviso(msgUsuario, "Saving profile and updating student access...");
+      mostrarAviso(msgUsuario, "Saving profile, approved price & quota...");
 
       try {
         const docIdExistente = document.getElementById("usr-doc-id").value.trim();
@@ -1010,10 +1411,16 @@
         const rol = document.getElementById("usr-rol").value;
         const idioma = document.getElementById("usr-idioma").value;
         const nivel = document.getElementById("usr-nivel").value;
+        const planIdSeleccionado = document.getElementById("usr-plan-select").value;
+        const planObj = planesCatalogoCache.find((p) => (p.id || p.codigo) === planIdSeleccionado);
+        const precioAprobadoUsd = Number(document.getElementById("usr-precio-usd").value || 0);
+        const estadoAprobacionPrecio = document.getElementById("usr-aprobacion-precio").value;
         const estadoFlujo = document.getElementById("usr-flujo").value;
         const sesionesTotal = Number(document.getElementById("usr-sesiones-total").value || 8);
         const sesionesUsadas = Number(document.getElementById("usr-sesiones-usadas").value || 0);
-        const paqueteNombre = document.getElementById("usr-paquete").value.trim();
+        const duracionMinutos = Number(document.getElementById("usr-duracion-min").value || 45);
+        const paqueteNombre = document.getElementById("usr-paquete").value.trim()
+          || (planObj ? `${planObj.nombre} (${duracionMinutos}m · USD ${precioAprobadoUsd.toFixed(0)})` : "");
         const activo = document.getElementById("usr-activo").value === "true";
 
         const candidatoUid = uidInput || docIdExistente;
@@ -1028,12 +1435,18 @@
           rol,
           idioma,
           nivel,
+          planId: planObj?.id || planIdSeleccionado || null,
+          planCodigo: planObj?.codigo || null,
+          precioPersonalizadoUsd: precioAprobadoUsd,
+          precioAprobadoUsd,
+          estadoAprobacionPrecio,
           estadoFlujo,
           estadoPago: estadoFlujo === "activo_pagado" ? "activo" : (estadoFlujo === "bloqueado_pago" ? "vencido" : "pendiente"),
-          pagoHabilitado: estadoFlujo === "habilitado_pago" || estadoFlujo === "activo_pagado",
+          pagoHabilitado: estadoAprobacionPrecio === "aprobado" && (estadoFlujo === "habilitado_pago" || estadoFlujo === "activo_pagado"),
           clasesHabilitadas: estadoFlujo === "activo_pagado",
           sesionesTotal,
           sesionesUsadas,
+          duracionMinutos,
           ...(paqueteNombre ? { paqueteNombre } : {}),
           activo,
           actualizadoEn: serverTimestamp()
@@ -1043,7 +1456,7 @@
         const detalleClave = resultadoAuth.creadaNueva
           ? ` · Temporary password: ${resultadoAuth.claveUsada} (password reset link sent to ${email})`
           : "";
-        mostrarAviso(msgUsuario, `${rol} profile saved and synced${detalleClave}.`);
+        mostrarAviso(msgUsuario, `${rol} saved · Price: USD ${precioAprobadoUsd.toFixed(2)} (${estadoAprobacionPrecio})${detalleClave}.`);
       } catch (err) {
         if (err.code === "auth/email-already-in-use") {
           mostrarAviso(
@@ -1071,8 +1484,10 @@
       filtrados.forEach((u) => {
         const suspendido = u.activo === false;
         const uidVisible = u.uid || u.id;
+        const precioNum = Number(u.precioAprobadoUsd ?? u.precioPersonalizadoUsd ?? 0);
+        const estadoAprob = u.estadoAprobacionPrecio || "aprobado";
         const quotaTexto = u.rol === "estudiante"
-          ? ` · Quota: <strong>${u.sesionesUsadas ?? 0}/${u.sesionesTotal ?? 8}</strong> (${u.estadoFlujo || u.estadoPago || "pendiente"})`
+          ? ` · Price: <strong>USD ${precioNum.toFixed(2)}</strong> (${estadoAprob}) · Quota: <strong>${u.sesionesUsadas ?? 0}/${u.sesionesTotal ?? 8}</strong> (${u.estadoFlujo || u.estadoPago || "pendiente"})`
           : "";
 
         const row = document.createElement("div");
@@ -1096,9 +1511,14 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
+            ${u.rol === "estudiante" && estadoAprob !== "aprobado" ? `
+              <button data-aprobar-est class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full font-semibold">
+                Approve Price
+              </button>
+            ` : ""}
             <span class="px-2.5 py-1 rounded-full bg-white border font-semibold">Billing: ${u.estadoPago || "-"}</span>
             <button data-editar class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">
-              Edit / Quota
+              Edit / Price
             </button>
             <button data-suspender class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">
               ${suspendido ? "Reactivate" : "Suspend"}
@@ -1123,6 +1543,15 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
+        row.querySelector("[data-aprobar-est]")?.addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", u.id), {
+            estadoAprobacionPrecio: "aprobado",
+            pagoHabilitado: true,
+            estadoFlujo: u.estadoFlujo === "activo_pagado" ? "activo_pagado" : "habilitado_pago",
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
         row.querySelector("[data-editar]").addEventListener("click", () => {
           document.getElementById("usr-doc-id").value = u.id;
           document.getElementById("usr-nombre").value = u.nombre || "";
@@ -1131,9 +1560,13 @@
           document.getElementById("usr-rol").value = u.rol || "estudiante";
           document.getElementById("usr-idioma").value = u.idioma || "Inglés";
           document.getElementById("usr-nivel").value = u.nivel || "A1";
+          document.getElementById("usr-plan-select").value = u.planId || u.planCodigo || "";
+          document.getElementById("usr-precio-usd").value = precioNum || 85;
+          document.getElementById("usr-aprobacion-precio").value = estadoAprob;
           document.getElementById("usr-flujo").value = u.estadoFlujo || "habilitado_pago";
           document.getElementById("usr-sesiones-total").value = u.sesionesTotal ?? 8;
           document.getElementById("usr-sesiones-usadas").value = u.sesionesUsadas ?? 0;
+          document.getElementById("usr-duracion-min").value = u.duracionMinutos ?? 45;
           document.getElementById("usr-paquete").value = u.paqueteNombre || "";
           document.getElementById("usr-activo").value = String(u.activo !== false);
           document.getElementById("usr-password").value = "";
@@ -1282,6 +1715,7 @@
           : "Custom schedule";
 
         const fechaISO = document.getElementById("asig-fecha").value;
+        const meetUrl = document.getElementById("asig-zoom").value.trim();
 
         await addDoc(collection(db, "clases"), {
           titulo: document.getElementById("asig-titulo").value.trim(),
@@ -1292,7 +1726,8 @@
           horarioId,
           horarioTexto,
           fechaHora: Timestamp.fromDate(new Date(fechaISO)),
-          zoomUrl: document.getElementById("asig-zoom").value.trim(),
+          meetUrl,
+          zoomUrl: meetUrl,
           toleranciaMinutos: 5,
           estado: "programada",
           creadoEn: serverTimestamp()
@@ -1398,7 +1833,6 @@
       });
 
       document.getElementById("stat-estudiantes").textContent = totalEst;
-      document.getElementById("stat-docentes").textContent = totalProf;
 
       renderListaUsuarios();
       renderDocentes(listaUsuariosCache.filter((u) => u.rol === "profesor"));
@@ -1633,7 +2067,7 @@
               const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
               profDiv.innerHTML = `<strong>Teacher (${docNombre}):</strong> Joined at <strong>${hP}</strong> (${profesor.estado})`;
             } else {
-              profDiv.innerHTML = `<strong>Teacher (${docNombre}):</strong> No Zoom check-in recorded.`;
+              profDiv.innerHTML = `<strong>Teacher (${docNombre}):</strong> No Google Meet check-in recorded.`;
             }
 
             const ul = document.getElementById("admin-asist-estudiantes");
