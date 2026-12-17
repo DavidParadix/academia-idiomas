@@ -363,7 +363,19 @@
                 <option value="admin">Administrator</option>
               </select>
             </div>
+            <div class="campo-grupo">
+              <label for="usr-docente-asignado">Assigned Teacher (for Students)</label>
+              <select id="usr-docente-asignado">
+                <option value="">-- Unassigned --</option>
+              </select>
+            </div>
+            
+            <div class="campo-grupo">
+              <label for="usr-motivo-docente">Assignment / Change Note (Optional)</label>
+              <input id="usr-motivo-docente" type="text" placeholder="Reason for teacher assignment or change" />
+            </div>
 
+            
             <div>
               <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
               <select id="usr-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
@@ -474,6 +486,12 @@
           <div id="lista-usuarios" class="space-y-2.5 text-xs">
             <p class="text-slate-500">Loading users...</p>
           </div>
+          <div id="bloque-solicitudes-docente" class="card" style="margin-top: 24px;">
+            <h3>Teacher Change Requests & Quick Reassignment</h3>
+            <p class="texto-suave">Approve or reject student teacher-change requests, or reassign any student directly.</p>
+            <div id="lista-solicitudes-cambio-docente"></div>
+          </div>
+
         </div>
 
         <!-- Diagnostic Evaluations Overview -->
@@ -1211,6 +1229,208 @@
         targetUidInput.value = esUidFirebaseAuthValido(encontrado.uid) ? encontrado.uid : encontrado.id;
       }
     }
+	// Poblar selector de docentes en el formulario de usuario
+function poblarSelectDocentesAdmin() {
+  const sel = document.getElementById("usr-docente-asignado");
+  if (!sel) return;
+  const valorActual = sel.value;
+  const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+
+  sel.innerHTML = `<option value="">-- Unassigned --</option>`;
+  docentes.forEach((docente) => {
+    const idDoc = docente.uid || docente.id;
+    const opt = document.createElement("option");
+    opt.value = idDoc;
+    opt.textContent = `${docente.nombre || docente.email} (${docente.idioma || "General"})`;
+    sel.appendChild(opt);
+  });
+
+  if (valorActual) sel.value = valorActual;
+}
+
+// Registrar historial en cambios_docente
+async function registrarHistorialCambioDocente({
+  estudianteId,
+  estudianteNombre,
+  docenteAnteriorId,
+  docenteAnteriorNombre,
+  docenteNuevoId,
+  docenteNuevoNombre,
+  motivo,
+  origen
+}) {
+  await addDoc(collection(db, "cambios_docente"), {
+    estudianteId,
+    estudianteNombre: estudianteNombre || "",
+    docenteAnteriorId: docenteAnteriorId || null,
+    docenteAnteriorNombre: docenteAnteriorNombre || "Unassigned",
+    docenteNuevoId: docenteNuevoId || null,
+    docenteNuevoNombre: docenteNuevoNombre || "Unassigned",
+    motivo: motivo || "",
+    origen,
+    cambiadoPor: auth.currentUser?.uid || "admin",
+    creadoEn: serverTimestamp()
+  });
+}
+
+// Reasignar docente a un alumno (desde formulario o desde solicitudes)
+async function aplicarAsignacionDocente({
+  estudianteId,
+  nuevoDocenteId,
+  motivo = "",
+  origen = "admin_directo",
+  resolverSolicitudEstado = null
+}) {
+  const est = listaUsuariosCache.find((u) => (u.uid || u.id) === estudianteId);
+  if (!est) return;
+
+  const prof = nuevoDocenteId
+    ? listaUsuariosCache.find((u) => (u.uid || u.id) === nuevoDocenteId)
+    : null;
+
+  const anteriorId = est.docenteAsignadoId || null;
+  const anteriorNombre = est.docenteAsignadoNombre || "Unassigned";
+  const nuevoId = prof ? (prof.uid || prof.id) : null;
+  const nuevoNombre = prof ? (prof.nombre || prof.email) : "";
+  const nuevoEmail = prof ? (prof.email || "") : "";
+
+  const payload = {
+    docenteAsignadoId: nuevoId,
+    docenteAsignadoNombre: nuevoNombre,
+    docenteAsignadoEmail: nuevoEmail
+  };
+
+  if (resolverSolicitudEstado && est.solicitudCambioDocente) {
+    payload.solicitudCambioDocente = {
+      ...est.solicitudCambioDocente,
+      estado: resolverSolicitudEstado,
+      resueltoEn: serverTimestamp()
+    };
+  }
+
+  await setDoc(doc(db, "usuarios", estudianteId), payload, { merge: true });
+
+  if (anteriorId !== nuevoId) {
+    await registrarHistorialCambioDocente({
+      estudianteId,
+      estudianteNombre: est.nombre || est.email,
+      docenteAnteriorId: anteriorId,
+      docenteAnteriorNombre: anteriorNombre,
+      docenteNuevoId: nuevoId,
+      docenteNuevoNombre: nuevoNombre || "Unassigned",
+      motivo,
+      origen
+    });
+  }
+}
+
+	// Renderizar solicitudes pendientes y selector rápido por estudiante
+	function renderizarSolicitudesCambioDocente() {
+	  const cont = document.getElementById("lista-solicitudes-cambio-docente");
+	  if (!cont) return;
+
+	  const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+	  const estudiantes = listaUsuariosCache.filter((u) => u.rol === "estudiante");
+	  const pendientes = estudiantes.filter((e) => e.solicitudCambioDocente?.estado === "pendiente");
+
+	  let html = "";
+
+	  if (pendientes.length === 0) {
+		html += `<p class="texto-suave">No pending teacher change requests.</p>`;
+	  } else {
+		html += `<h4>Pending Requests (${pendientes.length})</h4>`;
+		pendientes.forEach((est) => {
+		  const idEst = est.uid || est.id;
+		  const sol = est.solicitudCambioDocente;
+		  html += `
+			<div class="item-solicitud" style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:10px;">
+			  <div><strong>Student:</strong> ${est.nombre || est.email} (${est.email || ""})</div>
+			  <div><strong>Current Teacher:</strong> ${est.docenteAsignadoNombre || "Unassigned"}</div>
+			  <div><strong>Requested Teacher:</strong> ${sol.docenteSolicitadoNombre || sol.docenteSolicitadoId}</div>
+			  <div><strong>Reason:</strong> ${sol.motivo || "Not specified"}</div>
+			  <div style="margin-top:8px; display:flex; gap:8px;">
+				<button type="button" class="btn-aprobar-cambio" data-est="${idEst}" data-doc="${sol.docenteSolicitadoId}" data-motivo="${encodeURIComponent(sol.motivo || "")}">Approve Change</button>
+				<button type="button" class="btn-rechazar-cambio" data-est="${idEst}">Reject</button>
+			  </div>
+			</div>
+		  `;
+		});
+	  }
+
+	  html += `<h4 style="margin-top:16px;">Direct Teacher Reassignment</h4>`;
+	  estudiantes.forEach((est) => {
+		const idEst = est.uid || est.id;
+		const optionsHtml = [`<option value="">-- Unassigned --</option>`]
+		  .concat(
+			docentes.map((d) => {
+			  const idDoc = d.uid || d.id;
+			  const selected = est.docenteAsignadoId === idDoc ? "selected" : "";
+			  return `<option value="${idDoc}" ${selected}>${d.nombre || d.email}</option>`;
+			})
+		  )
+		  .join("");
+
+		html += `
+		  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #e2e8f0;">
+			<span style="min-width:200px;"><strong>${est.nombre || est.email}</strong></span>
+			<span style="min-width:180px;">Current: <em>${est.docenteAsignadoNombre || "Unassigned"}</em></span>
+			<select class="sel-reasignar-docente" data-est="${idEst}">${optionsHtml}</select>
+			<button type="button" class="btn-guardar-reasignacion" data-est="${idEst}">Update Teacher</button>
+		  </div>
+		`;
+	  });
+
+	  cont.innerHTML = html;
+
+	  cont.querySelectorAll(".btn-aprobar-cambio").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  await aplicarAsignacionDocente({
+			estudianteId: btn.dataset.est,
+			nuevoDocenteId: btn.dataset.doc,
+			motivo: decodeURIComponent(btn.dataset.motivo || ""),
+			origen: "solicitud_alumno",
+			resolverSolicitudEstado: "aprobado"
+		  });
+		});
+	  });
+
+	  cont.querySelectorAll(".btn-rechazar-cambio").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  const idEst = btn.dataset.est;
+		  const est = listaUsuariosCache.find((u) => (u.uid || u.id) === idEst);
+		  if (!est?.solicitudCambioDocente) return;
+		  await setDoc(
+			doc(db, "usuarios", idEst),
+			{
+			  solicitudCambioDocente: {
+				...est.solicitudCambioDocente,
+				estado: "rechazado",
+				resueltoEn: serverTimestamp()
+			  }
+			},
+			{ merge: true }
+		  );
+		});
+	  });
+
+	  cont.querySelectorAll(".btn-guardar-reasignacion").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  const idEst = btn.dataset.est;
+		  const sel = cont.querySelector(`.sel-reasignar-docente[data-est="${idEst}"]`);
+		  const motivoInput = document.getElementById("usr-motivo-docente");
+		  await aplicarAsignacionDocente({
+			estudianteId: idEst,
+			nuevoDocenteId: sel ? sel.value : "",
+			motivo: motivoInput ? motivoInput.value.trim() : "",
+			origen: "admin_directo"
+		  });
+		});
+	  });
+	}
+
+// Llama a poblarSelectDocentesAdmin() y renderizarSolicitudesCambioDocente()
+// cada vez que se actualice listaUsuariosCache en tu onSnapshot de "usuarios".
+
 
     // =========================================================
     // 0. PLANS & PRICING CATALOG
@@ -1612,6 +1832,208 @@
         mostrarAviso(msgUsuario, err.message, true);
       }
     });
+	// Poblar selector de docentes en el formulario de usuario
+function poblarSelectDocentesAdmin() {
+  const sel = document.getElementById("usr-docente-asignado");
+  if (!sel) return;
+  const valorActual = sel.value;
+  const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+
+  sel.innerHTML = `<option value="">-- Unassigned --</option>`;
+  docentes.forEach((docente) => {
+    const idDoc = docente.uid || docente.id;
+    const opt = document.createElement("option");
+    opt.value = idDoc;
+    opt.textContent = `${docente.nombre || docente.email} (${docente.idioma || "General"})`;
+    sel.appendChild(opt);
+  });
+
+  if (valorActual) sel.value = valorActual;
+}
+
+// Registrar historial en cambios_docente
+async function registrarHistorialCambioDocente({
+  estudianteId,
+  estudianteNombre,
+  docenteAnteriorId,
+  docenteAnteriorNombre,
+  docenteNuevoId,
+  docenteNuevoNombre,
+  motivo,
+  origen
+}) {
+  await addDoc(collection(db, "cambios_docente"), {
+    estudianteId,
+    estudianteNombre: estudianteNombre || "",
+    docenteAnteriorId: docenteAnteriorId || null,
+    docenteAnteriorNombre: docenteAnteriorNombre || "Unassigned",
+    docenteNuevoId: docenteNuevoId || null,
+    docenteNuevoNombre: docenteNuevoNombre || "Unassigned",
+    motivo: motivo || "",
+    origen,
+    cambiadoPor: auth.currentUser?.uid || "admin",
+    creadoEn: serverTimestamp()
+  });
+}
+
+// Reasignar docente a un alumno (desde formulario o desde solicitudes)
+async function aplicarAsignacionDocente({
+  estudianteId,
+  nuevoDocenteId,
+  motivo = "",
+  origen = "admin_directo",
+  resolverSolicitudEstado = null
+}) {
+  const est = listaUsuariosCache.find((u) => (u.uid || u.id) === estudianteId);
+  if (!est) return;
+
+  const prof = nuevoDocenteId
+    ? listaUsuariosCache.find((u) => (u.uid || u.id) === nuevoDocenteId)
+    : null;
+
+  const anteriorId = est.docenteAsignadoId || null;
+  const anteriorNombre = est.docenteAsignadoNombre || "Unassigned";
+  const nuevoId = prof ? (prof.uid || prof.id) : null;
+  const nuevoNombre = prof ? (prof.nombre || prof.email) : "";
+  const nuevoEmail = prof ? (prof.email || "") : "";
+
+  const payload = {
+    docenteAsignadoId: nuevoId,
+    docenteAsignadoNombre: nuevoNombre,
+    docenteAsignadoEmail: nuevoEmail
+  };
+
+  if (resolverSolicitudEstado && est.solicitudCambioDocente) {
+    payload.solicitudCambioDocente = {
+      ...est.solicitudCambioDocente,
+      estado: resolverSolicitudEstado,
+      resueltoEn: serverTimestamp()
+    };
+  }
+
+  await setDoc(doc(db, "usuarios", estudianteId), payload, { merge: true });
+
+  if (anteriorId !== nuevoId) {
+    await registrarHistorialCambioDocente({
+      estudianteId,
+      estudianteNombre: est.nombre || est.email,
+      docenteAnteriorId: anteriorId,
+      docenteAnteriorNombre: anteriorNombre,
+      docenteNuevoId: nuevoId,
+      docenteNuevoNombre: nuevoNombre || "Unassigned",
+      motivo,
+      origen
+    });
+  }
+}
+
+	// Renderizar solicitudes pendientes y selector rápido por estudiante
+	function renderizarSolicitudesCambioDocente() {
+	  const cont = document.getElementById("lista-solicitudes-cambio-docente");
+	  if (!cont) return;
+
+	  const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+	  const estudiantes = listaUsuariosCache.filter((u) => u.rol === "estudiante");
+	  const pendientes = estudiantes.filter((e) => e.solicitudCambioDocente?.estado === "pendiente");
+
+	  let html = "";
+
+	  if (pendientes.length === 0) {
+		html += `<p class="texto-suave">No pending teacher change requests.</p>`;
+	  } else {
+		html += `<h4>Pending Requests (${pendientes.length})</h4>`;
+		pendientes.forEach((est) => {
+		  const idEst = est.uid || est.id;
+		  const sol = est.solicitudCambioDocente;
+		  html += `
+			<div class="item-solicitud" style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:10px;">
+			  <div><strong>Student:</strong> ${est.nombre || est.email} (${est.email || ""})</div>
+			  <div><strong>Current Teacher:</strong> ${est.docenteAsignadoNombre || "Unassigned"}</div>
+			  <div><strong>Requested Teacher:</strong> ${sol.docenteSolicitadoNombre || sol.docenteSolicitadoId}</div>
+			  <div><strong>Reason:</strong> ${sol.motivo || "Not specified"}</div>
+			  <div style="margin-top:8px; display:flex; gap:8px;">
+				<button type="button" class="btn-aprobar-cambio" data-est="${idEst}" data-doc="${sol.docenteSolicitadoId}" data-motivo="${encodeURIComponent(sol.motivo || "")}">Approve Change</button>
+				<button type="button" class="btn-rechazar-cambio" data-est="${idEst}">Reject</button>
+			  </div>
+			</div>
+		  `;
+		});
+	  }
+
+	  html += `<h4 style="margin-top:16px;">Direct Teacher Reassignment</h4>`;
+	  estudiantes.forEach((est) => {
+		const idEst = est.uid || est.id;
+		const optionsHtml = [`<option value="">-- Unassigned --</option>`]
+		  .concat(
+			docentes.map((d) => {
+			  const idDoc = d.uid || d.id;
+			  const selected = est.docenteAsignadoId === idDoc ? "selected" : "";
+			  return `<option value="${idDoc}" ${selected}>${d.nombre || d.email}</option>`;
+			})
+		  )
+		  .join("");
+
+		html += `
+		  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #e2e8f0;">
+			<span style="min-width:200px;"><strong>${est.nombre || est.email}</strong></span>
+			<span style="min-width:180px;">Current: <em>${est.docenteAsignadoNombre || "Unassigned"}</em></span>
+			<select class="sel-reasignar-docente" data-est="${idEst}">${optionsHtml}</select>
+			<button type="button" class="btn-guardar-reasignacion" data-est="${idEst}">Update Teacher</button>
+		  </div>
+		`;
+	  });
+
+	  cont.innerHTML = html;
+
+	  cont.querySelectorAll(".btn-aprobar-cambio").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  await aplicarAsignacionDocente({
+			estudianteId: btn.dataset.est,
+			nuevoDocenteId: btn.dataset.doc,
+			motivo: decodeURIComponent(btn.dataset.motivo || ""),
+			origen: "solicitud_alumno",
+			resolverSolicitudEstado: "aprobado"
+		  });
+		});
+	  });
+
+	  cont.querySelectorAll(".btn-rechazar-cambio").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  const idEst = btn.dataset.est;
+		  const est = listaUsuariosCache.find((u) => (u.uid || u.id) === idEst);
+		  if (!est?.solicitudCambioDocente) return;
+		  await setDoc(
+			doc(db, "usuarios", idEst),
+			{
+			  solicitudCambioDocente: {
+				...est.solicitudCambioDocente,
+				estado: "rechazado",
+				resueltoEn: serverTimestamp()
+			  }
+			},
+			{ merge: true }
+		  );
+		});
+	  });
+
+	  cont.querySelectorAll(".btn-guardar-reasignacion").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+		  const idEst = btn.dataset.est;
+		  const sel = cont.querySelector(`.sel-reasignar-docente[data-est="${idEst}"]`);
+		  const motivoInput = document.getElementById("usr-motivo-docente");
+		  await aplicarAsignacionDocente({
+			estudianteId: idEst,
+			nuevoDocenteId: sel ? sel.value : "",
+			motivo: motivoInput ? motivoInput.value.trim() : "",
+			origen: "admin_directo"
+		  });
+		});
+	  });
+	}
+
+	// Llama a poblarSelectDocentesAdmin() y renderizarSolicitudesCambioDocente()
+	// cada vez que se actualice listaUsuariosCache en tu onSnapshot de "usuarios".
+
 
     function renderListaUsuarios() {
       const filtro = document.getElementById("filtro-rol-usuarios").value;
