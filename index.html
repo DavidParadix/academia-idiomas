@@ -1462,7 +1462,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
+    <!-- =========================================================
        CONCIERGE BOT
   ========================================================== -->
   <div class="fixed bottom-5 right-5 z-40">
@@ -1480,34 +1480,42 @@
         <button type="button" id="cerrar-fb-bot" class="text-white/80 hover:text-white text-xl leading-none px-1">&times;</button>
       </div>
 
-      <div id="fb-bot-mensajes" class="p-4 h-72 overflow-y-auto space-y-3 bg-[#FAF7F0] text-xs">
-        <div class="bg-white border border-yana-gold rounded-2xl rounded-tl-none p-3.5 text-slate-700 leading-relaxed shadow-2xs">
-          Hello! 🐾 Welcome to <strong>LIYA ACCENT METHOD</strong>. Start with a complimentary assessment and trial lesson, then explore personalized learning paths tailored to your goals.
+      <div id="fb-bot-mensajes" class="p-4 h-72 overflow-y-auto space-y-2.5 bg-[#FAF7F0] text-xs">
+        <div class="bg-white border border-yana-gold rounded-2xl rounded-tl-none p-3.5 text-slate-700 leading-relaxed shadow-2xs space-y-2">
+          <p>Hello! 🐾 Welcome to <strong>LIYA ACCENT METHOD</strong>.</p>
+          <p>Your journey towards confident, natural communication starts here.</p>
+          <p>Discover our personalized language training, explore our signature Accent Method™, and take your first step with a complimentary language assessment and trial lesson.</p>
+          <p>We're here to help you find the learning path that matches your goals.</p>
+          <p class="font-semibold text-yana-navy">Let's get started!</p>
         </div>
       </div>
 
       <div class="p-3.5 bg-white border-t border-slate-100 space-y-2">
         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 px-1">Quick Topics</p>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-bot="metodo"
+          <button type="button" data-bot="accent_method"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🎧 Accent Method™
+            🎧 Discover the Accent Method™
           </button>
-          <button type="button" data-bot="paquetes"
+          <button type="button" data-bot="free_trial"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🎁 Free Trial &amp; Goal
+            🎁 Free Assessment &amp; Trial Lesson
           </button>
-          <button type="button" data-bot="institucional"
+          <button type="button" data-bot="courses"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🏫 Institutional &amp; Corporate
+            📚 Courses &amp; Personalized Training
           </button>
-          <button type="button" data-bot="politicas"
+          <button type="button" data-bot="scheduling"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            📌 Make-Up Policy
+            🗓️ Flexible Scheduling
           </button>
-          <button type="button" data-bot="care"
+          <button type="button" data-bot="pet_mission"
             class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
-            🐾 Pet-Friendly CARE
+            🐾 Pet-Friendly Mission
+          </button>
+          <button type="button" data-bot="support"
+            class="bot-opcion text-[11px] bg-[#FAF7F0] hover:bg-[#efe2c4] text-yana-navy font-medium px-3 py-1.5 rounded-full border border-yana-gold transition">
+            💬 Speak with Academic Support
           </button>
         </div>
       </div>
@@ -1518,6 +1526,7 @@
       <span>Ask LIYA</span>
     </button>
   </div>
+
 
   <!-- =========================================================
        SCRIPTS
@@ -1795,32 +1804,35 @@
         msg.textContent = "Error sending message: " + err.message;
       }
     });
-
-    const botVentana = document.getElementById("fb-bot-ventana");
+        const botVentana = document.getElementById("fb-bot-ventana");
     const botMensajes = document.getElementById("fb-bot-mensajes");
     document.getElementById("btn-toggle-fb-bot").addEventListener("click", () => botVentana.classList.toggle("hidden"));
     document.getElementById("cerrar-fb-bot").addEventListener("click", () => botVentana.classList.add("hidden"));
 
     const respuestasBot = {
-      metodo: {
-        pregunta: "🎧 Accent Method™",
-        respuesta: "Accent Method™ follows three stages: <strong>PERCEIVE</strong>, <strong>PRODUCE</strong>, and <strong>PERFORM</strong>, integrating listening, applied phonetics, pronunciation, prosody, and varied accents."
+      accent_method: {
+        pregunta: "🎧 Discover the Accent Method™",
+        respuesta: "<strong>Accent Method™</strong> follows three stages—<strong>PERCEIVE</strong>, <strong>PRODUCE</strong>, and <strong>PERFORM</strong>—training auditory discrimination, applied phonetics, pronunciation, prosody, and natural comprehension across varied accents."
       },
-      paquetes: {
-        pregunta: "🎁 Free Trial & Goal",
-        respuesta: "Start with a <strong>complimentary assessment and trial lesson</strong>. Your instructor evaluates your level and learning goals, recommends the right programme and session format, and shares package options, schedules, and pricing."
+      free_trial: {
+        pregunta: "🎁 Free Assessment & Trial Lesson",
+        respuesta: "Start with a <strong>complimentary assessment and trial lesson</strong>. Your instructor evaluates your current level, listening, speaking, and goals, then recommends the best path and shares private package options."
       },
-      institucional: {
-        pregunta: "🏫 Institutional & Corporate",
-        respuesta: "We offer <strong>LIYA Institutional Excellence Program</strong>, <strong>LIYA Teacher Replacement Service</strong>, <strong>LIYA Educator Selection &amp; Recruitment</strong>, and <strong>LIYA Corporate English Partnerships</strong> (<em>Individual</em> and <em>Group Corporate Training</em>) with <strong>LIYA Purpose</strong>. Use <strong>Solicitar información</strong> for a tailored proposal."
+      courses: {
+        pregunta: "📚 Courses & Personalized Training",
+        respuesta: "We offer tailored <strong>English and Spanish</strong> training, Accent Method™ listening &amp; pronunciation, professional communication, exam readiness, and institutional/corporate solutions."
       },
-      politicas: {
-        pregunta: "📌 Make-Up Policy",
-        respuesta: "Up to <strong>4 make-up sessions</strong> per contracted month for force majeure with timely notice, within the same month (non-cumulative, non-transferable)."
+      scheduling: {
+        pregunta: "🗓️ Flexible Scheduling",
+        respuesta: "Sessions are scheduled around your availability and time zone, with up to <strong>4 make-up sessions</strong> per contracted month for force majeure with timely notice within the same month."
       },
-      care: {
-        pregunta: "🐾 Pet-Friendly CARE",
-        respuesta: "Inspired by <strong>Yana and Liko</strong>, our <strong>pet-friendly</strong> academy helps street dogs and rescue animals with every enrolled plan through transparent <strong>YANA CARE</strong> support."
+      pet_mission: {
+        pregunta: "🐾 Pet-Friendly Mission",
+        respuesta: "Inspired by <strong>Yana and Liko</strong>, our <strong>pet-friendly</strong> academy supports rescued and street animals through responsible, transparent <strong>LIYA CARE</strong> contributions."
+      },
+      support: {
+        pregunta: "💬 Speak with Academic Support",
+        respuesta: "Need personal guidance? Open <strong>Free Trial &amp; Register</strong> to book your evaluation or go to <strong>Contact</strong> to send a direct message to our academic team."
       }
     };
 
@@ -1843,6 +1855,7 @@
         botMensajes.scrollTop = botMensajes.scrollHeight;
       });
     });
+
   </script>
 </body>
 </html>
