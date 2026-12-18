@@ -311,3 +311,671 @@
 
     </main>
   </div>
+<script type="module">
+  import { protegerPanel, cerrarSesion } from "../js/auth.js";
+  import { auth, db } from "../js/firebase-config.js";
+  import * as profMod from "../js/profesor.js";
+  import { compartirMaterialConAlumnos } from "../js/ia-materiales.js";
+  import {
+    collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+    query, where, orderBy, onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
+  const GEMINI_MODEL = "gemini-2.5-flash";
+  const PLANES_NOMBRES_BASE = [
+    "LIYA Core Training", "LIYA Extended Training", "LIYA Intensive Training",
+    "LIYA Business Core", "LIYA Business Extended", "LIYA Business Intensive"
+  ];
+
+  // Tooltip traductor
+  const tooltip = document.getElementById("yana-translator-tooltip");
+  const tooltipText = document.getElementById("yana-translator-text");
+  function posicionarTooltip(e) {
+    tooltip.style.left = `${Math.min(window.innerWidth - 350, Math.max(12, e.clientX + 14))}px`;
+    tooltip.style.top = `${Math.min(window.innerHeight - 110, Math.max(12, e.clientY + 14))}px`;
+  }
+  document.addEventListener("mouseover", (e) => {
+    const t = e.target.closest("[data-es]");
+    if (!t) return;
+    tooltipText.textContent = t.getAttribute("data-es");
+    tooltip.classList.add("visible");
+    posicionarTooltip(e);
+  });
+  document.addEventListener("mousemove", (e) => {
+    if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) posicionarTooltip(e);
+  });
+  document.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget || !e.target.closest("[data-es]")?.contains(e.relatedTarget)) tooltip.classList.remove("visible");
+  });
+
+  protegerPanel(["profesor", "admin"]);
+  document.getElementById("btn-salir")?.addEventListener("click", cerrarSesion);
+  document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => {
+    document.getElementById("sidebar-profesor")?.classList.toggle("collapsed");
+  });
+
+  const pTabs = document.querySelectorAll(".prof-tab");
+  const pVistas = document.querySelectorAll(".prof-vista");
+  function activarMenuProfesor(nombre) {
+    pVistas.forEach((v) => v.classList.remove("activa"));
+    document.getElementById(`vista-${nombre}`)?.classList.add("activa");
+    pTabs.forEach((b) => {
+      const active = b.dataset.ptab === nombre;
+      b.classList.toggle("bg-yana-gold", active);
+      b.classList.toggle("text-yana-navy", active);
+      b.classList.toggle("font-semibold", active);
+      b.classList.toggle("text-slate-200", !active);
+    });
+  }
+  pTabs.forEach((b) => b.addEventListener("click", () => activarMenuProfesor(b.dataset.ptab)));
+
+  let usuarioActual = null;
+  let estudiantesCache = [];
+  let evaluacionesDiagCache = [];
+  let evaluacionesCrudCache = [];
+  let clasesCache = [];
+  let calificacionesCache = [];
+  let planesNombresCache = [...PLANES_NOMBRES_BASE];
+  let disponibilidadDocente = { zonaBase: "America/Guayaquil", dias: "Monday to Friday", horaInicio: "08:00", horaFin: "18:00", notas: "" };
+  let semanaOffset = 0;
+  let matrizEdiciones = {};
+  let desuscribirAsistencia = null;
+
+  // =========================================================
+  // 1. ESTUDIANTES ASIGNADOS (DATOS COMPLETOS)
+  // =========================================================
+  function obtenerEstudiantesFiltrados() {
+    const soloAsignados = document.getElementById("chk-solo-asignados")?.checked ?? true;
+    const q = (document.getElementById("buscar-alumno-roster")?.value || "").trim().toLowerCase();
+    return estudiantesCache.filter((est) => {
+      if (soloAsignados && usuarioActual) {
+        const esAsignado = est.docenteAsignadoId === usuarioActual.uid || est.profesorId === usuarioActual.uid;
+        if (!esAsignado && estudiantesCache.some((x) => x.docenteAsignadoId === usuarioActual.uid)) return false;
+      }
+      if (!q) return true;
+      return `${est.nombre || ""} ${est.email || ""} ${est.nivel || ""} ${est.idioma || ""} ${est.zonaHoraria || ""} ${est.telefono || ""}`
+        .toLowerCase().includes(q);
+    });
+  }
+
+  function renderEstudiantesDatos() {
+    const cont = document.getElementById("grid-estudiantes-datos");
+    if (!cont) return;
+    const lista = obtenerEstudiantesFiltrados();
+    if (!lista.length) {
+      cont.innerHTML = `<p class="text-slate-500">No matching students found.</p>`;
+      return;
+    }
+    cont.innerHTML = lista.map((est) => `
+      <div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-bold text-yana-navy text-sm">${est.nombre || "Student"}</p>
+          <span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${est.idioma || "Inglés"} · ${est.nivel || "Pending"}</span>
+        </div>
+        <p><strong>Email:</strong> ${est.email || "-"}</p>
+        <p><strong>Phone:</strong> ${est.telefono || "-"}</p>
+        <p><strong>Timezone:</strong> ${est.zonaHoraria || est.timezone || "America/Guayaquil"}</p>
+        <p><strong>Plan:</strong> ${est.paqueteNombre || est.planAcordado || "Unassigned"} · <strong>Quota:</strong> ${est.sesionesConsumidas ?? est.sesionesUsadas ?? 0}/${est.sesionesContratadas ?? est.sesionesTotal ?? 8}</p>
+        <p><strong>Status:</strong> ${est.estadoFlujo || est.estadoPago || "pendiente"}</p>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("chk-solo-asignados")?.addEventListener("change", renderEstudiantesDatos);
+  document.getElementById("buscar-alumno-roster")?.addEventListener("input", renderEstudiantesDatos);
+
+  // =========================================================
+  // 2. EVALUACIONES CRUD + IMAGEN + AUDIO + VIDEO EMBEBIDO
+  // =========================================================
+  function comprimirImagenDataUrl(file, maxWidth = 900, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = r.result;
+      };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function leerAudioDataUrl(file, maxBytes = 2_200_000) {
+    return new Promise((resolve, reject) => {
+      if (file.size > maxBytes) return reject(new Error("Audio exceeds ~2.2 MB Firestore limit."));
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  function convertirAEmbedVideo(url) {
+    const u = (url || "").trim();
+    if (!u) return "";
+    const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+    if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+    const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+    return u;
+  }
+
+  const imgPreview = document.getElementById("eval-crud-img-preview");
+  const audioPreview = document.getElementById("eval-crud-audio-preview");
+
+  document.getElementById("eval-crud-img-file")?.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const b64 = await comprimirImagenDataUrl(f);
+    document.getElementById("eval-crud-img-b64").value = b64;
+    imgPreview.src = b64;
+    imgPreview.classList.remove("hidden");
+  });
+
+  document.getElementById("eval-crud-audio-file")?.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const b64 = await leerAudioDataUrl(f);
+      document.getElementById("eval-crud-audio-b64").value = b64;
+      audioPreview.src = b64;
+      audioPreview.classList.remove("hidden");
+    } catch (err) {
+      document.getElementById("msg-eval-crud").textContent = err.message;
+    }
+  });
+
+  document.getElementById("btn-clear-eval-img")?.addEventListener("click", () => {
+    document.getElementById("eval-crud-img-file").value = "";
+    document.getElementById("eval-crud-img-b64").value = "";
+    imgPreview.classList.add("hidden");
+  });
+  document.getElementById("btn-clear-eval-audio")?.addEventListener("click", () => {
+    document.getElementById("eval-crud-audio-file").value = "";
+    document.getElementById("eval-crud-audio-b64").value = "";
+    audioPreview.classList.add("hidden");
+  });
+
+  function resetFormEvalCrud() {
+    document.getElementById("form-eval-crud").reset();
+    document.getElementById("eval-crud-id").value = "";
+    document.getElementById("eval-crud-img-b64").value = "";
+    document.getElementById("eval-crud-audio-b64").value = "";
+    imgPreview.classList.add("hidden");
+    audioPreview.classList.add("hidden");
+    document.getElementById("titulo-form-eval-crud").textContent = "Create Evaluation";
+    document.getElementById("btn-cancelar-edicion-eval").classList.add("hidden");
+  }
+  document.getElementById("btn-cancelar-edicion-eval")?.addEventListener("click", resetFormEvalCrud);
+
+  document.getElementById("form-eval-crud")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!usuarioActual) return;
+    const id = document.getElementById("eval-crud-id").value.trim();
+    const estId = document.getElementById("eval-crud-estudiante").value;
+    const est = estudiantesCache.find((x) => x.id === estId);
+
+    const payload = {
+      profesorId: usuarioActual.uid,
+      profesorEmail: usuarioActual.email || "",
+      titulo: document.getElementById("eval-crud-titulo").value.trim(),
+      estudianteId: estId,
+      estudianteNombre: est ? (est.nombre || est.email) : "",
+      estado: document.getElementById("eval-crud-estado").value,
+      idioma: document.getElementById("eval-crud-idioma").value,
+      nivel: document.getElementById("eval-crud-nivel").value,
+      tipo: document.getElementById("eval-crud-tipo").value,
+      instrucciones: document.getElementById("eval-crud-instrucciones").value.trim(),
+      imagenDataUrl: document.getElementById("eval-crud-img-b64").value || "",
+      audioDataUrl: document.getElementById("eval-crud-audio-b64").value || "",
+      videoEmbedUrl: convertirAEmbedVideo(document.getElementById("eval-crud-video").value),
+      actualizadoEn: serverTimestamp()
+    };
+
+    try {
+      if (id) {
+        await updateDoc(doc(db, "evaluaciones_docente", id), payload);
+        document.getElementById("msg-eval-crud").textContent = "Evaluation updated.";
+      } else {
+        await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });
+        document.getElementById("msg-eval-crud").textContent = "Evaluation created.";
+      }
+      resetFormEvalCrud();
+    } catch (err) {
+      document.getElementById("msg-eval-crud").textContent = err.message;
+    }
+  });
+
+  function renderEvalCrud() {
+    const cont = document.getElementById("lista-eval-crud");
+    if (!cont) return;
+    if (!evaluacionesCrudCache.length) {
+      cont.innerHTML = `<p class="text-slate-500">No evaluations created yet.</p>`;
+      return;
+    }
+    cont.innerHTML = "";
+    evaluacionesCrudCache.forEach((ev) => {
+      const card = document.createElement("div");
+      card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2.5";
+      card.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <p class="font-bold text-yana-navy text-sm">${ev.titulo}</p>
+            <p class="text-slate-600">${ev.estudianteNombre || "-"} · ${ev.idioma} ${ev.nivel} · ${ev.tipo} · <strong>${ev.estado}</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-edit class="bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full font-semibold">Edit</button>
+            <button type="button" data-del class="bg-rose-600 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+          </div>
+        </div>
+        <p class="whitespace-pre-line">${ev.instrucciones || ""}</p>
+        ${ev.imagenDataUrl ? `<img src="${ev.imagenDataUrl}" alt="${ev.titulo}" class="max-h-44 rounded-xl border bg-white object-contain" />` : ""}
+        ${ev.audioDataUrl ? `<audio controls src="${ev.audioDataUrl}" class="w-full"></audio>` : ""}
+        ${ev.videoEmbedUrl ? `<div class="aspect-video rounded-xl overflow-hidden border bg-black"><iframe src="${ev.videoEmbedUrl}" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>` : ""}
+      `;
+      card.querySelector("[data-edit]").addEventListener("click", () => {
+        document.getElementById("eval-crud-id").value = ev.id;
+        document.getElementById("eval-crud-titulo").value = ev.titulo || "";
+        document.getElementById("eval-crud-estudiante").value = ev.estudianteId || "";
+        document.getElementById("eval-crud-estado").value = ev.estado || "publicada";
+        document.getElementById("eval-crud-idioma").value = ev.idioma || "Inglés";
+        document.getElementById("eval-crud-nivel").value = ev.nivel || "B1";
+        document.getElementById("eval-crud-tipo").value = ev.tipo || "Pronunciation";
+        document.getElementById("eval-crud-instrucciones").value = ev.instrucciones || "";
+        document.getElementById("eval-crud-video").value = ev.videoEmbedUrl || "";
+        document.getElementById("eval-crud-img-b64").value = ev.imagenDataUrl || "";
+        document.getElementById("eval-crud-audio-b64").value = ev.audioDataUrl || "";
+        imgPreview.src = ev.imagenDataUrl || "";
+        imgPreview.classList.toggle("hidden", !ev.imagenDataUrl);
+        audioPreview.src = ev.audioDataUrl || "";
+        audioPreview.classList.toggle("hidden", !ev.audioDataUrl);
+        document.getElementById("titulo-form-eval-crud").textContent = `Editing: ${ev.titulo}`;
+        document.getElementById("btn-cancelar-edicion-eval").classList.remove("hidden");
+      });
+      card.querySelector("[data-del]").addEventListener("click", async () => {
+        if (!confirm(`Delete "${ev.titulo}"?`)) return;
+        await deleteDoc(doc(db, "evaluaciones_docente", ev.id));
+      });
+      cont.appendChild(card);
+    });
+  }
+
+  // =========================================================
+  // 3. DISPONIBILIDAD & HUSOS HORARIOS DEL MUNDO
+  // =========================================================
+  function convertirHoraEntreZonas(hhmm, origenTz, destinoTz) {
+    const [h, m] = (hhmm || "08:00").split(":").map(Number);
+    const ahora = new Date();
+    const baseUtc = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate(), h, m, 0));
+    const partes = new Intl.DateTimeFormat("en-GB", { timeZone: origenTz, hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(baseUtc);
+    const hOrig = Number(partes.find((p) => p.type === "hour")?.value || h);
+    const mOrig = Number(partes.find((p) => p.type === "minute")?.value || m);
+    const corregida = new Date(baseUtc.getTime() + ((h * 60 + m) - (hOrig * 60 + mOrig)) * 60000);
+    return new Intl.DateTimeFormat("en-US", { timeZone: destinoTz, hour: "2-digit", minute: "2-digit", hour12: true }).format(corregida);
+  }
+
+  function renderZonasMundo() {
+    const cont = document.getElementById("grid-zonas-mundo");
+    if (!cont) return;
+    const extraTz = document.getElementById("disp-tz-extra")?.value || "America/Mexico_City";
+    const zonas = [
+      { label: "Teacher Base", tz: disponibilidadDocente.zonaBase },
+      { label: "Ecuador", tz: "America/Guayaquil" },
+      { label: "US East", tz: "America/New_York" },
+      { label: "Spain", tz: "Europe/Madrid" },
+      { label: "UK", tz: "Europe/London" },
+      { label: "Custom Compare", tz: extraTz }
+    ];
+    const ahora = new Date();
+    cont.innerHTML = zonas.map((z) => {
+      const now = new Intl.DateTimeFormat("en-US", { timeZone: z.tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(ahora);
+      const ini = convertirHoraEntreZonas(disponibilidadDocente.horaInicio, disponibilidadDocente.zonaBase, z.tz);
+      const fin = convertirHoraEntreZonas(disponibilidadDocente.horaFin, disponibilidadDocente.zonaBase, z.tz);
+      return `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3.5 space-y-1">
+        <div class="flex justify-between"><span class="font-bold text-yana-navy">${z.label}</span><span class="text-[11px] text-slate-500">${z.tz}</span></div>
+        <p class="font-bold text-yana-gold">Now: ${now}</p>
+        <p>Available: <strong>${ini} – ${fin}</strong></p>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("disp-tz-extra")?.addEventListener("change", renderZonasMundo);
+  document.getElementById("form-disponibilidad-docente")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!usuarioActual) return;
+    disponibilidadDocente = {
+      profesorId: usuarioActual.uid,
+      zonaBase: document.getElementById("disp-tz-base").value,
+      dias: document.getElementById("disp-dias-txt").value.trim(),
+      horaInicio: document.getElementById("disp-hora-inicio").value,
+      horaFin: document.getElementById("disp-hora-fin").value,
+      notas: document.getElementById("disp-notas-txt").value.trim(),
+      actualizadoEn: serverTimestamp()
+    };
+    await setDoc(doc(db, "disponibilidad_docente", usuarioActual.uid), disponibilidadDocente, { merge: true });
+    document.getElementById("msg-disp-docente").textContent = "Schedule saved and synced.";
+    renderZonasMundo();
+  });
+  setInterval(renderZonasMundo, 30000);
+
+  // =========================================================
+  // 4. GEMINI AI & SLIDES
+  // =========================================================
+  const inputGeminiKey = document.getElementById("input-gemini-api-key");
+  const obtenerGeminiKey = () => (localStorage.getItem(GEMINI_STORAGE_KEY) || inputGeminiKey?.value || "").trim();
+  const refrescarEstadoGemini = () => {
+    const el = document.getElementById("estado-gemini-header");
+    if (el) el.textContent = obtenerGeminiKey() ? "Active" : "Pending Key";
+  };
+  if (localStorage.getItem(GEMINI_STORAGE_KEY) && inputGeminiKey) inputGeminiKey.value = localStorage.getItem(GEMINI_STORAGE_KEY);
+  refrescarEstadoGemini();
+
+  document.getElementById("btn-guardar-gemini-key")?.addEventListener("click", () => {
+    const k = (inputGeminiKey?.value || "").trim();
+    if (!k) return;
+    localStorage.setItem(GEMINI_STORAGE_KEY, k);
+    refrescarEstadoGemini();
+    document.getElementById("msg-gemini-key").textContent = "Gemini AI activated.";
+  });
+  document.getElementById("btn-borrar-gemini-key")?.addEventListener("click", () => {
+    localStorage.removeItem(GEMINI_STORAGE_KEY);
+    if (inputGeminiKey) inputGeminiKey.value = "";
+    refrescarEstadoGemini();
+  });
+
+  let iaSlidesState = { deckTitle: "Slide Preview Ready", meta: "LIYA", slides: [{ title: "Ready", bullets: ["Generate with Gemini AI."], activity: "", notes: "" }], currentIndex: 0 };
+  function renderizarSliderIA() {
+    const s = iaSlidesState.slides[iaSlidesState.currentIndex] || iaSlidesState.slides[0];
+    document.getElementById("ia-slide-deck-title").textContent = iaSlidesState.deckTitle;
+    document.getElementById("ia-slide-tag").textContent = `Slide ${iaSlidesState.currentIndex + 1} / ${iaSlidesState.slides.length}`;
+    document.getElementById("ia-slide-meta").textContent = iaSlidesState.meta;
+    document.getElementById("ia-slide-heading").textContent = s.title;
+    document.getElementById("ia-slide-bullets").innerHTML = (s.bullets || []).map((b) => `<li>${b}</li>`).join("");
+  }
+  renderizarSliderIA();
+  document.getElementById("btn-slide-prev")?.addEventListener("click", () => { iaSlidesState.currentIndex = (iaSlidesState.currentIndex - 1 + iaSlidesState.slides.length) % iaSlidesState.slides.length; renderizarSliderIA(); });
+  document.getElementById("btn-slide-next")?.addEventListener("click", () => { iaSlidesState.currentIndex = (iaSlidesState.currentIndex + 1) % iaSlidesState.slides.length; renderizarSliderIA(); });
+
+  document.getElementById("btn-generar-ia")?.addEventListener("click", async () => {
+    const estado = document.getElementById("estado-ia");
+    estado.textContent = "Generating...";
+    const apiKey = obtenerGeminiKey();
+    const payload = {
+      idioma: document.getElementById("ia-idioma").value,
+      nivel: document.getElementById("ia-nivel").value,
+      tipoActividad: document.getElementById("ia-tipo").value,
+      tema: document.getElementById("ia-tema").value,
+      instruccionesExtra: document.getElementById("ia-extra").value
+    };
+    try {
+      if (apiKey) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `Create a ${payload.tipoActividad} for ${payload.idioma} ${payload.nivel} about ${payload.tema}. ${payload.instruccionesExtra}` }] }] })
+        });
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+        document.getElementById("ia-resultado").value = txt;
+        iaSlidesState.slides = [{ title: payload.tema || "Accent Session", bullets: txt.split("\n").filter(Boolean).slice(0, 6), activity: "", notes: "" }];
+        iaSlidesState.currentIndex = 0;
+        renderizarSliderIA();
+      } else {
+        const res = await profMod.generarMaterialConIA(payload);
+        document.getElementById("ia-titulo-compartir").value = res.tituloSugerido;
+        document.getElementById("ia-resultado").value = res.contenido;
+        iaSlidesState.slides = res.slides || [{ title: res.tituloSugerido, bullets: [res.contenido], activity: "", notes: "" }];
+        renderizarSliderIA();
+      }
+      estado.textContent = "Done.";
+    } catch (err) { estado.textContent = err.message; }
+  });
+
+  document.getElementById("btn-compartir-ia")?.addEventListener("click", async () => {
+    await compartirMaterialConAlumnos({
+      titulo: document.getElementById("ia-titulo-compartir").value,
+      idioma: document.getElementById("ia-idioma").value,
+      nivel: document.getElementById("ia-nivel").value,
+      tipo: document.getElementById("ia-tipo").value,
+      contenido: document.getElementById("ia-resultado").value,
+      slides: iaSlidesState.slides,
+      visibleParaEstudiantes: document.getElementById("ia-destino").value === "estudiantes"
+    });
+    document.getElementById("msg-compartir").textContent = "Published.";
+  });
+
+  // =========================================================
+  // 5. SELECTORES, MATRIZ, CALENDARIO & FIRESTORE SYNC
+  // =========================================================
+  function refrescarSelectoresEstudiantes() {
+    const ids = ["eval-crud-estudiante", "act-estudiante", "asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante", "adm-estudiante"];
+    ids.forEach((id) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      const first = sel.options[0]?.outerHTML || `<option value="">-- Select --</option>`;
+      sel.innerHTML = first;
+      estudiantesCache.forEach((est) => {
+        const o = document.createElement("option");
+        o.value = est.id;
+        o.textContent = `${est.nombre || est.email} (${est.nivel || "Pending"})`;
+        sel.appendChild(o);
+      });
+      if (prev) sel.value = prev;
+    });
+    renderEstudiantesDatos();
+    renderMatrizCalificaciones();
+  }
+
+  function refrescarSelectoresClases() {
+    const ids = ["plan-clase", "sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase", "fb-clase-id"];
+    ids.forEach((id) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      const first = sel.options[0]?.outerHTML || `<option value="">-- Select --</option>`;
+      sel.innerHTML = first;
+      clasesCache.forEach((c) => {
+        const o = document.createElement("option");
+        o.value = c.id;
+        o.textContent = `${c.titulo} (${c.idioma} ${c.nivel})`;
+        sel.appendChild(o);
+      });
+      if (prev) sel.value = prev;
+    });
+    renderCalendarioSemanal();
+  }
+
+  function renderCalendarioSemanal() {
+    const grid = document.getElementById("grid-calendario-semanal");
+    if (!grid) return;
+    const base = new Date();
+    const diff = base.getDay() === 0 ? -6 : 1 - base.getDay();
+    const lunes = new Date(base); lunes.setDate(base.getDate() + diff + semanaOffset * 7); lunes.setHours(0, 0, 0, 0);
+    const domingo = new Date(lunes); domingo.setDate(lunes.getDate() + 6);
+    document.getElementById("cal-rango-semana").textContent = `${lunes.toLocaleDateString()} – ${domingo.toLocaleDateString()}`;
+    const dias = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    grid.innerHTML = "";
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(lunes); d.setDate(lunes.getDate() + i);
+      const ymd = d.toISOString().slice(0, 10);
+      const clasesDia = clasesCache.filter((c) => c.fechaHora?.toDate && c.fechaHora.toDate().toISOString().slice(0, 10) === ymd);
+      const col = document.createElement("div");
+      col.className = "bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3 min-h-[160px] space-y-1.5";
+      col.innerHTML = `<div class="font-bold text-yana-navy border-b pb-1">${dias[i]} ${d.getDate()}</div>`;
+      clasesDia.forEach((c) => {
+        col.innerHTML += `<div class="bg-amber-100 border border-amber-400 rounded-xl p-2"><strong>${c.titulo}</strong><div class="text-[10px]">${c.idioma} ${c.nivel}</div></div>`;
+      });
+      grid.appendChild(col);
+    }
+  }
+  document.getElementById("btn-cal-prev")?.addEventListener("click", () => { semanaOffset--; renderCalendarioSemanal(); });
+  document.getElementById("btn-cal-next")?.addEventListener("click", () => { semanaOffset++; renderCalendarioSemanal(); });
+
+  function renderMatrizCalificaciones() {
+    const tbody = document.getElementById("cuerpo-matriz-calificaciones");
+    if (!tbody) return;
+    let total = 0, sum = 0, cnt = 0;
+    tbody.innerHTML = "";
+    estudiantesCache.forEach((est, i) => {
+      if (!matrizEdiciones[est.id]) matrizEdiciones[est.id] = Array(8).fill("");
+      const celdas = matrizEdiciones[est.id];
+      let fSum = 0, fCnt = 0;
+      celdas.forEach((v) => {
+        if (String(v || "").trim() !== "") {
+          total++;
+          const n = parseFloat(v);
+          if (!Number.isNaN(n)) { fSum += n; fCnt++; sum += n; cnt++; }
+        }
+      });
+      const tr = document.createElement("tr");
+      tr.className = "border-b";
+      tr.innerHTML = `<td class="p-2 font-mono">AL${i + 1}</td><td class="p-2 font-semibold">${est.nombre || est.email}</td><td class="p-2">${est.nivel || "-"}</td><td class="p-2">Reg</td>` +
+        celdas.map((v, cIdx) => `<td class="p-1"><input value="${v}" data-e="${est.id}" data-c="${cIdx}" class="w-11 border rounded text-center py-0.5" /></td>`).join("") +
+        `<td class="p-2 font-bold text-center">${fCnt ? (fSum / fCnt).toFixed(1) : "—"}</td>`;
+      tr.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", (ev) => {
+        matrizEdiciones[ev.target.dataset.e][Number(ev.target.dataset.c)] = ev.target.value.trim();
+        renderMatrizCalificaciones();
+      }));
+      tbody.appendChild(tr);
+    });
+    document.getElementById("grid-total-clases").textContent = String(total);
+    document.getElementById("grid-promedio-notas").textContent = cnt ? (sum / cnt).toFixed(1) : "0.0";
+  }
+
+  document.getElementById("btn-guardar-matriz-admin")?.addEventListener("click", async () => {
+    if (!usuarioActual) return;
+    await setDoc(doc(db, "planillas_calificaciones_admin", usuarioActual.uid), { profesorId: usuarioActual.uid, matriz: matrizEdiciones, actualizadoEn: serverTimestamp() }, { merge: true });
+    document.getElementById("msg-matriz-admin").textContent = "Synced with Admin.";
+  });
+
+  onSnapshot(collection(db, "planes_academia"), (snap) => {
+    const nombres = [];
+    snap.forEach((d) => { if (d.data().nombre && d.data().activo !== false) nombres.push(d.data().nombre); });
+    if (nombres.length) planesNombresCache = nombres;
+    const sel = document.getElementById("act-paquete");
+    if (sel) sel.innerHTML = planesNombresCache.map((n) => `<option value="${n}">${n}</option>`).join("");
+  });
+
+  onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (snap) => {
+    estudiantesCache = [];
+    snap.forEach((d) => estudiantesCache.push({ id: d.id, ...d.data() }));
+    refrescarSelectoresEstudiantes();
+  });
+
+  onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
+    evaluacionesDiagCache = [];
+    snap.forEach((d) => evaluacionesDiagCache.push({ id: d.id, ...d.data() }));
+    const cont = document.getElementById("lista-evaluaciones-diagnosticas");
+    if (!cont) return;
+    cont.innerHTML = evaluacionesDiagCache.map((ev) => `<div class="border rounded-2xl p-3 bg-[#FAF7F0]"><strong>${ev.estudianteNombre || "Student"}</strong> · ${ev.idioma || ""} · ${ev.nivelSugerido || ""} · Score: ${ev.puntaje ?? "N/A"}</div>`).join("") || `<p class="text-slate-500">No diagnostic evaluations.</p>`;
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) return;
+    usuarioActual = user;
+    document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
+
+    onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid), orderBy("creadoEn", "desc")), (snap) => {
+      evaluacionesCrudCache = [];
+      snap.forEach((d) => evaluacionesCrudCache.push({ id: d.id, ...d.data() }));
+      renderEvalCrud();
+    });
+
+    onSnapshot(doc(db, "disponibilidad_docente", user.uid), (snap) => {
+      if (snap.exists()) {
+        disponibilidadDocente = { ...disponibilidadDocente, ...snap.data() };
+        document.getElementById("disp-tz-base").value = disponibilidadDocente.zonaBase;
+        document.getElementById("disp-dias-txt").value = disponibilidadDocente.dias || "";
+        document.getElementById("disp-hora-inicio").value = disponibilidadDocente.horaInicio || "08:00";
+        document.getElementById("disp-hora-fin").value = disponibilidadDocente.horaFin || "18:00";
+        document.getElementById("disp-notas-txt").value = disponibilidadDocente.notas || "";
+      }
+      renderZonasMundo();
+    });
+
+    onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid), orderBy("fechaHora", "desc")), (snap) => {
+      clasesCache = [];
+      snap.forEach((d) => clasesCache.push({ id: d.id, ...d.data() }));
+      document.getElementById("lista-clases-profesor").innerHTML = clasesCache.map((c) => `<div class="border rounded-2xl p-3 bg-[#FAF7F0] flex justify-between"><span><strong>${c.titulo}</strong> (${c.idioma} ${c.nivel})</span></div>`).join("") || `<p class="text-slate-500">No classes.</p>`;
+      refrescarSelectoresClases();
+    });
+
+    onSnapshot(query(collection(db, "calificaciones"), where("profesorId", "==", user.uid)), (snap) => {
+      calificacionesCache = [];
+      snap.forEach((d) => calificacionesCache.push({ id: d.id, ...d.data() }));
+      document.getElementById("lista-calificaciones").innerHTML = calificacionesCache.map((c) => `<div class="border rounded-xl p-2.5 bg-[#FAF7F0] flex justify-between"><span>${c.estudianteNombre} · ${c.actividad}</span><strong>${c.nota}</strong></div>`).join("");
+      renderMatrizCalificaciones();
+    });
+
+    onSnapshot(query(collection(db, "solicitudes_admin"), where("profesorId", "==", user.uid)), (snap) => {
+      document.getElementById("count-admin-sync").textContent = String(snap.size);
+      document.getElementById("lista-solicitudes-admin").innerHTML = snap.docs.map((d) => `<div class="border rounded-xl p-2.5 bg-[#FAF7F0]"><strong>${d.data().tipo}</strong>: ${d.data().mensaje}</div>`).join("");
+    });
+
+    onSnapshot(query(collection(db, "asignaciones_institucionales"), where("profesorId", "==", user.uid), orderBy("creadoEn", "desc")), (snap) => {
+      const box = document.getElementById("bloque-institucional-rol");
+      if (!box) return;
+      box.innerHTML = snap.docs.map((d) => `<div class="border rounded-xl p-2.5 bg-[#FAF7F0]"><strong>${d.data().tipoActividad || "Activity"}</strong> · ${d.data().institucion || ""}</div>`).join("") || `<p class="text-slate-500">No institutional assignments.</p>`;
+    });
+  });
+
+  // Forms heredados
+  document.getElementById("form-clase")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const crearFn = profMod.crearClaseGoogleMeet || profMod.crearClaseZoom;
+    const meet = document.getElementById("clase-meet").value.trim();
+    await crearFn({
+      titulo: document.getElementById("clase-titulo").value,
+      idioma: document.getElementById("clase-idioma").value,
+      nivel: document.getElementById("clase-nivel").value,
+      tipoSesion: document.getElementById("clase-tipo").value,
+      fechaHoraISO: document.getElementById("clase-fecha").value,
+      meetUrl: meet, zoomUrl: meet,
+      toleranciaMinutos: document.getElementById("clase-tolerancia").value
+    });
+    e.target.reset();
+    document.getElementById("msg-clase").textContent = "Class scheduled.";
+  });
+
+  document.getElementById("form-calificacion")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!usuarioActual) return;
+    const estId = document.getElementById("cal-estudiante").value;
+    const est = estudiantesCache.find((x) => x.id === estId);
+    await addDoc(collection(db, "calificaciones"), {
+      profesorId: usuarioActual.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
+      actividad: document.getElementById("cal-actividad").value.trim(),
+      nota: Number(document.getElementById("cal-nota").value),
+      observacion: document.getElementById("cal-observacion").value.trim(),
+      creadoEn: serverTimestamp()
+    });
+    e.target.reset();
+    document.getElementById("msg-calificacion").textContent = "Grade saved.";
+  });
+
+  document.getElementById("form-solicitud-admin")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!usuarioActual) return;
+    await addDoc(collection(db, "solicitudes_admin"), {
+      profesorId: usuarioActual.uid, tipo: document.getElementById("adm-tipo").value,
+      mensaje: document.getElementById("adm-mensaje").value.trim(),
+      evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(),
+      estado: "In progress", creadoEn: serverTimestamp()
+    });
+    e.target.reset();
+    document.getElementById("msg-solicitud-admin").textContent = "Sent.";
+  });
+</script>
+</body>
+</html>
