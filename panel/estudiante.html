@@ -126,7 +126,7 @@
     </h4>
     <p id="renewal-mensaje" data-es="Tu paquete de clases está por concluir. Habla con tu docente o contrata más sesiones para continuar sin interrupciones."
       class="text-xs text-slate-200 leading-relaxed">
-      You are on session <strong id="renewal-sesion-actual">7</strong> of <strong id="renewal-sesion-total">8</strong>. Your current package is coming to an end—speak with your teacher or renew more sessions to keep your momentum going!
+      You are on session <strong id="renewal-sesion-actual">7</strong> of <strong id="renewal-sesion-total">8</strong>.
     </p>
     <div class="flex flex-wrap gap-2 pt-1">
       <button type="button" id="btn-renewal-ir-pago"
@@ -140,9 +140,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       TOP HEADER
-  ========================================================== -->
+  <!-- TOP HEADER -->
   <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="../index.html" class="flex items-center gap-3 sm:gap-4 group min-w-0">
@@ -174,9 +172,7 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         STUDENT CLASSROOM MENU
-    ========================================================== -->
+    <!-- STUDENT CLASSROOM MENU -->
     <nav style="background-color: #101e38;" class="border-t border-[#D6AF5C]/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5">
         <div class="mobile-tab-strip lg:flex-wrap text-xs font-medium">
@@ -208,7 +204,7 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-7">
 
-    <!-- Payment Return Alert -->
+    <div id="bloque-institucional-rol"></div>
     <div id="aviso-pago" class="hidden bg-[#efe2c4] border border-yana-gold text-yana-navy px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
 
     <!-- =====================================================
@@ -231,7 +227,7 @@
           </h1>
           <p id="hero-subtitulo-aula" data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Google Meet, activación de nivel, precio aprobado por administración, pago y elección de horarios."
             class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Follow your step-by-step journey: diagnostic assessment, free Google Meet trial class, level activation, admin-approved pricing, payment, and schedule selection · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
+            Follow your step-by-step journey · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button type="button" id="btn-hero-accion-principal" data-tab="evaluacion"
@@ -261,23 +257,23 @@
           </span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-          <div id="step-1-card" class="bg-[#FAF7F0] border-2 border-[#D6AF5C] rounded-2xl p-3.5">
+          <div class="bg-[#FAF7F0] border-2 border-[#D6AF5C] rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">1. Diagnostic &amp; Trial</p>
             <p class="text-slate-600 mt-0.5">Quiz, Listening, Speaking &amp; Reading + Free Google Meet Class.</p>
           </div>
-          <div id="step-2-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">2. Level &amp; Pricing</p>
             <p class="text-slate-600 mt-0.5">Level &amp; admin-approved plan/price assigned to your profile.</p>
           </div>
-          <div id="step-3-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">3. Payment</p>
-            <p class="text-slate-600 mt-0.5">PayPal, international card, or local bank transfer.</p>
+            <p class="text-slate-600 mt-0.5">PayPal, bank deposit, or PayPhone card checkout.</p>
           </div>
-          <div id="step-4-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">4. Validation &amp; Slots</p>
             <p class="text-slate-600 mt-0.5">Admin validates payment; pick days &amp; hours.</p>
           </div>
-          <div id="step-5-card" class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
             <p class="font-bold text-yana-navy">5. Session Quota</p>
             <p class="text-slate-600 mt-0.5">Track sessions &amp; renew before completion.</p>
           </div>
@@ -291,6 +287,12 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Assigned Teacher</p>
+          <h3 id="dash-docente-nombre" class="text-base font-semibold text-yana-navy">Unassigned</h3>
+          <p id="dash-docente-detalle" class="text-xs text-slate-600">Awaiting assignment</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
           <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Assigned Level &amp; Quota</p>
           <h3 id="dash-nivel-cuota" class="text-base font-semibold text-yana-navy">Awaiting Teacher</h3>
           <p id="dash-detalle-cuota" class="text-xs text-slate-600">Complete diagnostic &amp; free trial class first.</p>
@@ -303,21 +305,89 @@
         </div>
 
         <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Homework &amp; Practice</p>
-          <h3 id="dash-total-deberes" class="text-base font-semibold text-yana-navy">0 assigned</h3>
-          <p class="text-xs text-slate-600">Review instructions and submit your work.</p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
           <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Approved Price &amp; Access</p>
           <h3 id="dash-estado-pago" class="text-base font-semibold text-yana-navy">Status: Pending</h3>
           <p id="dash-subestado-pago" class="text-xs text-slate-600">Free Trial / Assessment stage</p>
         </div>
       </div>
+
+      <!-- Assigned Teacher & Change Request Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Assigned Instructor
+            </span>
+            <span id="badge-zona-docente" class="text-[11px] font-semibold text-yana-navy bg-[#FAF7F0] border border-yana-gold/50 px-3 py-1 rounded-full">
+              TZ: Pending
+            </span>
+          </div>
+
+          <div class="space-y-1">
+            <h3 id="docente-real-nombre" class="text-xl font-semibold text-yana-navy">Not assigned yet</h3>
+            <p id="docente-real-email" class="text-xs text-slate-600">—</p>
+          </div>
+
+          <div class="bg-[#FAF7F0] rounded-2xl p-4 border border-yana-gold/40 space-y-2 text-xs">
+            <p class="font-bold text-yana-navy">Teacher Availability (Teacher Time):</p>
+            <p id="docente-disponibilidad-raw" class="text-slate-700">Not published yet.</p>
+            <p class="font-bold text-yana-navy pt-1">Equivalent in Your Timezone (<span id="label-tz-alumno">Local</span>):</p>
+            <p id="docente-disponibilidad-convertida" class="text-emerald-800 font-semibold">—</p>
+          </div>
+
+          <div class="text-xs text-slate-600 flex flex-wrap gap-3">
+            <span>Homework assigned: <strong id="dash-total-deberes" class="text-yana-navy">0</strong></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Teacher Change Request
+              </span>
+              <h3 class="text-xl font-semibold text-yana-navy mt-2">Request a Teacher Change</h3>
+            </div>
+            <span id="solicitud-cambio-badge" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
+              No active request
+            </span>
+          </div>
+
+          <div id="solicitud-cambio-detalle" class="hidden bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 text-xs space-y-1">
+            <p class="font-bold text-yana-navy">Current Request Status</p>
+            <p id="solicitud-cambio-texto" class="text-slate-700"></p>
+            <p id="solicitud-cambio-respuesta" class="text-slate-600 italic"></p>
+          </div>
+
+          <form id="form-solicitud-cambio-docente" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Requested Teacher</label>
+                <select id="select-docente-solicitado" required
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none">
+                  <option value="">Loading teachers...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Reason for Change</label>
+                <input id="motivo-cambio-docente" type="text" required placeholder="e.g., Schedule overlap or accent focus"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="msg-solicitud-cambio" class="text-xs font-semibold text-emerald-700"></p>
+              <button type="submit" id="btn-enviar-solicitud-cambio"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-6 py-2.5 rounded-full transition">
+                Send Change Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
 
     <!-- =====================================================
-         TAB 2: PLACEMENT EVALUATION + FREE TRIAL (PRE-PAYMENT STAGE)
+         TAB 2: PLACEMENT EVALUATION + FREE TRIAL
     ====================================================== -->
     <section id="tab-evaluacion" class="seccion-aula space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-sm space-y-6">
@@ -329,10 +399,6 @@
             <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy mt-2">
               Initial English Placement Assessment &amp; Free Trial
             </h2>
-            <p data-es="Completa este diagnóstico (cuestionario, escucha, habla y lectura) y únete a tu clase de prueba gratuita por Google Meet para conocer cómo es el método."
-              class="text-xs sm:text-sm text-slate-600 mt-1">
-              Complete this diagnostic check (quiz, listening, speaking, and reading) and join your free Google Meet trial class to experience how our classes work.
-            </p>
           </div>
           <span id="eval-estado-badge" class="self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-yana-navy text-[#D6AF5C]">
             Status: Not Submitted Yet
@@ -340,65 +406,56 @@
         </div>
 
         <form id="form-evaluacion-diagnostica" class="space-y-8">
-
-          <!-- PART A: DIAGNOSTIC QUIZ -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz (Grammar, Usage &amp; Stress)</h3>
-              <span class="text-[11px] font-semibold text-yana-gold uppercase">4 Questions</span>
-            </div>
-
+            <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz</h3>
             <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">1. Choose the sentence that sounds most natural in everyday English:</p>
+              <p class="font-semibold text-yana-navy">1. Choose the most natural sentence:</p>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="a" required class="text-[#17294D]" />
+                <input type="radio" name="q1" value="a" required />
                 <span>"I've been living here for three years, and I really like the neighborhood."</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="b" class="text-[#17294D]" />
-                <span>"I am living here since three years, and I liking much the neighborhood."</span>
+                <input type="radio" name="q1" value="b" />
+                <span>"I am living here since three years."</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="c" class="text-[#17294D]" />
+                <input type="radio" name="q1" value="c" />
                 <span>"I live here since three years ago."</span>
               </label>
             </div>
 
             <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">2. In connected speech, how does "What do you want to do?" often sound in casual native speech?</p>
+              <p class="font-semibold text-yana-navy">2. Connected speech in "What do you want to do?":</p>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="a" required class="text-[#17294D]" />
-                <span>Every single word is pronounced separately with equal heavy stress.</span>
+                <input type="radio" name="q2" value="a" required />
+                <span>Equal heavy stress on every word.</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="b" class="text-[#17294D]" />
-                <span>Key content words carry stress while function words reduce smoothly (e.g., "Whaddaya wanna do?").</span>
+                <input type="radio" name="q2" value="b" />
+                <span>Key content words stressed while function words reduce smoothly.</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="c" class="text-[#17294D]" />
-                <span>The final word always drops completely.</span>
-              </label>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">3. Select the best option to complete: "If I ______ more time this week, I would practice shadowing every evening."</p>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="a" required class="text-[#17294D]" />
-                <span>have</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="b" class="text-[#17294D]" />
-                <span>had</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="c" class="text-[#17294D]" />
-                <span>will have</span>
+                <input type="radio" name="q2" value="c" />
+                <span>Last word always drops.</span>
               </label>
             </div>
 
             <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">4. What is your main goal for learning with LIYA'S ACCENT METHOD ACADEMY?</p>
-              <select id="eval-objetivo" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:border-[#D6AF5C] focus:outline-none">
+              <p class="font-semibold text-yana-navy">3. "If I ______ more time, I would practice shadowing."</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="a" required /> <span>have</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="b" /> <span>had</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="c" /> <span>will have</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">4. Main learning goal:</p>
+              <select id="eval-objetivo" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs">
                 <option value="Listening & Native-like Accent">Train my ear &amp; sound more natural / clear</option>
                 <option value="Work, Interviews & Meetings">Workplace English, interviews &amp; presentations</option>
                 <option value="Everyday Conversation & Travel">Everyday conversation, confidence &amp; travel</option>
@@ -407,189 +464,123 @@
             </div>
           </div>
 
-          <!-- PART B: LISTENING EVALUATION -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Comprehension Check</h3>
-              <span class="text-[11px] font-semibold text-yana-gold uppercase">Ear Training</span>
-            </div>
-            <p data-es="Escucha el mensaje en inglés (puedes reproducirlo hasta 2 veces) y responde qué sugiere la hablante."
-              class="text-xs text-slate-600">
-              Listen to the English audio prompt below (play up to 2 times) and select what the speaker recommends.
-            </p>
-
+            <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Check</h3>
             <div class="bg-white rounded-2xl p-4 border border-yana-gold/40 flex flex-wrap items-center justify-between gap-3">
-              <div class="space-y-1">
-                <p class="text-xs font-bold text-yana-navy">🎧 Audio Sample #1 (Accent &amp; Clarity)</p>
-                <p id="listening-transcript-hidden" class="text-[11px] text-slate-400 italic">
-                  "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud."
-                </p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" id="btn-play-listening"
-                  class="bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold text-xs px-4 py-2 rounded-full transition">
-                  ▶ Play Audio (<span id="listening-plays-left">2</span> left)
-                </button>
-              </div>
+              <p class="text-xs font-bold text-yana-navy">🎧 Audio Sample #1</p>
+              <button type="button" id="btn-play-listening"
+                class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2 rounded-full">
+                ▶ Play Audio (<span id="listening-plays-left">2</span> left)
+              </button>
             </div>
-
             <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">What does the speaker recommend?</p>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="a" required class="text-[#17294D]" />
-                <span>Memorizing hundreds of isolated dictionary definitions overnight.</span>
+                <input type="radio" name="listening_ans" value="a" required />
+                <span>Memorize dictionary definitions overnight.</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="b" class="text-[#17294D]" />
-                <span>Spending ten focused minutes daily listening to natural phrases and repeating them aloud.</span>
+                <input type="radio" name="listening_ans" value="b" />
+                <span>Spend ten focused minutes daily listening and repeating aloud.</span>
               </label>
               <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="c" class="text-[#17294D]" />
-                <span>Avoiding speaking until grammar rules are 100% memorized.</span>
+                <input type="radio" name="listening_ans" value="c" />
+                <span>Avoid speaking until grammar is 100% memorized.</span>
               </label>
             </div>
           </div>
 
-          <!-- PART C: READING EVALUATION -->
           <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Comprehension</h3>
-              <span class="text-[11px] font-semibold text-yana-gold uppercase">Reading Check</span>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 border border-yana-gold/40 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <p data-es="Elena solía entender el inglés escrito bastante bien, pero dudaba al hablar en reuniones en vivo. Al enfocarse en el ritmo de las oraciones y en los sonidos clave en lugar de traducir palabra por palabra, ganó fluidez y seguridad en pocas semanas."
-                class="font-medium text-yana-navy">
-                "Elena used to understand written English fairly well, yet she hesitated when speaking in live meetings. Once she focused on sentence rhythm and key stressed sounds rather than translating word for word, her confidence and flow improved noticeably."
-              </p>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">According to the passage, what helped Elena improve her speaking confidence?</p>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="a" required class="text-[#17294D]" />
-                <span>Focusing on sentence rhythm and stressed sounds instead of translating word by word.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="b" class="text-[#17294D]" />
-                <span>Stopping all live meetings and only reading silently.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="c" class="text-[#17294D]" />
-                <span>Translating every single word mentally before speaking.</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- PART D: SPEAKING EVALUATION -->
-          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking &amp; Pronunciation Sample</h3>
-              <span class="text-[11px] font-semibold text-yana-gold uppercase">Voice Sample</span>
-            </div>
-
-            <p data-es="Graba un audio corto en inglés presentándote, contando tu meta y leyendo esta frase: 'I want to train my ear and speak English clearly with confidence.'"
-              class="text-xs text-slate-600 leading-relaxed">
-              Record a short voice note in English introducing yourself, sharing your goal, and reading this prompt aloud:
-              <strong class="text-yana-navy">"I want to train my ear and speak English clearly with confidence."</strong>
+            <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Check</h3>
+            <p class="bg-white rounded-2xl p-4 border border-yana-gold/40 text-xs text-yana-navy">
+              "Elena focused on sentence rhythm and stressed sounds rather than translating word for word."
             </p>
-
-            <div class="flex flex-wrap items-center gap-3">
-              <button type="button" id="btn-grabar-voz"
-                class="bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold text-xs px-4 py-2.5 rounded-full transition">
-                🎙️ Record Voice Sample
-              </button>
-              <button type="button" id="btn-detener-voz" disabled
-                class="bg-rose-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2.5 rounded-full transition">
-                ⏹ Stop Recording
-              </button>
-              <span id="estado-grabacion" class="text-xs text-slate-600 font-medium">No recording yet</span>
-            </div>
-
-            <audio id="audio-preview-voz" controls class="hidden w-full max-w-md mt-2"></audio>
-
-            <div>
-              <label class="block text-xs font-semibold text-yana-navy mb-1">
-                Written Speaking Note (optional if microphone is unavailable)
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="a" required />
+                <span>Sentence rhythm and stressed sounds.</span>
               </label>
-              <textarea id="eval-speaking-texto" rows="3" placeholder="Write a short paragraph in English about your background, goal, and what feels hardest when speaking..."
-                class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="b" />
+                <span>Stopping all live meetings.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="c" />
+                <span>Translating word by word mentally.</span>
+              </label>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking Sample</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="btn-grabar-voz" class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2.5 rounded-full">🎙️ Record</button>
+              <button type="button" id="btn-detener-voz" disabled class="bg-rose-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2.5 rounded-full">⏹ Stop</button>
+              <span id="estado-grabacion" class="text-xs text-slate-600">No recording yet</span>
+            </div>
+            <audio id="audio-preview-voz" controls class="hidden w-full max-w-md"></audio>
+            <textarea id="eval-speaking-texto" rows="3" placeholder="Optional written speaking note..."
+              class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
             <p id="msg-evaluacion" class="text-xs font-semibold text-emerald-700"></p>
             <button type="submit" id="btn-enviar-evaluacion"
-              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3 rounded-full text-xs sm:text-sm shadow-md transition">
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3 rounded-full text-xs sm:text-sm">
               Submit Placement Assessment →
             </button>
           </div>
         </form>
       </div>
 
-      <!-- Free Trial Class Card -->
-      <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <span class="text-[10px] font-bold uppercase tracking-widest bg-white/10 text-[#D6AF5C] px-3 py-1 rounded-full">
-            Free Trial Class · Experience the Method
-          </span>
-          <h3 class="text-xl sm:text-2xl font-semibold text-[#D6AF5C]">
-            Join Your Free Trial Class on Google Meet
-          </h3>
-          <p data-es="Prueba cómo es una clase real con tu profesora en Google Meet: práctica en vivo, retroalimentación cercana y luego te indicará tu nivel y las opciones de precios."
-            class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Try out a live session on Google Meet to experience how our classes feel in practice. Afterward, your teacher and administration set your level and approved plan price so you can complete payment directly.
-          </p>
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-white/10 text-[#D6AF5C] px-3 py-1 rounded-full">Free Trial Class</span>
+          <h3 class="text-xl sm:text-2xl font-semibold text-[#D6AF5C]">Join Your Free Trial Class on Google Meet</h3>
         </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <button type="button" id="btn-trial-ir-meet"
-            class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs sm:text-sm px-5 py-3 rounded-full shadow-md transition">
-            Open Google Meet Trial Room →
-          </button>
-        </div>
+        <button type="button" id="btn-trial-ir-meet"
+          class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs sm:text-sm px-5 py-3 rounded-full">
+          Open Google Meet Trial Room →
+        </button>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 3: LIVE CLASSES, SCHEDULE PREFERENCES & GOOGLE MEET CLASSROOM
+         TAB 3: LIVE CLASSES & TIMEZONE-AWARE SCHEDULE
     ====================================================== -->
     <section id="tab-clases" class="seccion-aula space-y-6">
-
-      <!-- Active Paid Classes Mode Banner -->
       <div id="banner-clases-pagadas" class="hidden bg-[#efe2c4] border-2 border-[#D6AF5C] text-yana-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-0.5">
-          <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-[#D6AF5C] px-3 py-0.5 rounded-full">
-            Regular Paid Classes Active
-          </span>
-          <h2 class="text-lg font-semibold text-yana-navy mt-1">
-            Your Paid Course Sessions Are Open
-          </h2>
-          <p data-es="Tu pago fue validado: esta vista corresponde a tus clases regulares contratadas, distinta de la clase gratuita inicial."
-            class="text-xs text-slate-700">
-            Your payment is validated—you are now in your active paid session package (separate from your initial free trial session).
-          </p>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-[#D6AF5C] px-3 py-0.5 rounded-full">Regular Paid Classes Active</span>
+          <h2 class="text-lg font-semibold text-yana-navy mt-1">Your Paid Course Sessions Are Open</h2>
         </div>
-        <span id="pill-cuota-clases" class="text-xs font-bold bg-yana-navy text-[#D6AF5C] px-4 py-2 rounded-full">
-          0 / 8 Sessions Used · 45 min
-        </span>
+        <span id="pill-cuota-clases" class="text-xs font-bold bg-yana-navy text-[#D6AF5C] px-4 py-2 rounded-full">0 / 8 Sessions Used · 45 min</span>
       </div>
 
-      <!-- Student Days & Hours Availability Selector -->
       <div id="box-disponibilidad-horaria" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-              Step 4 · Choose Your Days &amp; Hours
+              Timezone &amp; Schedule Sync
             </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Preferred Days &amp; Time Slots</h2>
-            <p data-es="Una vez validado tu pago, selecciona los días y franjas horarias que puedes asistir para coordinar tus sesiones."
-              class="text-xs text-slate-600 mt-0.5">
-              Select the days and time windows you can attend so your teacher can schedule your paid sessions smoothly.
+            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Preferred Days, Hours &amp; Timezone</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Teacher availability is converted automatically to your timezone so you pick compatible slots.
             </p>
           </div>
           <span id="badge-estado-horario" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
             Awaiting Payment Validation
           </span>
+        </div>
+
+        <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 text-xs grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <p class="font-bold text-yana-navy">Teacher (<span id="horario-docente-nombre">Unassigned</span>) Schedule:</p>
+            <p id="horario-docente-slots" class="text-slate-700 mt-0.5">No slots published yet.</p>
+          </div>
+          <div>
+            <p class="font-bold text-yana-navy">Converted to Your Timezone (<span id="horario-tz-alumno-resumen">Detecting...</span>):</p>
+            <p id="horario-docente-convertido" class="text-emerald-800 font-semibold mt-0.5">—</p>
+          </div>
         </div>
 
         <form id="form-preferencia-horarios" class="space-y-4">
@@ -617,7 +608,20 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Your Timezone</label>
+              <select id="horario-zona-alumno" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
+                <option value="America/Argentina/Buenos_Aires">Argentina (ART · UTC-3)</option>
+                <option value="America/Guayaquil">Ecuador (ECT · UTC-5)</option>
+                <option value="America/Bogota">Colombia (COT · UTC-5)</option>
+                <option value="America/Lima">Peru (PET · UTC-5)</option>
+                <option value="America/Santiago">Chile (CLT · UTC-4/-3)</option>
+                <option value="America/Mexico_City">Mexico (CST/CDT)</option>
+                <option value="America/New_York">US Eastern (EST/EDT)</option>
+                <option value="Europe/Madrid">Spain (CET/CEST)</option>
+              </select>
+            </div>
             <div>
               <label class="block font-semibold text-yana-navy mb-1">Preferred Time Window</label>
               <select id="horario-franja" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
@@ -627,8 +631,8 @@
               </select>
             </div>
             <div>
-              <label class="block font-semibold text-yana-navy mb-1">Specific Hours / Timezone Note</label>
-              <input id="horario-horas-detalle" type="text" placeholder="e.g., 18:00 - 19:30 (Local time)"
+              <label class="block font-semibold text-yana-navy mb-1">Specific Hours (Your Local Time)</label>
+              <input id="horario-horas-detalle" type="text" placeholder="e.g., 18:00 - 19:30"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5" />
             </div>
             <div class="flex items-end">
@@ -642,28 +646,18 @@
         </form>
       </div>
 
-      <!-- Live Classes List -->
       <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
-        <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-          Live Schedule · Google Meet
-        </span>
-        <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-1">My Live Classes</h2>
-        <p data-es="Al hacer clic en Join Class, el sistema registra tu asistencia, abre Google Meet y actualiza el contador de sesiones de tu paquete."
-          class="text-xs text-slate-600 mb-5">
-          Clicking Join Class logs your attendance, opens Google Meet, and tracks your session package progress.
-        </p>
+        <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">Live Schedule · Google Meet</span>
+        <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">My Live Classes</h2>
         <div id="lista-clases-estudiante" class="space-y-3">
           <p class="text-xs text-slate-500">Loading classes...</p>
         </div>
       </div>
 
-      <!-- Google Meet Classroom -->
       <div id="box-sala-meet-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              Google Meet Classroom View
-            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Google Meet Classroom View</span>
             <h3 id="alumno-sala-titulo" class="text-lg font-semibold text-yana-navy mt-2">Live Class Room</h3>
           </div>
           <a id="alumno-link-meet" href="#" target="_blank" rel="noopener noreferrer"
@@ -671,39 +665,27 @@
             Open Google Meet ↗
           </a>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[340px] flex flex-col">
-            <div class="bg-yana-navy text-slate-200 px-4 py-2.5 text-[11px] flex flex-wrap justify-between gap-2">
-              <span class="font-semibold text-yana-gold">LIYA Google Meet Classroom</span>
-              <span data-es="Google Meet suele abrirse en pestaña nueva; usa Open Google Meet ↗ si no aparece dentro del marco.">
-                Google Meet usually opens in a new tab; use "Open Google Meet ↗" if needed
-              </span>
-            </div>
+          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[300px] flex flex-col">
             <iframe id="alumno-meet-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
               class="w-full flex-1 min-h-[300px] bg-white"></iframe>
           </div>
-
           <div class="lg:col-span-4 bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
             <h4 class="text-xs font-bold uppercase text-yana-navy">My Class Notes</h4>
             <textarea id="alumno-apuntes-clase" rows="10" placeholder="Write down new vocabulary, sounds, or pronunciation examples..."
-              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none"></textarea>
+              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white"></textarea>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 4: MY STUDY MATERIALS
+         TAB 4: MATERIALS
     ====================================================== -->
     <section id="tab-material" class="seccion-aula space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">My Study Materials</h2>
-          <p data-es="Guías, presentaciones, recursos de tu clase y materiales asignados personalmente para ti."
-            class="text-xs sm:text-sm text-slate-600">
-            Guides, slide decks, class resources, and materials assigned specifically to you.
-          </p>
         </div>
         <select id="filtro-tipo-material" class="border border-slate-300 rounded-full px-4 py-2 text-xs font-semibold bg-white text-yana-navy">
           <option value="todos">All resources</option>
@@ -711,61 +693,20 @@
           <option value="documento">Guides / Documents</option>
           <option value="audio_video">Audio / Video</option>
           <option value="enlace">External Links</option>
-          <option value="ia_plan_clase">AI Lesson Plans</option>
-          <option value="ia_guia">AI Guides</option>
-          <option value="ia_ejercicios">AI Exercises</option>
-          <option value="ia_dialogo">AI Dialogues</option>
-          <option value="ia_vocabulario">AI Vocabulary</option>
         </select>
       </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
-          <h3 class="text-lg font-semibold text-yana-navy">Shared &amp; Assigned Resources</h3>
-          <div id="lista-materiales" class="space-y-4">
-            <p class="text-xs text-slate-500">Loading materials...</p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 space-y-5">
-          <div class="bg-white rounded-3xl p-6 border border-yana-navy shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="font-semibold text-yana-gold text-sm">🐾 Liya's Accent Tip</span>
-              <img src="../assets/logo-yana-escudo.jpeg" alt="Liya" class="w-12 h-12 rounded-full object-cover border border-yana-gold" />
-            </div>
-            <p data-es="Repite el audio o la lectura 3 veces en voz alta: primero para comprender, luego para imitar y finalmente para fluir."
-              class="text-xs text-slate-700 leading-relaxed">
-              Repeat every audio or reading passage 3 times aloud: first to understand, second to shadow the rhythm, third to flow naturally.
-            </p>
-          </div>
-
-          <div class="bg-[#efe2c4] rounded-3xl p-6 border border-yana-gold">
-            <p class="font-semibold text-yana-navy text-sm mb-1.5">🐾 Learning with Purpose (LIYA CARE)</p>
-            <p data-es="Inspirados en Liya y Liko, cada clase impulsa una enseñanza consciente con empatía hacia los animales rescatados."
-              class="text-xs text-slate-700 leading-relaxed">
-              Inspired by Liya and Liko, every lesson supports rescue animals and conscious language education.
-            </p>
-          </div>
-        </div>
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+        <div id="lista-materiales" class="space-y-4"><p class="text-xs text-slate-500">Loading materials...</p></div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 5: HOMEWORK & PRACTICE
+         TAB 5: HOMEWORK
     ====================================================== -->
     <section id="tab-deberes" class="seccion-aula space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
-        <div>
-          <h2 class="text-2xl font-semibold text-yana-navy">My Homework &amp; Practice</h2>
-          <p data-es="Revisa las consignas asignadas por tu docente y envía tu respuesta o enlace de grabación."
-            class="text-xs sm:text-sm text-slate-600">
-            Review assignments from your teacher and submit your written response or audio/Drive link.
-          </p>
-        </div>
-
-        <div id="lista-deberes-estudiante" class="space-y-4">
-          <p class="text-xs text-slate-500">Loading assignments...</p>
-        </div>
+        <h2 class="text-2xl font-semibold text-yana-navy">My Homework &amp; Practice</h2>
+        <div id="lista-deberes-estudiante" class="space-y-4"><p class="text-xs text-slate-500">Loading assignments...</p></div>
       </div>
     </section>
 
@@ -776,29 +717,22 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
           <h2 class="text-xl font-semibold text-yana-navy">My Grades</h2>
-          <p class="text-xs text-slate-600">Scores and feedback recorded by your instructor.</p>
-          <div id="lista-calificaciones-estudiante" class="space-y-2.5 text-xs">
-            <p class="text-slate-500">Loading grades...</p>
-          </div>
+          <div id="lista-calificaciones-estudiante" class="space-y-2.5 text-xs"><p class="text-slate-500">Loading grades...</p></div>
         </div>
-
         <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
           <h2 class="text-xl font-semibold text-yana-navy">Attendance &amp; Session Quota</h2>
           <p id="resumen-cuota-sesiones" class="text-xs font-semibold text-yana-navy bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3">
             Session package quota: Awaiting activation
           </p>
-          <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs">
-            <li class="text-slate-500">Loading attendance...</li>
-          </ul>
+          <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs"><li class="text-slate-500">Loading attendance...</li></ul>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 7: ASSIGNED LEVEL, APPROVED PRICING, PAYMENT FORM & SUPPORT
+         TAB 7: LEVEL, CUSTOM PRICING & PAYMENTS (PAYPAL, DEPOSIT, PAYPHONE)
     ====================================================== -->
     <section id="tab-soporte" class="seccion-aula space-y-6">
-
       <div id="box-nivel-activado" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -814,11 +748,6 @@
           </span>
         </div>
 
-        <p id="texto-guia-nivel-pago" data-es="Revisa tu nivel asignado y el precio mensual aprobado por administración (o selecciona un plan vigente del catálogo) para completar tu pago."
-          class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Review your assigned level and admin-approved monthly price (or choose an active plan below) to complete payment directly.
-        </p>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs pt-1">
           <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
             <p class="text-slate-500">Assigned Level</p>
@@ -826,10 +755,10 @@
           </div>
           <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
             <p class="text-slate-500">Agreed Plan</p>
-            <p id="info-plan-acordado" class="text-base font-bold text-yana-navy mt-0.5">Set with Teacher</p>
+            <p id="info-plan-acordado" class="text-base font-bold text-yana-navy mt-0.5">Assigned by Admin</p>
           </div>
           <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
-            <p class="text-slate-500">Approved Price (USD)</p>
+            <p class="text-slate-500">Effective Price (USD)</p>
             <p id="info-precio-aprobado" class="text-base font-bold text-yana-navy mt-0.5">Pending Admin</p>
           </div>
           <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
@@ -842,27 +771,22 @@
           </div>
         </div>
 
-        <!-- Catalog Reference Strip -->
         <div class="pt-2 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs font-bold text-yana-navy">Current Academy Plans Catalog (click a plan to load its USD amount into payment):</p>
-            <span class="text-[11px] text-slate-600">2–3 plans in one checkout: min. USD 10 discount</span>
-          </div>
+          <p class="text-xs font-bold text-yana-navy">Academy Plans Catalog (click to preview catalog amount; custom admin price stays active unless you override):</p>
           <div id="catalogo-planes-estudiante" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             <p class="text-slate-500">Loading plans...</p>
           </div>
         </div>
       </div>
 
-      <!-- Payment Form: International Card, PayPal & National Bank Deposit/Transfer -->
+      <!-- Ordered Payment Methods: 1. PayPal | 2. Bank Deposit/Transfer | 3. PayPhone (Netlify Function) -->
       <div id="box-formulario-pago" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span id="badge-tipo-pago-seccion" class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-              International Card · PayPal · National Bank Deposit
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              PayPal · Bank Deposit · PayPhone
             </span>
-            <h3 id="titulo-formulario-pago" data-es="Selecciona tu método de pago: tarjeta internacional, PayPal o depósito/transferencia bancaria nacional."
-              class="text-xl font-semibold text-yana-navy mt-2">
+            <h3 id="titulo-formulario-pago" class="text-xl font-semibold text-yana-navy mt-2">
               Tuition Payment Form
             </h3>
           </div>
@@ -872,47 +796,26 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- 1. International Card Payment -->
+          <!-- 1. PayPal -->
           <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
             <div class="space-y-3">
-              <h4 class="text-base font-semibold text-yana-navy">💳 International Card</h4>
-              <p class="text-xs text-slate-600">Pay directly with your international debit or credit card.</p>
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-semibold text-yana-navy">🅿️ 1. PayPal</h4>
+                <a id="link-paypal-directo" href="https://www.paypal.com/paypalme/yanasacademy" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-semibold text-[#003087] underline">Open PayPal.me ↗</a>
+              </div>
+              <p class="text-xs text-slate-600">Pay via PayPal and optionally log your transaction reference.</p>
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
-                <input id="tarjeta-concepto" type="text" value="LIYA Academy Tuition"
-                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                <input id="paypal-concepto" type="text" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
-                <input id="tarjeta-monto" type="number" step="0.01" min="1" value="85.00"
-                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-            </div>
-            <button id="btn-pagar-tarjeta" type="button"
-              class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition mt-2">
-              Pay by Card →
-            </button>
-          </div>
-
-          <!-- 2. PayPal Payment -->
-          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
-            <div class="space-y-3">
-              <h4 class="text-base font-semibold text-yana-navy">🅿️ PayPal</h4>
-              <p class="text-xs text-slate-600">Fast international checkout via PayPal or report your PayPal transaction reference.</p>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
-                <input id="paypal-concepto" type="text" value="LIYA Academy Tuition"
-                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
-                <input id="paypal-monto" type="number" step="0.01" min="1" value="85.00"
-                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                <input id="paypal-monto" type="number" step="0.01" min="1" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-yana-navy mb-1">PayPal Transaction ID (optional)</label>
-                <input id="paypal-ref" type="text" placeholder="e.g., 5TX88291KL..."
-                  class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                <input id="paypal-ref" type="text" placeholder="e.g., 5TX88291KL..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
               </div>
             </div>
             <div class="space-y-2 pt-2">
@@ -924,33 +827,29 @@
             </div>
           </div>
 
-          <!-- 3. National Bank Deposit / Transfer -->
+          <!-- 2. Bank Deposit / Transfer -->
           <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
             <div class="space-y-3">
-              <h4 class="text-base font-semibold text-yana-navy">🏦 National Bank Deposit / Transfer</h4>
-              <p class="text-xs text-slate-600">Upload your deposit or bank transfer receipt for administrator validation.</p>
+              <h4 class="text-base font-semibold text-yana-navy">🏦 2. Bank Deposit / Transfer</h4>
+              <p class="text-xs text-slate-600">Transfer to academy account and upload your receipt for validation.</p>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
-                  <input id="transf-banco" type="text" required placeholder="e.g., Pichincha"
-                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                  <input id="transf-banco" type="text" required placeholder="e.g., Pichincha" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Deposit / Receipt #</label>
-                  <input id="transf-ref" type="text" required placeholder="e.g., 992817"
-                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Receipt #</label>
+                  <input id="transf-ref" type="text" required placeholder="e.g., 992817" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
-                  <input id="transf-monto" type="number" step="0.01" min="1" required value="85.00"
-                    class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:border-[#D6AF5C] focus:outline-none" />
+                  <input id="transf-monto" type="number" step="0.01" min="1" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-yana-navy mb-1">Receipt File</label>
-                  <input id="transf-archivo" type="file" accept="image/*,application/pdf" required
-                    class="w-full text-[11px] border border-slate-300 rounded-xl p-1.5 bg-white" />
+                  <input id="transf-archivo" type="file" accept="image/*,application/pdf" required class="w-full text-[11px] border border-slate-300 rounded-xl p-1.5 bg-white" />
                 </div>
               </div>
             </div>
@@ -963,6 +862,32 @@
               <p id="msg-transf" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
             </div>
           </form>
+
+          <!-- 3. PayPhone (via Netlify Function / API backend) -->
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-semibold text-yana-navy">💳 3. PayPhone</h4>
+                <span class="text-[10px] font-bold bg-[#efe2c4] text-yana-navy px-2.5 py-0.5 rounded-full">Netlify Fn</span>
+              </div>
+              <p class="text-xs text-slate-600">Uses your Netlify Function endpoint (<code class="text-[11px]">/.netlify/functions/payphone-prepare</code>) so tokens stay server-side.</p>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
+                <input id="tarjeta-concepto" type="text" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                <input id="tarjeta-monto" type="number" step="0.01" min="1" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+            </div>
+            <div class="space-y-2 pt-2">
+              <button id="btn-pagar-tarjeta" type="button"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Pay with PayPhone →
+              </button>
+              <p id="msg-payphone" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -985,6 +910,7 @@
       collection,
       doc,
       getDoc,
+      getDocs,
       setDoc,
       updateDoc,
       addDoc,
@@ -996,13 +922,16 @@
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+    const PAYPAL_ME_BASE = "https://www.paypal.com/paypalme/yanasacademy";
+    const PAYPHONE_PREPARE_URL = "/.netlify/functions/payphone-prepare";
+
     const PLANES_BASE_LIYA = [
-      { nombre: "LIYA Core Training", categoria: "Entrenamiento personalizado", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 65, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado" },
-      { nombre: "LIYA Extended Training", categoria: "Entrenamiento personalizado", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 85, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado" },
-      { nombre: "LIYA Intensive Training", categoria: "Entrenamiento personalizado", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 105, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado" },
-      { nombre: "LIYA Business Core", categoria: "Entrenamiento Business", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 120, alcance: "Comunicación profesional.", estadoAprobacion: "aprobado" },
-      { nombre: "LIYA Business Extended", categoria: "Entrenamiento Business", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 170, alcance: "Comunicación profesional.", estadoAprobacion: "aprobado" },
-      { nombre: "LIYA Business Intensive", categoria: "Entrenamiento Business", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 220, alcance: "Comunicación profesional.", estadoAprobacion: "aprobado" }
+      { nombre: "LIYA Core Training", categoria: "Entrenamiento personalizado", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 65, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Extended Training", categoria: "Entrenamiento personalizado", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 85, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Intensive Training", categoria: "Entrenamiento personalizado", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 105, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Core", categoria: "Entrenamiento Business", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 120, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Extended", categoria: "Entrenamiento Business", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 170, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Intensive", categoria: "Entrenamiento Business", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 220, estadoAprobacion: "aprobado" }
     ];
 
     function escapeHTML(str = "") {
@@ -1018,7 +947,45 @@
       return (clase.meetUrl || clase.zoomUrl || "").trim();
     }
 
-    // Delegated hover translator
+    // Timezone helpers
+    function getOffsetMinutesForZone(timeZone) {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" });
+        const parts = fmt.formatToParts(now);
+        const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
+        const match = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
+        if (!match) return 0;
+        const sign = match[1] === "-" ? -1 : 1;
+        const h = Number(match[2] || 0);
+        const m = Number(match[3] || 0);
+        return sign * (h * 60 + m);
+      } catch {
+        return 0;
+      }
+    }
+
+    function shiftTimeStr(hhmm, deltaMinutes) {
+      const m = hhmm.trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return hhmm;
+      let total = Number(m[1]) * 60 + Number(m[2]) + deltaMinutes;
+      total = ((total % 1440) + 1440) % 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, "0");
+      const nm = String(total % 60).padStart(2, "0");
+      return `${nh}:${nm}`;
+    }
+
+    function convertirDisponibilidadDocente(textoDisp, tzDocente, tzAlumno) {
+      if (!textoDisp || !String(textoDisp).trim()) return "No schedule published by teacher yet.";
+      if (!tzDocente || !tzAlumno || tzDocente === tzAlumno) {
+        return `${textoDisp} (${tzAlumno || "Local"})`;
+      }
+      const delta = getOffsetMinutesForZone(tzAlumno) - getOffsetMinutesForZone(tzDocente);
+      const convertido = String(textoDisp).replace(/\b(\d{1,2}:\d{2})\b/g, (match) => shiftTimeStr(match, delta));
+      return `${convertido} (${tzAlumno})`;
+    }
+
+    // Hover translator
     const tooltip = document.getElementById("yana-translator-tooltip");
     const tooltipText = document.getElementById("yana-translator-text");
 
@@ -1040,19 +1007,12 @@
       tooltip.classList.add("visible");
       posicionarTooltip(e);
     });
-
     document.addEventListener("mousemove", (e) => {
-      if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) {
-        posicionarTooltip(e);
-      }
+      if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) posicionarTooltip(e);
     });
-
     document.addEventListener("mouseout", (e) => {
       const target = e.target.closest("[data-es]");
-      if (!target) return;
-      if (!e.relatedTarget || !target.contains(e.relatedTarget)) {
-        tooltip.classList.remove("visible");
-      }
+      if (target && (!e.relatedTarget || !target.contains(e.relatedTarget))) tooltip.classList.remove("visible");
     });
 
     protegerPanel(["estudiante", "admin"]);
@@ -1064,12 +1024,10 @@
     function activarTab(nombre) {
       secciones.forEach((s) => s.classList.remove("activa"));
       document.getElementById(`tab-${nombre}`)?.classList.add("activa");
-
       tabs.forEach((b) => {
         if (b.dataset.tab === nombre) {
           b.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
           b.classList.remove("text-slate-200");
-          b.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
         } else {
           b.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold");
           b.classList.add("text-slate-200");
@@ -1081,11 +1039,9 @@
       el.addEventListener("click", () => activarTab(el.dataset.tab));
     });
 
-    // Renewal Toast controls
+    // Renewal toast
     const renewalToast = document.getElementById("yana-renewal-toast");
-    document.getElementById("cerrar-renewal-toast").addEventListener("click", () => {
-      renewalToast.classList.add("hidden");
-    });
+    document.getElementById("cerrar-renewal-toast").addEventListener("click", () => renewalToast.classList.add("hidden"));
     document.getElementById("btn-renewal-ir-pago").addEventListener("click", () => {
       renewalToast.classList.add("hidden");
       activarTab("soporte");
@@ -1099,61 +1055,43 @@
       const total = Number(sesionesTotales) || 8;
       const completadas = Number(sesionesConsumidas) || 0;
       const sesionActual = Math.min(completadas + 1, total);
-
       document.getElementById("resumen-cuota-sesiones").textContent =
         `Session package quota: ${completadas} of ${total} sessions completed (${duracionMin || 45} min each).`;
       document.getElementById("pill-cuota-clases").textContent =
         `${completadas} / ${total} Sessions Used · ${duracionMin || 45} min`;
-
       if (total >= 2 && sesionActual >= total - 1 && completadas < total) {
         document.getElementById("renewal-sesion-actual").textContent = String(sesionActual);
         document.getElementById("renewal-sesion-total").textContent = String(total);
-        document.getElementById("renewal-titulo").textContent = completadas >= total - 1
-          ? `Final session (${sesionActual}/${total}) of your package!`
-          : `Session ${sesionActual} of ${total}: Your package is almost over!`;
-        document.getElementById("renewal-mensaje").textContent =
-          `You are on session ${sesionActual} of ${total} (${duracionMin || 45} min each). Your current package is coming to an end—speak with your teacher or renew more sessions to keep going.`;
         renewalToast.classList.remove("hidden");
       } else {
         renewalToast.classList.add("hidden");
       }
     }
 
-    // Listening audio playback
+    // Listening & recording
     let listeningPlaysRemaining = 2;
     document.getElementById("btn-play-listening").addEventListener("click", () => {
-      if (listeningPlaysRemaining <= 0) {
-        alert("You have used both listening plays for this diagnostic sample.");
-        return;
-      }
+      if (listeningPlaysRemaining <= 0) return alert("No plays left.");
       listeningPlaysRemaining -= 1;
       document.getElementById("listening-plays-left").textContent = String(listeningPlaysRemaining);
-
       const phrase = "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud.";
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(phrase);
         utter.lang = "en-US";
-        utter.rate = 0.95;
         window.speechSynthesis.speak(utter);
-      } else {
-        alert("Audio prompt: " + phrase);
       }
     });
 
-    // Speaking voice recording
     let mediaRecorder = null;
     let audioChunks = [];
     let audioDataUrl = null;
-
     document.getElementById("btn-grabar-voz").addEventListener("click", async () => {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
         mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (ev) => {
-          if (ev.data.size > 0) audioChunks.push(ev.data);
-        };
+        mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
         mediaRecorder.onstop = () => {
           const blob = new Blob(audioChunks, { type: "audio/webm" });
           const reader = new FileReader();
@@ -1165,22 +1103,18 @@
           };
           reader.readAsDataURL(blob);
           stream.getTracks().forEach((t) => t.stop());
-          document.getElementById("estado-grabacion").textContent = "Recording ready to submit";
+          document.getElementById("estado-grabacion").textContent = "Recording ready";
         };
         mediaRecorder.start();
         document.getElementById("btn-grabar-voz").disabled = true;
         document.getElementById("btn-detener-voz").disabled = false;
-        document.getElementById("estado-grabacion").textContent = "Recording in progress...";
-      } catch (err) {
-        document.getElementById("estado-grabacion").textContent =
-          "Microphone unavailable—you can write your speaking response below.";
+        document.getElementById("estado-grabacion").textContent = "Recording...";
+      } catch {
+        document.getElementById("estado-grabacion").textContent = "Microphone unavailable.";
       }
     });
-
     document.getElementById("btn-detener-voz").addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        mediaRecorder.stop();
-      }
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
       document.getElementById("btn-grabar-voz").disabled = false;
       document.getElementById("btn-detener-voz").disabled = true;
     });
@@ -1189,14 +1123,40 @@
     let usuarioActual = null;
     let materialesCache = [];
     let perfilActual = {};
+    let docenteActual = null;
+    let unsubDocente = null;
     let planesCatalogoCache = [...PLANES_BASE_LIYA];
+    let montoSeleccionadoManual = null;
+    let conceptoSeleccionadoManual = null;
 
-    function cargarMontoYConceptoPago(montoUsd, conceptoTexto) {
+    function resolverPrecioEfectivo(perfil) {
+      // 1. Custom price assigned by administrator takes priority
+      const customRaw = perfil.precioPersonalizadoUsd ?? perfil.precioAprobadoUsd;
+      if (customRaw !== undefined && customRaw !== null && customRaw !== "" && Number.isFinite(Number(customRaw))) {
+        return { monto: Number(customRaw), origen: "custom_admin" };
+      }
+      // 2. Manual catalog selection made by student in this session
+      if (Number.isFinite(montoSeleccionadoManual) && montoSeleccionadoManual > 0) {
+        return { monto: montoSeleccionadoManual, origen: "catalog_selected" };
+      }
+      // 3. Matching plan in catalog by name
+      const planNombre = (perfil.paqueteNombre || perfil.planAcordado || "").trim().toLowerCase();
+      if (planNombre) {
+        const match = planesCatalogoCache.find((p) => String(p.nombre || "").trim().toLowerCase() === planNombre);
+        if (match && Number.isFinite(Number(match.precioMensualUsd))) {
+          return { monto: Number(match.precioMensualUsd), origen: "catalog_plan" };
+        }
+      }
+      return { monto: null, origen: "pending" };
+    }
+
+    function sincronizarCamposPago(montoUsd, conceptoTexto) {
       if (Number.isFinite(montoUsd) && montoUsd > 0) {
         const fijo = montoUsd.toFixed(2);
         document.getElementById("tarjeta-monto").value = fijo;
         document.getElementById("paypal-monto").value = fijo;
         document.getElementById("transf-monto").value = fijo;
+        document.getElementById("link-paypal-directo").href = `${PAYPAL_ME_BASE}/${encodeURIComponent(fijo)}`;
       }
       if (conceptoTexto) {
         document.getElementById("tarjeta-concepto").value = conceptoTexto;
@@ -1210,10 +1170,6 @@
       if (!cont) return;
       const aprobados = planesCatalogoCache.filter((p) => (p.estadoAprobacion || "aprobado") === "aprobado" && p.activo !== false);
       cont.innerHTML = "";
-      if (!aprobados.length) {
-        cont.innerHTML = `<p class="text-slate-500">No active plans published yet.</p>`;
-        return;
-      }
       aprobados.forEach((pl) => {
         const precio = Number(pl.precioMensualUsd || 0);
         const card = document.createElement("button");
@@ -1227,7 +1183,9 @@
           <p class="text-[11px] text-slate-600">${escapeHTML(pl.categoria || "")} · ${escapeHTML(String(pl.duracionMinutos || 45))} min</p>
         `;
         card.addEventListener("click", () => {
-          cargarMontoYConceptoPago(precio, `${pl.nombre} (${pl.duracionMinutos || 45}m)`);
+          montoSeleccionadoManual = precio;
+          conceptoSeleccionadoManual = `${pl.nombre} (${pl.duracionMinutos || 45}m)`;
+          sincronizarCamposPago(precio, conceptoSeleccionadoManual);
         });
         cont.appendChild(card);
       });
@@ -1242,57 +1200,104 @@
         planesCatalogoCache = [...PLANES_BASE_LIYA];
       }
       renderCatalogoPlanesEstudiante();
+      if (perfilActual && Object.keys(perfilActual).length) {
+        actualizarEstadoVisualPerfil(perfilActual, perfilActual.nombre || "", perfilActual.idioma || "Inglés");
+      }
     });
 
-    function abrirSalaMeetAlumno(clase) {
-      if (!clase) return;
-      const urlReunion = obtenerUrlReunion(clase);
-      document.getElementById("alumno-sala-titulo").textContent =
-        `${clase.titulo || "Live Class"} · ${clase.idioma || ""} ${clase.nivel || ""}`.trim();
-      const linkMeet = document.getElementById("alumno-link-meet");
-      linkMeet.href = urlReunion || "#";
-      const iframe = document.getElementById("alumno-meet-iframe");
-      if (urlReunion && !urlReunion.includes("meet.google.com")) {
-        iframe.src = urlReunion;
+    function renderDocenteYHorarios(perfil) {
+      const tzAlumno = perfil.zonaHoraria || Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Argentina/Buenos_Aires";
+      const selectTz = document.getElementById("horario-zona-alumno");
+      if (selectTz && Array.from(selectTz.options).some((o) => o.value === tzAlumno)) {
+        selectTz.value = tzAlumno;
+      }
+      document.getElementById("label-tz-alumno").textContent = tzAlumno;
+      document.getElementById("horario-tz-alumno-resumen").textContent = tzAlumno;
+
+      const nombreDoc = docenteActual?.nombre || perfil.docenteAsignadoNombre || "Not assigned yet";
+      const emailDoc = docenteActual?.email || perfil.docenteAsignadoEmail || "—";
+      const tzDoc = docenteActual?.zonaHoraria || perfil.docenteZonaHoraria || "America/Guayaquil";
+      const dispDoc = docenteActual?.disponibilidadTexto || docenteActual?.horarioDisponible || perfil.docenteDisponibilidad || "";
+
+      document.getElementById("dash-docente-nombre").textContent = nombreDoc;
+      document.getElementById("dash-docente-detalle").textContent = emailDoc !== "—" ? `${emailDoc} · ${tzDoc}` : "Awaiting assignment";
+      document.getElementById("docente-real-nombre").textContent = nombreDoc;
+      document.getElementById("docente-real-email").textContent = emailDoc;
+      document.getElementById("badge-zona-docente").textContent = `Teacher TZ: ${tzDoc}`;
+      document.getElementById("horario-docente-nombre").textContent = nombreDoc;
+
+      const dispTexto = dispDoc || "No schedule published yet.";
+      document.getElementById("docente-disponibilidad-raw").textContent = `${dispTexto} (${tzDoc})`;
+      document.getElementById("horario-docente-slots").textContent = `${dispTexto} (${tzDoc})`;
+
+      const convertido = convertirDisponibilidadDocente(dispDoc, tzDoc, tzAlumno);
+      document.getElementById("docente-disponibilidad-convertida").textContent = convertido;
+      document.getElementById("horario-docente-convertido").textContent = convertido;
+
+      // Change request status display
+      const sol = perfil.solicitudCambioDocente;
+      const badgeSol = document.getElementById("solicitud-cambio-badge");
+      const boxSol = document.getElementById("solicitud-cambio-detalle");
+      const txtSol = document.getElementById("solicitud-cambio-texto");
+      const respSol = document.getElementById("solicitud-cambio-respuesta");
+
+      if (sol && sol.estado) {
+        boxSol.classList.remove("hidden");
+        const est = String(sol.estado).toLowerCase();
+        badgeSol.textContent = `Request: ${est.toUpperCase()}`;
+        badgeSol.className = est === "aprobado"
+          ? "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900"
+          : est === "rechazado"
+            ? "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-900"
+            : "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900";
+        txtSol.textContent = `Requested teacher: ${sol.docenteSolicitadoNombre || "—"} · Reason: ${sol.motivo || "—"}`;
+        respSol.textContent = sol.respuestaAdmin ? `Admin note: ${sol.respuestaAdmin}` : "";
+      } else {
+        boxSol.classList.add("hidden");
+        badgeSol.textContent = "No active request";
+        badgeSol.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700";
       }
     }
 
-    function renderMaterialesFiltrados() {
-      const filtroTipo = document.getElementById("filtro-tipo-material").value;
-      const cont = document.getElementById("lista-materiales");
-      const filtrados = filtroTipo === "todos"
-        ? materialesCache
-        : materialesCache.filter((m) => (m.tipo || m.formato) === filtroTipo);
-
-      cont.innerHTML = "";
-      if (!filtrados.length) {
-        cont.innerHTML = `<p class="text-xs text-slate-500">No materials match this filter.</p>`;
+    function suscribirDocenteAsignado(docenteId) {
+      if (unsubDocente) {
+        unsubDocente();
+        unsubDocente = null;
+      }
+      docenteActual = null;
+      if (!docenteId) {
+        renderDocenteYHorarios(perfilActual);
         return;
       }
-
-      filtrados.forEach((m) => {
-        const tipoEtiqueta = m.tipo || m.formato || "resource";
-        const card = document.createElement("div");
-        card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2";
-        card.innerHTML = `
-          <div class="flex flex-wrap justify-between items-center gap-2">
-            <p class="text-sm font-bold text-yana-navy">${escapeHTML(m.titulo)}</p>
-            <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full">
-              ${escapeHTML(tipoEtiqueta)}
-            </span>
-          </div>
-          ${(m.tituloClase || m.estudianteId) ? `<p class="text-[11px] text-slate-600 font-semibold">
-            ${m.tituloClase ? `Class: ${escapeHTML(m.tituloClase)}` : ""}
-            ${m.estudianteId ? ` · Assigned personally to you` : ""}
-          </p>` : ""}
-          ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-yana-navy underline">Open presentation / external link →</a>` : ""}
-          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200 text-slate-700">${escapeHTML(m.contenido)}</pre>` : ""}
-        `;
-        cont.appendChild(card);
+      unsubDocente = onSnapshot(doc(db, "usuarios", docenteId), (snap) => {
+        docenteActual = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+        renderDocenteYHorarios(perfilActual);
       });
     }
 
-    document.getElementById("filtro-tipo-material").addEventListener("change", renderMaterialesFiltrados);
+    async function cargarListaDocentesParaSolicitud(docenteAsignadoId) {
+      const select = document.getElementById("select-docente-solicitado");
+      if (!select) return;
+      try {
+        const snap = await getDocs(query(collection(db, "usuarios"), where("rol", "==", "docente")));
+        const opciones = [];
+        snap.forEach((d) => {
+          if (d.id !== docenteAsignadoId) {
+            const data = d.data();
+            opciones.push({ id: d.id, nombre: data.nombre || data.email || d.id, tz: data.zonaHoraria || "" });
+          }
+        });
+        if (!opciones.length) {
+          select.innerHTML = `<option value="">No other teachers available</option>`;
+          return;
+        }
+        select.innerHTML = `<option value="">Select a teacher...</option>` + opciones.map((o) =>
+          `<option value="${escapeHTML(o.id)}" data-nombre="${escapeHTML(o.nombre)}">${escapeHTML(o.nombre)}${o.tz ? ` (${escapeHTML(o.tz)})` : ""}</option>`
+        ).join("");
+      } catch {
+        select.innerHTML = `<option value="">Could not load teachers</option>`;
+      }
+    }
 
     function actualizarEstadoVisualPerfil(perfil, nombre, idioma) {
       const nivelActivado = Boolean(
@@ -1317,150 +1322,85 @@
       const duracionMin = Number(perfil.duracionSesionMin ?? perfil.duracionMinutos) || 45;
       const sesionesConsumidas = Number(perfil.sesionesConsumidas ?? perfil.sesionesUsadas) || 0;
 
-      const precioRaw = perfil.precioAprobadoUsd ?? perfil.precioPersonalizadoUsd;
-      const tienePrecioAsignado = precioRaw !== undefined && precioRaw !== null && precioRaw !== "";
-      const precioNum = tienePrecioAsignado ? Number(precioRaw) : null;
-      const estadoAprobPrecio = perfil.estadoAprobacionPrecio || (tienePrecioAsignado ? "aprobado" : "pendiente_aprobacion");
+      const precioInfo = resolverPrecioEfectivo(perfil);
+      const precioNum = precioInfo.monto;
+      const estadoAprobPrecio = perfil.estadoAprobacionPrecio || (precioInfo.origen === "custom_admin" ? "aprobado" : "catalogo");
 
-      const navEval = document.getElementById("nav-tab-evaluacion");
-      const journeyTracker = document.getElementById("box-journey-tracker");
-      const bannerClasesPagadas = document.getElementById("banner-clases-pagadas");
-      const badgeModoSesion = document.getElementById("badge-modo-sesion");
-      const heroTitulo = document.getElementById("hero-titulo-aula");
-      const heroSubtitulo = document.getElementById("hero-subtitulo-aula");
-      const btnPrincipal = document.getElementById("btn-hero-accion-principal");
-      const btnPagoHorario = document.getElementById("btn-hero-pago-o-horario");
-      const navSoporte = document.getElementById("nav-tab-soporte");
-
-      if (pagoValidado) {
-        navEval.classList.add("hidden");
-        journeyTracker.classList.add("hidden");
-        bannerClasesPagadas.classList.remove("hidden");
-
-        badgeModoSesion.textContent = "Regular Paid Classes · Active";
-        heroTitulo.textContent = `Your Regular ${idioma} Classes · Level ${nivelTexto}`;
-        heroSubtitulo.textContent = `Active paid package (${sesionesTotales} × ${duracionMin} min sessions). Join your scheduled classes, choose your days & hours, and access your materials.`;
-        heroSubtitulo.setAttribute("data-es", "Tu pago está validado: estás en tus clases regulares pagadas, separadas de la clase gratuita inicial.");
-
-        btnPrincipal.textContent = "My Live Classes & Schedule →";
-        btnPrincipal.dataset.tab = "clases";
-
-        btnPagoHorario.textContent = "Renew / Extra Sessions";
-        btnPagoHorario.dataset.tab = "soporte";
-        navSoporte.textContent = "💳 Renew & Pricing";
-
-        if (document.getElementById("tab-evaluacion").classList.contains("activa")) {
-          activarTab("clases");
-        }
-      } else {
-        navEval.classList.remove("hidden");
-        journeyTracker.classList.remove("hidden");
-        bannerClasesPagadas.classList.add("hidden");
-
-        badgeModoSesion.textContent = "Free Trial & Placement Mode";
-        heroTitulo.textContent = "Welcome to LIYA's Accent Method Academy";
-        heroSubtitulo.textContent = `Follow your step-by-step journey: diagnostic assessment, free Google Meet trial class, level activation, admin-approved pricing, payment, and schedule selection · ${nivelActivado ? `Level ${nivelTexto}` : "Pending Assessment"} · ${idioma}`;
-
-        btnPrincipal.textContent = "Start Placement & Free Trial →";
-        btnPrincipal.dataset.tab = "evaluacion";
-
-        btnPagoHorario.textContent = "Plan, Price & Payment";
-        btnPagoHorario.dataset.tab = "soporte";
-        navSoporte.textContent = "💳 Level, Pricing & Payment";
-      }
-
-      document.getElementById("meta-curso").textContent = nivelActivado
-        ? `Level ${nivelTexto} · ${idioma}`
-        : `Free Trial & Placement · ${idioma}`;
-
-      document.getElementById("dash-nivel-cuota").textContent = nivelActivado
-        ? `Level ${nivelTexto}`
-        : "Awaiting Teacher";
+      document.getElementById("meta-curso").textContent = nivelActivado ? `Level ${nivelTexto} · ${idioma}` : `Free Trial · ${idioma}`;
+      document.getElementById("dash-nivel-cuota").textContent = nivelActivado ? `Level ${nivelTexto}` : "Awaiting Teacher";
       document.getElementById("dash-detalle-cuota").textContent = pagoValidado
-        ? `${sesionesConsumidas}/${sesionesTotales} paid sessions (${duracionMin} min each)`
-        : "Complete placement & free trial class first, then pay once level & price are approved.";
+        ? `${sesionesConsumidas}/${sesionesTotales} paid sessions (${duracionMin} min)`
+        : "Complete placement & free trial first.";
 
       document.getElementById("dash-estado-pago").textContent = precioNum !== null
         ? `USD ${precioNum.toFixed(2)} · ${estadoPago.toUpperCase()}`
         : `Status: ${estadoPago.toUpperCase()}`;
-      document.getElementById("dash-subestado-pago").textContent = pagoValidado
-        ? "Paid sessions active · Regular classroom mode"
-        : (estadoAprobPrecio === "aprobado" && precioNum !== null
-          ? `Admin price approved (USD ${precioNum.toFixed(2)}) · Ready to pay`
-          : "Awaiting admin plan/price approval");
+      document.getElementById("dash-subestado-pago").textContent = precioInfo.origen === "custom_admin"
+        ? "Custom admin-assigned package price"
+        : (precioNum !== null ? "Catalog package price" : "Awaiting admin plan/price");
 
       document.getElementById("info-nivel-asignado").textContent = nivelActivado ? nivelTexto : "Pending Teacher";
       document.getElementById("info-plan-acordado").textContent = perfil.paqueteNombre || perfil.planAcordado || "Assigned by Admin";
       document.getElementById("info-precio-aprobado").textContent = precioNum !== null
-        ? `USD ${precioNum.toFixed(2)} (${estadoAprobPrecio})`
+        ? `USD ${precioNum.toFixed(2)} (${precioInfo.origen === "custom_admin" ? "custom" : "catalog"})`
         : "Pending Admin Approval";
       document.getElementById("info-sesiones-plan").textContent = `${sesionesTotales} × ${duracionMin} min`;
       document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated · Active" : "Pending Admin Validation";
 
       const badgeAprob = document.getElementById("badge-aprobacion-precio-est");
-      if (estadoAprobPrecio === "aprobado" && precioNum !== null) {
-        badgeAprob.textContent = `Admin Price Approved: USD ${precioNum.toFixed(2)}`;
+      if (precioInfo.origen === "custom_admin" && precioNum !== null) {
+        badgeAprob.textContent = `Custom Admin Price: USD ${precioNum.toFixed(2)}`;
         badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
-      } else if (estadoAprobPrecio === "rechazado") {
-        badgeAprob.textContent = "Price Approval: Rejected / Under Review";
-        badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-900";
+      } else if (precioNum !== null) {
+        badgeAprob.textContent = `Catalog Price: USD ${precioNum.toFixed(2)}`;
+        badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#efe2c4] text-yana-navy";
       } else {
         badgeAprob.textContent = "Price Approval: Pending Admin";
         badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900";
       }
 
-      const badgeNivel = document.getElementById("badge-activacion-nivel");
-      const conceptoPlan = perfil.paqueteNombre || `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
-
-      if (pagoValidado) {
-        badgeNivel.textContent = `Level ${nivelTexto} · Paid & Active (Renewal Option Below)`;
-        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
-        document.getElementById("titulo-formulario-pago").textContent = "Add More Sessions / Renewal Payment";
-      } else if (nivelActivado) {
-        badgeNivel.textContent = `Level ${nivelTexto} Activated · Ready to Pay`;
-        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900";
-        document.getElementById("titulo-formulario-pago").textContent = "Tuition Payment Form";
-      } else {
-        badgeNivel.textContent = "Awaiting Teacher Level Activation";
-        badgeNivel.className = "text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900";
-      }
-
-      cargarMontoYConceptoPago(precioNum !== null && precioNum > 0 ? precioNum : NaN, conceptoPlan);
-
-      const badgeHorario = document.getElementById("badge-estado-horario");
-      if (pagoValidado) {
-        badgeHorario.textContent = "Paid Sessions Active · Choose Days & Hours";
-        badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
-      } else {
-        badgeHorario.textContent = "Available once payment is validated";
-        badgeHorario.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600";
-      }
+      const conceptoPlan = conceptoSeleccionadoManual || perfil.paqueteNombre || `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+      sincronizarCamposPago(precioNum !== null && precioNum > 0 ? precioNum : NaN, conceptoPlan);
 
       if (Array.isArray(perfil.diasDisponibles)) {
-        document.querySelectorAll(".dia-check").forEach((chk) => {
-          chk.checked = perfil.diasDisponibles.includes(chk.value);
-        });
+        document.querySelectorAll(".dia-check").forEach((chk) => { chk.checked = perfil.diasDisponibles.includes(chk.value); });
       }
-      if (perfil.franjaHoraria) {
-        document.getElementById("horario-franja").value = perfil.franjaHoraria;
-      }
-      if (perfil.horasDetalle) {
-        document.getElementById("horario-horas-detalle").value = perfil.horasDetalle;
-      }
-
-      const journeyBadge = document.getElementById("journey-status-badge");
-      if (pagoValidado) {
-        journeyBadge.textContent = `Active Paid Package (${sesionesConsumidas}/${sesionesTotales} sessions used)`;
-      } else if (nivelActivado) {
-        journeyBadge.textContent = `Step 3: Level ${nivelTexto} Active — Complete Payment`;
-      } else if (perfil.evaluacionCompletada) {
-        journeyBadge.textContent = "Step 2: Diagnostic Submitted — Join Free Trial & Get Level";
-      } else {
-        journeyBadge.textContent = "Step 1: Diagnostic & Free Trial";
-      }
+      if (perfil.franjaHoraria) document.getElementById("horario-franja").value = perfil.franjaHoraria;
+      if (perfil.horasDetalle) document.getElementById("horario-horas-detalle").value = perfil.horasDetalle;
 
       evaluarAlertaRenovacion(sesionesConsumidas, sesionesTotales, duracionMin);
+      renderDocenteYHorarios(perfil);
     }
+
+    function abrirSalaMeetAlumno(clase) {
+      if (!clase) return;
+      const urlReunion = obtenerUrlReunion(clase);
+      document.getElementById("alumno-sala-titulo").textContent = `${clase.titulo || "Live Class"} · ${clase.idioma || ""} ${clase.nivel || ""}`.trim();
+      document.getElementById("alumno-link-meet").href = urlReunion || "#";
+      const iframe = document.getElementById("alumno-meet-iframe");
+      if (urlReunion && !urlReunion.includes("meet.google.com")) iframe.src = urlReunion;
+    }
+
+    function renderMaterialesFiltrados() {
+      const filtroTipo = document.getElementById("filtro-tipo-material").value;
+      const cont = document.getElementById("lista-materiales");
+      const filtrados = filtroTipo === "todos" ? materialesCache : materialesCache.filter((m) => (m.tipo || m.formato) === filtroTipo);
+      cont.innerHTML = filtrados.length ? "" : `<p class="text-xs text-slate-500">No materials match this filter.</p>`;
+      filtrados.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="text-sm font-bold text-yana-navy">${escapeHTML(m.titulo)}</p>
+            <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full">${escapeHTML(m.tipo || m.formato || "resource")}</span>
+          </div>
+          ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-yana-navy underline">Open resource →</a>` : ""}
+          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200">${escapeHTML(m.contenido)}</pre>` : ""}
+        `;
+        cont.appendChild(card);
+      });
+    }
+    document.getElementById("filtro-tipo-material").addEventListener("change", renderMaterialesFiltrados);
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) return;
@@ -1477,24 +1417,71 @@
       document.getElementById("saludo-nombre").textContent = nombreInicial;
       document.getElementById("inicial-usuario").textContent = nombreInicial.charAt(0).toUpperCase();
 
-      if (perfilInicial.evaluacionCompletada) {
-        const evBadge = document.getElementById("eval-estado-badge");
-        evBadge.textContent = "Diagnostic Submitted ✓";
-        evBadge.className = "self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-emerald-100 text-emerald-900";
-      }
-
+      suscribirDocenteAsignado(perfilInicial.docenteAsignadoId || "");
+      await cargarListaDocentesParaSolicitud(perfilInicial.docenteAsignadoId || "");
       actualizarEstadoVisualPerfil(perfilInicial, nombreInicial, idiomaInicial);
 
-      // Live listener on student profile so admin price/plan/quota approvals update immediately
-      onSnapshot(userRef, (uSnap) => {
+      onSnapshot(userRef, async (uSnap) => {
         if (!uSnap.exists()) return;
+        const prevDocId = perfilActual.docenteAsignadoId || "";
         perfilActual = uSnap.data();
         const nom = perfilActual.nombre || user.email.split("@")[0];
         const idi = perfilActual.idioma || "Inglés";
         document.getElementById("nombre-usuario-top").textContent = nom;
         document.getElementById("saludo-nombre").textContent = nom;
         document.getElementById("inicial-usuario").textContent = nom.charAt(0).toUpperCase();
+        const nextDocId = perfilActual.docenteAsignadoId || "";
+        if (nextDocId !== prevDocId) {
+          suscribirDocenteAsignado(nextDocId);
+          await cargarListaDocentesParaSolicitud(nextDocId);
+        }
         actualizarEstadoVisualPerfil(perfilActual, nom, idi);
+      });
+
+      // Institutional / LIYA Purpose banner
+      onSnapshot(query(collection(db, "solicitudes_institucionales"), where("liyaPurpose.becaEstudianteUid", "==", user.uid)), (snap) => {
+        const box = document.getElementById("bloque-institucional-rol");
+        if (!box) return;
+        if (snap.empty) { box.innerHTML = ""; return; }
+        snap.forEach((d) => {
+          const s = d.data();
+          box.innerHTML = `
+            <div class="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy">
+              <p class="font-bold">LIYA Purpose · Sponsored Training (3 Months)</p>
+              <p>Institution: <strong>${escapeHTML(s.institucion || "")}</strong> · Status: <strong>${escapeHTML(s.liyaPurpose?.estadoApadrinamiento || "activo")}</strong></p>
+            </div>
+          `;
+        });
+      });
+
+      // Submit Teacher Change Request
+      document.getElementById("form-solicitud-cambio-docente").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sel = document.getElementById("select-docente-solicitado");
+        const docenteSolicitadoId = sel.value;
+        const docenteSolicitadoNombre = sel.options[sel.selectedIndex]?.dataset?.nombre || sel.options[sel.selectedIndex]?.text || "";
+        const motivo = document.getElementById("motivo-cambio-docente").value.trim();
+        const msgEl = document.getElementById("msg-solicitud-cambio");
+        if (!docenteSolicitadoId || !motivo) return;
+
+        try {
+          await updateDoc(userRef, {
+            solicitudCambioDocente: {
+              estado: "pendiente",
+              docenteActualId: perfilActual.docenteAsignadoId || "",
+              docenteActualNombre: docenteActual?.nombre || perfilActual.docenteAsignadoNombre || "",
+              docenteSolicitadoId,
+              docenteSolicitadoNombre,
+              motivo,
+              solicitadoEn: serverTimestamp()
+            },
+            actualizadoEn: serverTimestamp()
+          });
+          e.target.reset();
+          msgEl.textContent = "Teacher change request submitted for admin review.";
+        } catch (err) {
+          msgEl.textContent = "Error: " + err.message;
+        }
       });
 
       try {
@@ -1502,26 +1489,17 @@
         if (retorno) {
           const aviso = document.getElementById("aviso-pago");
           aviso.classList.remove("hidden");
-          aviso.textContent = retorno.aprobado
-            ? "Card payment approved! Your regular classroom access is active."
-            : `Card payment status: ${retorno.estadoTexto}`;
+          aviso.textContent = retorno.aprobado ? "Payment approved!" : `Payment status: ${retorno.estadoTexto}`;
         }
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (err) { console.error(err); }
 
       const idioma = idiomaInicial;
       const nivel = perfilInicial.nivel || "A1";
       const nombre = nombreInicial;
 
-      // Submit Placement Evaluation
+      // Placement evaluation submit
       document.getElementById("form-evaluacion-diagnostica").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const btnEval = document.getElementById("btn-enviar-evaluacion");
-        const msgEval = document.getElementById("msg-evaluacion");
-        btnEval.disabled = true;
-        btnEval.textContent = "Saving assessment...";
-
         const q1 = document.querySelector('input[name="q1"]:checked')?.value || "";
         const q2 = document.querySelector('input[name="q2"]:checked')?.value || "";
         const q3 = document.querySelector('input[name="q3"]:checked')?.value || "";
@@ -1529,7 +1507,6 @@
         const readingAns = document.querySelector('input[name="reading_ans"]:checked')?.value || "";
         const speakingTexto = document.getElementById("eval-speaking-texto").value.trim();
         const objetivo = document.getElementById("eval-objetivo").value;
-
         let autoScore = 0;
         if (q1 === "a") autoScore += 1;
         if (q2 === "b") autoScore += 1;
@@ -1537,172 +1514,120 @@
         if (listeningAns === "b") autoScore += 1;
         if (readingAns === "a") autoScore += 1;
 
-        try {
-          await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
-            estudianteId: user.uid,
-            estudianteNombre: nombre,
-            estudianteEmail: user.email,
-            idioma,
-            objetivo,
-            respuestasQuiz: { q1, q2, q3 },
-            respuestaListening: listeningAns,
-            respuestaReading: readingAns,
-            speakingTexto,
-            speakingAudioBase64: audioDataUrl || null,
-            puntajeObjetivoAuto: autoScore,
-            maxPuntajeObjetivoAuto: 5,
-            enviadoEn: serverTimestamp()
-          }, { merge: true });
-
-          await updateDoc(doc(db, "usuarios", user.uid), {
-            evaluacionCompletada: true,
-            objetivoAprendizaje: objetivo,
-            actualizadoEn: serverTimestamp()
-          });
-
-          const evBadge = document.getElementById("eval-estado-badge");
-          evBadge.textContent = "Diagnostic Submitted ✓";
-          evBadge.className = "self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-emerald-100 text-emerald-900";
-
-          msgEval.textContent = "Assessment submitted! Your teacher will review your listening, reading, speaking & quiz results and guide you during your free trial class.";
-        } catch (err) {
-          msgEval.textContent = "Error saving assessment: " + err.message;
-        } finally {
-          btnEval.disabled = false;
-          btnEval.textContent = "Submit Placement Assessment →";
-        }
+        await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
+          estudianteId: user.uid, estudianteNombre: nombre, estudianteEmail: user.email,
+          idioma, objetivo, respuestasQuiz: { q1, q2, q3 }, respuestaListening: listeningAns,
+          respuestaReading: readingAns, speakingTexto, speakingAudioBase64: audioDataUrl || null,
+          puntajeObjetivoAuto: autoScore, maxPuntajeObjetivoAuto: 5, enviadoEn: serverTimestamp()
+        }, { merge: true });
+        await updateDoc(userRef, { evaluacionCompletada: true, objetivoAprendizaje: objetivo });
+        document.getElementById("msg-evaluacion").textContent = "Assessment submitted!";
       });
 
-      // Save Preferred Days & Hours
+      // Save schedule + timezone
       document.getElementById("form-preferencia-horarios").addEventListener("submit", async (e) => {
         e.preventDefault();
         const dias = Array.from(document.querySelectorAll(".dia-check:checked")).map((c) => c.value);
+        const zonaHoraria = document.getElementById("horario-zona-alumno").value;
         const franjaHoraria = document.getElementById("horario-franja").value;
         const horasDetalle = document.getElementById("horario-horas-detalle").value.trim();
         const msgH = document.getElementById("msg-horario");
-
-        if (!dias.length) {
-          msgH.textContent = "Please select at least one day you are available.";
-          return;
-        }
-
-        try {
-          await updateDoc(doc(db, "usuarios", user.uid), {
-            diasDisponibles: dias,
-            franjaHoraria,
-            horasDetalle,
-            horarioActualizadoEn: serverTimestamp()
-          });
-          msgH.textContent = `Schedule preferences saved (${dias.join(", ")} · ${franjaHoraria}).`;
-        } catch (err) {
-          msgH.textContent = "Error saving schedule: " + err.message;
-        }
+        if (!dias.length) { msgH.textContent = "Select at least one day."; return; }
+        await updateDoc(userRef, { diasDisponibles: dias, zonaHoraria, franjaHoraria, horasDetalle, horarioActualizadoEn: serverTimestamp() });
+        msgH.textContent = `Schedule saved (${zonaHoraria}).`;
       });
 
-      // PayPal checkout & payment record
+      // PayPal
       document.getElementById("btn-pagar-paypal").addEventListener("click", async () => {
         const concepto = document.getElementById("paypal-concepto").value.trim() || "LIYA Academy Tuition";
-        const monto = Number(document.getElementById("paypal-monto").value) || 85;
+        const monto = Number(document.getElementById("paypal-monto").value);
         const referencia = document.getElementById("paypal-ref").value.trim();
         const msgPp = document.getElementById("msg-paypal");
+        if (!Number.isFinite(monto) || monto <= 0) { msgPp.textContent = "Invalid amount."; return; }
+        await addDoc(collection(db, "pagos"), {
+          estudianteId: user.uid, estudianteNombre: nombre, estudianteEmail: user.email,
+          metodo: "paypal", concepto, monto, referencia: referencia || "PAYPAL-CHECKOUT",
+          estado: "pendiente", creadoEn: serverTimestamp()
+        });
+        window.open(`${PAYPAL_ME_BASE}/${encodeURIComponent(monto.toFixed(2))}`, "_blank", "noopener,noreferrer");
+        msgPp.textContent = "PayPal payment logged for admin validation.";
+      });
 
+      // PayPhone via Netlify Function (with Firestore fallback if endpoint isn't deployed yet)
+      document.getElementById("btn-pagar-tarjeta").addEventListener("click", async () => {
+        const concepto = document.getElementById("tarjeta-concepto").value.trim() || "LIYA Academy Tuition";
+        const monto = Number(document.getElementById("tarjeta-monto").value);
+        const msgPh = document.getElementById("msg-payphone");
+        if (!Number.isFinite(monto) || monto <= 0) { msgPh.textContent = "Invalid amount."; return; }
         try {
-          await addDoc(collection(db, "pagos"), {
-            estudianteId: user.uid,
-            estudianteNombre: nombre,
-            estudianteEmail: user.email,
-            metodo: "paypal",
-            concepto,
-            monto,
-            referencia: referencia || "PAYPAL-CHECKOUT",
-            estado: "pendiente",
-            creadoEn: serverTimestamp()
+          const res = await fetch(PAYPHONE_PREPARE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uid: user.uid, email: user.email, nombre, concepto, monto })
           });
-
-          const paypalUrl = `https://www.paypal.com/paypalme/yanasacademy/${encodeURIComponent(monto)}`;
-          window.open(paypalUrl, "_blank", "noopener,noreferrer");
-          msgPp.textContent = "PayPal payment logged for administrator validation.";
+          if (res.ok) {
+            const data = await res.json();
+            if (data.payWithCardUrl) {
+              window.open(data.payWithCardUrl, "_blank", "noopener,noreferrer");
+              msgPh.textContent = "PayPhone checkout opened.";
+              return;
+            }
+          }
+          await iniciarPagoTarjeta({ concepto, monto });
         } catch (err) {
-          msgPp.textContent = "Could not log PayPal payment: " + err.message;
+          msgPh.textContent = err.message || "Could not start PayPhone checkout.";
         }
       });
 
-      // Live Classes
-      const qClases = query(
-        collection(db, "clases"),
-        where("idioma", "==", idioma),
-        where("nivel", "==", nivel),
-        orderBy("fechaHora", "asc")
-      );
-
+      // Live classes
+      const qClases = query(collection(db, "clases"), where("idioma", "==", idioma), where("nivel", "==", nivel), orderBy("fechaHora", "asc"));
       onSnapshot(qClases, (cSnap) => {
         const cont = document.getElementById("lista-clases-estudiante");
         cont.innerHTML = "";
         if (cSnap.empty) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet for ${escapeHTML(idioma)} ${escapeHTML(nivel)}. Use the Free Trial room or check your schedule.</p>`;
+          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet.</p>`;
           document.getElementById("dash-proxima-clase").textContent = "No classes scheduled yet";
           return;
         }
-
         cSnap.forEach((d, idx) => {
           const c = { id: d.id, ...d.data() };
           const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
           const urlReunion = obtenerUrlReunion(c);
-
           if (idx === 0) {
             primeraClase = c;
             document.getElementById("dash-proxima-clase").textContent = c.titulo;
             document.getElementById("dash-fecha-clase").textContent = fechaStr;
             abrirSalaMeetAlumno(c);
           }
-
           const div = document.createElement("div");
           div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
           div.innerHTML = `
-            <div>
-              <p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo)}</p>
-              <p class="text-xs text-slate-600">${escapeHTML(fechaStr)}${c.tipoSesion ? ` · ${escapeHTML(c.tipoSesion)}` : ""}</p>
-            </div>
+            <div><p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-xs text-slate-600">${escapeHTML(fechaStr)}</p></div>
             <div class="flex gap-2">
-              <button type="button" data-sala class="bg-yana-navy hover:bg-[#203868] text-white text-xs px-3.5 py-2 rounded-full font-semibold">
-                Load Room
-              </button>
-              <button type="button" data-entrar class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">
-                Join Class →
-              </button>
+              <button type="button" data-sala class="bg-yana-navy text-white text-xs px-3.5 py-2 rounded-full font-semibold">Load Room</button>
+              <button type="button" data-entrar class="bg-yana-gold text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">Join Class →</button>
             </div>
           `;
-
-          div.querySelector("[data-sala]").addEventListener("click", () => {
-            abrirSalaMeetAlumno(c);
-          });
-
+          div.querySelector("[data-sala]").addEventListener("click", () => abrirSalaMeetAlumno(c));
           div.querySelector("[data-entrar]").addEventListener("click", async () => {
             abrirSalaMeetAlumno(c);
             try {
               if (typeof entrarClaseYRegistrarAsistencia === "function") {
                 const estado = await entrarClaseYRegistrarAsistencia(c.id);
-                alert(`Your attendance has been logged (${estado}). Opening Google Meet...`);
-              } else if (urlReunion) {
-                window.open(urlReunion, "_blank", "noopener,noreferrer");
-              }
-            } catch (err) {
-              alert(err.message);
-            }
+                alert(`Attendance logged (${estado}).`);
+              } else if (urlReunion) window.open(urlReunion, "_blank", "noopener,noreferrer");
+            } catch (err) { alert(err.message); }
           });
           cont.appendChild(div);
         });
       });
 
-      // Shared or personally assigned materials
+      // Materials
       onSnapshot(query(collection(db, "materiales"), where("visibleParaEstudiantes", "==", true)), (mSnap) => {
         const lista = [];
         mSnap.forEach((docM) => {
           const m = { id: docM.id, ...docM.data() };
-          const coincideCurso = (!m.idioma || m.idioma === idioma) && (!m.nivel || m.nivel === nivel);
-          const esParaEsteAlumno = m.estudianteId === user.uid;
-          const esGeneralSinAlumno = !m.estudianteId && coincideCurso;
-          if (esParaEsteAlumno || esGeneralSinAlumno) {
+          if (m.estudianteId === user.uid || (!m.estudianteId && (!m.idioma || m.idioma === idioma) && (!m.nivel || m.nivel === nivel))) {
             lista.push(m);
           }
         });
@@ -1710,103 +1635,53 @@
         renderMaterialesFiltrados();
       });
 
-      // Homework and practice tasks
+      // Homework
       onSnapshot(collection(db, "deberes"), (dSnap) => {
         const cont = document.getElementById("lista-deberes-estudiante");
         cont.innerHTML = "";
         const misDeberes = [];
-
-        dSnap.forEach((docD) => {
-          const deb = { id: docD.id, ...docD.data() };
-          if (!deb.estudianteId || deb.estudianteId === user.uid) {
-            misDeberes.push(deb);
-          }
-        });
-
-        document.getElementById("dash-total-deberes").textContent = `${misDeberes.length} assigned`;
-
-        if (!misDeberes.length) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No homework or practice tasks assigned right now.</p>`;
-          return;
-        }
-
+        dSnap.forEach((docD) => { const deb = { id: docD.id, ...docD.data() }; if (!deb.estudianteId || deb.estudianteId === user.uid) misDeberes.push(deb); });
+        document.getElementById("dash-total-deberes").textContent = String(misDeberes.length);
+        if (!misDeberes.length) { cont.innerHTML = `<p class="text-xs text-slate-500">No homework assigned.</p>`; return; }
         misDeberes.forEach((deb) => {
           const card = document.createElement("div");
           card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2.5";
           card.innerHTML = `
-            <div class="flex flex-wrap justify-between items-center gap-2">
-              <p class="text-sm font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p>
-              <span class="text-[10px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full uppercase">
-                ${escapeHTML(deb.tipo || "homework")}
-              </span>
-            </div>
-            <p class="text-xs text-slate-600">
-              Class: <strong>${escapeHTML(deb.tituloClase || "General")}</strong>
-              ${deb.fechaLimite ? ` · Due date: <strong>${escapeHTML(deb.fechaLimite)}</strong>` : ""}
-            </p>
-            <p class="text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200">${escapeHTML(deb.instrucciones)}</p>
-            <div class="flex flex-col sm:flex-row gap-2 pt-1">
-              <input type="text" placeholder="Type your response or paste link (audio, Drive, doc)..."
-                class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white focus:border-[#D6AF5C] focus:outline-none" />
-              <button type="button"
-                class="btn-enviar-entrega bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">
-                Submit Work
-              </button>
+            <p class="text-sm font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p>
+            <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${escapeHTML(deb.instrucciones)}</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" placeholder="Response or link..." class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              <button type="button" class="btn-enviar-entrega bg-yana-gold text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">Submit Work</button>
             </div>
             <p class="estado-entrega text-[11px] text-emerald-700 font-semibold"></p>
           `;
-
           card.querySelector(".btn-enviar-entrega").addEventListener("click", async () => {
             const resp = card.querySelector(".entrega-input").value.trim();
-            const estEl = card.querySelector(".estado-entrega");
-            if (!resp) {
-              estEl.textContent = "Please write a response or paste a link before submitting.";
-              return;
-            }
+            if (!resp) return;
             await setDoc(doc(db, "entregas_deberes", `${deb.id}_${user.uid}`), {
-              deberId: deb.id,
-              tituloDeber: deb.titulo,
-              estudianteId: user.uid,
-              estudianteNombre: nombre,
-              respuesta: resp,
-              entregadoEn: serverTimestamp()
+              deberId: deb.id, tituloDeber: deb.titulo, estudianteId: user.uid, estudianteNombre: nombre, respuesta: resp, entregadoEn: serverTimestamp()
             }, { merge: true });
-            estEl.textContent = "Submission saved successfully.";
+            card.querySelector(".estado-entrega").textContent = "Submission saved.";
           });
-
           cont.appendChild(card);
         });
       });
 
-      // Student grades
+      // Grades
       onSnapshot(query(collection(db, "calificaciones"), where("estudianteId", "==", user.uid)), (calSnap) => {
         const cont = document.getElementById("lista-calificaciones-estudiante");
-        cont.innerHTML = "";
-        if (calSnap.empty) {
-          cont.innerHTML = `<p class="text-slate-500">No grades recorded yet.</p>`;
-          return;
-        }
+        cont.innerHTML = calSnap.empty ? `<p class="text-slate-500">No grades yet.</p>` : "";
         calSnap.forEach((docC) => {
           const c = docC.data();
           const div = document.createElement("div");
-          div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center gap-3";
-          div.innerHTML = `
-            <div>
-              <p class="font-bold text-yana-navy text-sm">${escapeHTML(c.actividad)}</p>
-              <p class="text-slate-600">${escapeHTML(c.tituloClase || "Assessment")} ${c.observacion ? `· "${escapeHTML(c.observacion)}"` : ""}</p>
-            </div>
-            <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${escapeHTML(c.nota)}</span>
-          `;
+          div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center";
+          div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.actividad)}</p><p class="text-slate-600">${escapeHTML(c.observacion || "")}</p></div><span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full">${escapeHTML(c.nota)}</span>`;
           cont.appendChild(div);
         });
       });
 
-      // Student attendance & session count check
-      const qAsist = query(
-        collection(db, "asistencias"),
-        where("usuarioId", "==", user.uid),
-        orderBy("horaIngreso", "desc")
-      );
+      // Attendance
+      const qAsist = query(collection(db, "asistencias"), where("usuarioId", "==", user.uid), orderBy("horaIngreso", "desc"));
       onSnapshot(qAsist, (aSnap) => {
         const ul = document.getElementById("lista-asistencias-estudiante");
         ul.innerHTML = "";
@@ -1814,62 +1689,22 @@
         const duracionMin = Number(perfilActual.duracionSesionMin ?? perfilActual.duracionMinutos) || 45;
         const asistenciasCount = Number(perfilActual.sesionesConsumidas ?? perfilActual.sesionesUsadas) || aSnap.size;
         evaluarAlertaRenovacion(asistenciasCount, sesionesTotales, duracionMin);
-
-        if (aSnap.empty) {
-          ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`;
-          return;
-        }
+        if (aSnap.empty) { ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`; return; }
         aSnap.forEach((docA) => {
           const a = docA.data();
           const hora = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "";
           const li = document.createElement("li");
           li.className = "border border-yana-gold/40 rounded-2xl p-3 flex justify-between items-center bg-[#FAF7F0]";
-          li.innerHTML = `
-            <div>
-              <p class="font-bold text-yana-navy">${escapeHTML(a.tituloClase || "Live Class")}</p>
-              <p class="text-slate-500">${escapeHTML(hora)}</p>
-            </div>
-            <span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHTML(a.estado)}</span>
-          `;
+          li.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(a.tituloClase || "Live Class")}</p><p class="text-slate-500">${escapeHTML(hora)}</p></div><span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHTML(a.estado)}</span>`;
           ul.appendChild(li);
         });
       });
     });
 
-    document.getElementById("btn-trial-ir-meet").addEventListener("click", () => {
+    document.getElementById("btn-trial-ir-meet").addEventListener("click", () => { activarTab("clases"); if (primeraClase) abrirSalaMeetAlumno(primeraClase); });
+    document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
       activarTab("clases");
       if (primeraClase) abrirSalaMeetAlumno(primeraClase);
-    });
-
-    document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
-      if (!primeraClase) {
-        activarTab("clases");
-        return;
-      }
-      activarTab("clases");
-      abrirSalaMeetAlumno(primeraClase);
-      try {
-        if (typeof entrarClaseYRegistrarAsistencia === "function") {
-          const estado = await entrarClaseYRegistrarAsistencia(primeraClase.id);
-          alert(`Attendance logged (${estado}). Opening Google Meet...`);
-        } else {
-          const url = obtenerUrlReunion(primeraClase);
-          if (url) window.open(url, "_blank", "noopener,noreferrer");
-        }
-      } catch (err) {
-        alert(err.message);
-      }
-    });
-
-    document.getElementById("btn-pagar-tarjeta").addEventListener("click", async () => {
-      try {
-        await iniciarPagoTarjeta({
-          concepto: document.getElementById("tarjeta-concepto").value,
-          monto: document.getElementById("tarjeta-monto").value
-        });
-      } catch (err) {
-        alert(err.message);
-      }
     });
 
     document.getElementById("form-transferencia").addEventListener("submit", async (e) => {
@@ -1885,39 +1720,9 @@
           archivo: document.getElementById("transf-archivo").files[0]
         });
         e.target.reset();
-        msg.textContent = "Receipt submitted. Awaiting administrator validation.";
-      } catch (err) {
-        msg.textContent = err.message;
-      }
+        msg.textContent = "Receipt submitted.";
+      } catch (err) { msg.textContent = err.message; }
     });
   </script>
-  <script>
-    import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-onAuthStateChanged(auth, (user) => {
-  if (!user) return;
-  const qPurpose = query(
-    collection(db, "solicitudes_institucionales"),
-    where("liyaPurpose.becaEstudianteUid", "==", user.uid)
-  );
-  onSnapshot(qPurpose, (snap) => {
-    const box = document.getElementById("bloque-institucional-rol");
-    if (!box) return;
-    if (snap.empty) {
-      box.innerHTML = "";
-      return;
-    }
-    snap.forEach((d) => {
-      const s = d.data();
-      box.innerHTML = `
-        <div class="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy">
-          <p class="font-bold">LIYA Purpose · Sponsored Training (3 Months)</p>
-          <p>Institution: <strong>${s.institucion || ""}</strong> · Status: <strong>${s.liyaPurpose?.estadoApadrinamiento || "activo"}</strong></p>
-        </div>
-      `;
-    });
-  });
-});
-</script>
 </body>
 </html>
