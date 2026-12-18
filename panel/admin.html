@@ -492,6 +492,16 @@
           <div id="lista-solicitudes-cambio-docente" class="space-y-3 text-xs">
             <p class="text-slate-500">Loading teacher change requests...</p>
           </div>
+		  
+		  <div class="border-t border-yana-gold/40 pt-4 mt-4">
+			  <h4 class="text-sm font-semibold text-yana-navy mb-2">
+				Teacher-Submitted Student Change Requests (solicitudes_cambio_estudiante)
+			  </h4>
+			  <div id="lista-solicitudes-cambio-profesor" class="space-y-3 text-xs">
+				<p class="text-slate-500">Loading teacher student-change requests...</p>
+			  </div>
+		  </div>
+
 
           <div class="border-t border-yana-gold/40 pt-4">
             <h4 class="text-sm font-semibold text-yana-navy mb-2">Recent Teacher Change History (cambios_docente)</h4>
@@ -911,6 +921,28 @@
       ======================================================== -->
       <section id="vista-horarios" class="admin-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+		  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-7 space-y-4">
+			  <div class="flex flex-wrap items-center justify-between gap-2">
+				<div>
+				  <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+					Timezone Sync
+				  </span>
+				  <h3 class="text-lg font-semibold text-yana-navy mt-1">
+					Teacher Availability &amp; Student Timezone Equivalence
+				  </h3>
+				  <p class="text-xs text-slate-600">
+					Live view from <code>disponibilidad_docentes</code> compared against each student's <code>zonaHoraria</code>.
+				  </p>
+				</div>
+				<select id="filtro-tz-estudiante" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-1.5 text-xs font-semibold text-yana-navy">
+				  <option value="">-- Compare with Student Timezone --</option>
+				</select>
+			  </div>
+			  <div id="lista-disponibilidad-docentes-admin" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+				<p class="text-slate-500">Loading teacher availability...</p>
+			  </div>
+		</div>
+
           <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
             <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
               Planning
@@ -2571,6 +2603,189 @@
           <p class="text-slate-700 pt-1">${c.mensaje}</p>
         `;
         cont.appendChild(div);
+      });
+    });
+	
+	    // =========================================================
+    // 7. SYNC: TEACHER AVAILABILITY (TIMEZONES) & CHANGE REQUESTS
+    // =========================================================
+    function getOffsetMinutesForZoneAdmin(timeZone) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          timeZoneName: "shortOffset"
+        }).formatToParts(new Date());
+        const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
+        const m = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
+        if (!m) return 0;
+        return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+      } catch {
+        return 0;
+      }
+    }
+
+    function convertirHoraEntreZonasAdmin(texto, tzOrigen, tzDestino) {
+      if (!texto || !tzOrigen || !tzDestino || tzOrigen === tzDestino) return texto || "—";
+      const delta = getOffsetMinutesForZoneAdmin(tzDestino) - getOffsetMinutesForZoneAdmin(tzOrigen);
+      return String(texto).replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, min) => {
+        let tot = (Number(h) * 60 + Number(min) + delta) % 1440;
+        if (tot < 0) tot += 1440;
+        return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+      });
+    }
+
+    let disponibilidadesDocCache = [];
+
+    function refrescarSelectorTzEstudiante() {
+      const sel = document.getElementById("filtro-tz-estudiante");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Compare with Student Timezone --</option>`;
+      listaUsuariosCache
+        .filter((u) => u.rol === "estudiante")
+        .forEach((est) => {
+          const tz = est.zonaHoraria || "America/Guayaquil";
+          const opt = document.createElement("option");
+          opt.value = tz;
+          opt.textContent = `${est.nombre || est.email} (${tz})`;
+          sel.appendChild(opt);
+        });
+      if (prev) sel.value = prev;
+    }
+
+    function renderizarDisponibilidadDocentesAdmin() {
+      refrescarSelectorTzEstudiante();
+      const cont = document.getElementById("lista-disponibilidad-docentes-admin");
+      if (!cont) return;
+      const tzDestino = document.getElementById("filtro-tz-estudiante")?.value || "";
+
+      if (!disponibilidadesDocCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No teacher availability submitted yet.</p>`;
+        return;
+      }
+
+      cont.innerHTML = "";
+      disponibilidadesDocCache.forEach((d) => {
+        const profInfo = mapaUsuarios[d.profesorId] || {};
+        const tzProf = d.zonaHoraria || "America/Guayaquil";
+        const equiv = tzDestino
+          ? convertirHoraEntreZonasAdmin(d.disponibilidadTexto || "", tzProf, tzDestino)
+          : null;
+
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="font-bold text-yana-navy text-sm">${profInfo.nombre || d.profesorEmail || d.profesorId}</p>
+            <span class="bg-yana-navy text-yana-gold px-2.5 py-0.5 rounded-full font-semibold">${tzProf}</span>
+          </div>
+          <p class="text-slate-700">Teacher local slots: <strong>${d.disponibilidadTexto || "—"}</strong></p>
+          ${
+            equiv
+              ? `<p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+                   In selected student TZ (<strong>${tzDestino}</strong>): <strong>${equiv}</strong>
+                 </p>`
+              : `<p class="text-[11px] text-slate-500">Select a student above to preview equivalent hours.</p>`
+          }
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    document.getElementById("filtro-tz-estudiante")?.addEventListener("change", renderizarDisponibilidadDocentesAdmin);
+
+    onSnapshot(collection(db, "disponibilidad_docentes"), (snap) => {
+      disponibilidadesDocCache = [];
+      snap.forEach((d) => disponibilidadesDocCache.push({ id: d.id, ...d.data() }));
+      renderizarDisponibilidadDocentesAdmin();
+    });
+
+    // Teacher-submitted student change requests (solicitudes_cambio_estudiante)
+    onSnapshot(query(collection(db, "solicitudes_cambio_estudiante"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-solicitudes-cambio-profesor");
+      if (!cont) return;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No student change requests submitted by teachers yet.</p>`;
+        return;
+      }
+
+      const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+      cont.innerHTML = "";
+      snap.forEach((docSnap) => {
+        const s = docSnap.data();
+        const estado = s.estado || "pendiente";
+        const badgeClass =
+          estado === "aprobada"
+            ? "bg-emerald-100 text-emerald-800"
+            : estado === "rechazada"
+              ? "bg-rose-100 text-rose-800"
+              : "bg-amber-200 text-amber-950";
+
+        const optionsHtml = [`<option value="">-- Unassigned --</option>`]
+          .concat(
+            docentes
+              .filter((p) => (p.uid || p.id) !== s.profesorId)
+              .map((p) => `<option value="${p.uid || p.id}">${p.nombre || p.email}</option>`)
+          )
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <p class="font-bold text-yana-navy text-sm">
+                Student: ${s.estudianteNombre || s.estudianteId}
+              </p>
+              <p class="text-slate-600">
+                Requested by teacher: <strong>${s.profesorEmail || s.profesorId}</strong>
+              </p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${badgeClass}">${estado}</span>
+          </div>
+          <p class="text-slate-700">Reason: "${s.motivo || "No reason provided"}"</p>
+          ${
+            estado === "pendiente"
+              ? `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <select class="sel-nuevo-doc-prof bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
+                    ${optionsHtml}
+                  </select>
+                  <button type="button" data-aprobar-prof class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-full font-semibold">
+                    Approve &amp; Reassign
+                  </button>
+                  <button type="button" data-rechazar-prof class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-full font-semibold">
+                    Reject
+                  </button>
+                </div>
+              `
+              : ""
+          }
+        `;
+
+        card.querySelector("[data-aprobar-prof]")?.addEventListener("click", async () => {
+          const nuevoDocId = card.querySelector(".sel-nuevo-doc-prof")?.value || "";
+          await aplicarAsignacionDocente({
+            estudianteId: s.estudianteId,
+            nuevoDocenteId: nuevoDocId,
+            motivo: s.motivo || "Approved teacher change request",
+            origen: "solicitud_docente"
+          });
+          await updateDoc(doc(db, "solicitudes_cambio_estudiante", docSnap.id), {
+            estado: "aprobada",
+            nuevoDocenteId: nuevoDocId || null,
+            resueltoEn: serverTimestamp()
+          });
+        });
+
+        card.querySelector("[data-rechazar-prof]")?.addEventListener("click", async () => {
+          await updateDoc(doc(db, "solicitudes_cambio_estudiante", docSnap.id), {
+            estado: "rechazada",
+            resueltoEn: serverTimestamp()
+          });
+        });
+
+        cont.appendChild(card);
       });
     });
   </script>
