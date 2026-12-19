@@ -2789,5 +2789,120 @@
       });
     });
   </script>
+<script type="module">
+  import { auth, db } from "../js/firebase-config.js"; // Ajusta la ruta según la página
+  import {
+    collection,
+    doc,
+    setDoc,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const ORIGENES_VALIDOS = new Set(["solicitud_alumno", "admin_directo"]);
+
+  /**
+   * Normaliza el origen al esquema estricto de auditoría.
+   * Si llega "solicitud_docente" desde el flujo de admin_4.html, lo mapea a "solicitud_alumno"
+   * o conserva "admin_directo".
+   */
+  function normalizarOrigen(origen) {
+    if (ORIGENES_VALIDOS.has(origen)) return origen;
+    return origen === "solicitud_docente" ? "solicitud_alumno" : "admin_directo";
+  }
+
+  /**
+   * Registra un evento de auditoría en `cambios_docente`.
+   */
+  export async function registrarCambioDocente(datos = {}) {
+    const uidAdmin = auth.currentUser?.uid || datos.cambiadoPor || "admin";
+    const payload = {
+      estudianteId: String(datos.estudianteId || "").trim(),
+      estudianteNombre: String(datos.estudianteNombre || "").trim(),
+      docenteAnteriorId: datos.docenteAnteriorId ?? null,
+      docenteAnteriorNombre: String(datos.docenteAnteriorNombre || "Unassigned").trim(),
+      docenteNuevoId: datos.docenteNuevoId ?? null,
+      docenteNuevoNombre: String(datos.docenteNuevoNombre || "Unassigned").trim(),
+      motivo: String(datos.motivo || "").trim(),
+      origen: normalizarOrigen(datos.origen),
+      cambiadoPor: uidAdmin,
+      creadoEn: serverTimestamp()
+    };
+
+    if (!payload.estudianteId) {
+      throw new Error("estudianteId es obligatorio para registrar en cambios_docente.");
+    }
+
+    const ref = await addDoc(collection(db, "cambios_docente"), payload);
+    return { id: ref.id, ...payload };
+  }
+
+  /**
+   * Genera/siembra la colección `cambios_docente` de forma idempotente.
+   * Ejecútalo una vez (o desde un botón temporal de admin) y luego retíralo.
+   */
+  export async function inicializarColeccionCambiosDocente(registrosSeed = []) {
+    const uidAdmin = auth.currentUser?.uid || "admin_seed";
+    const baseSeed = registrosSeed.length ? registrosSeed : [
+      {
+        id: "seed_cambio_001",
+        estudianteId: "est_ejemplo_01",
+        estudianteNombre: "Estudiante Ejemplo",
+        docenteAnteriorId: "prof_01",
+        docenteAnteriorNombre: "Docente Anterior",
+        docenteNuevoId: "prof_02",
+        docenteNuevoNombre: "Docente Nuevo",
+        motivo: "Ajuste de zona horaria y enfoque de acento",
+        origen: "solicitud_alumno",
+        cambiadoPor: uidAdmin
+      },
+      {
+        id: "seed_cambio_002",
+        estudianteId: "est_ejemplo_02",
+        estudianteNombre: "Estudiante Directo",
+        docenteAnteriorId: null,
+        docenteAnteriorNombre: "Unassigned",
+        docenteNuevoId: "prof_02",
+        docenteNuevoNombre: "Docente Nuevo",
+        motivo: "Asignación inicial por administración",
+        origen: "admin_directo",
+        cambiadoPor: uidAdmin
+      }
+    ];
+
+    for (const item of baseSeed) {
+      const { id, ...resto } = item;
+      const docRef = id
+        ? doc(db, "cambios_docente", id)
+        : doc(collection(db, "cambios_docente"));
+
+      await setDoc(
+        docRef,
+        {
+          estudianteId: String(resto.estudianteId || ""),
+          estudianteNombre: String(resto.estudianteNombre || ""),
+          docenteAnteriorId: resto.docenteAnteriorId ?? null,
+          docenteAnteriorNombre: String(resto.docenteAnteriorNombre || "Unassigned"),
+          docenteNuevoId: resto.docenteNuevoId ?? null,
+          docenteNuevoNombre: String(resto.docenteNuevoNombre || "Unassigned"),
+          motivo: String(resto.motivo || ""),
+          origen: normalizarOrigen(resto.origen),
+          cambiadoPor: resto.cambiadoPor || uidAdmin,
+          creadoEn: serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    console.log(`[LIYA] Colección cambios_docente lista (${baseSeed.length} registros base).`);
+  }
+
+  // Exponer en window para disparar manualmente si lo pegas en cualquier página
+  window.LIYAAuditoriaDocentes = {
+    registrarCambioDocente,
+    inicializarColeccionCambiosDocente
+  };
+</script>
+
 </body>
 </html>
