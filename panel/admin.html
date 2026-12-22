@@ -1367,11 +1367,20 @@
     }
 
     // =========================================================
-    // 0. PLANS & PRICING CATALOG
+    // 0. PLANS & PRICING CATALOG (CORREGIDO + ERRORES VISIBLES)
     // =========================================================
     const formPlanPrecio = document.getElementById("form-plan-precio");
     const btnCancelarPlan = document.getElementById("btn-cancelar-plan");
     const msgPlanPrecio = document.getElementById("msg-plan-precio");
+    const STORAGE_PLANES_KEY = "liya_planes_academia_cache_v1";
+
+    function mostrarMsgPlan(texto, esError = false) {
+      if (!msgPlanPrecio) return;
+      msgPlanPrecio.textContent = texto;
+      msgPlanPrecio.className = esError
+        ? "text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-semibold min-h-[1rem]"
+        : "text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold min-h-[1rem]";
+    }
 
     function resetFormPlan() {
       formPlanPrecio.reset();
@@ -1409,7 +1418,7 @@
       document.getElementById("usr-paquete").value = `${elegido.nombre} · ${elegido.duracionMinutos} min · USD ${Number(elegido.precioMensualUsd || 0).toFixed(0)}/mo`;
     });
 
-    function renderizarCatalogoPlanes() {
+    function renderizarCatalogoPlanes(errorFirestore = "") {
       const cont = document.getElementById("lista-planes-catalogo");
       const statPlanes = document.getElementById("stat-planes-activos");
       if (statPlanes) {
@@ -1417,11 +1426,20 @@
       }
       sincronizarSelectorPlanesEstudiante();
       if (!cont) return;
+
       if (!planesCatalogoCache.length) {
-        cont.innerHTML = `<p class="text-slate-500">No plans configured yet.</p>`;
+        cont.innerHTML = `<p class="text-slate-500">No plans configured yet. Click "Seed LIYA Defaults" or create one on the left.</p>`;
         return;
       }
+
       cont.innerHTML = "";
+      if (errorFirestore) {
+        const aviso = document.createElement("div");
+        aviso.className = "border border-amber-300 bg-amber-50 text-amber-950 rounded-2xl p-3 text-xs";
+        aviso.textContent = `Firestore sync warning (${errorFirestore}). Showing cached/default plans so you can still review them.`;
+        cont.appendChild(aviso);
+      }
+
       planesCatalogoCache.forEach((pl) => {
         const aprobado = (pl.estadoAprobacion || "aprobado") === "aprobado";
         const precioFmt = `USD ${Number(pl.precioMensualUsd || 0).toFixed(2)}`;
@@ -1454,10 +1472,15 @@
 
         card.querySelector("[data-aprobar-plan]").addEventListener("click", async () => {
           const nuevoEstado = aprobado ? "borrador" : "aprobado";
-          if (pl.id) {
-            await updateDoc(doc(db, "planes_academia", pl.id), { estadoAprobacion: nuevoEstado, actualizadoEn: serverTimestamp() });
-          } else {
-            await addDoc(collection(db, "planes_academia"), { ...pl, estadoAprobacion: nuevoEstado, creadoEn: serverTimestamp() });
+          try {
+            if (pl.id) {
+              await updateDoc(doc(db, "planes_academia", pl.id), { estadoAprobacion: nuevoEstado, actualizadoEn: serverTimestamp() });
+            } else {
+              await addDoc(collection(db, "planes_academia"), { ...pl, estadoAprobacion: nuevoEstado, creadoEn: serverTimestamp() });
+            }
+            mostrarMsgPlan(`Plan "${pl.nombre}" marked as ${nuevoEstado}.`);
+          } catch (err) {
+            mostrarMsgPlan(`Error updating plan status: ${err.message}`, true);
           }
         });
 
@@ -1476,11 +1499,16 @@
 
         card.querySelector("[data-eliminar-plan]").addEventListener("click", async () => {
           if (!confirm(`Delete plan "${pl.nombre}"?`)) return;
-          if (pl.id) {
-            await deleteDoc(doc(db, "planes_academia", pl.id));
-          } else {
-            planesCatalogoCache = planesCatalogoCache.filter((x) => x.nombre !== pl.nombre);
-            renderizarCatalogoPlanes();
+          try {
+            if (pl.id) {
+              await deleteDoc(doc(db, "planes_academia", pl.id));
+            } else {
+              planesCatalogoCache = planesCatalogoCache.filter((x) => x.nombre !== pl.nombre);
+              renderizarCatalogoPlanes();
+            }
+            mostrarMsgPlan(`Plan "${pl.nombre}" deleted.`);
+          } catch (err) {
+            mostrarMsgPlan(`Error deleting plan: ${err.message}`, true);
           }
         });
 
@@ -1491,8 +1519,11 @@
     formPlanPrecio?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const docId = document.getElementById("plan-doc-id").value.trim();
+      const nombre = document.getElementById("plan-nombre").value.trim();
+      const codigo = nombre.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
       const payload = {
-        nombre: document.getElementById("plan-nombre").value.trim(),
+        codigo,
+        nombre,
         categoria: document.getElementById("plan-categoria").value,
         precioMensualUsd: Number(document.getElementById("plan-precio-usd").value || 0),
         duracionMinutos: Number(document.getElementById("plan-duracion-min").value || 45),
@@ -1502,37 +1533,67 @@
         activo: true,
         actualizadoEn: serverTimestamp()
       };
-      if (docId) {
-        await updateDoc(doc(db, "planes_academia", docId), payload);
-        msgPlanPrecio.textContent = `Plan "${payload.nombre}" updated (USD ${payload.precioMensualUsd.toFixed(2)}).`;
-      } else {
-        await addDoc(collection(db, "planes_academia"), { ...payload, creadoEn: serverTimestamp() });
-        msgPlanPrecio.textContent = `Plan "${payload.nombre}" created and saved to catalog.`;
+
+      mostrarMsgPlan("Saving plan to Firestore...");
+      try {
+        if (docId) {
+          await updateDoc(doc(db, "planes_academia", docId), payload);
+          mostrarMsgPlan(`Plan "${payload.nombre}" updated (USD ${payload.precioMensualUsd.toFixed(2)}).`);
+        } else {
+          await addDoc(collection(db, "planes_academia"), { ...payload, creadoEn: serverTimestamp() });
+          mostrarMsgPlan(`Plan "${payload.nombre}" created and saved to Firestore.`);
+        }
+        resetFormPlan();
+      } catch (err) {
+        try {
+          const localList = JSON.parse(localStorage.getItem(STORAGE_PLANES_KEY) || "[]");
+          localList.unshift({ id: docId || `local_${Date.now()}`, ...payload, actualizadoEn: new Date().toISOString() });
+          localStorage.setItem(STORAGE_PLANES_KEY, JSON.stringify(localList));
+        } catch {}
+        mostrarMsgPlan(`Firestore rejected save (${err.code || err.message}). Check firestore.rules for planes_academia.`, true);
       }
-      resetFormPlan();
     });
 
     document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async () => {
-      if (!confirm("Seed the 6 official LIYA Core / Business plans into Firestore?")) return;
-      for (const pl of PLANES_BASE_LIYA) {
-        const existe = planesCatalogoCache.some((x) => x.nombre.toLowerCase() === pl.nombre.toLowerCase());
-        if (!existe) {
-          await addDoc(collection(db, "planes_academia"), { ...pl, creadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
+      if (!confirm("Seed the 6 official LIYA Core / Business & Intensive plans into Firestore?")) return;
+      mostrarMsgPlan("Seeding official LIYA plans...");
+      try {
+        let creados = 0;
+        for (const pl of PLANES_BASE_LIYA) {
+          const existe = planesCatalogoCache.some((x) => (x.nombre || "").toLowerCase() === pl.nombre.toLowerCase());
+          if (!existe) {
+            await addDoc(collection(db, "planes_academia"), { ...pl, creadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
+            creados++;
+          }
         }
+        mostrarMsgPlan(`Synced LIYA plans (${creados} new plans added).`);
+      } catch (err) {
+        mostrarMsgPlan(`Error seeding plans: ${err.code || err.message}`, true);
       }
-      msgPlanPrecio.textContent = "Official LIYA training & business plans synced to Firestore.";
     });
 
-    onSnapshot(collection(db, "planes_academia"), (snap) => {
-      if (snap.empty) {
-        planesCatalogoCache = [...PLANES_BASE_LIYA];
-      } else {
+    onSnapshot(
+      collection(db, "planes_academia"),
+      (snap) => {
+        if (snap.empty) {
+          planesCatalogoCache = [...PLANES_BASE_LIYA];
+          renderizarCatalogoPlanes();
+          return;
+        }
         const docs = [];
         snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
         planesCatalogoCache = docs;
+        try { localStorage.setItem(STORAGE_PLANES_KEY, JSON.stringify(docs)); } catch {}
+        renderizarCatalogoPlanes();
+      },
+      (err) => {
+        let cached = [];
+        try { cached = JSON.parse(localStorage.getItem(STORAGE_PLANES_KEY) || "[]"); } catch {}
+        planesCatalogoCache = cached.length ? cached : [...PLANES_BASE_LIYA];
+        renderizarCatalogoPlanes(err.code || err.message);
+        mostrarMsgPlan(`Cannot read planes_academia (${err.code || err.message}). Update Firestore rules.`, true);
       }
-      renderizarCatalogoPlanes();
-    });
+    );
 
     // =========================================================
     // 0B. INSTITUTIONAL REQUESTS & LIYA PURPOSE + TEACHER ASSIGNMENTS
