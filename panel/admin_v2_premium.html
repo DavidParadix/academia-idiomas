@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Administration | LIYA ACCENT METHOD ACADEMY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yana-navy: #17294D;
+      --yana-gold: #D6AF5C;
+      --yana-charcoal: #292929;
+      --yana-cream: #FAF7F0;
+    }
+
+    body {
+      background-color: var(--yana-cream);
+      color: var(--yana-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3, .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .bg-yana-navy { background-color: #17294D !important; }
+    .text-yana-navy { color: #17294D !important; }
+    .text-yana-gold { color: #D6AF5C !important; }
+    .bg-yana-gold { background-color: #D6AF5C !important; }
+    .border-yana-gold { border-color: rgba(214, 175, 92, 0.65); }
+
+    .admin-vista { display: none; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .admin-vista.activa { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sidebar-vertical {
+      width: 100%;
+      transition: width .25s ease, transform .25s ease;
+    }
+    .sidebar-backdrop { display:none; }
+    .sidebar-chevron { transition: transform .22s ease; }
+    @media (min-width: 1024px) {
+      .sidebar-vertical { width: 18rem; flex: 0 0 18rem; }
+      .sidebar-vertical.collapsed { width: 5rem; flex-basis: 5rem; }
+      .sidebar-vertical.collapsed .nav-label,
+      .sidebar-vertical.collapsed .sidebar-section-title,
+      .sidebar-vertical.collapsed .sidebar-brand-copy { display:none !important; }
+      .sidebar-vertical.collapsed .admin-tab { justify-content:center; padding-left:.5rem; padding-right:.5rem; }
+      .sidebar-vertical.collapsed .sidebar-toggle-label { display:none; }
+      .sidebar-vertical.collapsed .sidebar-chevron { transform:rotate(180deg); }
+      .sidebar-vertical.collapsed .admin-tab { position:relative; }
+      .sidebar-vertical.collapsed .admin-tab:hover::after { content:attr(data-tooltip); position:absolute; left:calc(100% + 12px); top:50%; transform:translateY(-50%); z-index:60; white-space:nowrap; background:#17294D; color:#FAF7F0; border:1px solid #D6AF5C; border-radius:9px; padding:7px 10px; box-shadow:0 8px 24px #0003; }
+    }
+    @media (max-width: 1023px) {
+      .sidebar-vertical { position:fixed; z-index:60; left:0; top:0; bottom:0; width:min(19rem,86vw); min-height:100vh; overflow-y:auto; transform:translateX(-105%); box-shadow:20px 0 50px #0b173055; border:0; padding-top:1rem; }
+      .sidebar-vertical.mobile-open { transform:translateX(0); }
+      .sidebar-vertical .mobile-menu-row { flex-direction:column; overflow:visible; }
+      .sidebar-vertical .admin-tab { width:100%; }
+      .sidebar-backdrop.active { display:block; position:fixed; inset:0; z-index:55; background:rgba(8,17,34,.58); backdrop-filter:blur(2px); }
+      body.sidebar-lock { overflow:hidden; }
+    }
+    .admin-tab { min-height:42px; border:1px solid transparent; }
+    .admin-tab:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid #D6AF5C; outline-offset:3px; }
+
+    .mobile-menu-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.4rem;
+    }
+    .mobile-menu-row::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 1024px) {
+      .mobile-menu-row {
+        flex-direction: column;
+        overflow-x: visible;
+        gap: 0.35rem;
+      }
+    }
+
+    .admin-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: left;
+    }
+    @media (min-width: 1024px) {
+      .admin-tab {
+        flex: unset;
+        white-space: normal;
+        width: 100%;
+      }
+    }
+
+    [data-es] {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dashed rgba(214, 175, 92, 0.75);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-radius: 3px;
+    }
+    [data-es]:hover {
+      background-color: rgba(214, 175, 92, 0.14);
+      border-bottom-color: #D6AF5C;
+    }
+
+    #yana-translator-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 340px;
+      background: rgba(23, 41, 77, 0.98);
+      backdrop-filter: blur(8px);
+      color: #FAF7F0;
+      border: 1px solid #D6AF5C;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      box-shadow: 0 18px 38px -10px rgba(23, 41, 77, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #yana-translator-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF7F0; }
+    ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
+
+  <!-- Floating Instant Translation Tooltip -->
+  <div id="yana-translator-tooltip" role="tooltip">
+    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">
+      <span>🇪🇸 Traducción al Español</span>
+    </div>
+    <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
+  </div>
+
+  <!-- =========================================================
+       TOP HEADER
+  ========================================================== -->
+  <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-toggle-sidebar" type="button" title="Collapse or expand menu" aria-label="Collapse or expand menu" aria-controls="sidebar-admin" aria-expanded="true"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-lg font-bold">
+          <span class="sidebar-chevron" aria-hidden="true">‹</span>
+        </button>
+        <button id="btn-mobile-menu" type="button" title="Open menu" aria-label="Open menu" aria-controls="sidebar-admin" aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-lg">☰</button>
+
+        <a href="../index.html" class="flex items-center gap-3 group min-w-0">
+          <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY"
+            class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
+          <div class="min-w-0">
+            <span class="font-serif-editorial font-semibold text-xs sm:text-base tracking-wider block leading-snug text-[#D6AF5C] truncate">
+              LIYA ACCENT METHOD ACADEMY · ADMIN
+            </span>
+            <span id="info-admin" class="text-[11px] text-slate-300 block truncate">Loading session...</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-language" type="button" aria-label="Switch interface language" class="text-[11px] border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 px-3 py-2 rounded-full font-bold transition">EN / ES</button>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+          Teacher Changes: <strong id="count-cambios-docente">0</strong>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+          Institutional: <strong id="count-institucionales">0</strong>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
+          Faculty Tickets: <strong id="count-tickets-prof">0</strong>
+        </span>
+        <a href="../index.html"
+          class="text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
+          View Website
+        </a>
+        <button id="btn-salir" type="button"
+          class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full shadow-md transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SHELL: VERTICAL MENU (LEFT) + WORKSPACE (RIGHT)
+  ========================================================== -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <div class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
+
+    <!-- VERTICAL ADMIN MENU -->
+    <aside id="sidebar-admin" style="background-color: #101e38;"
+      class="sidebar-vertical text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#D6AF5C]/60 px-3 sm:px-4 py-3 lg:py-5 lg:min-h-[calc(100vh-80px)]">
+      <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-3 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
+        <span>System administration</span><span>LIYA</span>
+      </div>
+      <div class="lg:hidden flex items-center justify-between px-3 mb-5 text-[#D6AF5C]">
+        <div class="sidebar-brand-copy"><div class="font-serif-editorial text-lg">LIYA ACCENT</div><div class="text-[10px] tracking-[.2em] uppercase">System administration</div></div>
+        <button id="btn-close-mobile-menu" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full border border-[#D6AF5C]/60 text-lg">×</button>
+      </div>
+
+      <nav class="mobile-menu-row text-xs font-medium">
+        <button type="button" data-tab="resumen" class="admin-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold transition" data-tooltip="Resumen">
+          <span>📊</span>
+          <span class="nav-label">Overview</span>
+        </button>
+
+        <button type="button" data-tab="usuarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Usuarios">
+          <span>👥</span>
+          <span class="nav-label" data-es="Gestiona estudiantes, asignación de docentes, cambios de docente, precios y cuotas">Students, Teachers &amp; Quotas</span>
+        </button>
+
+        <button type="button" data-tab="planes-precios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Planes Precios">
+          <span>🏷️</span>
+          <span class="nav-label" data-es="Crea, edita, elimina y aprueba planes y precios mensuales">Plans &amp; Pricing Catalog</span>
+        </button>
+
+        <button type="button" data-tab="institucional" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Institucional">
+          <span>🏫</span>
+          <span class="nav-label" data-es="Solicitudes institucionales, LIYA Purpose y asignaciones a profesores">Institutional &amp; LIYA Purpose</span>
+        </button>
+
+        <button type="button" data-tab="docentes" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Docentes">
+          <span>🎓</span>
+          <span class="nav-label">Teachers &amp; Assignment</span>
+        </button>
+
+        <button type="button" data-tab="calificaciones-sync" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Calificaciones Sync">
+          <span>📋</span>
+          <span class="nav-label" data-es="Revisa calificaciones, planilla y hojas de Google Drive del profesor">Grades, Matrix &amp; Drive</span>
+        </button>
+
+        <button type="button" data-tab="tickets-prof" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Tickets Prof">
+          <span>🛡️</span>
+          <span class="nav-label" data-es="Solicitudes, reportes de clase, pagos y liquidaciones de profesores">Faculty Tickets &amp; Alerts</span>
+        </button>
+
+        <button type="button" data-tab="horarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Horarios">
+          <span>🗓️</span>
+          <span class="nav-label">Schedules</span>
+        </button>
+
+        <button type="button" data-tab="clases" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Clases">
+          <span>🎥</span>
+          <span class="nav-label">Classes &amp; Attendance</span>
+        </button>
+
+        <button type="button" data-tab="cobros" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Cobros">
+          <span>💳</span>
+          <span class="nav-label">Billing Validation</span>
+        </button>
+
+        <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Contactos">
+          <span>📩</span>
+          <span class="nav-label">Web Enquiries</span>
+        </button>
+      </nav>
+      <div class="hidden lg:block mt-6 px-2">
+        <button id="btn-sidebar-bottom" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-[11px] text-slate-300 transition" aria-label="Collapse or expand sidebar">
+          <span class="sidebar-chevron text-lg">‹</span><span class="sidebar-toggle-label">Collapse menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 px-4 sm:px-7 py-7">
+
+      <!-- =======================================================
+           1. VIEW: OVERVIEW
+      ======================================================== -->
+      <section id="vista-resumen" class="admin-vista activa space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Students</p>
+            <p id="stat-estudiantes" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p data-es="Cuentas de estudiantes registradas en la plataforma" class="text-xs text-slate-500 mt-1">Registered learner accounts</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Active Plans</p>
+            <p id="stat-planes-activos" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p data-es="Planes de entrenamiento y business configurados en el catálogo" class="text-xs text-slate-500 mt-1">Configured training &amp; business plans</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Pending Payments</p>
+            <p id="stat-pagos-pendientes" class="text-3xl font-bold text-rose-600 mt-1">0</p>
+            <p data-es="Transferencias o pagos por adelantado pendientes de validación" class="text-xs text-slate-500 mt-1">Transfers or advance payments awaiting review</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Scheduled Classes</p>
+            <p id="stat-clases" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p data-es="Sesiones en vivo programadas en el calendario" class="text-xs text-slate-500 mt-1">Live sessions scheduled on calendar</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 border border-yana-gold shadow-sm">
+          <h2 class="text-xl font-semibold text-yana-navy mb-1.5">Quick Administration Actions</h2>
+          <p data-es="Selecciona una acción frecuente para gestionar precios/planes, aprobar estudiantes, asignar o cambiar docentes, o revisar tickets y calificaciones." class="text-xs text-slate-600 mb-5">
+            Select a frequent administrative task to manage student pricing, approve plans, assign or switch teachers, or review tickets and grades:
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-tab="usuarios" class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              + Assign Teachers, Changes &amp; Prices
+            </button>
+            <button type="button" data-tab="planes-precios" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              + Create / Edit Plans &amp; Prices
+            </button>
+            <button type="button" data-tab="institucional" class="border border-yana-navy text-yana-navy hover:bg-[#FAF7F0] px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              Institutional &amp; LIYA Purpose
+            </button>
+            <button type="button" data-tab="cobros" class="border border-yana-navy text-yana-navy hover:bg-[#FAF7F0] px-5 py-2.5 rounded-full text-xs font-semibold transition">
+              Validate Payments &amp; Receipts
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2. VIEW: STUDENTS, TEACHER ASSIGNMENT, CHANGES, PRICING & QUOTAS
+      ======================================================== -->
+      <section id="vista-usuarios" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                Teacher Assignment, Pricing Approval &amp; Quota Control
+              </span>
+              <h2 id="titulo-form-usuario" class="text-xl font-semibold text-yana-navy mt-2">
+                Create, Edit or Approve Student Plan, Assigned Teacher, Price &amp; Quota
+              </h2>
+              <p data-es="Asigna o cambia el docente del estudiante, aprueba su plan y precio mensual (USD), asigna nivel y controla su cuota de sesiones."
+                class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Assign or change a student's teacher, approve plans and monthly USD prices, assign CEFR levels, and manage session quotas.
+              </p>
+            </div>
+            <button type="button" id="btn-limpiar-usuario" class="hidden text-xs text-rose-600 font-semibold underline">
+              Cancel edit
+            </button>
+          </div>
+
+          <form id="form-usuario" class="grid grid-cols-1 md:grid-cols-6 gap-3.5">
+            <input type="hidden" id="usr-doc-id" value="" />
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Full Name</label>
+              <input id="usr-nombre" type="text" required placeholder="e.g., Ana María López"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
+              <input id="usr-email" type="email" required placeholder="ana@example.com"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Phone</label>
+              <input id="usr-telefono" type="tel" placeholder="+593 99 999 9999"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Role</label>
+              <select id="usr-rol" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="estudiante">Student</option>
+                <option value="profesor">Teacher</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+              <select id="usr-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="Inglés">English</option>
+                <option value="Español">Spanish</option>
+              </select>
+            </div>
+            <div>
+              <label data-es="Nivel asignado tras evaluación diagnóstica" class="block text-xs font-medium text-yana-navy mb-1">Assigned Level</label>
+              <select id="usr-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Teacher (for Students)</label>
+              <select id="usr-docente-asignado" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                <option value="">-- Unassigned --</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Plan (Auto-fills Price &amp; Duration)</label>
+              <select id="usr-plan-select" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                <option value="">-- Custom / Manual Price --</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Approved Price (USD)</label>
+              <input id="usr-precio-usd" type="number" step="0.01" min="0" value="85"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-yana-navy focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Price Approval</label>
+              <select id="usr-aprobacion-precio" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                <option value="aprobado">Approved</option>
+                <option value="pendiente_aprobacion">Pending Approval</option>
+                <option value="rechazado">Rejected</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Flow / Payment Stage</label>
+              <select id="usr-flujo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="pendiente_diagnostico">Pending Diagnostic</option>
+                <option value="habilitado_pago">Price Approved (Ready to Pay)</option>
+                <option value="activo_pagado">Paid &amp; Active (Classes Enabled)</option>
+                <option value="bloqueado_pago">Blocked (Pending Payment)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Sessions Quota (Total)</label>
+              <input id="usr-sesiones-total" type="number" min="1" max="80" value="8"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Sessions Used</label>
+              <input id="usr-sesiones-usadas" type="number" min="0" max="80" value="0"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Min / Session</label>
+              <input id="usr-duracion-min" type="number" min="15" max="120" step="5" value="45"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Account Status</label>
+              <select id="usr-activo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                <option value="true">Active</option>
+                <option value="false">Suspended</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-yana-navy mb-1">Initial Password</label>
+              <input id="usr-password" type="text" minlength="6" placeholder="Auto if blank"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Auth UID (optional)</label>
+              <input id="usr-uid" type="text" placeholder="Auto if existing"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Teacher Change / Assignment Note</label>
+              <input id="usr-motivo-docente" type="text" placeholder="Optional reason for teacher assignment or switch"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+
+            <div class="md:col-span-6">
+              <label class="block text-xs font-medium text-yana-navy mb-1">Plan Label / Pricing Notes</label>
+              <input id="usr-paquete" type="text" placeholder="e.g., LIYA Extended Training · 45 min · USD 85/month"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+            </div>
+
+            <div class="md:col-span-6 pt-1">
+              <button type="submit"
+                class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+                Save Student, Teacher Assignment, Price &amp; Sync Access →
+              </button>
+            </div>
+          </form>
+          <p id="msg-usuario" class="text-xs mt-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold hidden"></p>
+        </div>
+
+        <!-- Teacher Change Requests, Direct Reassignment & Audit History -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-5">
+          <div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Teacher Change Governance
+            </span>
+            <h3 class="text-lg font-semibold text-yana-navy mt-2">
+              Student Teacher-Change Requests &amp; Direct Reassignment
+            </h3>
+            <p data-es="Aprueba o rechaza las solicitudes de cambio de docente enviadas por los alumnos o reasigna docentes directamente con registro en cambios_docente."
+              class="text-xs text-slate-600 mt-1">
+              Approve or reject student teacher-change requests, or reassign a student's teacher directly.
+            </p>
+          </div>
+
+          <div id="lista-solicitudes-cambio-docente" class="space-y-3 text-xs">
+            <p class="text-slate-500">Loading teacher change requests...</p>
+          </div>
+		  
+		  <div class="border-t border-yana-gold/40 pt-4 mt-4">
+			  <h4 class="text-sm font-semibold text-yana-navy mb-2">
+				Teacher-Submitted Student Change Requests (solicitudes_cambio_estudiante)
+			  </h4>
+			  <div id="lista-solicitudes-cambio-profesor" class="space-y-3 text-xs">
+				<p class="text-slate-500">Loading teacher student-change requests...</p>
+			  </div>
+		  </div>
+
+
+          <div class="border-t border-yana-gold/40 pt-4">
+            <h4 class="text-sm font-semibold text-yana-navy mb-2">Recent Teacher Change History (cambios_docente)</h4>
+            <div id="historial-cambios-docente" class="space-y-2 text-xs">
+              <p class="text-slate-500">No teacher changes recorded yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users List -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-semibold text-yana-navy">Complete Directory of Users, Assigned Teachers, Prices &amp; Quotas</h3>
+            <select id="filtro-rol-usuarios" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-1.5 text-xs font-semibold text-yana-navy">
+              <option value="todos">All roles</option>
+              <option value="estudiante">Students only</option>
+              <option value="profesor">Teachers only</option>
+              <option value="admin">Administrators only</option>
+            </select>
+          </div>
+
+          <div id="lista-usuarios" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Loading users...</p>
+          </div>
+        </div>
+
+        <!-- Diagnostic Evaluations Overview -->
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <h3 class="text-lg font-semibold text-yana-navy mb-3">Diagnostic Evaluations Submitted by Students</h3>
+          <div id="lista-evaluaciones-admin" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Loading evaluations...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2B. VIEW: PLANS & PRICING CATALOG (CREATE, EDIT, DELETE, APPROVE)
+      ======================================================== -->
+      <section id="vista-planes-precios" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Plans &amp; Pricing Manager
+              </span>
+              <button type="button" id="btn-cancelar-plan" class="hidden text-xs text-rose-600 font-semibold underline">
+                Cancel edit
+              </button>
+            </div>
+            <h2 id="titulo-form-plan" class="text-xl font-semibold text-yana-navy">
+              Create or Edit Training Plan &amp; Price
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed"
+              data-es="Crea nuevos planes, modifica precios mensuales o duraciones, y aprueba el catálogo para que los estudiantes y docentes trabajen con valores vigentes.">
+              Create new training or business plans, update monthly USD prices, or edit existing tiers in Firestore.
+            </p>
+
+            <form id="form-plan-precio" class="space-y-3">
+              <input type="hidden" id="plan-doc-id" value="" />
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Plan Name *</label>
+                <input id="plan-nombre" type="text" required placeholder="e.g., LIYA Extended Training"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Category</label>
+                  <select id="plan-categoria" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Entrenamiento personalizado">1. Entrenamiento personalizado</option>
+                    <option value="Entrenamiento Business">2. Entrenamiento Business</option>
+                    <option value="Programa Especial">3. Programa Especial</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Monthly Price (USD) *</label>
+                  <input id="plan-precio-usd" type="number" step="0.01" min="0" required placeholder="85"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold text-yana-navy focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Duration (min)</label>
+                  <input id="plan-duracion-min" type="number" min="15" max="180" step="5" required value="45"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Sessions / Month</label>
+                  <input id="plan-sesiones-mes" type="number" min="1" max="60" required value="8"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Approval Status</label>
+                  <select id="plan-aprobado" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="aprobado">Approved</option>
+                    <option value="borrador">Draft / Pending</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Languages / Focus Note</label>
+                <input id="plan-alcance" type="text" placeholder="e.g., Disponibles para inglés y español / Comunicación profesional"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit"
+                  class="flex-1 bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 px-5 rounded-full text-xs sm:text-sm shadow-md transition">
+                  Save &amp; Approve Plan →
+                </button>
+                <button type="button" id="btn-restaurar-planes-base"
+                  class="border border-yana-gold text-yana-navy hover:bg-[#FAF7F0] font-semibold py-2.5 px-4 rounded-full text-xs transition">
+                  Seed LIYA Defaults
+                </button>
+              </div>
+            </form>
+            <p id="msg-plan-precio" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  Active Pricing Table
+                </span>
+                <h3 class="text-lg font-semibold text-yana-navy mt-1">
+                  LIYA Accent Method — Approved Plans &amp; Monthly Prices
+                </h3>
+              </div>
+              <span class="text-[11px] bg-[#FAF7F0] border border-yana-gold/60 text-yana-navy font-semibold px-3 py-1 rounded-full">
+                Multi-plan bundle: min. USD 10 discount (2–3 plans)
+              </span>
+            </div>
+
+            <div id="lista-planes-catalogo" class="space-y-3 text-xs">
+              <p class="text-slate-500">Loading plans...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           2C. VIEW: INSTITUTIONAL REQUESTS, LIYA PURPOSE & FACULTY ASSIGNMENT
+      ======================================================== -->
+      <section id="vista-institucional" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Faculty Institutional Assignment
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy">
+              Assign Visit, Training, Replacement or Rural Purpose to Teacher
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed"
+              data-es="Asigna a un docente visitas académicas, capacitación docente, reemplazo o visitas a instituciones fiscales rurales sin exponer precios al profesor.">
+              Assign academic visits, teacher training, teacher replacement coverage, or rural public school visits to a teacher without exposing pricing.
+            </p>
+
+            <form id="form-asignacion-institucional" class="space-y-3 text-xs">
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Institution Request</label>
+                <select id="asig-inst-solicitud" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                  <option value="">-- Optional / General Institutional --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Teacher *</label>
+                <select id="asig-inst-profesor" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                  <option value="">-- Choose a teacher --</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-yana-navy mb-1">Activity Type *</label>
+                  <select id="asig-inst-tipo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    <option value="Scheduled Academic Visit (1 of 3)">Scheduled Academic Visit</option>
+                    <option value="Additional Visit (Underperformance)">Additional Visit (Underperformance)</option>
+                    <option value="Academic Coordination Week">Academic Coordination Week</option>
+                    <option value="Teacher Training Course">Teacher Training Course</option>
+                    <option value="Teacher Replacement Coverage">Teacher Replacement Coverage</option>
+                    <option value="LIYA Purpose · Rural Public School Visit">LIYA Purpose · Rural School Visit</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-yana-navy mb-1">Target Date / Period *</label>
+                  <input id="asig-inst-fecha" type="text" required placeholder="e.g., Jan 15, 2027 · Quito"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Academic Instructions / Notes *</label>
+                <textarea id="asig-inst-notas" rows="2" required placeholder="Class observation focus, replacement profile, or rural children/teacher plan..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Assign to Teacher Portal →
+              </button>
+            </form>
+            <p id="msg-asig-institucional" class="text-xs text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  Institutional Enquiries &amp; LIYA Purpose
+                </span>
+                <h3 class="text-lg font-semibold text-yana-navy mt-1">
+                  Submitted Institutional Requests (solicitudes_institucionales)
+                </h3>
+              </div>
+            </div>
+
+            <div id="lista-solicitudes-institucionales" class="space-y-3 text-xs">
+              <p class="text-slate-500">Loading institutional requests...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-3">
+          <h3 class="text-lg font-semibold text-yana-navy">Active Teacher Institutional Assignments</h3>
+          <div id="lista-asignaciones-institucionales" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Loading teacher assignments...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3. VIEW: TEACHERS & CLASS ASSIGNMENT
+      ======================================================== -->
+      <section id="vista-docentes" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Faculty Roster
+            </span>
+            <h2 id="titulo-form-docente" class="text-xl font-semibold text-yana-navy mt-2 mb-3">
+              Register / Edit Teacher
+            </h2>
+
+            <form id="form-docente" class="space-y-3">
+              <input type="hidden" id="doc-id" value="" />
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Teacher Name</label>
+                <input id="doc-nombre" type="text" required placeholder="e.g., Prof. Carlos Mendoza"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Email Address</label>
+                <input id="doc-email" type="email" required placeholder="teacher@yanaacademy.com"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Phone</label>
+                  <input id="doc-telefono" type="tel" placeholder="+593 99 999 9999"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Primary Language</label>
+                  <select id="doc-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Inglés">English</option>
+                    <option value="Español">Spanish</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Initial Password</label>
+                  <input id="doc-password" type="text" minlength="6" placeholder="Auto if blank"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Auth UID (optional)</label>
+                  <input id="doc-uid" type="text" placeholder="Auto if existing"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit"
+                  class="flex-1 bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                  Save Teacher &amp; Create Access →
+                </button>
+                <button type="button" id="btn-cancelar-docente" class="hidden border border-slate-300 px-3.5 py-2 rounded-full text-xs font-semibold">
+                  Cancel
+                </button>
+              </div>
+            </form>
+            <p id="msg-docente" class="text-xs mt-3 text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold hidden"></p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              Academic Assignment
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">
+              Assign Schedule &amp; Program Class to Teacher
+            </h2>
+
+            <form id="form-asignar-clase" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Select Teacher</label>
+                  <select id="asig-docente" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- Choose a teacher --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Schedule</label>
+                  <select id="asig-horario" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="">-- No fixed block / Custom --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Class / Room Title</label>
+                  <input id="asig-titulo" type="text" required placeholder="e.g., Room B1 - Pronunciation & Listening"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
+                  <select id="asig-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Start Date &amp; Time</label>
+                  <input id="asig-fecha" type="datetime-local" required
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Google Meet / Classroom Link</label>
+                  <input id="asig-zoom" type="url" required placeholder="https://meet.google.com/xxx-yyyy-zzz"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+                Assign Schedule &amp; Create Class →
+              </button>
+            </form>
+            <p id="msg-asignar-clase" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <h3 class="text-lg font-semibold text-yana-navy mb-3">Registered Teachers</h3>
+          <div id="lista-docentes" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Loading teachers...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3B. VIEW: GRADES, MATRIX & GOOGLE DRIVE SHEETS SYNCED FROM TEACHERS
+      ======================================================== -->
+      <section id="vista-calificaciones-sync" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+            Faculty Google Drive Sheets
+          </span>
+          <h2 class="text-xl font-semibold text-yana-navy mt-1">Embedded Google Drive Sheets Shared by Teachers</h2>
+          <div id="lista-drive-admin" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+            <p class="text-slate-500">Loading Google Drive sheets...</p>
+          </div>
+          <div id="visor-drive-admin-wrap" class="hidden rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[460px] flex flex-col">
+            <div class="bg-yana-navy text-white px-4 py-2 flex items-center justify-between text-xs">
+              <span id="visor-drive-admin-titulo" class="text-yana-gold font-semibold">Google Drive Sheet Preview</span>
+              <a id="visor-drive-admin-ext" href="#" target="_blank" rel="noopener" class="underline text-slate-200">Open in Google Drive ↗</a>
+            </div>
+            <iframe id="iframe-drive-admin" src="about:blank" class="w-full flex-1 min-h-[420px] bg-white"></iframe>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-3">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+            Grades History
+          </span>
+          <h3 class="text-lg font-semibold text-yana-navy mt-1">All Recorded Student Grades</h3>
+          <div id="lista-calificaciones-admin" class="space-y-2 text-xs">
+            <p class="text-slate-500">Loading grades...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           3C. VIEW: FACULTY TICKETS, INCIDENTS & REQUESTS
+      ======================================================== -->
+      <section id="vista-tickets-prof" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+            Faculty Escalations
+          </span>
+          <h2 class="text-xl font-semibold text-yana-navy mt-1">Teacher Requests, Class Issues &amp; Student Alerts</h2>
+          <div id="lista-tickets-admin" class="space-y-3 text-xs">
+            <p class="text-slate-500">Loading faculty tickets...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           4. VIEW: SCHEDULES
+      ======================================================== -->
+      <section id="vista-horarios" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+		  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-7 space-y-4">
+			  <div class="flex flex-wrap items-center justify-between gap-2">
+				<div>
+				  <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+					Timezone Sync
+				  </span>
+				  <h3 class="text-lg font-semibold text-yana-navy mt-1">
+					Teacher Availability &amp; Student Timezone Equivalence
+				  </h3>
+				  <p class="text-xs text-slate-600">
+					Live view from <code>disponibilidad_docentes</code> compared against each student's <code>zonaHoraria</code>.
+				  </p>
+				</div>
+				<select id="filtro-tz-estudiante" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-1.5 text-xs font-semibold text-yana-navy">
+				  <option value="">-- Compare with Student Timezone --</option>
+				</select>
+			  </div>
+			  <div id="lista-disponibilidad-docentes-admin" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+				<p class="text-slate-500">Loading teacher availability...</p>
+			  </div>
+		</div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Planning
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Create New Schedule</h2>
+
+            <form id="form-horario" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Block / Shift Name</label>
+                <input id="hor-nombre" type="text" required placeholder="e.g., Evening Intensive Shift"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Days of the Week</label>
+                <input id="hor-dias" type="text" required placeholder="e.g., Monday, Wednesday & Friday"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Start Time</label>
+                  <input id="hor-inicio" type="time" required value="18:00"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">End Time</label>
+                  <input id="hor-fin" type="time" required value="19:30"
+                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
+                  <select id="hor-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="Inglés">English</option>
+                    <option value="Español">Spanish</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
+                  <select id="hor-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Save Schedule →
+              </button>
+            </form>
+            <p id="msg-horario" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+            <h3 class="text-lg font-semibold text-yana-navy mb-3">Created Schedules</h3>
+            <div id="lista-horarios" class="space-y-2.5 text-xs">
+              <p class="text-slate-500">Loading schedules...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           5. VIEW: CLASSES & ATTENDANCE LOG
+      ======================================================== -->
+      <section id="vista-clases" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+            Global Schedule
+          </span>
+          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">
+            Scheduled Classes Across All Teachers
+          </h2>
+
+          <div id="lista-clases-admin" class="space-y-2.5 text-xs">
+            <p class="text-slate-500">Loading classes...</p>
+          </div>
+
+          <div id="detalle-asistencia-admin" class="border-t border-yana-gold/50 pt-4 mt-4 hidden">
+            <h3 class="text-xs font-bold uppercase text-yana-navy mb-2">Selected Class Attendance Breakdown</h3>
+            <div id="admin-asist-profesor" class="text-xs bg-[#FAF7F0] border border-yana-gold/40 p-3 rounded-xl mb-2"></div>
+            <ul id="admin-asist-estudiantes" class="space-y-1 text-xs"></ul>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <h3 class="text-lg font-semibold text-yana-navy mb-1">
+            Full Attendance Log (Teachers &amp; Students by Class/Room)
+          </h3>
+          <p data-es="Historial consolidado en tiempo real de todos los ingresos a clases en vivo; útil para seguimiento y control de recuperaciones."
+            class="text-xs text-slate-600 mb-4">
+            Real-time consolidated history of live session entries across all rooms.
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-yana-navy text-yana-gold">
+                  <th class="p-3 rounded-tl-xl">Class / Room</th>
+                  <th class="p-3">Assigned Teacher</th>
+                  <th class="p-3">Participant</th>
+                  <th class="p-3">Role</th>
+                  <th class="p-3">Check-In Time</th>
+                  <th class="p-3 rounded-tr-xl">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-asistencia-total" class="divide-y divide-slate-200">
+                <tr><td colspan="6" class="p-3 text-slate-500">Loading attendance records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           6. VIEW: BILLING VALIDATION
+      ======================================================== -->
+      <section id="vista-cobros" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+            Billing Validation
+          </span>
+          <h2 data-es="Aprobar o rechazar pagos por adelantado y comprobantes de transferencia; recuerda aplicar el descuento mínimo de USD 10 si pagan 2 o 3 paquetes en una sola transacción."
+            class="text-xl font-semibold text-yana-navy mt-2 mb-4">
+            Card Payments &amp; Bank Transfer Receipts
+          </h2>
+
+          <div id="lista-pagos" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <p class="text-xs text-slate-500">Loading payments...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           7. VIEW: WEB ENQUIRIES
+      ======================================================== -->
+      <section id="vista-contactos" class="admin-vista space-y-6">
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
+          <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+            Client Enquiries
+          </span>
+          <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">Messages Received from the Website</h2>
+
+          <div id="lista-contactos" class="space-y-3 text-xs">
+            <p class="text-slate-500">Loading messages...</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
+    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · LIYA ACCENT METHOD ACADEMY · COMPROMISO CON LIYA CARE">
+      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · LIYA ACCENT METHOD ACADEMY · LIYA CARE COMMITMENT
+    </span>
+  </footer>
+
+  <!-- =========================================================
+       ADMIN PANEL SCRIPTS
+  ========================================================== -->
+  <script type="module">
+    import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { auth, db } from "../js/firebase-config.js";
+    import * as pagosMod from "../js/pagos.js";
+    import * as profMod from "../js/profesor.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      where,
+      orderBy,
+      onSnapshot,
+      serverTimestamp,
+      Timestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const PLANES_BASE_LIYA = [
+      { codigo: "liya_core_30", nombre: "LIYA Core Training", categoria: "Entrenamiento personalizado", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 65, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado", activo: true },
+      { codigo: "liya_extended_45", nombre: "LIYA Extended Training", categoria: "Entrenamiento personalizado", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 85, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado", activo: true },
+      { codigo: "liya_intensive_60", nombre: "LIYA Intensive Training", categoria: "Entrenamiento personalizado", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 105, alcance: "Disponibles para inglés y español.", estadoAprobacion: "aprobado", activo: true },
+      { codigo: "liya_business_core_30", nombre: "LIYA Business Core", categoria: "Entrenamiento Business", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 120, alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.", estadoAprobacion: "aprobado", activo: true },
+      { codigo: "liya_business_extended_45", nombre: "LIYA Business Extended", categoria: "Entrenamiento Business", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 170, alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.", estadoAprobacion: "aprobado", activo: true },
+      { codigo: "liya_business_intensive_60", nombre: "LIYA Business Intensive", categoria: "Entrenamiento Business", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 220, alcance: "Planes de inglés orientados a las necesidades de comunicación del entorno profesional.", estadoAprobacion: "aprobado", activo: true }
+    ];
+
+    const tooltip = document.getElementById("yana-translator-tooltip");
+    const tooltipText = document.getElementById("yana-translator-text");
+
+    function posicionarTooltip(e) {
+      const offset = 16;
+      let x = e.clientX + offset;
+      let y = e.clientY + offset;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - offset;
+      if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - offset;
+      tooltip.style.left = `${Math.max(12, x)}px`;
+      tooltip.style.top = `${Math.max(12, y)}px`;
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (!target) return;
+      tooltipText.textContent = target.getAttribute("data-es");
+      tooltip.classList.add("visible");
+      posicionarTooltip(e);
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) {
+        posicionarTooltip(e);
+      }
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (!target) return;
+      if (!e.relatedTarget || !target.contains(e.relatedTarget)) {
+        tooltip.classList.remove("visible");
+      }
+    });
+
+    protegerPanel(["admin"]);
+    document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+
+    // Sidebar: desktop collapse is persisted; mobile uses an accessible off-canvas drawer.
+    const sidebar = document.getElementById("sidebar-admin");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const sidebarToggle = document.getElementById("btn-toggle-sidebar");
+    const mobileMenuButton = document.getElementById("btn-mobile-menu");
+    const closeMobileMenuButton = document.getElementById("btn-close-mobile-menu");
+    const bottomSidebarButton = document.getElementById("btn-sidebar-bottom");
+    const desktopCollapsed = localStorage.getItem("liya_admin_sidebar_collapsed") === "1";
+    if (window.innerWidth >= 1024 && desktopCollapsed) sidebar.classList.add("collapsed");
+
+    function syncSidebarToggle() {
+      const expanded = !sidebar.classList.contains("collapsed");
+      sidebarToggle?.setAttribute("aria-expanded", String(expanded));
+    }
+    function toggleDesktopSidebar() {
+      sidebar.classList.toggle("collapsed");
+      localStorage.setItem("liya_admin_sidebar_collapsed", sidebar.classList.contains("collapsed") ? "1" : "0");
+      syncSidebarToggle();
+    }
+    function openMobileSidebar() {
+      sidebar.classList.add("mobile-open");
+      sidebarBackdrop?.classList.add("active");
+      document.body.classList.add("sidebar-lock");
+      mobileMenuButton?.setAttribute("aria-expanded", "true");
+      closeMobileMenuButton?.focus();
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.remove("mobile-open");
+      sidebarBackdrop?.classList.remove("active");
+      document.body.classList.remove("sidebar-lock");
+      mobileMenuButton?.setAttribute("aria-expanded", "false");
+    }
+    sidebarToggle?.addEventListener("click", () => {
+      if (window.innerWidth >= 1024) toggleDesktopSidebar();
+      else openMobileSidebar();
+    });
+    bottomSidebarButton?.addEventListener("click", toggleDesktopSidebar);
+    mobileMenuButton?.addEventListener("click", openMobileSidebar);
+    closeMobileMenuButton?.addEventListener("click", closeMobileSidebar);
+    sidebarBackdrop?.addEventListener("click", closeMobileSidebar);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMobileSidebar(); });
+    sidebar?.querySelectorAll("[data-tab]").forEach((el) => el.addEventListener("click", () => { if (window.innerWidth < 1024) closeMobileSidebar(); }));
+    window.addEventListener("resize", () => { if (window.innerWidth >= 1024) closeMobileSidebar(); });
+    syncSidebarToggle();
+
+    // Bilingual interface: EN is the source language; ES uses the existing data-es translations.
+    let interfaceLanguage = localStorage.getItem("liya_admin_language") || "en";
+    const languageButton = document.getElementById("btn-language");
+    const translatableNodes = Array.from(document.querySelectorAll("[data-es]"));
+    translatableNodes.forEach((el) => {
+      if (el.children.length === 0) el.dataset.en = el.textContent;
+      else el.title = el.dataset.es;
+    });
+    function applyInterfaceLanguage(lang) {
+      interfaceLanguage = lang;
+      translatableNodes.forEach((el) => {
+        if (el.children.length === 0 && el.dataset.en !== undefined) {
+          el.textContent = lang === "es" ? el.dataset.es : el.dataset.en;
+        }
+        el.setAttribute("lang", lang);
+      });
+      document.documentElement.lang = lang;
+      if (languageButton) languageButton.textContent = lang === "es" ? "ES / EN" : "EN / ES";
+      languageButton?.setAttribute("aria-label", lang === "es" ? "Cambiar idioma a inglés" : "Switch interface language to Spanish");
+      localStorage.setItem("liya_admin_language", lang);
+    }
+    languageButton?.addEventListener("click", () => applyInterfaceLanguage(interfaceLanguage === "en" ? "es" : "en"));
+    applyInterfaceLanguage(interfaceLanguage);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("info-admin").textContent = `Administrator: ${user.email}`;
+      }
+    });
+
+    const secondaryApp = initializeApp(
+      {
+        apiKey: "AIzaSyCBAYgMZ78ZvJYL58nCUQZmOoQHzX2wfos",
+        authDomain: "academia-ingles-63f5a.firebaseapp.com",
+        projectId: "academia-ingles-63f5a",
+        storageBucket: "academia-ingles-63f5a.firebasestorage.app",
+        messagingSenderId: "518108758424",
+        appId: "1:518108758424:web:b2800372b8cc189c246bed",
+        measurementId: "G-1RJ3YZYCXK"
+      },
+      "SecondaryAuth"
+    );
+    const secondaryAuth = getAuth(secondaryApp);
+
+    function generarClaveTemporal() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#";
+      let pass = "Yana#";
+      for (let i = 0; i < 8; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return pass;
+    }
+
+    function esUidFirebaseAuthValido(uid) {
+      return Boolean(uid && !uid.startsWith("prof_") && !uid.startsWith("perfil_"));
+    }
+
+    function mostrarAviso(el, texto, esError = false) {
+      el.textContent = texto;
+      el.classList.remove("hidden", "text-emerald-800", "bg-emerald-50", "border-emerald-200", "text-rose-800", "bg-rose-50", "border-rose-200");
+      if (esError) {
+        el.classList.add("text-rose-800", "bg-rose-50", "border-rose-200");
+      } else {
+        el.classList.add("text-emerald-800", "bg-emerald-50", "border-emerald-200");
+      }
+    }
+
+    async function asegurarCuentaAuth(email, claveManual, uidActual) {
+      if (esUidFirebaseAuthValido(uidActual)) {
+        return { uid: uidActual, claveUsada: null, creadaNueva: false };
+      }
+      const claveFinal = (claveManual && claveManual.trim().length >= 6) ? claveManual.trim() : generarClaveTemporal();
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, email, claveFinal);
+      const nuevoUid = cred.user.uid;
+      await sendPasswordResetEmail(secondaryAuth, email).catch(() => {});
+      await signOut(secondaryAuth).catch(() => {});
+      if (uidActual && uidActual !== nuevoUid) {
+        await deleteDoc(doc(db, "usuarios", uidActual)).catch(() => {});
+      }
+      return { uid: nuevoUid, claveUsada: claveFinal, creadaNueva: true };
+    }
+
+    const tabs = document.querySelectorAll(".admin-tab");
+    const vistas = document.querySelectorAll(".admin-vista");
+
+    function activarTab(nombre) {
+      vistas.forEach((v) => v.classList.remove("activa"));
+      document.getElementById(`vista-${nombre}`)?.classList.add("activa");
+      tabs.forEach((btn) => {
+        if (btn.dataset.tab === nombre) {
+          btn.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
+          btn.classList.remove("text-slate-200");
+        } else {
+          btn.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold");
+          btn.classList.add("text-slate-200");
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => activarTab(el.dataset.tab));
+    });
+
+    const mapaUsuarios = {};
+    const mapaClases = {};
+    let listaUsuariosCache = [];
+    let planesCatalogoCache = [...PLANES_BASE_LIYA];
+    let solicitudesInstCache = [];
+
+    function autocompletarUidPorCorreo(emailValor, targetUidInput) {
+      const correoLimpio = (emailValor || "").trim().toLowerCase();
+      if (!correoLimpio || targetUidInput.value.trim()) return;
+      const encontrado = listaUsuariosCache.find(
+        (u) => (u.email || "").trim().toLowerCase() === correoLimpio && esUidFirebaseAuthValido(u.uid || u.id)
+      );
+      if (encontrado) {
+        targetUidInput.value = esUidFirebaseAuthValido(encontrado.uid) ? encontrado.uid : encontrado.id;
+      }
+    }
+
+    // =========================================================
+    // 0. PLANS & PRICING CATALOG
+    // =========================================================
+    const formPlanPrecio = document.getElementById("form-plan-precio");
+    const btnCancelarPlan = document.getElementById("btn-cancelar-plan");
+    const msgPlanPrecio = document.getElementById("msg-plan-precio");
+
+    function resetFormPlan() {
+      formPlanPrecio.reset();
+      document.getElementById("plan-doc-id").value = "";
+      document.getElementById("plan-duracion-min").value = "45";
+      document.getElementById("plan-sesiones-mes").value = "8";
+      document.getElementById("plan-aprobado").value = "aprobado";
+      document.getElementById("titulo-form-plan").textContent = "Create or Edit Training Plan & Price";
+      btnCancelarPlan.classList.add("hidden");
+    }
+
+    btnCancelarPlan?.addEventListener("click", resetFormPlan);
+
+    function sincronizarSelectorPlanesEstudiante() {
+      const sel = document.getElementById("usr-plan-select");
+      if (!sel) return;
+      const previo = sel.value;
+      sel.innerHTML = `<option value="">-- Custom / Manual Price --</option>`;
+      planesCatalogoCache.forEach((pl, idx) => {
+        const val = pl.id || pl.codigo || `plan_${idx}`;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = `${pl.nombre} (${pl.duracionMinutos}m · USD ${Number(pl.precioMensualUsd || 0).toFixed(0)}/mo)`;
+        sel.appendChild(opt);
+      });
+      if (previo) sel.value = previo;
+    }
+
+    document.getElementById("usr-plan-select")?.addEventListener("change", (e) => {
+      const elegido = planesCatalogoCache.find((p) => (p.id || p.codigo) === e.target.value);
+      if (!elegido) return;
+      document.getElementById("usr-precio-usd").value = Number(elegido.precioMensualUsd || 0);
+      document.getElementById("usr-duracion-min").value = Number(elegido.duracionMinutos || 45);
+      document.getElementById("usr-sesiones-total").value = Number(elegido.sesionesMes || 8);
+      document.getElementById("usr-paquete").value = `${elegido.nombre} · ${elegido.duracionMinutos} min · USD ${Number(elegido.precioMensualUsd || 0).toFixed(0)}/mo`;
+    });
+
+    function renderizarCatalogoPlanes() {
+      const cont = document.getElementById("lista-planes-catalogo");
+      const statPlanes = document.getElementById("stat-planes-activos");
+      if (statPlanes) {
+        statPlanes.textContent = String(planesCatalogoCache.filter((p) => p.activo !== false).length);
+      }
+      sincronizarSelectorPlanesEstudiante();
+      if (!cont) return;
+      if (!planesCatalogoCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No plans configured yet.</p>`;
+        return;
+      }
+      cont.innerHTML = "";
+      planesCatalogoCache.forEach((pl) => {
+        const aprobado = (pl.estadoAprobacion || "aprobado") === "aprobado";
+        const precioFmt = `USD ${Number(pl.precioMensualUsd || 0).toFixed(2)}`;
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-yana-navy text-sm">${pl.nombre}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${precioFmt}/mo</span>
+              <span class="px-2.5 py-0.5 rounded-full font-semibold ${aprobado ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">
+                ${aprobado ? "Approved" : "Pending"}
+              </span>
+            </div>
+            <p class="text-slate-600">${pl.categoria || "Entrenamiento personalizado"} · <strong>${pl.duracionMinutos || 45} min</strong> · ${pl.sesionesMes || 8} sessions/mo</p>
+            ${pl.alcance ? `<p class="text-[11px] text-slate-500">${pl.alcance}</p>` : ""}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-aprobar-plan class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full font-semibold">
+              ${aprobado ? "Set Draft" : "Approve"}
+            </button>
+            <button type="button" data-editar-plan class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">
+              Edit Price/Plan
+            </button>
+            <button type="button" data-eliminar-plan class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">
+              Delete
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-aprobar-plan]").addEventListener("click", async () => {
+          const nuevoEstado = aprobado ? "borrador" : "aprobado";
+          if (pl.id) {
+            await updateDoc(doc(db, "planes_academia", pl.id), { estadoAprobacion: nuevoEstado, actualizadoEn: serverTimestamp() });
+          } else {
+            await addDoc(collection(db, "planes_academia"), { ...pl, estadoAprobacion: nuevoEstado, creadoEn: serverTimestamp() });
+          }
+        });
+
+        card.querySelector("[data-editar-plan]").addEventListener("click", () => {
+          document.getElementById("plan-doc-id").value = pl.id || "";
+          document.getElementById("plan-nombre").value = pl.nombre || "";
+          document.getElementById("plan-categoria").value = pl.categoria || "Entrenamiento personalizado";
+          document.getElementById("plan-precio-usd").value = Number(pl.precioMensualUsd || 0);
+          document.getElementById("plan-duracion-min").value = Number(pl.duracionMinutos || 45);
+          document.getElementById("plan-sesiones-mes").value = Number(pl.sesionesMes || 8);
+          document.getElementById("plan-aprobado").value = pl.estadoAprobacion || "aprobado";
+          document.getElementById("plan-alcance").value = pl.alcance || "";
+          document.getElementById("titulo-form-plan").textContent = `Editing plan: ${pl.nombre}`;
+          btnCancelarPlan.classList.remove("hidden");
+        });
+
+        card.querySelector("[data-eliminar-plan]").addEventListener("click", async () => {
+          if (!confirm(`Delete plan "${pl.nombre}"?`)) return;
+          if (pl.id) {
+            await deleteDoc(doc(db, "planes_academia", pl.id));
+          } else {
+            planesCatalogoCache = planesCatalogoCache.filter((x) => x.nombre !== pl.nombre);
+            renderizarCatalogoPlanes();
+          }
+        });
+
+        cont.appendChild(card);
+      });
+    }
+
+    formPlanPrecio?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const docId = document.getElementById("plan-doc-id").value.trim();
+      const payload = {
+        nombre: document.getElementById("plan-nombre").value.trim(),
+        categoria: document.getElementById("plan-categoria").value,
+        precioMensualUsd: Number(document.getElementById("plan-precio-usd").value || 0),
+        duracionMinutos: Number(document.getElementById("plan-duracion-min").value || 45),
+        sesionesMes: Number(document.getElementById("plan-sesiones-mes").value || 8),
+        estadoAprobacion: document.getElementById("plan-aprobado").value,
+        alcance: document.getElementById("plan-alcance").value.trim(),
+        activo: true,
+        actualizadoEn: serverTimestamp()
+      };
+      if (docId) {
+        await updateDoc(doc(db, "planes_academia", docId), payload);
+        msgPlanPrecio.textContent = `Plan "${payload.nombre}" updated (USD ${payload.precioMensualUsd.toFixed(2)}).`;
+      } else {
+        await addDoc(collection(db, "planes_academia"), { ...payload, creadoEn: serverTimestamp() });
+        msgPlanPrecio.textContent = `Plan "${payload.nombre}" created and saved to catalog.`;
+      }
+      resetFormPlan();
+    });
+
+    document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async () => {
+      if (!confirm("Seed the 6 official LIYA Core / Business plans into Firestore?")) return;
+      for (const pl of PLANES_BASE_LIYA) {
+        const existe = planesCatalogoCache.some((x) => x.nombre.toLowerCase() === pl.nombre.toLowerCase());
+        if (!existe) {
+          await addDoc(collection(db, "planes_academia"), { ...pl, creadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
+        }
+      }
+      msgPlanPrecio.textContent = "Official LIYA training & business plans synced to Firestore.";
+    });
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      if (snap.empty) {
+        planesCatalogoCache = [...PLANES_BASE_LIYA];
+      } else {
+        const docs = [];
+        snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
+        planesCatalogoCache = docs;
+      }
+      renderizarCatalogoPlanes();
+    });
+
+    // =========================================================
+    // 0B. INSTITUTIONAL REQUESTS & LIYA PURPOSE + TEACHER ASSIGNMENTS
+    // =========================================================
+    function sincronizarSelectoresInstitucionales() {
+      const selSol = document.getElementById("asig-inst-solicitud");
+      const selProf = document.getElementById("asig-inst-profesor");
+      if (selSol) {
+        const prev = selSol.value;
+        selSol.innerHTML = `<option value="">-- Optional / General Institutional --</option>`;
+        solicitudesInstCache.forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s.id;
+          opt.textContent = `${s.institucion || "Institution"} · ${s.paqueteInstitucional || ""}`;
+          selSol.appendChild(opt);
+        });
+        selSol.value = prev;
+      }
+      if (selProf) {
+        const prevP = selProf.value;
+        selProf.innerHTML = `<option value="">-- Choose a teacher --</option>`;
+        listaUsuariosCache.filter((u) => u.rol === "profesor" && u.activo !== false).forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = `${d.nombre} (${d.email})`;
+          selProf.appendChild(opt);
+        });
+        selProf.value = prevP;
+      }
+    }
+
+    onSnapshot(query(collection(db, "solicitudes_institucionales"), orderBy("creadoEn", "desc")), (snap) => {
+      solicitudesInstCache = [];
+      snap.forEach((d) => solicitudesInstCache.push({ id: d.id, ...d.data() }));
+      document.getElementById("count-institucionales").textContent = String(solicitudesInstCache.length);
+      sincronizarSelectoresInstitucionales();
+
+      const cont = document.getElementById("lista-solicitudes-institucionales");
+      if (!cont) return;
+      if (!solicitudesInstCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No institutional requests submitted yet.</p>`;
+        return;
+      }
+
+      cont.innerHTML = "";
+      solicitudesInstCache.forEach((s) => {
+        const purpose = s.liyaPurpose || {};
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-yana-navy text-sm">${s.institucion || "Institution"} · <span class="text-yana-gold">${s.paqueteInstitucional || ""}</span></p>
+              <p class="text-[11px] text-slate-600">City: <strong>${s.ciudad || "-"}</strong> · Contact: <strong>${s.contacto || "-"}</strong> (${s.canalContacto || "-"})</p>
+            </div>
+            <select data-estado-inst="${s.id}" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-semibold">
+              <option value="nueva" ${(s.estado || "nueva") === "nueva" ? "selected" : ""}>nueva</option>
+              <option value="en_propuesta" ${s.estado === "en_propuesta" ? "selected" : ""}>en_propuesta</option>
+              <option value="aprobada" ${s.estado === "aprobada" ? "selected" : ""}>aprobada</option>
+              <option value="cerrada" ${s.estado === "cerrada" ? "selected" : ""}>cerrada</option>
+            </select>
+          </div>
+          <p class="text-slate-700">${s.necesidades || ""}</p>
+          <div class="bg-white/90 border border-yana-gold/40 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span>
+              <strong>LIYA Purpose:</strong> 1 sponsored student (3 months) + 2 rural public school visits · Status: <strong>${purpose.estadoApadrinamiento || "pendiente_asignacion"}</strong>
+            </span>
+            <button type="button" data-purpose-toggle="${s.id}" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-1 rounded-full">
+              Toggle Purpose Status
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-estado-inst]").addEventListener("change", async (e) => {
+          await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
+            estado: e.target.value,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        card.querySelector("[data-purpose-toggle]").addEventListener("click", async () => {
+          const next = (purpose.estadoApadrinamiento || "pendiente_asignacion") === "pendiente_asignacion"
+            ? "en_curso_y_visitas_programadas"
+            : "pendiente_asignacion";
+          await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
+            "liyaPurpose.estadoApadrinamiento": next,
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        cont.appendChild(card);
+      });
+    });
+
+    document.getElementById("form-asignacion-institucional")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const profesorId = document.getElementById("asig-inst-profesor").value;
+      const prof = mapaUsuarios[profesorId];
+      if (!prof) return;
+      const solId = document.getElementById("asig-inst-solicitud").value || null;
+      const sol = solicitudesInstCache.find((x) => x.id === solId);
+
+      await addDoc(collection(db, "asignaciones_institucionales"), {
+        solicitudId: solId,
+        institucion: sol?.institucion || "Institutional / Rural Purpose",
+        paqueteInstitucional: sol?.paqueteInstitucional || "LIYA Institutional Excellence Program",
+        profesorId,
+        profesorEmail: prof.email || "",
+        profesorNombre: prof.nombre || prof.email || "",
+        tipoActividad: document.getElementById("asig-inst-tipo").value,
+        fechaPeriodo: document.getElementById("asig-inst-fecha").value.trim(),
+        notasAcademicas: document.getElementById("asig-inst-notas").value.trim(),
+        estado: "asignada",
+        creadoEn: serverTimestamp()
+      });
+
+      e.target.reset();
+      document.getElementById("msg-asig-institucional").textContent = `Institutional assignment sent to ${prof.nombre || prof.email}.`;
+    });
+
+    onSnapshot(query(collection(db, "asignaciones_institucionales"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-asignaciones-institucionales");
+      if (!cont) return;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No institutional teacher assignments created yet.</p>`;
+        return;
+      }
+      cont.innerHTML = "";
+      snap.forEach((d) => {
+        const a = d.data();
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
+        div.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy text-sm">${a.tipoActividad || "Activity"} · <span class="text-yana-gold">${a.institucion || ""}</span></p>
+            <p class="text-slate-600">Teacher: <strong>${a.profesorNombre || a.profesorEmail || a.profesorId}</strong> · Period: <strong>${a.fechaPeriodo || "-"}</strong></p>
+            <p class="text-slate-600">${a.notasAcademicas || ""}</p>
+          </div>
+          <button type="button" data-del-asig class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Remove</button>
+        `;
+        div.querySelector("[data-del-asig]").addEventListener("click", async () => {
+          await deleteDoc(doc(db, "asignaciones_institucionales", d.id));
+        });
+        cont.appendChild(div);
+      });
+    });
+
+    // =========================================================
+    // 1. STUDENTS, TEACHER ASSIGNMENT, CHANGES, PRICING & QUOTAS
+    // =========================================================
+    const formUsuario = document.getElementById("form-usuario");
+    const btnLimpiarUsuario = document.getElementById("btn-limpiar-usuario");
+    const msgUsuario = document.getElementById("msg-usuario");
+    const usrEmailInput = document.getElementById("usr-email");
+    const usrUidInput = document.getElementById("usr-uid");
+
+    usrEmailInput.addEventListener("blur", () => autocompletarUidPorCorreo(usrEmailInput.value, usrUidInput));
+
+    function poblarSelectDocentesUsuario() {
+      const sel = document.getElementById("usr-docente-asignado");
+      if (!sel) return;
+      const previo = sel.value;
+      const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+      sel.innerHTML = `<option value="">-- Unassigned --</option>`;
+      docentes.forEach((docente) => {
+        const idDoc = docente.uid || docente.id;
+        const opt = document.createElement("option");
+        opt.value = idDoc;
+        opt.textContent = `${docente.nombre || docente.email} (${docente.idioma || "General"})`;
+        sel.appendChild(opt);
+      });
+      if (previo) sel.value = previo;
+    }
+
+    async function registrarHistorialCambioDocente({
+      estudianteId,
+      estudianteNombre,
+      docenteAnteriorId,
+      docenteAnteriorNombre,
+      docenteNuevoId,
+      docenteNuevoNombre,
+      motivo,
+      origen
+    }) {
+      await addDoc(collection(db, "cambios_docente"), {
+        estudianteId,
+        estudianteNombre: estudianteNombre || "",
+        docenteAnteriorId: docenteAnteriorId || null,
+        docenteAnteriorNombre: docenteAnteriorNombre || "Unassigned",
+        docenteNuevoId: docenteNuevoId || null,
+        docenteNuevoNombre: docenteNuevoNombre || "Unassigned",
+        motivo: motivo || "",
+        origen,
+        cambiadoPor: auth.currentUser?.uid || "admin",
+        creadoEn: serverTimestamp()
+      });
+    }
+
+    async function aplicarAsignacionDocente({
+      estudianteId,
+      nuevoDocenteId,
+      motivo = "",
+      origen = "admin_directo",
+      resolverSolicitudEstado = null
+    }) {
+      const est = listaUsuariosCache.find((u) => (u.uid || u.id) === estudianteId || u.id === estudianteId);
+      if (!est) return;
+      const targetDocId = est.id || estudianteId;
+
+      const prof = nuevoDocenteId
+        ? listaUsuariosCache.find((u) => (u.uid || u.id) === nuevoDocenteId || u.id === nuevoDocenteId)
+        : null;
+
+      const anteriorId = est.docenteAsignadoId || null;
+      const anteriorNombre = est.docenteAsignadoNombre || "Unassigned";
+      const nuevoId = prof ? (prof.uid || prof.id) : null;
+      const nuevoNombre = prof ? (prof.nombre || prof.email) : "";
+      const nuevoEmail = prof ? (prof.email || "") : "";
+      const nuevoIdioma = prof ? (prof.idioma || est.idioma || "") : (est.idioma || "");
+
+      const payload = {
+        docenteAsignadoId: nuevoId,
+        docenteAsignadoNombre: nuevoNombre,
+        docenteAsignadoEmail: nuevoEmail,
+        docenteAsignadoIdioma: nuevoIdioma,
+        actualizadoEn: serverTimestamp()
+      };
+
+      if (resolverSolicitudEstado && est.solicitudCambioDocente) {
+        payload.solicitudCambioDocente = {
+          ...est.solicitudCambioDocente,
+          estado: resolverSolicitudEstado,
+          resueltoEn: serverTimestamp()
+        };
+      }
+
+      await setDoc(doc(db, "usuarios", targetDocId), payload, { merge: true });
+
+      if (anteriorId !== nuevoId) {
+        await registrarHistorialCambioDocente({
+          estudianteId: targetDocId,
+          estudianteNombre: est.nombre || est.email,
+          docenteAnteriorId: anteriorId,
+          docenteAnteriorNombre: anteriorNombre,
+          docenteNuevoId: nuevoId,
+          docenteNuevoNombre: nuevoNombre || "Unassigned",
+          motivo,
+          origen
+        });
+      }
+    }
+
+    function renderizarSolicitudesCambioDocente() {
+      const cont = document.getElementById("lista-solicitudes-cambio-docente");
+      if (!cont) return;
+
+      const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+      const estudiantes = listaUsuariosCache.filter((u) => u.rol === "estudiante");
+      const pendientes = estudiantes.filter((e) => e.solicitudCambioDocente?.estado === "pendiente");
+
+      const badgeCambios = document.getElementById("count-cambios-docente");
+      if (badgeCambios) badgeCambios.textContent = String(pendientes.length);
+
+      let html = "";
+
+      if (pendientes.length === 0) {
+        html += `<p class="text-slate-500">No pending teacher change requests from students.</p>`;
+      } else {
+        html += `<h4 class="font-bold text-yana-navy text-sm mb-2">Pending Change Requests (${pendientes.length})</h4>`;
+        pendientes.forEach((est) => {
+          const idEst = est.id || est.uid;
+          const sol = est.solicitudCambioDocente;
+          html += `
+            <div class="border border-amber-300 bg-amber-50/60 rounded-2xl p-4 space-y-1.5">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <p class="font-bold text-yana-navy text-sm">${est.nombre || est.email} <span class="text-xs font-normal text-slate-600">(${est.email || "-"})</span></p>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 font-bold uppercase text-[10px]">Pending Approval</span>
+              </div>
+              <p class="text-slate-700">Current Teacher: <strong>${est.docenteAsignadoNombre || "Unassigned"}</strong> → Requested Teacher: <strong class="text-yana-navy">${sol.docenteSolicitadoNombre || sol.docenteSolicitadoId}</strong></p>
+              <p class="text-slate-600">Reason: "${sol.motivo || "No reason provided"}"</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" class="btn-aprobar-cambio bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold"
+                  data-est="${idEst}" data-doc="${sol.docenteSolicitadoId}" data-motivo="${encodeURIComponent(sol.motivo || "")}">
+                  Approve &amp; Switch Teacher
+                </button>
+                <button type="button" class="btn-rechazar-cambio bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold"
+                  data-est="${idEst}">
+                  Reject Request
+                </button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (estudiantes.length > 0) {
+        html += `<h4 class="font-bold text-yana-navy text-sm mt-4 mb-2">Direct Teacher Assignment / Switch</h4>`;
+        estudiantes.forEach((est) => {
+          const idEst = est.id || est.uid;
+          const optionsHtml = [`<option value="">-- Unassigned --</option>`]
+            .concat(
+              docentes.map((d) => {
+                const idDoc = d.uid || d.id;
+                const selected = est.docenteAsignadoId === idDoc ? "selected" : "";
+                return `<option value="${idDoc}" ${selected}>${d.nombre || d.email}</option>`;
+              })
+            )
+            .join("");
+
+          html += `
+            <div class="border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-yana-navy">${est.nombre || est.email}</p>
+                <p class="text-slate-600">Assigned Teacher: <strong>${est.docenteAsignadoNombre || "Unassigned"}</strong></p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sel-reasignar-docente bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold" data-est="${idEst}">
+                  ${optionsHtml}
+                </select>
+                <button type="button" class="btn-guardar-reasignacion bg-yana-navy hover:bg-[#203868] text-yana-gold px-3.5 py-1.5 rounded-full font-semibold" data-est="${idEst}">
+                  Assign / Switch
+                </button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      cont.innerHTML = html;
+
+      cont.querySelectorAll(".btn-aprobar-cambio").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await aplicarAsignacionDocente({
+            estudianteId: btn.dataset.est,
+            nuevoDocenteId: btn.dataset.doc,
+            motivo: decodeURIComponent(btn.dataset.motivo || ""),
+            origen: "solicitud_alumno",
+            resolverSolicitudEstado: "aprobado"
+          });
+        });
+      });
+
+      cont.querySelectorAll(".btn-rechazar-cambio").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idEst = btn.dataset.est;
+          const est = listaUsuariosCache.find((u) => (u.uid || u.id) === idEst || u.id === idEst);
+          if (!est?.solicitudCambioDocente) return;
+          await setDoc(
+            doc(db, "usuarios", idEst),
+            {
+              solicitudCambioDocente: {
+                ...est.solicitudCambioDocente,
+                estado: "rechazado",
+                resueltoEn: serverTimestamp()
+              },
+              actualizadoEn: serverTimestamp()
+            },
+            { merge: true }
+          );
+        });
+      });
+
+      cont.querySelectorAll(".btn-guardar-reasignacion").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idEst = btn.dataset.est;
+          const sel = cont.querySelector(`.sel-reasignar-docente[data-est="${idEst}"]`);
+          const motivoInput = document.getElementById("usr-motivo-docente");
+          await aplicarAsignacionDocente({
+            estudianteId: idEst,
+            nuevoDocenteId: sel ? sel.value : "",
+            motivo: motivoInput ? motivoInput.value.trim() : "Admin teacher reassignment",
+            origen: "admin_directo"
+          });
+        });
+      });
+    }
+
+    onSnapshot(query(collection(db, "cambios_docente"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("historial-cambios-docente");
+      if (!cont) return;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No teacher changes recorded yet.</p>`;
+        return;
+      }
+      cont.innerHTML = "";
+      snap.forEach((d) => {
+        const h = d.data();
+        const fechaStr = h.creadoEn?.toDate ? h.creadoEn.toDate().toLocaleString() : "";
+        const div = document.createElement("div");
+        div.className = "border border-slate-200 bg-white rounded-xl p-3 flex flex-wrap justify-between items-center gap-2";
+        div.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy">${h.estudianteNombre || h.estudianteId} · <span class="text-xs font-normal text-slate-600">${h.origen || "admin_directo"}</span></p>
+            <p class="text-slate-700">${h.docenteAnteriorNombre || "Unassigned"} → <strong>${h.docenteNuevoNombre || "Unassigned"}</strong>${h.motivo ? ` · "${h.motivo}"` : ""}</p>
+          </div>
+          <span class="text-[11px] text-slate-500">${fechaStr}</span>
+        `;
+        cont.appendChild(div);
+      });
+    });
+
+    function resetFormUsuario() {
+      formUsuario.reset();
+      document.getElementById("usr-doc-id").value = "";
+      document.getElementById("usr-docente-asignado").value = "";
+      document.getElementById("usr-motivo-docente").value = "";
+      document.getElementById("usr-precio-usd").value = "85";
+      document.getElementById("usr-sesiones-total").value = "8";
+      document.getElementById("usr-sesiones-usadas").value = "0";
+      document.getElementById("usr-duracion-min").value = "45";
+      document.getElementById("usr-aprobacion-precio").value = "aprobado";
+      document.getElementById("titulo-form-usuario").textContent = "Create, Edit or Approve Student Plan, Assigned Teacher, Price & Quota";
+      btnLimpiarUsuario.classList.add("hidden");
+    }
+
+    btnLimpiarUsuario.addEventListener("click", resetFormUsuario);
+
+    formUsuario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      mostrarAviso(msgUsuario, "Saving profile, assigned teacher, approved price & quota...");
+      try {
+        const docIdExistente = document.getElementById("usr-doc-id").value.trim();
+        const uidInput = usrUidInput.value.trim();
+        const claveInput = document.getElementById("usr-password").value;
+        const nombre = document.getElementById("usr-nombre").value.trim();
+        const email = usrEmailInput.value.trim().toLowerCase();
+        const telefono = document.getElementById("usr-telefono").value.trim();
+        const rol = document.getElementById("usr-rol").value;
+        const idioma = document.getElementById("usr-idioma").value;
+        const nivel = document.getElementById("usr-nivel").value;
+        const docenteSeleccionadoId = document.getElementById("usr-docente-asignado").value;
+        const motivoDocente = document.getElementById("usr-motivo-docente").value.trim();
+        const planIdSeleccionado = document.getElementById("usr-plan-select").value;
+        const planObj = planesCatalogoCache.find((p) => (p.id || p.codigo) === planIdSeleccionado);
+        const precioAprobadoUsd = Number(document.getElementById("usr-precio-usd").value || 0);
+        const estadoAprobacionPrecio = document.getElementById("usr-aprobacion-precio").value;
+        const estadoFlujo = document.getElementById("usr-flujo").value;
+        const sesionesTotal = Number(document.getElementById("usr-sesiones-total").value || 8);
+        const sesionesUsadas = Number(document.getElementById("usr-sesiones-usadas").value || 0);
+        const duracionMinutos = Number(document.getElementById("usr-duracion-min").value || 45);
+        const paqueteNombre = document.getElementById("usr-paquete").value.trim()
+          || (planObj ? `${planObj.nombre} (${duracionMinutos}m · USD ${precioAprobadoUsd.toFixed(0)})` : "");
+        const activo = document.getElementById("usr-activo").value === "true";
+
+        const registroAnterior = listaUsuariosCache.find((u) => u.id === docIdExistente || (u.uid && u.uid === uidInput));
+        const candidatoUid = uidInput || docIdExistente;
+        const resultadoAuth = await asegurarCuentaAuth(email, claveInput, candidatoUid);
+        const uidFinal = resultadoAuth.uid;
+
+        const profObj = rol === "estudiante" && docenteSeleccionadoId
+          ? listaUsuariosCache.find((u) => (u.uid || u.id) === docenteSeleccionadoId || u.id === docenteSeleccionadoId)
+          : null;
+
+        const docenteAsignadoId = rol === "estudiante" ? (profObj ? (profObj.uid || profObj.id) : null) : null;
+        const docenteAsignadoNombre = rol === "estudiante" && profObj ? (profObj.nombre || profObj.email) : "";
+        const docenteAsignadoEmail = rol === "estudiante" && profObj ? (profObj.email || "") : "";
+        const docenteAsignadoIdioma = rol === "estudiante" && profObj ? (profObj.idioma || idioma) : "";
+
+        const payloadUsuario = {
+          uid: uidFinal,
+          nombre,
+          email,
+          telefono,
+          rol,
+          idioma,
+          nivel,
+          planId: planObj?.id || planIdSeleccionado || null,
+          planCodigo: planObj?.codigo || null,
+          precioPersonalizadoUsd: precioAprobadoUsd,
+          precioAprobadoUsd,
+          estadoAprobacionPrecio,
+          estadoFlujo,
+          estadoPago: estadoFlujo === "activo_pagado" ? "activo" : (estadoFlujo === "bloqueado_pago" ? "vencido" : "pendiente"),
+          pagoHabilitado: estadoAprobacionPrecio === "aprobado" && (estadoFlujo === "habilitado_pago" || estadoFlujo === "activo_pagado"),
+          clasesHabilitadas: estadoFlujo === "activo_pagado",
+          sesionesTotal,
+          sesionesUsadas,
+          duracionMinutos,
+          ...(paqueteNombre ? { paqueteNombre } : {}),
+          activo,
+          actualizadoEn: serverTimestamp()
+        };
+
+        if (rol === "estudiante") {
+          payloadUsuario.docenteAsignadoId = docenteAsignadoId;
+          payloadUsuario.docenteAsignadoNombre = docenteAsignadoNombre;
+          payloadUsuario.docenteAsignadoEmail = docenteAsignadoEmail;
+          payloadUsuario.docenteAsignadoIdioma = docenteAsignadoIdioma;
+          if (registroAnterior?.solicitudCambioDocente?.estado === "pendiente" &&
+              registroAnterior.solicitudCambioDocente.docenteSolicitadoId === docenteAsignadoId) {
+            payloadUsuario.solicitudCambioDocente = {
+              ...registroAnterior.solicitudCambioDocente,
+              estado: "aprobado",
+              resueltoEn: serverTimestamp()
+            };
+          }
+        }
+
+        await setDoc(doc(db, "usuarios", uidFinal), payloadUsuario, { merge: true });
+
+        if (rol === "estudiante") {
+          const anteriorDocId = registroAnterior?.docenteAsignadoId || null;
+          if (anteriorDocId !== docenteAsignadoId) {
+            await registrarHistorialCambioDocente({
+              estudianteId: uidFinal,
+              estudianteNombre: nombre || email,
+              docenteAnteriorId: anteriorDocId,
+              docenteAnteriorNombre: registroAnterior?.docenteAsignadoNombre || "Unassigned",
+              docenteNuevoId: docenteAsignadoId,
+              docenteNuevoNombre: docenteAsignadoNombre || "Unassigned",
+              motivo: motivoDocente || "Updated from student form",
+              origen: "admin_directo"
+            });
+          }
+        }
+
+        resetFormUsuario();
+        const detalleClave = resultadoAuth.creadaNueva ? ` · Temporary password: ${resultadoAuth.claveUsada}` : "";
+        mostrarAviso(msgUsuario, `${rol} saved · Teacher: ${docenteAsignadoNombre || "N/A"} · Price: USD ${precioAprobadoUsd.toFixed(2)} (${estadoAprobacionPrecio})${detalleClave}.`);
+      } catch (err) {
+        mostrarAviso(msgUsuario, err.message, true);
+      }
+    });
+
+    function renderListaUsuarios() {
+      const filtro = document.getElementById("filtro-rol-usuarios").value;
+      const cont = document.getElementById("lista-usuarios");
+      cont.innerHTML = "";
+      const filtrados = listaUsuariosCache.filter((u) => filtro === "todos" || u.rol === filtro);
+      if (!filtrados.length) {
+        cont.innerHTML = `<p class="text-slate-500">No users match this filter.</p>`;
+        return;
+      }
+      filtrados.forEach((u) => {
+        const suspendido = u.activo === false;
+        const uidVisible = u.uid || u.id;
+        const precioNum = Number(u.precioAprobadoUsd ?? u.precioPersonalizadoUsd ?? 0);
+        const estadoAprob = u.estadoAprobacionPrecio || "aprobado";
+        const docenteInfo = u.rol === "estudiante"
+          ? ` · Teacher: <strong class="text-yana-navy">${u.docenteAsignadoNombre || "Unassigned"}</strong>`
+          : "";
+        const quotaTexto = u.rol === "estudiante"
+          ? `${docenteInfo} · Price: <strong>USD ${precioNum.toFixed(2)}</strong> (${estadoAprob}) · Quota: <strong>${u.sesionesUsadas ?? 0}/${u.sesionesTotal ?? 8}</strong> (${u.estadoFlujo || u.estadoPago || "pendiente"})`
+          : "";
+
+        const row = document.createElement("div");
+        row.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/50 bg-[#FAF7F0]"} rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3`;
+        row.innerHTML = `
+          <div class="space-y-1">
+            <p class="font-bold text-yana-navy text-sm">
+              ${u.nombre || "Unnamed"}
+              <span class="text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold ml-1">${u.rol}</span>
+              ${suspendido ? '<span class="text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-rose-600 text-white ml-1">Suspended</span>' : ''}
+            </p>
+            <p class="text-slate-600">${u.email || ""} · Phone: ${u.telefono || "-"} · ${u.idioma || ""} <strong>${u.nivel || ""}</strong>${quotaTexto}</p>
+            <span class="font-mono text-[11px] bg-white border border-slate-300 text-slate-700 px-2 py-0.5 rounded inline-block">UID: ${uidVisible}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${u.rol === "estudiante" && estadoAprob !== "aprobado" ? `
+              <button data-aprobar-est class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full font-semibold">Approve Price</button>
+            ` : ""}
+            <button data-editar class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Edit / Teacher</button>
+            <button data-suspender class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">${suspendido ? "Reactivate" : "Suspend"}</button>
+            <button data-pago class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Toggle Billing</button>
+            <button data-eliminar class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+          </div>
+        `;
+
+        row.querySelector("[data-aprobar-est]")?.addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", u.id), {
+            estadoAprobacionPrecio: "aprobado",
+            pagoHabilitado: true,
+            estadoFlujo: u.estadoFlujo === "activo_pagado" ? "activo_pagado" : "habilitado_pago",
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        row.querySelector("[data-editar]").addEventListener("click", () => {
+          document.getElementById("usr-doc-id").value = u.id;
+          document.getElementById("usr-nombre").value = u.nombre || "";
+          usrEmailInput.value = u.email || "";
+          document.getElementById("usr-telefono").value = u.telefono || "";
+          document.getElementById("usr-rol").value = u.rol || "estudiante";
+          document.getElementById("usr-idioma").value = u.idioma || "Inglés";
+          document.getElementById("usr-nivel").value = u.nivel || "A1";
+          document.getElementById("usr-docente-asignado").value = u.docenteAsignadoId || "";
+          document.getElementById("usr-motivo-docente").value = "";
+          document.getElementById("usr-plan-select").value = u.planId || u.planCodigo || "";
+          document.getElementById("usr-precio-usd").value = precioNum || 85;
+          document.getElementById("usr-aprobacion-precio").value = estadoAprob;
+          document.getElementById("usr-flujo").value = u.estadoFlujo || "habilitado_pago";
+          document.getElementById("usr-sesiones-total").value = u.sesionesTotal ?? 8;
+          document.getElementById("usr-sesiones-usadas").value = u.sesionesUsadas ?? 0;
+          document.getElementById("usr-duracion-min").value = u.duracionMinutos ?? 45;
+          document.getElementById("usr-paquete").value = u.paqueteNombre || "";
+          document.getElementById("usr-activo").value = String(u.activo !== false);
+          document.getElementById("usr-password").value = "";
+          usrUidInput.value = esUidFirebaseAuthValido(u.uid) ? u.uid : "";
+          document.getElementById("titulo-form-usuario").textContent = `Editing user: ${u.nombre}`;
+          btnLimpiarUsuario.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        row.querySelector("[data-suspender]").addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", u.id), { activo: suspendido ? true : false, actualizadoEn: serverTimestamp() });
+        });
+
+        row.querySelector("[data-pago]").addEventListener("click", async () => {
+          const siguiente = u.estadoPago === "activo" ? "pendiente" : "activo";
+          await updateDoc(doc(db, "usuarios", u.id), {
+            estadoPago: siguiente,
+            estadoFlujo: siguiente === "activo" ? "activo_pagado" : "habilitado_pago",
+            clasesHabilitadas: siguiente === "activo",
+            actualizadoEn: serverTimestamp()
+          });
+        });
+
+        row.querySelector("[data-eliminar]").addEventListener("click", async () => {
+          if (!confirm(`Delete "${u.nombre}" from Firestore?`)) return;
+          await deleteDoc(doc(db, "usuarios", u.id));
+        });
+
+        cont.appendChild(row);
+      });
+    }
+
+    document.getElementById("filtro-rol-usuarios").addEventListener("change", renderListaUsuarios);
+
+    onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
+      const cont = document.getElementById("lista-evaluaciones-admin");
+      if (!cont) return;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No diagnostic evaluations submitted yet.</p>`;
+        return;
+      }
+      snap.forEach((d) => {
+        const ev = d.data();
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
+        div.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy">${ev.estudianteNombre || ev.estudianteEmail || "Student"} · <span class="text-yana-gold">${ev.nivelAsignado || ev.nivelSugerido || "Pending"}</span></p>
+            <p class="text-slate-600">Score: <strong>${ev.puntaje ?? ev.score ?? "N/A"}</strong> · Status: <strong>${ev.estado || "pendiente_revision"}</strong></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-white border font-semibold">${ev.idioma || "Inglés"}</span>
+        `;
+        cont.appendChild(div);
+      });
+    });
+
+    // =========================================================
+    // 2. TEACHERS & SCHEDULE / CLASS ASSIGNMENT
+    // =========================================================
+    const formDocente = document.getElementById("form-docente");
+    const btnCancelarDocente = document.getElementById("btn-cancelar-docente");
+    const msgDocente = document.getElementById("msg-docente");
+    const docEmailInput = document.getElementById("doc-email");
+    const docUidInput = document.getElementById("doc-uid");
+
+    docEmailInput.addEventListener("blur", () => autocompletarUidPorCorreo(docEmailInput.value, docUidInput));
+
+    function resetFormDocente() {
+      formDocente.reset();
+      document.getElementById("doc-id").value = "";
+      document.getElementById("titulo-form-docente").textContent = "Register / Edit Teacher";
+      btnCancelarDocente.classList.add("hidden");
+    }
+
+    btnCancelarDocente.addEventListener("click", resetFormDocente);
+
+    formDocente.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      mostrarAviso(msgDocente, "Registering teacher and creating access...");
+      try {
+        const idExistente = document.getElementById("doc-id").value.trim();
+        const uidInput = docUidInput.value.trim();
+        const claveInput = document.getElementById("doc-password").value;
+        const nombre = document.getElementById("doc-nombre").value.trim();
+        const email = docEmailInput.value.trim().toLowerCase();
+        const telefono = document.getElementById("doc-telefono").value.trim();
+        const idioma = document.getElementById("doc-idioma").value;
+
+        const candidatoUid = uidInput || idExistente;
+        const resultadoAuth = await asegurarCuentaAuth(email, claveInput, candidatoUid);
+        const uidFinal = resultadoAuth.uid;
+
+        await setDoc(doc(db, "usuarios", uidFinal), {
+          uid: uidFinal,
+          nombre,
+          email,
+          telefono,
+          rol: "profesor",
+          idioma,
+          nivel: "Todos",
+          estadoPago: "activo",
+          activo: true,
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+
+        resetFormDocente();
+        const envioClaveMsg = resultadoAuth.creadaNueva ? ` · Temporary password: ${resultadoAuth.claveUsada}` : "";
+        mostrarAviso(msgDocente, `Teacher registered and enabled for sign-in${envioClaveMsg}.`);
+      } catch (err) {
+        mostrarAviso(msgDocente, err.message, true);
+      }
+    });
+
+    document.getElementById("form-asignar-clase").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-asignar-clase");
+      msg.textContent = "Assigning class...";
+      try {
+        const profesorId = document.getElementById("asig-docente").value;
+        const docente = mapaUsuarios[profesorId];
+        if (!docente) throw new Error("Please select a valid teacher.");
+        const horarioId = document.getElementById("asig-horario").value || null;
+        const horarioTexto = horarioId ? document.getElementById("asig-horario").selectedOptions[0].textContent : "Custom schedule";
+        const fechaISO = document.getElementById("asig-fecha").value;
+        const meetUrl = document.getElementById("asig-zoom").value.trim();
+
+        await addDoc(collection(db, "clases"), {
+          titulo: document.getElementById("asig-titulo").value.trim(),
+          idioma: docente.idioma || "Inglés",
+          nivel: document.getElementById("asig-nivel").value,
+          profesorId,
+          profesorNombre: docente.nombre || docente.email,
+          horarioId,
+          horarioTexto,
+          fechaHora: Timestamp.fromDate(new Date(fechaISO)),
+          meetUrl,
+          zoomUrl: meetUrl,
+          toleranciaMinutos: 5,
+          estado: "programada",
+          creadoEn: serverTimestamp()
+        });
+
+        e.target.reset();
+        msg.textContent = `Schedule and class assigned to ${docente.nombre}.`;
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    function renderDocentes(docentes) {
+      const selectDoc = document.getElementById("asig-docente");
+      const valorPrevio = selectDoc.value;
+      selectDoc.innerHTML = `<option value="">-- Choose a teacher --</option>`;
+      sincronizarSelectoresInstitucionales();
+
+      const cont = document.getElementById("lista-docentes");
+      cont.innerHTML = "";
+      if (!docentes.length) {
+        cont.innerHTML = `<p class="text-slate-500">No teachers registered yet.</p>`;
+        return;
+      }
+
+      docentes.forEach((d) => {
+        if (d.activo !== false) {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = `${d.nombre} (${d.idioma || "Inglés"})`;
+          selectDoc.appendChild(opt);
+        }
+
+        const suspendido = d.activo === false;
+        const uidVisible = d.uid || d.id;
+        const card = document.createElement("div");
+        card.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/50 bg-[#FAF7F0]"} rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2`;
+        card.innerHTML = `
+          <div class="space-y-1">
+            <p class="font-bold text-yana-navy text-sm">
+              ${d.nombre} <span class="text-xs text-yana-gold">[${d.idioma || "Inglés"}]</span>
+              ${suspendido ? '<span class="text-[10px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full ml-1">Suspended</span>' : ''}
+            </p>
+            <p class="text-slate-600">${d.email} · Phone: ${d.telefono || "-"}</p>
+            <p class="font-mono text-[11px] text-slate-500">UID: ${uidVisible}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-edit-doc class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Edit</button>
+            <button data-susp-doc class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">${suspendido ? "Activate" : "Suspend"}</button>
+            <button data-del-doc class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+          </div>
+        `;
+
+        card.querySelector("[data-edit-doc]").addEventListener("click", () => {
+          document.getElementById("doc-id").value = d.id;
+          document.getElementById("doc-nombre").value = d.nombre || "";
+          docEmailInput.value = d.email || "";
+          document.getElementById("doc-telefono").value = d.telefono || "";
+          document.getElementById("doc-idioma").value = d.idioma || "Inglés";
+          document.getElementById("doc-password").value = "";
+          docUidInput.value = esUidFirebaseAuthValido(d.uid) ? d.uid : "";
+          document.getElementById("titulo-form-docente").textContent = `Editing teacher: ${d.nombre}`;
+          btnCancelarDocente.classList.remove("hidden");
+        });
+
+        card.querySelector("[data-susp-doc]").addEventListener("click", async () => {
+          await updateDoc(doc(db, "usuarios", d.id), { activo: suspendido ? true : false, actualizadoEn: serverTimestamp() });
+        });
+
+        card.querySelector("[data-del-doc]").addEventListener("click", async () => {
+          if (!confirm(`Delete teacher "${d.nombre}"?`)) return;
+          await deleteDoc(doc(db, "usuarios", d.id));
+        });
+
+        cont.appendChild(card);
+      });
+
+      selectDoc.value = valorPrevio;
+    }
+
+    onSnapshot(collection(db, "usuarios"), (snap) => {
+      listaUsuariosCache = [];
+      let totalEst = 0;
+      snap.forEach((docSnap) => {
+        const data = { id: docSnap.id, ...docSnap.data() };
+        listaUsuariosCache.push(data);
+        mapaUsuarios[docSnap.id] = data;
+        if (data.uid) mapaUsuarios[data.uid] = data;
+        if (data.rol === "estudiante") totalEst++;
+      });
+      document.getElementById("stat-estudiantes").textContent = totalEst;
+      poblarSelectDocentesUsuario();
+      renderizarSolicitudesCambioDocente();
+      renderListaUsuarios();
+      renderDocentes(listaUsuariosCache.filter((u) => u.rol === "profesor"));
+    });
+
+    // =========================================================
+    // 2B. GRADES, GOOGLE DRIVE SHEETS & FACULTY TICKETS SYNC
+    // =========================================================
+    onSnapshot(collection(db, "planillas_drive_admin"), (snap) => {
+      const cont = document.getElementById("lista-drive-admin");
+      if (!cont) return;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No Google Drive sheets shared by teachers yet.</p>`;
+        return;
+      }
+      snap.forEach((d) => {
+        const item = d.data();
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2";
+        card.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy text-sm">${item.titulo || "Google Drive Sheet"}</p>
+            <p class="text-slate-600">Teacher: <strong>${item.profesorEmail || item.profesorId}</strong> · Status: <strong>${item.estadoAdmin || "synced"}</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-preview class="bg-yana-navy text-yana-gold px-3.5 py-1.5 rounded-full font-semibold">Embed Preview</button>
+            <a href="${item.urlOriginal || "#"}" target="_blank" rel="noopener" class="bg-yana-gold text-yana-navy px-3.5 py-1.5 rounded-full font-semibold">Open ↗</a>
+          </div>
+        `;
+        card.querySelector("[data-preview]").addEventListener("click", () => {
+          document.getElementById("visor-drive-admin-wrap").classList.remove("hidden");
+          document.getElementById("visor-drive-admin-titulo").textContent = item.titulo || "Google Drive Sheet";
+          document.getElementById("visor-drive-admin-ext").href = item.urlOriginal || "#";
+          document.getElementById("iframe-drive-admin").src = item.urlEmbed || item.urlOriginal || "about:blank";
+        });
+        cont.appendChild(card);
+      });
+    });
+
+    onSnapshot(query(collection(db, "calificaciones"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-calificaciones-admin");
+      if (!cont) return;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No grades recorded yet.</p>`;
+        return;
+      }
+      snap.forEach((d) => {
+        const c = d.data();
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
+        div.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy">${c.estudianteNombre || "Student"} · <span class="text-yana-gold">${c.actividad}</span></p>
+            <p class="text-slate-600">Teacher: <strong>${c.profesorEmail || c.profesorId}</strong> · ${c.tituloClase || ""} ${c.observacion ? `· "${c.observacion}"` : ""}</p>
+          </div>
+          <span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full text-sm">${c.nota}</span>
+        `;
+        cont.appendChild(div);
+      });
+    });
+
+    onSnapshot(query(collection(db, "solicitudes_admin"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-tickets-admin");
+      const countEl = document.getElementById("count-tickets-prof");
+      if (countEl) countEl.textContent = String(snap.size);
+      if (!cont) return;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No tickets or escalations submitted by teachers yet.</p>`;
+        return;
+      }
+      snap.forEach((d) => {
+        const t = d.data();
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-yana-navy text-sm">${t.tipo} ${t.estudianteNombre ? `· Student: ${t.estudianteNombre}` : ""}</p>
+              <p class="text-[11px] text-slate-600">Teacher: <strong>${t.profesorEmail || t.profesorId}</strong></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">${t.estado || "In progress"}</span>
+          </div>
+          <p class="text-slate-700">${t.mensaje}</p>
+          ${t.evidenciaUrl ? `<a href="${t.evidenciaUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-semibold">Open evidence →</a>` : ""}
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button data-estado="Resolved" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold">Mark Resolved</button>
+            <button data-estado="In progress" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-3.5 py-1 rounded-full font-semibold">In Progress</button>
+            <button data-estado="Rejected" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold">Reject</button>
+          </div>
+        `;
+        card.querySelectorAll("button[data-estado]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            await updateDoc(doc(db, "solicitudes_admin", d.id), { estado: btn.dataset.estado, actualizadoEn: serverTimestamp() });
+          });
+        });
+        cont.appendChild(card);
+      });
+    });
+
+    // =========================================================
+    // 3. SCHEDULES MANAGEMENT
+    // =========================================================
+    document.getElementById("form-horario").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-horario");
+      msg.textContent = "Saving schedule...";
+      try {
+        await addDoc(collection(db, "horarios"), {
+          nombre: document.getElementById("hor-nombre").value.trim(),
+          dias: document.getElementById("hor-dias").value.trim(),
+          horaInicio: document.getElementById("hor-inicio").value,
+          horaFin: document.getElementById("hor-fin").value,
+          idioma: document.getElementById("hor-idioma").value,
+          nivel: document.getElementById("hor-nivel").value,
+          creadoEn: serverTimestamp()
+        });
+        e.target.reset();
+        msg.textContent = "Schedule created successfully.";
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    onSnapshot(query(collection(db, "horarios"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-horarios");
+      const selectHor = document.getElementById("asig-horario");
+      selectHor.innerHTML = `<option value="">-- No fixed block / Custom --</option>`;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No schedules created yet.</p>`;
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const h = docSnap.data();
+        const etiqueta = `${h.nombre} (${h.dias} · ${h.horaInicio} - ${h.horaFin})`;
+        const opt = document.createElement("option");
+        opt.value = docSnap.id;
+        opt.textContent = etiqueta;
+        selectHor.appendChild(opt);
+
+        const item = document.createElement("div");
+        item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex items-center justify-between gap-2";
+        item.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy text-sm">${h.nombre} <span class="text-xs text-yana-gold">[${h.idioma} ${h.nivel}]</span></p>
+            <p class="text-slate-600">${h.dias} · ${h.horaInicio} to ${h.horaFin}</p>
+          </div>
+          <button class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+        `;
+        item.querySelector("button").addEventListener("click", async () => {
+          if (!confirm(`Delete schedule "${h.nombre}"?`)) return;
+          await deleteDoc(doc(db, "horarios", docSnap.id));
+        });
+        cont.appendChild(item);
+      });
+    });
+
+    // =========================================================
+    // 4. SCHEDULED CLASSES & FULL ATTENDANCE LOG
+    // =========================================================
+    function escucharAsistenciaClase(claseId, callback) {
+      if (typeof profMod.observarAsistenciaDeClase === "function") {
+        return profMod.observarAsistenciaDeClase(claseId, callback);
+      }
+      const q = query(collection(db, "asistencias"), where("claseId", "==", claseId));
+      return onSnapshot(q, (snap) => {
+        let profesor = null;
+        const estudiantes = [];
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          if (item.rol === "profesor") profesor = item;
+          else estudiantes.push(item);
+        });
+        callback({ profesor, estudiantes });
+      });
+    }
+
+    let unsubAsist = null;
+    onSnapshot(query(collection(db, "clases"), orderBy("fechaHora", "desc")), (snap) => {
+      document.getElementById("stat-clases").textContent = snap.size;
+      const cont = document.getElementById("lista-clases-admin");
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No classes scheduled yet.</p>`;
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const c = docSnap.data();
+        mapaClases[docSnap.id] = c;
+        const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
+        const docNombre = c.profesorNombre || mapaUsuarios[c.profesorId]?.nombre || c.profesorId || "Unassigned";
+
+        const item = document.createElement("div");
+        item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2";
+        item.innerHTML = `
+          <div>
+            <p class="font-bold text-yana-navy text-sm">${c.titulo} <span class="text-xs text-yana-gold">[${c.idioma} ${c.nivel}]</span></p>
+            <p class="text-slate-600">Teacher: <strong>${docNombre}</strong> · ${fechaStr} ${c.horarioTexto ? `· (${c.horarioTexto})` : ""}</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-ver class="bg-yana-navy hover:bg-[#203868] text-white px-3.5 py-1.5 rounded-full font-semibold">View Attendance</button>
+            <button data-del-clase class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-full font-semibold">Delete</button>
+          </div>
+        `;
+
+        item.querySelector("[data-ver]").addEventListener("click", () => {
+          if (unsubAsist) unsubAsist();
+          document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
+          unsubAsist = escucharAsistenciaClase(docSnap.id, ({ profesor, estudiantes }) => {
+            const profDiv = document.getElementById("admin-asist-profesor");
+            if (profesor) {
+              const hP = profesor.horaIngreso?.toDate ? profesor.horaIngreso.toDate().toLocaleTimeString() : "";
+              profDiv.innerHTML = `<strong>Teacher (${docNombre}):</strong> Joined at <strong>${hP}</strong> (${profesor.estado})`;
+            } else {
+              profDiv.innerHTML = `<strong>Teacher (${docNombre}):</strong> No Google Meet check-in recorded.`;
+            }
+            const ul = document.getElementById("admin-asist-estudiantes");
+            ul.innerHTML = estudiantes.length
+              ? estudiantes.map((est) => {
+                  const hE = est.horaIngreso?.toDate ? est.horaIngreso.toDate().toLocaleTimeString() : "";
+                  return `<li class="flex justify-between border-b border-slate-200 pb-1"><span>${est.nombreUsuario}</span><span>${hE} · <strong>${est.estado}</strong></span></li>`;
+                }).join("")
+              : `<li class="text-slate-500">No students checked in for this class.</li>`;
+          });
+        });
+
+        item.querySelector("[data-del-clase]").addEventListener("click", async () => {
+          if (!confirm(`Delete class "${c.titulo}"?`)) return;
+          await deleteDoc(doc(db, "clases", docSnap.id));
+        });
+
+        cont.appendChild(item);
+      });
+    });
+
+    onSnapshot(query(collection(db, "asistencias"), orderBy("horaIngreso", "desc")), (snap) => {
+      const tbody = document.getElementById("tabla-asistencia-total");
+      tbody.innerHTML = "";
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-3 text-slate-500">No attendance records yet.</td></tr>`;
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const a = docSnap.data();
+        const claseInfo = mapaClases[a.claseId] || {};
+        const docenteAsignado = claseInfo.profesorNombre || mapaUsuarios[claseInfo.profesorId]?.nombre || "-";
+        const horaStr = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "-";
+        const badgeEstado = a.estado === "a_tiempo" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-[#FAF7F0]";
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-yana-navy">${a.tituloClase || claseInfo.titulo || a.claseId}</td>
+          <td class="p-3 text-slate-700">${docenteAsignado}</td>
+          <td class="p-3 font-semibold">${a.nombreUsuario || a.emailUsuario || a.usuarioId}</td>
+          <td class="p-3 uppercase text-[11px] font-bold">${a.rol || "estudiante"}</td>
+          <td class="p-3 text-slate-600">${horaStr}</td>
+          <td class="p-3"><span class="px-2.5 py-0.5 rounded-full font-bold ${badgeEstado}">${a.estado}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    });
+
+    // =========================================================
+    // 5. BILLING VALIDATION
+    // =========================================================
+    onSnapshot(query(collection(db, "pagos"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-pagos");
+      cont.innerHTML = "";
+      let pendientes = 0;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-xs text-slate-500">No payment records found yet.</p>`;
+        document.getElementById("stat-pagos-pendientes").textContent = "0";
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const p = docSnap.data();
+        if (p.estado === "pendiente") pendientes++;
+        const badgeColor = p.estado === "aprobado" ? "bg-emerald-100 text-emerald-800" : p.estado === "rechazado" ? "bg-rose-100 text-rose-800" : "bg-[#efe2c4] text-yana-navy";
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2 text-xs";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm text-yana-navy">$${Number(p.monto || 0).toFixed(2)} · ${p.cursoNombre || ""}</span>
+            <span class="px-2.5 py-0.5 rounded-full font-bold uppercase ${badgeColor}">${p.estado}</span>
+          </div>
+          <p class="text-slate-700">Student: <strong>${p.estudianteNombre || p.estudianteEmail || p.estudianteId}</strong></p>
+          <p class="text-slate-600">Method: <strong>${p.metodo}</strong> · Ref: <strong>${p.referencia || "N/A"}</strong></p>
+          ${p.comprobanteUrl ? `<a href="${p.comprobanteUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-semibold">Open receipt / link →</a>` : ""}
+          <div class="flex gap-2 pt-2">
+            <button data-aprobar class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold">Approve</button>
+            <button data-rechazar class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold">Reject</button>
+          </div>
+        `;
+        card.querySelector("[data-aprobar]").addEventListener("click", async () => {
+          await pagosMod.actualizarEstadoPago(docSnap.id, "aprobado", p.estudianteId);
+        });
+        card.querySelector("[data-rechazar]").addEventListener("click", async () => {
+          await pagosMod.actualizarEstadoPago(docSnap.id, "rechazado", p.estudianteId);
+        });
+        cont.appendChild(card);
+      });
+      document.getElementById("stat-pagos-pendientes").textContent = pendientes;
+    });
+
+    // =========================================================
+    // 6. WEBSITE ENQUIRIES
+    // =========================================================
+    onSnapshot(query(collection(db, "contactos"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-contactos");
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No messages received yet.</p>`;
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const c = docSnap.data();
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1";
+        div.innerHTML = `
+          <div class="flex flex-wrap justify-between gap-2">
+            <p class="font-bold text-yana-navy text-sm">${c.nombre} <span class="text-xs font-normal text-slate-600">(${c.email} · ${c.telefono})</span></p>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#efe2c4] text-yana-navy font-semibold">${c.interes}</span>
+          </div>
+          <p class="text-slate-700 pt-1">${c.mensaje}</p>
+        `;
+        cont.appendChild(div);
+      });
+    });
+	
+	    // =========================================================
+    // 7. SYNC: TEACHER AVAILABILITY (TIMEZONES) & CHANGE REQUESTS
+    // =========================================================
+    function getOffsetMinutesForZoneAdmin(timeZone) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          timeZoneName: "shortOffset"
+        }).formatToParts(new Date());
+        const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
+        const m = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
+        if (!m) return 0;
+        return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+      } catch {
+        return 0;
+      }
+    }
+
+    function convertirHoraEntreZonasAdmin(texto, tzOrigen, tzDestino) {
+      if (!texto || !tzOrigen || !tzDestino || tzOrigen === tzDestino) return texto || "—";
+      const delta = getOffsetMinutesForZoneAdmin(tzDestino) - getOffsetMinutesForZoneAdmin(tzOrigen);
+      return String(texto).replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, min) => {
+        let tot = (Number(h) * 60 + Number(min) + delta) % 1440;
+        if (tot < 0) tot += 1440;
+        return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+      });
+    }
+
+    let disponibilidadesDocCache = [];
+
+    function refrescarSelectorTzEstudiante() {
+      const sel = document.getElementById("filtro-tz-estudiante");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Compare with Student Timezone --</option>`;
+      listaUsuariosCache
+        .filter((u) => u.rol === "estudiante")
+        .forEach((est) => {
+          const tz = est.zonaHoraria || "America/Guayaquil";
+          const opt = document.createElement("option");
+          opt.value = tz;
+          opt.textContent = `${est.nombre || est.email} (${tz})`;
+          sel.appendChild(opt);
+        });
+      if (prev) sel.value = prev;
+    }
+
+    function renderizarDisponibilidadDocentesAdmin() {
+      refrescarSelectorTzEstudiante();
+      const cont = document.getElementById("lista-disponibilidad-docentes-admin");
+      if (!cont) return;
+      const tzDestino = document.getElementById("filtro-tz-estudiante")?.value || "";
+
+      if (!disponibilidadesDocCache.length) {
+        cont.innerHTML = `<p class="text-slate-500">No teacher availability submitted yet.</p>`;
+        return;
+      }
+
+      cont.innerHTML = "";
+      disponibilidadesDocCache.forEach((d) => {
+        const profInfo = mapaUsuarios[d.profesorId] || {};
+        const tzProf = d.zonaHoraria || "America/Guayaquil";
+        const equiv = tzDestino
+          ? convertirHoraEntreZonasAdmin(d.disponibilidadTexto || "", tzProf, tzDestino)
+          : null;
+
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="font-bold text-yana-navy text-sm">${profInfo.nombre || d.profesorEmail || d.profesorId}</p>
+            <span class="bg-yana-navy text-yana-gold px-2.5 py-0.5 rounded-full font-semibold">${tzProf}</span>
+          </div>
+          <p class="text-slate-700">Teacher local slots: <strong>${d.disponibilidadTexto || "—"}</strong></p>
+          ${
+            equiv
+              ? `<p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+                   In selected student TZ (<strong>${tzDestino}</strong>): <strong>${equiv}</strong>
+                 </p>`
+              : `<p class="text-[11px] text-slate-500">Select a student above to preview equivalent hours.</p>`
+          }
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    document.getElementById("filtro-tz-estudiante")?.addEventListener("change", renderizarDisponibilidadDocentesAdmin);
+
+    onSnapshot(collection(db, "disponibilidad_docentes"), (snap) => {
+      disponibilidadesDocCache = [];
+      snap.forEach((d) => disponibilidadesDocCache.push({ id: d.id, ...d.data() }));
+      renderizarDisponibilidadDocentesAdmin();
+    });
+
+    // Teacher-submitted student change requests (solicitudes_cambio_estudiante)
+    onSnapshot(query(collection(db, "solicitudes_cambio_estudiante"), orderBy("creadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-solicitudes-cambio-profesor");
+      if (!cont) return;
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No student change requests submitted by teachers yet.</p>`;
+        return;
+      }
+
+      const docentes = listaUsuariosCache.filter((u) => u.rol === "profesor");
+      cont.innerHTML = "";
+      snap.forEach((docSnap) => {
+        const s = docSnap.data();
+        const estado = s.estado || "pendiente";
+        const badgeClass =
+          estado === "aprobada"
+            ? "bg-emerald-100 text-emerald-800"
+            : estado === "rechazada"
+              ? "bg-rose-100 text-rose-800"
+              : "bg-amber-200 text-amber-950";
+
+        const optionsHtml = [`<option value="">-- Unassigned --</option>`]
+          .concat(
+            docentes
+              .filter((p) => (p.uid || p.id) !== s.profesorId)
+              .map((p) => `<option value="${p.uid || p.id}">${p.nombre || p.email}</option>`)
+          )
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <p class="font-bold text-yana-navy text-sm">
+                Student: ${s.estudianteNombre || s.estudianteId}
+              </p>
+              <p class="text-slate-600">
+                Requested by teacher: <strong>${s.profesorEmail || s.profesorId}</strong>
+              </p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] ${badgeClass}">${estado}</span>
+          </div>
+          <p class="text-slate-700">Reason: "${s.motivo || "No reason provided"}"</p>
+          ${
+            estado === "pendiente"
+              ? `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <select class="sel-nuevo-doc-prof bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
+                    ${optionsHtml}
+                  </select>
+                  <button type="button" data-aprobar-prof class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-full font-semibold">
+                    Approve &amp; Reassign
+                  </button>
+                  <button type="button" data-rechazar-prof class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1.5 rounded-full font-semibold">
+                    Reject
+                  </button>
+                </div>
+              `
+              : ""
+          }
+        `;
+
+        card.querySelector("[data-aprobar-prof]")?.addEventListener("click", async () => {
+          const nuevoDocId = card.querySelector(".sel-nuevo-doc-prof")?.value || "";
+          await aplicarAsignacionDocente({
+            estudianteId: s.estudianteId,
+            nuevoDocenteId: nuevoDocId,
+            motivo: s.motivo || "Approved teacher change request",
+            origen: "solicitud_docente"
+          });
+          await updateDoc(doc(db, "solicitudes_cambio_estudiante", docSnap.id), {
+            estado: "aprobada",
+            nuevoDocenteId: nuevoDocId || null,
+            resueltoEn: serverTimestamp()
+          });
+        });
+
+        card.querySelector("[data-rechazar-prof]")?.addEventListener("click", async () => {
+          await updateDoc(doc(db, "solicitudes_cambio_estudiante", docSnap.id), {
+            estado: "rechazada",
+            resueltoEn: serverTimestamp()
+          });
+        });
+
+        cont.appendChild(card);
+      });
+    });
+  </script>
+<script type="module">
+  import { auth, db } from "../js/firebase-config.js"; // Ajusta la ruta según la página
+  import {
+    collection,
+    doc,
+    setDoc,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const ORIGENES_VALIDOS = new Set(["solicitud_alumno", "admin_directo"]);
+
+  /**
+   * Normaliza el origen al esquema estricto de auditoría.
+   * Si llega "solicitud_docente" desde el flujo de admin_4.html, lo mapea a "solicitud_alumno"
+   * o conserva "admin_directo".
+   */
+  function normalizarOrigen(origen) {
+    if (ORIGENES_VALIDOS.has(origen)) return origen;
+    return origen === "solicitud_docente" ? "solicitud_alumno" : "admin_directo";
+  }
+
+  /**
+   * Registra un evento de auditoría en `cambios_docente`.
+   */
+  export async function registrarCambioDocente(datos = {}) {
+    const uidAdmin = auth.currentUser?.uid || datos.cambiadoPor || "admin";
+    const payload = {
+      estudianteId: String(datos.estudianteId || "").trim(),
+      estudianteNombre: String(datos.estudianteNombre || "").trim(),
+      docenteAnteriorId: datos.docenteAnteriorId ?? null,
+      docenteAnteriorNombre: String(datos.docenteAnteriorNombre || "Unassigned").trim(),
+      docenteNuevoId: datos.docenteNuevoId ?? null,
+      docenteNuevoNombre: String(datos.docenteNuevoNombre || "Unassigned").trim(),
+      motivo: String(datos.motivo || "").trim(),
+      origen: normalizarOrigen(datos.origen),
+      cambiadoPor: uidAdmin,
+      creadoEn: serverTimestamp()
+    };
+
+    if (!payload.estudianteId) {
+      throw new Error("estudianteId es obligatorio para registrar en cambios_docente.");
+    }
+
+    const ref = await addDoc(collection(db, "cambios_docente"), payload);
+    return { id: ref.id, ...payload };
+  }
+
+  /**
+   * Genera/siembra la colección `cambios_docente` de forma idempotente.
+   * Ejecútalo una vez (o desde un botón temporal de admin) y luego retíralo.
+   */
+  export async function inicializarColeccionCambiosDocente(registrosSeed = []) {
+    const uidAdmin = auth.currentUser?.uid || "admin_seed";
+    // Nunca insertar estudiantes/docentes ficticios en producción. Solo procesa
+    // registros explícitos que un administrador proporcione manualmente.
+    const baseSeed = Array.isArray(registrosSeed) ? registrosSeed : [];
+
+    for (const item of baseSeed) {
+      const { id, ...resto } = item;
+      const docRef = id
+        ? doc(db, "cambios_docente", id)
+        : doc(collection(db, "cambios_docente"));
+
+      await setDoc(
+        docRef,
+        {
+          estudianteId: String(resto.estudianteId || ""),
+          estudianteNombre: String(resto.estudianteNombre || ""),
+          docenteAnteriorId: resto.docenteAnteriorId ?? null,
+          docenteAnteriorNombre: String(resto.docenteAnteriorNombre || "Unassigned"),
+          docenteNuevoId: resto.docenteNuevoId ?? null,
+          docenteNuevoNombre: String(resto.docenteNuevoNombre || "Unassigned"),
+          motivo: String(resto.motivo || ""),
+          origen: normalizarOrigen(resto.origen),
+          cambiadoPor: resto.cambiadoPor || uidAdmin,
+          creadoEn: serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    console.info(`[LIYA] Auditoría preparada. Registros explícitos procesados: ${baseSeed.length}.`);
+  }
+
+  // Exponer en window para disparar manualmente si lo pegas en cualquier página
+  window.LIYAAuditoriaDocentes = {
+    registrarCambioDocente,
+    inicializarColeccionCambiosDocente
+  };
+</script>
+
+</body>
+</html>
