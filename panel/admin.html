@@ -1595,9 +1595,22 @@
       }
     );
 
-    // =========================================================
+        // =========================================================
     // 0B. INSTITUTIONAL REQUESTS & LIYA PURPOSE + TEACHER ASSIGNMENTS
     // =========================================================
+    const STORAGE_INST_KEY = "liya_solicitudes_inst_cache_v1";
+    const STORAGE_ASIG_INST_KEY = "liya_asignaciones_inst_cache_v1";
+    let asignacionesInstCache = [];
+
+    function mostrarMsgInst(texto, esError = false) {
+      const el = document.getElementById("msg-asig-institucional");
+      if (!el) return;
+      el.textContent = texto;
+      el.className = esError
+        ? "text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-semibold min-h-[1rem]"
+        : "text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 font-semibold min-h-[1rem]";
+    }
+
     function sincronizarSelectoresInstitucionales() {
       const selSol = document.getElementById("asig-inst-solicitud");
       const selProf = document.getElementById("asig-inst-profesor");
@@ -1625,20 +1638,29 @@
       }
     }
 
-    onSnapshot(query(collection(db, "solicitudes_institucionales"), orderBy("creadoEn", "desc")), (snap) => {
-      solicitudesInstCache = [];
-      snap.forEach((d) => solicitudesInstCache.push({ id: d.id, ...d.data() }));
+    function renderizarSolicitudesInstitucionales(errorFirestore = "") {
       document.getElementById("count-institucionales").textContent = String(solicitudesInstCache.length);
       sincronizarSelectoresInstitucionales();
 
       const cont = document.getElementById("lista-solicitudes-institucionales");
       if (!cont) return;
+      cont.innerHTML = "";
+
+      if (errorFirestore) {
+        const aviso = document.createElement("div");
+        aviso.className = "border border-amber-300 bg-amber-50 text-amber-950 rounded-2xl p-3 text-xs";
+        aviso.textContent = `Firestore warning (${errorFirestore}) on solicitudes_institucionales. Revisa firestore.rules o crea la colección.`;
+        cont.appendChild(aviso);
+      }
+
       if (!solicitudesInstCache.length) {
-        cont.innerHTML = `<p class="text-slate-500">No institutional requests submitted yet.</p>`;
+        const p = document.createElement("p");
+        p.className = "text-slate-500";
+        p.textContent = "No institutional requests submitted yet. You can still assign a teacher on the left.";
+        cont.appendChild(p);
         return;
       }
 
-      cont.innerHTML = "";
       solicitudesInstCache.forEach((s) => {
         const purpose = s.liyaPurpose || {};
         const card = document.createElement("div");
@@ -1668,35 +1690,62 @@
         `;
 
         card.querySelector("[data-estado-inst]").addEventListener("change", async (e) => {
-          await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
-            estado: e.target.value,
-            actualizadoEn: serverTimestamp()
-          });
+          try {
+            await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
+              estado: e.target.value,
+              actualizadoEn: serverTimestamp()
+            });
+            mostrarMsgInst("Institutional request status updated.");
+          } catch (err) {
+            mostrarMsgInst(`Error updating status: ${err.code || err.message}`, true);
+          }
         });
 
         card.querySelector("[data-purpose-toggle]").addEventListener("click", async () => {
           const next = (purpose.estadoApadrinamiento || "pendiente_asignacion") === "pendiente_asignacion"
             ? "en_curso_y_visitas_programadas"
             : "pendiente_asignacion";
-          await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
-            "liyaPurpose.estadoApadrinamiento": next,
-            actualizadoEn: serverTimestamp()
-          });
+          try {
+            await updateDoc(doc(db, "solicitudes_institucionales", s.id), {
+              "liyaPurpose.estadoApadrinamiento": next,
+              actualizadoEn: serverTimestamp()
+            });
+            mostrarMsgInst("LIYA Purpose status updated.");
+          } catch (err) {
+            mostrarMsgInst(`Error updating LIYA Purpose: ${err.code || err.message}`, true);
+          }
         });
 
         cont.appendChild(card);
       });
-    });
+    }
+
+    onSnapshot(
+      query(collection(db, "solicitudes_institucionales"), orderBy("creadoEn", "desc")),
+      (snap) => {
+        solicitudesInstCache = [];
+        snap.forEach((d) => solicitudesInstCache.push({ id: d.id, ...d.data() }));
+        try { localStorage.setItem(STORAGE_INST_KEY, JSON.stringify(solicitudesInstCache)); } catch {}
+        renderizarSolicitudesInstitucionales();
+      },
+      (err) => {
+        try { solicitudesInstCache = JSON.parse(localStorage.getItem(STORAGE_INST_KEY) || "[]"); } catch { solicitudesInstCache = []; }
+        renderizarSolicitudesInstitucionales(err.code || err.message);
+      }
+    );
 
     document.getElementById("form-asignacion-institucional")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const profesorId = document.getElementById("asig-inst-profesor").value;
       const prof = mapaUsuarios[profesorId];
-      if (!prof) return;
+      if (!prof) {
+        mostrarMsgInst("Selecciona un docente válido.", true);
+        return;
+      }
       const solId = document.getElementById("asig-inst-solicitud").value || null;
       const sol = solicitudesInstCache.find((x) => x.id === solId);
 
-      await addDoc(collection(db, "asignaciones_institucionales"), {
+      const payload = {
         solicitudId: solId,
         institucion: sol?.institucion || "Institutional / Rural Purpose",
         paqueteInstitucional: sol?.paqueteInstitucional || "LIYA Institutional Excellence Program",
@@ -1708,22 +1757,30 @@
         notasAcademicas: document.getElementById("asig-inst-notas").value.trim(),
         estado: "asignada",
         creadoEn: serverTimestamp()
-      });
+      };
 
-      e.target.reset();
-      document.getElementById("msg-asig-institucional").textContent = `Institutional assignment sent to ${prof.nombre || prof.email}.`;
+      try {
+        await addDoc(collection(db, "asignaciones_institucionales"), payload);
+        e.target.reset();
+        mostrarMsgInst(`Institutional assignment sent to ${prof.nombre || prof.email}.`);
+      } catch (err) {
+        mostrarMsgInst(`Error saving assignment (${err.code || err.message}). Check firestore.rules for asignaciones_institucionales.`, true);
+      }
     });
 
-    onSnapshot(query(collection(db, "asignaciones_institucionales"), orderBy("creadoEn", "desc")), (snap) => {
+    function renderizarAsignacionesInstitucionales(errorFirestore = "") {
       const cont = document.getElementById("lista-asignaciones-institucionales");
       if (!cont) return;
-      if (snap.empty) {
+      cont.innerHTML = "";
+      if (errorFirestore) {
+        cont.innerHTML = `<p class="text-rose-700 font-semibold">Firestore error (${errorFirestore}) on asignaciones_institucionales.</p>`;
+        return;
+      }
+      if (!asignacionesInstCache.length) {
         cont.innerHTML = `<p class="text-slate-500">No institutional teacher assignments created yet.</p>`;
         return;
       }
-      cont.innerHTML = "";
-      snap.forEach((d) => {
-        const a = d.data();
+      asignacionesInstCache.forEach((a) => {
         const div = document.createElement("div");
         div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
         div.innerHTML = `
@@ -1735,11 +1792,29 @@
           <button type="button" data-del-asig class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Remove</button>
         `;
         div.querySelector("[data-del-asig]").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "asignaciones_institucionales", d.id));
+          try {
+            await deleteDoc(doc(db, "asignaciones_institucionales", a.id));
+          } catch (err) {
+            mostrarMsgInst(`Error removing assignment: ${err.code || err.message}`, true);
+          }
         });
         cont.appendChild(div);
       });
-    });
+    }
+
+    onSnapshot(
+      query(collection(db, "asignaciones_institucionales"), orderBy("creadoEn", "desc")),
+      (snap) => {
+        asignacionesInstCache = [];
+        snap.forEach((d) => asignacionesInstCache.push({ id: d.id, ...d.data() }));
+        try { localStorage.setItem(STORAGE_ASIG_INST_KEY, JSON.stringify(asignacionesInstCache)); } catch {}
+        renderizarAsignacionesInstitucionales();
+      },
+      (err) => {
+        try { asignacionesInstCache = JSON.parse(localStorage.getItem(STORAGE_ASIG_INST_KEY) || "[]"); } catch { asignacionesInstCache = []; }
+        renderizarAsignacionesInstitucionales(err.code || err.message);
+      }
+    );
 
     // =========================================================
     // 1. STUDENTS, TEACHER ASSIGNMENT, CHANGES, PRICING & QUOTAS
