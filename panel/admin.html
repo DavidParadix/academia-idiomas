@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal - LIYA ACCENT METHOD ACADEMY</title>
+  <title>System Administration | LIYA ACCENT METHOD ACADEMY</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,26 +43,32 @@
 
     .sidebar-vertical {
       width: 100%;
-      transition: width 0.22s ease;
+      transition: width .25s ease, transform .25s ease;
     }
+    .sidebar-backdrop { display:none; }
+    .sidebar-chevron { transition: transform .22s ease; }
     @media (min-width: 1024px) {
-      .sidebar-vertical {
-        width: 18rem;
-        flex-shrink: 0;
-      }
-      .sidebar-vertical.collapsed {
-        width: 5.25rem;
-      }
+      .sidebar-vertical { width: 18rem; flex: 0 0 18rem; }
+      .sidebar-vertical.collapsed { width: 5rem; flex-basis: 5rem; }
       .sidebar-vertical.collapsed .nav-label,
-      .sidebar-vertical.collapsed .sidebar-section-title {
-        display: none;
-      }
-      .sidebar-vertical.collapsed .admin-tab {
-        justify-content: center;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-      }
+      .sidebar-vertical.collapsed .sidebar-section-title,
+      .sidebar-vertical.collapsed .sidebar-brand-copy { display:none !important; }
+      .sidebar-vertical.collapsed .admin-tab { justify-content:center; padding-left:.5rem; padding-right:.5rem; }
+      .sidebar-vertical.collapsed .sidebar-toggle-label { display:none; }
+      .sidebar-vertical.collapsed .sidebar-chevron { transform:rotate(180deg); }
+      .sidebar-vertical.collapsed .admin-tab { position:relative; }
+      .sidebar-vertical.collapsed .admin-tab:hover::after { content:attr(data-tooltip); position:absolute; left:calc(100% + 12px); top:50%; transform:translateY(-50%); z-index:60; white-space:nowrap; background:#17294D; color:#FAF7F0; border:1px solid #D6AF5C; border-radius:9px; padding:7px 10px; box-shadow:0 8px 24px #0003; }
     }
+    @media (max-width: 1023px) {
+      .sidebar-vertical { position:fixed; z-index:60; left:0; top:0; bottom:0; width:min(19rem,86vw); min-height:100vh; overflow-y:auto; transform:translateX(-105%); box-shadow:20px 0 50px #0b173055; border:0; padding-top:1rem; }
+      .sidebar-vertical.mobile-open { transform:translateX(0); }
+      .sidebar-vertical .mobile-menu-row { flex-direction:column; overflow:visible; }
+      .sidebar-vertical .admin-tab { width:100%; }
+      .sidebar-backdrop.active { display:block; position:fixed; inset:0; z-index:55; background:rgba(8,17,34,.58); backdrop-filter:blur(2px); }
+      body.sidebar-lock { overflow:hidden; }
+    }
+    .admin-tab { min-height:42px; border:1px solid transparent; }
+    .admin-tab:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid #D6AF5C; outline-offset:3px; }
 
     .mobile-menu-row {
       display: flex;
@@ -155,10 +161,12 @@
   <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <button id="btn-toggle-sidebar" type="button" title="Toggle vertical menu"
-          class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-sm font-bold">
-          ☰
+        <button id="btn-toggle-sidebar" type="button" title="Collapse or expand menu" aria-label="Collapse or expand menu" aria-controls="sidebar-admin" aria-expanded="true"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-lg font-bold">
+          <span class="sidebar-chevron" aria-hidden="true">‹</span>
         </button>
+        <button id="btn-mobile-menu" type="button" title="Open menu" aria-label="Open menu" aria-controls="sidebar-admin" aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-lg">☰</button>
 
         <a href="../index.html" class="flex items-center gap-3 group min-w-0">
           <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY"
@@ -173,6 +181,7 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-language" type="button" aria-label="Switch interface language" class="text-[11px] border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 px-3 py-2 rounded-full font-bold transition">EN / ES</button>
         <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
           Teacher Changes: <strong id="count-cambios-docente">0</strong>
         </span>
@@ -197,72 +206,81 @@
   <!-- =========================================================
        SHELL: VERTICAL MENU (LEFT) + WORKSPACE (RIGHT)
   ========================================================== -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
   <div class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
 
     <!-- VERTICAL ADMIN MENU -->
     <aside id="sidebar-admin" style="background-color: #101e38;"
       class="sidebar-vertical text-white border-b-2 lg:border-b-0 lg:border-r-2 border-[#D6AF5C]/60 px-3 sm:px-4 py-3 lg:py-5 lg:min-h-[calc(100vh-80px)]">
-      <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
-        <span>Admin Menu</span>
-        <span>LIYA</span>
+      <div class="sidebar-section-title hidden lg:flex items-center justify-between px-3 mb-3 text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">
+        <span>System administration</span><span>LIYA</span>
+      </div>
+      <div class="lg:hidden flex items-center justify-between px-3 mb-5 text-[#D6AF5C]">
+        <div class="sidebar-brand-copy"><div class="font-serif-editorial text-lg">LIYA ACCENT</div><div class="text-[10px] tracking-[.2em] uppercase">System administration</div></div>
+        <button id="btn-close-mobile-menu" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full border border-[#D6AF5C]/60 text-lg">×</button>
       </div>
 
       <nav class="mobile-menu-row text-xs font-medium">
-        <button type="button" data-tab="resumen" class="admin-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold transition">
+        <button type="button" data-tab="resumen" class="admin-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold transition" data-tooltip="Resumen">
           <span>📊</span>
           <span class="nav-label">Overview</span>
         </button>
 
-        <button type="button" data-tab="usuarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="usuarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Usuarios">
           <span>👥</span>
           <span class="nav-label" data-es="Gestiona estudiantes, asignación de docentes, cambios de docente, precios y cuotas">Students, Teachers &amp; Quotas</span>
         </button>
 
-        <button type="button" data-tab="planes-precios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="planes-precios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Planes Precios">
           <span>🏷️</span>
           <span class="nav-label" data-es="Crea, edita, elimina y aprueba planes y precios mensuales">Plans &amp; Pricing Catalog</span>
         </button>
 
-        <button type="button" data-tab="institucional" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="institucional" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Institucional">
           <span>🏫</span>
           <span class="nav-label" data-es="Solicitudes institucionales, LIYA Purpose y asignaciones a profesores">Institutional &amp; LIYA Purpose</span>
         </button>
 
-        <button type="button" data-tab="docentes" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="docentes" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Docentes">
           <span>🎓</span>
           <span class="nav-label">Teachers &amp; Assignment</span>
         </button>
 
-        <button type="button" data-tab="calificaciones-sync" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="calificaciones-sync" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Calificaciones Sync">
           <span>📋</span>
           <span class="nav-label" data-es="Revisa calificaciones, planilla y hojas de Google Drive del profesor">Grades, Matrix &amp; Drive</span>
         </button>
 
-        <button type="button" data-tab="tickets-prof" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="tickets-prof" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Tickets Prof">
           <span>🛡️</span>
           <span class="nav-label" data-es="Solicitudes, reportes de clase, pagos y liquidaciones de profesores">Faculty Tickets &amp; Alerts</span>
         </button>
 
-        <button type="button" data-tab="horarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="horarios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Horarios">
           <span>🗓️</span>
           <span class="nav-label">Schedules</span>
         </button>
 
-        <button type="button" data-tab="clases" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="clases" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Clases">
           <span>🎥</span>
           <span class="nav-label">Classes &amp; Attendance</span>
         </button>
 
-        <button type="button" data-tab="cobros" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="cobros" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Cobros">
           <span>💳</span>
           <span class="nav-label">Billing Validation</span>
         </button>
 
-        <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition">
+        <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Contactos">
           <span>📩</span>
           <span class="nav-label">Web Enquiries</span>
         </button>
       </nav>
+      <div class="hidden lg:block mt-6 px-2">
+        <button id="btn-sidebar-bottom" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3 py-2.5 text-[11px] text-slate-300 transition" aria-label="Collapse or expand sidebar">
+          <span class="sidebar-chevron text-lg">‹</span><span class="sidebar-toggle-label">Collapse menu</span>
+        </button>
+      </div>
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -1183,9 +1201,74 @@
     protegerPanel(["admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
 
-    document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => {
-      document.getElementById("sidebar-admin").classList.toggle("collapsed");
+    // Sidebar: desktop collapse is persisted; mobile uses an accessible off-canvas drawer.
+    const sidebar = document.getElementById("sidebar-admin");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const sidebarToggle = document.getElementById("btn-toggle-sidebar");
+    const mobileMenuButton = document.getElementById("btn-mobile-menu");
+    const closeMobileMenuButton = document.getElementById("btn-close-mobile-menu");
+    const bottomSidebarButton = document.getElementById("btn-sidebar-bottom");
+    const desktopCollapsed = localStorage.getItem("liya_admin_sidebar_collapsed") === "1";
+    if (window.innerWidth >= 1024 && desktopCollapsed) sidebar.classList.add("collapsed");
+
+    function syncSidebarToggle() {
+      const expanded = !sidebar.classList.contains("collapsed");
+      sidebarToggle?.setAttribute("aria-expanded", String(expanded));
+    }
+    function toggleDesktopSidebar() {
+      sidebar.classList.toggle("collapsed");
+      localStorage.setItem("liya_admin_sidebar_collapsed", sidebar.classList.contains("collapsed") ? "1" : "0");
+      syncSidebarToggle();
+    }
+    function openMobileSidebar() {
+      sidebar.classList.add("mobile-open");
+      sidebarBackdrop?.classList.add("active");
+      document.body.classList.add("sidebar-lock");
+      mobileMenuButton?.setAttribute("aria-expanded", "true");
+      closeMobileMenuButton?.focus();
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.remove("mobile-open");
+      sidebarBackdrop?.classList.remove("active");
+      document.body.classList.remove("sidebar-lock");
+      mobileMenuButton?.setAttribute("aria-expanded", "false");
+    }
+    sidebarToggle?.addEventListener("click", () => {
+      if (window.innerWidth >= 1024) toggleDesktopSidebar();
+      else openMobileSidebar();
     });
+    bottomSidebarButton?.addEventListener("click", toggleDesktopSidebar);
+    mobileMenuButton?.addEventListener("click", openMobileSidebar);
+    closeMobileMenuButton?.addEventListener("click", closeMobileSidebar);
+    sidebarBackdrop?.addEventListener("click", closeMobileSidebar);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMobileSidebar(); });
+    sidebar?.querySelectorAll("[data-tab]").forEach((el) => el.addEventListener("click", () => { if (window.innerWidth < 1024) closeMobileSidebar(); }));
+    window.addEventListener("resize", () => { if (window.innerWidth >= 1024) closeMobileSidebar(); });
+    syncSidebarToggle();
+
+    // Bilingual interface: EN is the source language; ES uses the existing data-es translations.
+    let interfaceLanguage = localStorage.getItem("liya_admin_language") || "en";
+    const languageButton = document.getElementById("btn-language");
+    const translatableNodes = Array.from(document.querySelectorAll("[data-es]"));
+    translatableNodes.forEach((el) => {
+      if (el.children.length === 0) el.dataset.en = el.textContent;
+      else el.title = el.dataset.es;
+    });
+    function applyInterfaceLanguage(lang) {
+      interfaceLanguage = lang;
+      translatableNodes.forEach((el) => {
+        if (el.children.length === 0 && el.dataset.en !== undefined) {
+          el.textContent = lang === "es" ? el.dataset.es : el.dataset.en;
+        }
+        el.setAttribute("lang", lang);
+      });
+      document.documentElement.lang = lang;
+      if (languageButton) languageButton.textContent = lang === "es" ? "ES / EN" : "EN / ES";
+      languageButton?.setAttribute("aria-label", lang === "es" ? "Cambiar idioma a inglés" : "Switch interface language to Spanish");
+      localStorage.setItem("liya_admin_language", lang);
+    }
+    languageButton?.addEventListener("click", () => applyInterfaceLanguage(interfaceLanguage === "en" ? "es" : "en"));
+    applyInterfaceLanguage(interfaceLanguage);
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -2843,32 +2926,9 @@
    */
   export async function inicializarColeccionCambiosDocente(registrosSeed = []) {
     const uidAdmin = auth.currentUser?.uid || "admin_seed";
-    const baseSeed = registrosSeed.length ? registrosSeed : [
-      {
-        id: "seed_cambio_001",
-        estudianteId: "est_ejemplo_01",
-        estudianteNombre: "Estudiante Ejemplo",
-        docenteAnteriorId: "prof_01",
-        docenteAnteriorNombre: "Docente Anterior",
-        docenteNuevoId: "prof_02",
-        docenteNuevoNombre: "Docente Nuevo",
-        motivo: "Ajuste de zona horaria y enfoque de acento",
-        origen: "solicitud_alumno",
-        cambiadoPor: uidAdmin
-      },
-      {
-        id: "seed_cambio_002",
-        estudianteId: "est_ejemplo_02",
-        estudianteNombre: "Estudiante Directo",
-        docenteAnteriorId: null,
-        docenteAnteriorNombre: "Unassigned",
-        docenteNuevoId: "prof_02",
-        docenteNuevoNombre: "Docente Nuevo",
-        motivo: "Asignación inicial por administración",
-        origen: "admin_directo",
-        cambiadoPor: uidAdmin
-      }
-    ];
+    // Nunca insertar estudiantes/docentes ficticios en producción. Solo procesa
+    // registros explícitos que un administrador proporcione manualmente.
+    const baseSeed = Array.isArray(registrosSeed) ? registrosSeed : [];
 
     for (const item of baseSeed) {
       const { id, ...resto } = item;
@@ -2894,7 +2954,7 @@
       );
     }
 
-    console.log(`[LIYA] Colección cambios_docente lista (${baseSeed.length} registros base).`);
+    console.info(`[LIYA] Auditoría preparada. Registros explícitos procesados: ${baseSeed.length}.`);
   }
 
   // Exponer en window para disparar manualmente si lo pegas en cualquier página
