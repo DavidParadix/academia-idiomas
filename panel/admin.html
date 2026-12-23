@@ -1885,6 +1885,28 @@
       }
     );
 
+    // Para acentar usuario
+
+       onSnapshot(collection(db, "usuarios"), (snap) => {
+      listaUsuariosCache = [];
+      Object.keys(mapaUsuarios).forEach((k) => delete mapaUsuarios[k]);
+      snap.forEach((docSnap) => {
+        const u = { id: docSnap.id, ...docSnap.data() };
+        listaUsuariosCache.push(u);
+        mapaUsuarios[docSnap.id] = u;
+        if (u.uid) mapaUsuarios[u.uid] = u;
+      });
+      const estudiantes = listaUsuariosCache.filter((u) => u.rol === "estudiante");
+      const statEst = document.getElementById("stat-estudiantes");
+      if (statEst) statEst.textContent = String(estudiantes.length);
+      poblarSelectDocentesUsuario();
+      sincronizarSelectoresInstitucionales();
+      renderizarSolicitudesCambioDocente();
+      renderListaUsuarios();
+      refrescarSelectorTzEstudiante();
+    });
+
+	
     // =========================================================
     // 1. STUDENTS, TEACHER ASSIGNMENT, CHANGES, PRICING & QUOTAS
     // =========================================================
