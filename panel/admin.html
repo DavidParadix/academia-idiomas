@@ -3596,155 +3596,84 @@
     // =========================================================
     // 8. GOOGLE DOCS & DRIVE WORKSPACE
     // =========================================================
-    const formGdoc = document.getElementById("form-gdoc");
-    const btnCancelarGdoc = document.getElementById("btn-cancelar-gdoc");
-    const msgGdoc = document.getElementById("msg-gdoc");
-    let gdocActivoUrls = { view: "", edit: "" };
-
-    function convertirUrlGoogleDocs(rawUrl = "", mode = "edit") {
-      const url = rawUrl.trim();
-      const docMatch = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
-      if (docMatch) {
-        const id = docMatch[1];
-        return {
-          view: `https://docs.google.com/document/d/${id}/preview`,
-          edit: `https://docs.google.com/document/d/${id}/edit?rm=minimal`
-        };
-      }
-      const sheetMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
-      if (sheetMatch) {
-        const id = sheetMatch[1];
-        return {
-          view: `https://docs.google.com/spreadsheets/d/${id}/preview`,
-          edit: `https://docs.google.com/spreadsheets/d/${id}/edit?rm=minimal`
-        };
-      }
-      const slideMatch = url.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
-      if (slideMatch) {
-        const id = slideMatch[1];
-        return {
-          view: `https://docs.google.com/presentation/d/${id}/preview`,
-          edit: `https://docs.google.com/presentation/d/${id}/edit?rm=minimal`
-        };
-      }
-      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (driveMatch) {
-        const id = driveMatch[1];
-        return {
-          view: `https://drive.google.com/file/d/${id}/preview`,
-          edit: `https://drive.google.com/file/d/${id}/view`
-        };
-      }
-      return { view: url, edit: url };
-    }
-
-    function abrirVisorGdoc(docItem, modeOverride) {
-      const wrap = document.getElementById("visor-gdoc-wrap");
-      const iframe = document.getElementById("iframe-gdoc");
-      const mode = modeOverride || docItem.modo || "edit";
-      gdocActivoUrls = convertirUrlGoogleDocs(docItem.url || "", mode);
-
-      document.getElementById("visor-gdoc-titulo").textContent = docItem.titulo || "Google Document";
-      document.getElementById("visor-gdoc-ext").href = docItem.url || "#";
-      iframe.src = mode === "preview" ? gdocActivoUrls.view : gdocActivoUrls.edit;
-      wrap.classList.remove("hidden");
-      wrap.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.getElementById("btn-gdoc-mode-view")?.addEventListener("click", () => {
-      if (gdocActivoUrls.view) document.getElementById("iframe-gdoc").src = gdocActivoUrls.view;
-    });
-    document.getElementById("btn-gdoc-mode-edit")?.addEventListener("click", () => {
-      if (gdocActivoUrls.edit) document.getElementById("iframe-gdoc").src = gdocActivoUrls.edit;
-    });
-    document.getElementById("btn-gdoc-close-viewer")?.addEventListener("click", () => {
-      document.getElementById("visor-gdoc-wrap").classList.add("hidden");
-      document.getElementById("iframe-gdoc").src = "about:blank";
-    });
-
-    function resetFormGdoc() {
-      formGdoc?.reset();
-      document.getElementById("gdoc-id").value = "";
-      document.getElementById("titulo-form-gdoc").textContent = "Link & Save Google Doc / Drive File";
-      btnCancelarGdoc?.classList.add("hidden");
-    }
-
-    btnCancelarGdoc?.addEventListener("click", resetFormGdoc);
-
-    formGdoc?.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = document.getElementById("gdoc-id").value.trim();
-      const payload = {
-        titulo: document.getElementById("gdoc-titulo").value.trim(),
-        url: document.getElementById("gdoc-url").value.trim(),
-        categoria: document.getElementById("gdoc-categoria").value,
-        modo: document.getElementById("gdoc-modo").value,
-        notas: document.getElementById("gdoc-notas").value.trim(),
-        actualizadoEn: serverTimestamp()
-      };
-      try {
-        if (id) {
-          await updateDoc(doc(db, "documentos_google_drive", id), payload);
-          msgGdoc.textContent = `Updated "${payload.titulo}".`;
-        } else {
-          await addDoc(collection(db, "documentos_google_drive"), {
-            ...payload,
-            creadoPor: auth.currentUser?.email || "admin",
-            creadoEn: serverTimestamp()
-          });
-          msgGdoc.textContent = `Saved "${payload.titulo}" to Google Docs library.`;
+   
+	    // Botón rápido para visualizar directo desde el formulario
+    const formGdocActions = formGdoc?.querySelector('button[type="submit"]')?.parentElement;
+    if (formGdocActions && !document.getElementById("btn-gdoc-preview-now")) {
+      const btnPreviewNow = document.createElement("button");
+      btnPreviewNow.type = "button";
+      btnPreviewNow.id = "btn-gdoc-preview-now";
+      btnPreviewNow.textContent = "Preview / Edit Now";
+      btnPreviewNow.className = "mt-2 w-full border border-yana-navy text-yana-navy hover:bg-[#FAF7F0] font-semibold py-2 px-5 rounded-full text-xs transition";
+      btnPreviewNow.addEventListener("click", () => {
+        const url = document.getElementById("gdoc-url")?.value.trim();
+        if (!url) {
+          msgGdoc.textContent = "Pega primero un enlace de Google Docs o Drive.";
+          return;
         }
-        resetFormGdoc();
-      } catch (err) {
-        msgGdoc.textContent = `Error: ${err.code || err.message} (check firestore.rules for documentos_google_drive).`;
-      }
-    });
-
-    onSnapshot(query(collection(db, "documentos_google_drive"), orderBy("actualizadoEn", "desc")), (snap) => {
-      const cont = document.getElementById("lista-gdocs");
-      if (!cont) return;
-      cont.innerHTML = "";
-      if (snap.empty) {
-        cont.innerHTML = `<p class="text-slate-500">No Google Docs or Drive files linked yet.</p>`;
-        return;
-      }
-      snap.forEach((docSnap) => {
-        const d = { id: docSnap.id, ...docSnap.data() };
-        const card = document.createElement("div");
-        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
-        card.innerHTML = `
-          <div class="space-y-1 min-w-0">
-            <p class="font-bold text-yana-navy text-sm truncate">${d.titulo}</p>
-            <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
-            ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
-            <button type="button" data-gdoc-edit-inline class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Edit Inline</button>
-            <button type="button" data-gdoc-edit-meta class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Info</button>
-            <button type="button" data-gdoc-del class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
-          </div>
-        `;
-        card.querySelector("[data-gdoc-view]").addEventListener("click", () => abrirVisorGdoc(d, "preview"));
-        card.querySelector("[data-gdoc-edit-inline]").addEventListener("click", () => abrirVisorGdoc(d, "edit"));
-        card.querySelector("[data-gdoc-edit-meta]").addEventListener("click", () => {
-          document.getElementById("gdoc-id").value = d.id;
-          document.getElementById("gdoc-titulo").value = d.titulo || "";
-          document.getElementById("gdoc-url").value = d.url || "";
-          document.getElementById("gdoc-categoria").value = d.categoria || "Curriculum / Lesson Plans";
-          document.getElementById("gdoc-modo").value = d.modo || "edit";
-          document.getElementById("gdoc-notas").value = d.notas || "";
-          document.getElementById("titulo-form-gdoc").textContent = `Editing: ${d.titulo}`;
-          btnCancelarGdoc.classList.remove("hidden");
+        abrirVisorGdoc({
+          titulo: document.getElementById("gdoc-titulo")?.value.trim() || "Vista previa",
+          url,
+          modo: document.getElementById("gdoc-modo")?.value || "edit"
         });
-        card.querySelector("[data-gdoc-del]").addEventListener("click", async () => {
-          if (!confirm(`Remove "${d.titulo}" from this panel?`)) return;
-          await deleteDoc(doc(db, "documentos_google_drive", d.id));
-        });
-        cont.appendChild(card);
       });
-    });
-	
+      formGdocActions.appendChild(btnPreviewNow);
+    }
+
+    onSnapshot(
+      query(collection(db, "documentos_google_drive"), orderBy("actualizadoEn", "desc")),
+      (snap) => {
+        const cont = document.getElementById("lista-gdocs");
+        if (!cont) return;
+        cont.innerHTML = "";
+        if (snap.empty) {
+          cont.innerHTML = `<p class="text-slate-500">No Google Docs or Drive files linked yet. Guarda uno a la izquierda o usa "Preview / Edit Now".</p>`;
+          return;
+        }
+        snap.forEach((docSnap) => {
+          const d = { id: docSnap.id, ...docSnap.data() };
+          const card = document.createElement("div");
+          card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+          card.innerHTML = `
+            <div class="space-y-1 min-w-0">
+              <p class="font-bold text-yana-navy text-sm truncate">${d.titulo || "Sin título"}</p>
+              <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
+              ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
+              <button type="button" data-gdoc-edit-inline class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Edit Inline</button>
+              <button type="button" data-gdoc-edit-meta class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Info</button>
+              <button type="button" data-gdoc-del class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+            </div>
+          `;
+          card.querySelector("[data-gdoc-view]").addEventListener("click", () => abrirVisorGdoc(d, "preview"));
+          card.querySelector("[data-gdoc-edit-inline]").addEventListener("click", () => abrirVisorGdoc(d, "edit"));
+          card.querySelector("[data-gdoc-edit-meta]").addEventListener("click", () => {
+            document.getElementById("gdoc-id").value = d.id;
+            document.getElementById("gdoc-titulo").value = d.titulo || "";
+            document.getElementById("gdoc-url").value = d.url || "";
+            document.getElementById("gdoc-categoria").value = d.categoria || "Curriculum / Lesson Plans";
+            document.getElementById("gdoc-modo").value = d.modo || "edit";
+            document.getElementById("gdoc-notas").value = d.notas || "";
+            document.getElementById("titulo-form-gdoc").textContent = `Editing: ${d.titulo}`;
+            btnCancelarGdoc.classList.remove("hidden");
+          });
+          card.querySelector("[data-gdoc-del]").addEventListener("click", async () => {
+            if (!confirm(`Remove "${d.titulo}" from this panel?`)) return;
+            await deleteDoc(doc(db, "documentos_google_drive", d.id));
+          });
+          cont.appendChild(card);
+        });
+      },
+      (err) => {
+        const cont = document.getElementById("lista-gdocs");
+        if (cont) {
+          cont.innerHTML = `<p class="text-rose-700 font-semibold">Error al cargar documentos: ${err.code || err.message}</p>`;
+        }
+      }
+    );
+
 </script>
 
 </body>
