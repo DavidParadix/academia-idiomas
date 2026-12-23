@@ -251,6 +251,11 @@
           <span class="nav-label" data-es="Revisa calificaciones, planilla y hojas de Google Drive del profesor">Grades, Matrix &amp; Drive</span>
         </button>
 
+		<button type="button" data-tab="google-docs" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Google Docs">
+          <span>📄</span>
+          <span class="nav-label" data-es="Conectar, ver, editar y guardar documentos de Google Docs y Drive">Google Docs &amp; Drive</span>
+        </button>
+
         <button type="button" data-tab="tickets-prof" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Tickets Prof">
           <span>🛡️</span>
           <span class="nav-label" data-es="Solicitudes, reportes de clase, pagos y liquidaciones de profesores">Faculty Tickets &amp; Alerts</span>
@@ -953,6 +958,113 @@
           </div>
         </div>
       </section>
+
+
+      <!-- =======================================================
+       VIEW: GOOGLE DOCS & DRIVE WORKSPACE
+      ======================================================== -->
+      <section id="vista-google-docs" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Formulario para conectar/guardar documentos -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Google Docs &amp; Drive
+              </span>
+              <button type="button" id="btn-cancelar-gdoc" class="hidden text-xs text-rose-600 font-semibold underline">
+                Cancel edit
+              </button>
+            </div>
+            <h2 id="titulo-form-gdoc" class="text-xl font-semibold text-yana-navy">
+              Link &amp; Save Google Doc / Drive File
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed"
+              data-es="Pega el enlace de cualquier documento de Google Docs o Drive. Podrás verlo, editarlo en el visor integrado y guardarlo en Firestore.">
+              Paste any Google Docs or Google Drive URL to view, edit inline, and organize your academy documents.
+            </p>
+
+            <form id="form-gdoc" class="space-y-3 text-xs">
+              <input type="hidden" id="gdoc-id" value="" />
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Document Title *</label>
+                <input id="gdoc-titulo" type="text" required placeholder="e.g., Lesson Plan Template B2"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Google Docs / Drive URL *</label>
+                <input id="gdoc-url" type="url" required placeholder="https://docs.google.com/document/d/.../edit"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-yana-navy mb-1">Category</label>
+                  <select id="gdoc-categoria" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    <option value="Curriculum / Lesson Plans">Curriculum / Lesson Plans</option>
+                    <option value="Contracts & Admin">Contracts &amp; Admin</option>
+                    <option value="Teacher Guides">Teacher Guides</option>
+                    <option value="Student Reports">Student Reports</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-yana-navy mb-1">Default Mode</label>
+                  <select id="gdoc-modo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+                    <option value="edit">Edit inline (Google account)</option>
+                    <option value="preview">View / Read-only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Notes</label>
+                <textarea id="gdoc-notas" rows="2" placeholder="Optional notes or instructions..."
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-2.5 text-sm"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 px-5 rounded-full text-xs sm:text-sm shadow-md transition">
+                Save Document to Panel →
+              </button>
+            </form>
+            <p id="msg-gdoc" class="text-xs font-semibold text-emerald-700 min-h-[1rem]"></p>
+          </div>
+
+          <!-- Lista de documentos guardados -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  Connected Library
+                </span>
+                <h3 class="text-lg font-semibold text-yana-navy mt-1">Saved Google Docs &amp; Drive Files</h3>
+              </div>
+              <a href="https://docs.new" target="_blank" rel="noopener"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full transition">
+                + New Google Doc ↗
+              </a>
+            </div>
+            <div id="lista-gdocs" class="space-y-3 text-xs">
+              <p class="text-slate-500">Loading documents...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visor / Editor integrado -->
+        <div id="visor-gdoc-wrap" class="hidden bg-white rounded-3xl border-2 border-yana-navy shadow-md overflow-hidden flex flex-col min-h-[620px]">
+          <div class="bg-yana-navy text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="visor-gdoc-titulo" class="text-yana-gold font-semibold">Document Preview</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-gdoc-mode-view" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold">View</button>
+              <button type="button" id="btn-gdoc-mode-edit" class="px-3 py-1 rounded-full bg-yana-gold text-yana-navy font-semibold">Edit</button>
+              <a id="visor-gdoc-ext" href="#" target="_blank" rel="noopener" class="underline text-slate-200 ml-1">Open in Google Docs ↗</a>
+              <button type="button" id="btn-gdoc-close-viewer" class="ml-2 w-7 h-7 rounded-full border border-white/30 hover:bg-white/10 font-bold">×</button>
+            </div>
+          </div>
+          <iframe id="iframe-gdoc" src="about:blank" class="w-full flex-1 min-h-[560px] bg-white"></iframe>
+        </div>
+      </section>
+		
 
       <!-- =======================================================
            3C. VIEW: FACULTY TICKETS, INCIDENTS & REQUESTS
@@ -3480,6 +3592,159 @@
     registrarCambioDocente,
     inicializarColeccionCambiosDocente
   };
+
+    // =========================================================
+    // 8. GOOGLE DOCS & DRIVE WORKSPACE
+    // =========================================================
+    const formGdoc = document.getElementById("form-gdoc");
+    const btnCancelarGdoc = document.getElementById("btn-cancelar-gdoc");
+    const msgGdoc = document.getElementById("msg-gdoc");
+    let gdocActivoUrls = { view: "", edit: "" };
+
+    function convertirUrlGoogleDocs(rawUrl = "", mode = "edit") {
+      const url = rawUrl.trim();
+      const docMatch = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+      if (docMatch) {
+        const id = docMatch[1];
+        return {
+          view: `https://docs.google.com/document/d/${id}/preview`,
+          edit: `https://docs.google.com/document/d/${id}/edit?rm=minimal`
+        };
+      }
+      const sheetMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+      if (sheetMatch) {
+        const id = sheetMatch[1];
+        return {
+          view: `https://docs.google.com/spreadsheets/d/${id}/preview`,
+          edit: `https://docs.google.com/spreadsheets/d/${id}/edit?rm=minimal`
+        };
+      }
+      const slideMatch = url.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      if (slideMatch) {
+        const id = slideMatch[1];
+        return {
+          view: `https://docs.google.com/presentation/d/${id}/preview`,
+          edit: `https://docs.google.com/presentation/d/${id}/edit?rm=minimal`
+        };
+      }
+      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        const id = driveMatch[1];
+        return {
+          view: `https://drive.google.com/file/d/${id}/preview`,
+          edit: `https://drive.google.com/file/d/${id}/view`
+        };
+      }
+      return { view: url, edit: url };
+    }
+
+    function abrirVisorGdoc(docItem, modeOverride) {
+      const wrap = document.getElementById("visor-gdoc-wrap");
+      const iframe = document.getElementById("iframe-gdoc");
+      const mode = modeOverride || docItem.modo || "edit";
+      gdocActivoUrls = convertirUrlGoogleDocs(docItem.url || "", mode);
+
+      document.getElementById("visor-gdoc-titulo").textContent = docItem.titulo || "Google Document";
+      document.getElementById("visor-gdoc-ext").href = docItem.url || "#";
+      iframe.src = mode === "preview" ? gdocActivoUrls.view : gdocActivoUrls.edit;
+      wrap.classList.remove("hidden");
+      wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("btn-gdoc-mode-view")?.addEventListener("click", () => {
+      if (gdocActivoUrls.view) document.getElementById("iframe-gdoc").src = gdocActivoUrls.view;
+    });
+    document.getElementById("btn-gdoc-mode-edit")?.addEventListener("click", () => {
+      if (gdocActivoUrls.edit) document.getElementById("iframe-gdoc").src = gdocActivoUrls.edit;
+    });
+    document.getElementById("btn-gdoc-close-viewer")?.addEventListener("click", () => {
+      document.getElementById("visor-gdoc-wrap").classList.add("hidden");
+      document.getElementById("iframe-gdoc").src = "about:blank";
+    });
+
+    function resetFormGdoc() {
+      formGdoc?.reset();
+      document.getElementById("gdoc-id").value = "";
+      document.getElementById("titulo-form-gdoc").textContent = "Link & Save Google Doc / Drive File";
+      btnCancelarGdoc?.classList.add("hidden");
+    }
+
+    btnCancelarGdoc?.addEventListener("click", resetFormGdoc);
+
+    formGdoc?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("gdoc-id").value.trim();
+      const payload = {
+        titulo: document.getElementById("gdoc-titulo").value.trim(),
+        url: document.getElementById("gdoc-url").value.trim(),
+        categoria: document.getElementById("gdoc-categoria").value,
+        modo: document.getElementById("gdoc-modo").value,
+        notas: document.getElementById("gdoc-notas").value.trim(),
+        actualizadoEn: serverTimestamp()
+      };
+      try {
+        if (id) {
+          await updateDoc(doc(db, "documentos_google_drive", id), payload);
+          msgGdoc.textContent = `Updated "${payload.titulo}".`;
+        } else {
+          await addDoc(collection(db, "documentos_google_drive"), {
+            ...payload,
+            creadoPor: auth.currentUser?.email || "admin",
+            creadoEn: serverTimestamp()
+          });
+          msgGdoc.textContent = `Saved "${payload.titulo}" to Google Docs library.`;
+        }
+        resetFormGdoc();
+      } catch (err) {
+        msgGdoc.textContent = `Error: ${err.code || err.message} (check firestore.rules for documentos_google_drive).`;
+      }
+    });
+
+    onSnapshot(query(collection(db, "documentos_google_drive"), orderBy("actualizadoEn", "desc")), (snap) => {
+      const cont = document.getElementById("lista-gdocs");
+      if (!cont) return;
+      cont.innerHTML = "";
+      if (snap.empty) {
+        cont.innerHTML = `<p class="text-slate-500">No Google Docs or Drive files linked yet.</p>`;
+        return;
+      }
+      snap.forEach((docSnap) => {
+        const d = { id: docSnap.id, ...docSnap.data() };
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <p class="font-bold text-yana-navy text-sm truncate">${d.titulo}</p>
+            <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
+            ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
+            <button type="button" data-gdoc-edit-inline class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Edit Inline</button>
+            <button type="button" data-gdoc-edit-meta class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Info</button>
+            <button type="button" data-gdoc-del class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+          </div>
+        `;
+        card.querySelector("[data-gdoc-view]").addEventListener("click", () => abrirVisorGdoc(d, "preview"));
+        card.querySelector("[data-gdoc-edit-inline]").addEventListener("click", () => abrirVisorGdoc(d, "edit"));
+        card.querySelector("[data-gdoc-edit-meta]").addEventListener("click", () => {
+          document.getElementById("gdoc-id").value = d.id;
+          document.getElementById("gdoc-titulo").value = d.titulo || "";
+          document.getElementById("gdoc-url").value = d.url || "";
+          document.getElementById("gdoc-categoria").value = d.categoria || "Curriculum / Lesson Plans";
+          document.getElementById("gdoc-modo").value = d.modo || "edit";
+          document.getElementById("gdoc-notas").value = d.notas || "";
+          document.getElementById("titulo-form-gdoc").textContent = `Editing: ${d.titulo}`;
+          btnCancelarGdoc.classList.remove("hidden");
+        });
+        card.querySelector("[data-gdoc-del]").addEventListener("click", async () => {
+          if (!confirm(`Remove "${d.titulo}" from this panel?`)) return;
+          await deleteDoc(doc(db, "documentos_google_drive", d.id));
+        });
+        cont.appendChild(card);
+      });
+    });
+	
 </script>
 
 </body>
