@@ -2357,181 +2357,302 @@
     // =========================================================
     // 2. TEACHERS & SCHEDULE / CLASS ASSIGNMENT
     // =========================================================
-    const formDocente = document.getElementById("form-docente");
-    const btnCancelarDocente = document.getElementById("btn-cancelar-docente");
-    const msgDocente = document.getElementById("msg-docente");
-    const docEmailInput = document.getElementById("doc-email");
-    const docUidInput = document.getElementById("doc-uid");
-
-    docEmailInput.addEventListener("blur", () => autocompletarUidPorCorreo(docEmailInput.value, docUidInput));
-
-    function resetFormDocente() {
-      formDocente.reset();
-      document.getElementById("doc-id").value = "";
-      document.getElementById("titulo-form-docente").textContent = "Register / Edit Teacher";
-      btnCancelarDocente.classList.add("hidden");
-    }
-
-    btnCancelarDocente.addEventListener("click", resetFormDocente);
-
-    formDocente.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      mostrarAviso(msgDocente, "Registering teacher and creating access...");
-      try {
-        const idExistente = document.getElementById("doc-id").value.trim();
-        const uidInput = docUidInput.value.trim();
-        const claveInput = document.getElementById("doc-password").value;
-        const nombre = document.getElementById("doc-nombre").value.trim();
-        const email = docEmailInput.value.trim().toLowerCase();
-        const telefono = document.getElementById("doc-telefono").value.trim();
-        const idioma = document.getElementById("doc-idioma").value;
-
-        const candidatoUid = uidInput || idExistente;
-        const resultadoAuth = await asegurarCuentaAuth(email, claveInput, candidatoUid);
-        const uidFinal = resultadoAuth.uid;
-
-        await setDoc(doc(db, "usuarios", uidFinal), {
-          uid: uidFinal,
-          nombre,
-          email,
-          telefono,
-          rol: "profesor",
-          idioma,
-          nivel: "Todos",
-          estadoPago: "activo",
-          activo: true,
-          actualizadoEn: serverTimestamp()
-        }, { merge: true });
-
-        resetFormDocente();
-        const envioClaveMsg = resultadoAuth.creadaNueva ? ` · Temporary password: ${resultadoAuth.claveUsada}` : "";
-        mostrarAviso(msgDocente, `Teacher registered and enabled for sign-in${envioClaveMsg}.`);
-      } catch (err) {
-        mostrarAviso(msgDocente, err.message, true);
-      }
-    });
-
-    document.getElementById("form-asignar-clase").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("msg-asignar-clase");
-      msg.textContent = "Assigning class...";
-      try {
-        const profesorId = document.getElementById("asig-docente").value;
-        const docente = mapaUsuarios[profesorId];
-        if (!docente) throw new Error("Please select a valid teacher.");
-        const horarioId = document.getElementById("asig-horario").value || null;
-        const horarioTexto = horarioId ? document.getElementById("asig-horario").selectedOptions[0].textContent : "Custom schedule";
-        const fechaISO = document.getElementById("asig-fecha").value;
-        const meetUrl = document.getElementById("asig-zoom").value.trim();
-
-        await addDoc(collection(db, "clases"), {
-          titulo: document.getElementById("asig-titulo").value.trim(),
-          idioma: docente.idioma || "Inglés",
-          nivel: document.getElementById("asig-nivel").value,
-          profesorId,
-          profesorNombre: docente.nombre || docente.email,
-          horarioId,
-          horarioTexto,
-          fechaHora: Timestamp.fromDate(new Date(fechaISO)),
-          meetUrl,
-          zoomUrl: meetUrl,
-          toleranciaMinutos: 5,
-          estado: "programada",
-          creadoEn: serverTimestamp()
-        });
-
-        e.target.reset();
-        msg.textContent = `Schedule and class assigned to ${docente.nombre}.`;
-      } catch (err) {
-        msg.textContent = err.message;
-      }
-    });
-
-    function renderDocentes(docentes) {
-      const selectDoc = document.getElementById("asig-docente");
-      const valorPrevio = selectDoc.value;
-      selectDoc.innerHTML = `<option value="">-- Choose a teacher --</option>`;
-      sincronizarSelectoresInstitucionales();
-
-      const cont = document.getElementById("lista-docentes");
-      cont.innerHTML = "";
-      if (!docentes.length) {
-        cont.innerHTML = `<p class="text-slate-500">No teachers registered yet.</p>`;
-        return;
-      }
-
-      docentes.forEach((d) => {
-        if (d.activo !== false) {
-          const opt = document.createElement("option");
-          opt.value = d.id;
-          opt.textContent = `${d.nombre} (${d.idioma || "Inglés"})`;
-          selectDoc.appendChild(opt);
-        }
-
-        const suspendido = d.activo === false;
-        const uidVisible = d.uid || d.id;
-        const card = document.createElement("div");
-        card.className = `border ${suspendido ? "border-rose-300 bg-rose-50/50" : "border-yana-gold/50 bg-[#FAF7F0]"} rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2`;
-        card.innerHTML = `
-          <div class="space-y-1">
-            <p class="font-bold text-yana-navy text-sm">
-              ${d.nombre} <span class="text-xs text-yana-gold">[${d.idioma || "Inglés"}]</span>
-              ${suspendido ? '<span class="text-[10px] bg-rose-600 text-white px-2.5 py-0.5 rounded-full ml-1">Suspended</span>' : ''}
-            </p>
-            <p class="text-slate-600">${d.email} · Phone: ${d.telefono || "-"}</p>
-            <p class="font-mono text-[11px] text-slate-500">UID: ${uidVisible}</p>
-          </div>
-          <div class="flex gap-1.5">
-            <button data-edit-doc class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Edit</button>
-            <button data-susp-doc class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">${suspendido ? "Activate" : "Suspend"}</button>
-            <button data-del-doc class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
-          </div>
-        `;
-
-        card.querySelector("[data-edit-doc]").addEventListener("click", () => {
-          document.getElementById("doc-id").value = d.id;
-          document.getElementById("doc-nombre").value = d.nombre || "";
-          docEmailInput.value = d.email || "";
-          document.getElementById("doc-telefono").value = d.telefono || "";
-          document.getElementById("doc-idioma").value = d.idioma || "Inglés";
-          document.getElementById("doc-password").value = "";
-          docUidInput.value = esUidFirebaseAuthValido(d.uid) ? d.uid : "";
-          document.getElementById("titulo-form-docente").textContent = `Editing teacher: ${d.nombre}`;
-          btnCancelarDocente.classList.remove("hidden");
-        });
-
-        card.querySelector("[data-susp-doc]").addEventListener("click", async () => {
-          await updateDoc(doc(db, "usuarios", d.id), { activo: suspendido ? true : false, actualizadoEn: serverTimestamp() });
-        });
-
-        card.querySelector("[data-del-doc]").addEventListener("click", async () => {
-          if (!confirm(`Delete teacher "${d.nombre}"?`)) return;
-          await deleteDoc(doc(db, "usuarios", d.id));
-        });
-
-        cont.appendChild(card);
-      });
-
-      selectDoc.value = valorPrevio;
-    }
-
-    onSnapshot(collection(db, "usuarios"), (snap) => {
-      listaUsuariosCache = [];
-      let totalEst = 0;
-      snap.forEach((docSnap) => {
-        const data = { id: docSnap.id, ...docSnap.data() };
-        listaUsuariosCache.push(data);
-        mapaUsuarios[docSnap.id] = data;
-        if (data.uid) mapaUsuarios[data.uid] = data;
-        if (data.rol === "estudiante") totalEst++;
-      });
-      document.getElementById("stat-estudiantes").textContent = totalEst;
-      poblarSelectDocentesUsuario();
-      renderizarSolicitudesCambioDocente();
-      renderListaUsuarios();
-      renderDocentes(listaUsuariosCache.filter((u) => u.rol === "profesor"));
-    });
-
+      const selDocente = document.getElementById("doc-selector-operacion");
+	  const inpMes = document.getElementById("doc-mes-liquidacion");
+	  if (inpMes && !inpMes.value) {
+	    const now = new Date();
+	    inpMes.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+	  }
+	
+	  let docenteActivoId = "";
+	  let clasesDocenteCache = [];
+	  let permisosDocenteCache = [];
+	  let claseEnModal = null;
+	
+	  // Pestañas internas
+	  document.querySelectorAll(".doc-tab").forEach((btn) => {
+	    btn.addEventListener("click", () => {
+	      document.querySelectorAll(".doc-tab").forEach((b) => {
+	        b.className = "doc-tab px-4 py-2 rounded-full bg-[#FAF7F0] border border-slate-300 text-yana-navy";
+	      });
+	      btn.className = "doc-tab px-4 py-2 rounded-full bg-yana-navy text-yana-gold";
+	      const tab = btn.dataset.docTab;
+	      document.querySelectorAll(".doc-panel").forEach((p) => p.classList.add("hidden"));
+	      document.getElementById(`doc-panel-${tab}`)?.classList.remove("hidden");
+	    });
+	  });
+	
+	  // Poblar selector desde usuarios (profesores)
+	  onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "profesor")), (snap) => {
+	    const prev = selDocente.value;
+	    selDocente.innerHTML = `<option value="">-- Choose teacher --</option>`;
+	    snap.forEach((d) => {
+	      const u = d.data();
+	      const opt = document.createElement("option");
+	      opt.value = u.uid || d.id;
+	      opt.textContent = `${u.nombre || u.email} (${u.idioma || "Inglés"})`;
+	      selDocente.appendChild(opt);
+	    });
+	    if (prev) selDocente.value = prev;
+	    else if (selDocente.options.length > 1) {
+	      selDocente.selectedIndex = 1;
+	      seleccionarDocente(selDocente.value);
+	    }
+	  });
+	
+	  let unsubClases = null;
+	  let unsubPermisos = null;
+	  let unsubLiquidaciones = null;
+	
+	  function seleccionarDocente(id) {
+	    docenteActivoId = id;
+	    if (unsubClases) unsubClases();
+	    if (unsubPermisos) unsubPermisos();
+	    if (unsubLiquidaciones) unsubLiquidaciones();
+	    if (!id) return;
+	
+	    document.getElementById("doc-detalle-titulo").textContent = `Teacher Ledger · ${selDocente.selectedOptions[0]?.textContent || id}`;
+	
+	    unsubClases = onSnapshot(query(collection(db, "clases"), where("profesorId", "==", id)), (snap) => {
+	      clasesDocenteCache = [];
+	      snap.forEach((d) => clasesDocenteCache.push({ id: d.id, ...d.data() }));
+	      renderTablaClasesYCalculo();
+	    });
+	
+	    unsubPermisos = onSnapshot(query(collection(db, "permisos_docentes"), where("profesorId", "==", id)), (snap) => {
+	      permisosDocenteCache = [];
+	      snap.forEach((d) => permisosDocenteCache.push({ id: d.id, ...d.data() }));
+	      renderPermisos();
+	    });
+	
+	    unsubLiquidaciones = onSnapshot(
+	      query(collection(db, "liquidaciones_docentes"), where("profesorId", "==", id), orderBy("creadoEn", "desc")),
+	      (snap) => {
+	        const cont = document.getElementById("historial-liquidaciones-docente");
+	        cont.innerHTML = "";
+	        snap.forEach((d) => {
+	          const l = d.data();
+	          const row = document.createElement("div");
+	          row.className = "border border-slate-200 bg-[#FAF7F0] rounded-xl p-3 flex flex-wrap justify-between items-center gap-2";
+	          row.innerHTML = `
+	            <div>
+	              <strong>${l.periodo || ""}</strong> · ${l.horasEfectivas || 0} h · <strong>USD ${Number(l.totalPagar || 0).toFixed(2)}</strong>
+	              <span class="text-slate-600">(${l.metodoPago || ""} · ${l.referenciaPago || "sin ref"})</span>
+	            </div>
+	            <span class="px-2.5 py-0.5 rounded-full font-bold ${l.estado === "pagada" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${l.estado}</span>
+	          `;
+	          cont.appendChild(row);
+	        });
+	      }
+	    );
+	  }
+	
+	  selDocente?.addEventListener("change", (e) => seleccionarDocente(e.target.value));
+	  inpMes?.addEventListener("change", renderTablaClasesYCalculo);
+	  ["liq-tarifa-hora", "liq-experimentales", "liq-extras", "liq-bono", "liq-descuento"].forEach((id) => {
+	    document.getElementById(id)?.addEventListener("input", calcularTotalesNomina);
+	  });
+	
+	  function calcularTotalesNomina() {
+	    const mes = inpMes?.value || "";
+	    const filtradas = clasesDocenteCache.filter((c) => {
+	      const f = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+	      if (!f || !mes) return true;
+	      const ym = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, "0")}`;
+	      return ym === mes;
+	    });
+	
+	    const cumplidas = filtradas.filter((c) => c.estado === "completed" || c.estado === "completada");
+	    const ausentes = filtradas.filter((c) => c.estado === "absent" || c.estado === "ausente");
+	    const minutosCumplidos = cumplidas.reduce((acc, c) => acc + Number(c.duracionMinutos || 45), 0);
+	    const horasEfectivas = minutosCumplidos / 60;
+	
+	    const tarifa = Number(document.getElementById("liq-tarifa-hora")?.value || 0);
+	    const exp = Number(document.getElementById("liq-experimentales")?.value || 0);
+	    const ext = Number(document.getElementById("liq-extras")?.value || 0);
+	    const bono = Number(document.getElementById("liq-bono")?.value || 0);
+	    const desc = Number(document.getElementById("liq-descuento")?.value || 0);
+	
+	    const baseHoras = horasEfectivas * tarifa;
+	    const total = Math.max(0, baseHoras + exp + ext + bono - desc);
+	
+	    document.getElementById("kpi-horas-cumplidas").textContent = `${horasEfectivas.toFixed(2)} h`;
+	    document.getElementById("kpi-conteo-clases").textContent = `${cumplidas.length} / ${ausentes.length}`;
+	    document.getElementById("kpi-extras-bonos").textContent = `$${(exp + ext + bono).toFixed(2)}`;
+	    document.getElementById("kpi-total-pagar").textContent = `$${total.toFixed(2)}`;
+	
+	    const cumple = cumplidas.length > 0 && total > 0;
+	    const gate = document.getElementById("kpi-cumplimiento");
+	    const btnPagar = document.getElementById("btn-pagar-docente");
+	    gate.textContent = cumple ? "Verified · Ready to pay" : "No completed classes";
+	    gate.className = cumple ? "text-xs font-bold text-emerald-700 mt-2" : "text-xs font-bold text-rose-700 mt-2";
+	    if (btnPagar) btnPagar.disabled = !cumple;
+	
+	    return { horasEfectivas, cumplidasCount: cumplidas.length, ausentesCount: ausentes.length, total };
+	  }
+	
+	  function renderTablaClasesYCalculo() {
+	    const tbody = document.getElementById("tabla-clases-docente");
+	    tbody.innerHTML = "";
+	    if (!clasesDocenteCache.length) {
+	      tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-slate-500">No classes found for this teacher.</td></tr>`;
+	      calcularTotalesNomina();
+	      return;
+	    }
+	
+	    clasesDocenteCache.forEach((c) => {
+	      const f = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+	      const fechaLocal = f ? f.toLocaleString() : "-";
+	      const tzAlumno = c.zonaHorariaAlumno || "UTC-5";
+	      const min = Number(c.duracionMinutos || 45);
+	      const estado = c.estado || "scheduled";
+	      const badge =
+	        estado === "completed" || estado === "completada"
+	          ? "bg-emerald-100 text-emerald-800"
+	          : estado === "cancelled" || estado === "cancelada"
+	            ? "bg-rose-100 text-rose-800"
+	            : "bg-sky-100 text-sky-900";
+	
+	      const tr = document.createElement("tr");
+	      tr.className = "hover:bg-[#FAF7F0]";
+	      tr.innerHTML = `
+	        <td class="p-3">
+	          <div class="font-bold text-yana-navy">${c.estudianteNombre || c.titulo || "Class"}</div>
+	          <div class="text-[11px] text-slate-500">${c.codigoEstudiante || c.nivel || ""} · ${min} min</div>
+	        </td>
+	        <td class="p-3">
+	          <div>${fechaLocal}</div>
+	          <div class="text-[11px] text-slate-500">Student TZ: ${tzAlumno}</div>
+	        </td>
+	        <td class="p-3 font-semibold">${c.profesorNombre || ""}</td>
+	        <td class="p-3 text-slate-600">${c.asistenciaEstado || "Effective"}</td>
+	        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full font-bold uppercase ${badge}">${estado}</span></td>
+	        <td class="p-3 text-right space-x-1">
+	          <button type="button" data-det class="px-2.5 py-1 rounded-full bg-yana-navy text-yana-gold font-semibold">Details</button>
+	          <button type="button" data-cumplida class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-semibold">Mark Completed</button>
+	        </td>
+	      `;
+	      tr.querySelector("[data-det]").addEventListener("click", () => abrirModalClase(c));
+	      tr.querySelector("[data-cumplida]").addEventListener("click", async () => {
+	        await updateDoc(doc(db, "clases", c.id), { estado: "completed", actualizadoEn: serverTimestamp() });
+	      });
+	      tbody.appendChild(tr);
+	    });
+	
+	    calcularTotalesNomina();
+	  }
+	
+	  // Modal flotante de clase
+	  const modal = document.getElementById("modal-clase-accion");
+	  function abrirModalClase(c) {
+	    claseEnModal = c;
+	    document.getElementById("modal-clase-titulo").textContent = c.titulo || c.estudianteNombre || "Class Details";
+	    document.getElementById("modal-clase-cuerpo").innerHTML = `
+	      <p><strong>Teacher:</strong> ${c.profesorNombre || "-"}</p>
+	      <p><strong>Duration:</strong> ${c.duracionMinutos || 45} min · <strong>Status:</strong> ${c.estado || "scheduled"}</p>
+	      <p><strong>Link:</strong> ${c.meetUrl || c.zoomUrl || "N/A"}</p>
+	    `;
+	    document.getElementById("modal-reprogramar-box").classList.remove("hidden");
+	    modal.classList.remove("hidden");
+	    modal.classList.add("flex");
+	  }
+	  document.getElementById("btn-cerrar-modal-clase")?.addEventListener("click", () => {
+	    modal.classList.add("hidden");
+	    modal.classList.remove("flex");
+	  });
+	  document.getElementById("btn-modal-copiar-link")?.addEventListener("click", () => {
+	    const url = claseEnModal?.meetUrl || claseEnModal?.zoomUrl || "";
+	    if (url && navigator.clipboard) navigator.clipboard.writeText(url);
+	  });
+	  document.getElementById("btn-confirmar-reprogramar")?.addEventListener("click", async () => {
+	    const val = document.getElementById("modal-nueva-fecha")?.value;
+	    if (!claseEnModal || !val) return;
+	    await updateDoc(doc(db, "clases", claseEnModal.id), {
+	      fechaHora: Timestamp.fromDate(new Date(val)),
+	      estado: "rescheduled",
+	      actualizadoEn: serverTimestamp()
+	    });
+	    modal.classList.add("hidden");
+	    modal.classList.remove("flex");
+	  });
+	  document.getElementById("btn-modal-cancelar-clase")?.addEventListener("click", async () => {
+	    if (!claseEnModal) return;
+	    await updateDoc(doc(db, "clases", claseEnModal.id), { estado: "cancelled", actualizadoEn: serverTimestamp() });
+	    modal.classList.add("hidden");
+	    modal.classList.remove("flex");
+	  });
+	
+	  // Guardar borrador o pagar (PayPal / Transferencia)
+	  async function guardarLiquidacion(marcarPagada) {
+	    if (!docenteActivoId) return;
+	    const calc = calcularTotalesNomina();
+	    if (marcarPagada && (calc.cumplidasCount === 0 || calc.total <= 0)) return;
+	
+	    await addDoc(collection(db, "liquidaciones_docentes"), {
+	      profesorId: docenteActivoId,
+	      profesorNombre: selDocente.selectedOptions[0]?.textContent || "",
+	      periodo: inpMes.value,
+	      horasEfectivas: Number(calc.horasEfectivas.toFixed(2)),
+	      clasesCumplidas: calc.cumplidasCount,
+	      clasesAusentes: calc.ausentesCount,
+	      tarifaHoraUsd: Number(document.getElementById("liq-tarifa-hora").value || 0),
+	      totalPagar: Number(calc.total.toFixed(2)),
+	      metodoPago: document.getElementById("liq-metodo-pago").value,
+	      destinoPago: document.getElementById("liq-destino-pago").value.trim(),
+	      referenciaPago: document.getElementById("liq-referencia").value.trim(),
+	      estado: marcarPagada ? "pagada" : "borrador",
+	      creadoEn: serverTimestamp()
+	    });
+	
+	    document.getElementById("msg-liquidacion-docente").textContent = marcarPagada
+	      ? `Payout recorded as PAID (USD ${calc.total.toFixed(2)}).`
+	      : "Payroll draft saved.";
+	  }
+	
+	  document.getElementById("btn-guardar-liquidacion")?.addEventListener("click", () => guardarLiquidacion(false));
+	  document.getElementById("form-liquidacion-docente")?.addEventListener("submit", (e) => {
+	    e.preventDefault();
+	    guardarLiquidacion(true);
+	  });
+	
+	  // Permisos y vacaciones
+	  document.getElementById("form-permiso-docente")?.addEventListener("submit", async (e) => {
+	    e.preventDefault();
+	    if (!docenteActivoId) return;
+	    await addDoc(collection(db, "permisos_docentes"), {
+	      profesorId: docenteActivoId,
+	      tipo: document.getElementById("perm-tipo").value,
+	      fechaInicio: document.getElementById("perm-inicio").value,
+	      fechaFin: document.getElementById("perm-fin").value,
+	      motivo: document.getElementById("perm-motivo").value.trim(),
+	      estado: "pendiente",
+	      creadoEn: serverTimestamp()
+	    });
+	    e.target.reset();
+	  });
+	
+	  function renderPermisos() {
+	    const cont = document.getElementById("lista-permisos-docente");
+	    cont.innerHTML = "";
+	    if (!permisosDocenteCache.length) {
+	      cont.innerHTML = `<p class="text-slate-500">No leaves or vacations registered for this teacher.</p>`;
+	      return;
+	    }
+	    permisosDocenteCache.forEach((p) => {
+	      const div = document.createElement("div");
+	      div.className = "border border-slate-200 bg-[#FAF7F0] rounded-xl p-3 flex flex-wrap justify-between items-center gap-2";
+	      div.innerHTML = `
+	        <div><strong>${p.tipo}</strong> · ${p.fechaInicio} → ${p.fechaFin} <span class="text-slate-600">${p.motivo || ""}</span></div>
+	        <div class="space-x-1">
+	          <button type="button" data-ok class="bg-emerald-600 text-white px-3 py-1 rounded-full font-semibold">Approve</button>
+	          <button type="button" data-no class="bg-rose-600 text-white px-3 py-1 rounded-full font-semibold">Reject</button>
+	        </div>
+	      `;
+	      div.querySelector("[data-ok]").addEventListener("click", () => updateDoc(doc(db, "permisos_docentes", p.id), { estado: "aprobado" }));
+	      div.querySelector("[data-no]").addEventListener("click", () => updateDoc(doc(db, "permisos_docentes", p.id), { estado: "rechazado" }));
+	      cont.appendChild(div);
+	    });
+	  }
     // =========================================================
     // 2B. GRADES, GOOGLE DRIVE SHEETS & FACULTY TICKETS SYNC
     // =========================================================
