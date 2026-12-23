@@ -971,94 +971,128 @@
       <!-- =======================================================
            4. VIEW: SCHEDULES
       ======================================================== -->
-      <section id="vista-horarios" class="admin-vista space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-		  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-7 space-y-4">
-			  <div class="flex flex-wrap items-center justify-between gap-2">
-				<div>
-				  <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
-					Timezone Sync
-				  </span>
-				  <h3 class="text-lg font-semibold text-yana-navy mt-1">
-					Teacher Availability &amp; Student Timezone Equivalence
-				  </h3>
-				  <p class="text-xs text-slate-600">
-					Live view from <code>disponibilidad_docentes</code> compared against each student's <code>zonaHoraria</code>.
-				  </p>
-				</div>
-				<select id="filtro-tz-estudiante" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-1.5 text-xs font-semibold text-yana-navy">
-				  <option value="">-- Compare with Student Timezone --</option>
-				</select>
-			  </div>
-			  <div id="lista-disponibilidad-docentes-admin" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-				<p class="text-slate-500">Loading teacher availability...</p>
-			  </div>
-		</div>
+     <!-- =======================================================
+     CALENDARIO SEMANAL POR DOCENTE + MODAL "CLASS DETAILS"
+	======================================================== -->
+	<div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-5">
+	  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-yana-gold/40 pb-4">
+	    <div>
+	      <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+	        Interactive Teacher Calendar
+	      </span>
+	      <h2 id="cal-docente-titulo" class="text-xl font-semibold text-yana-navy mt-1.5">
+	        Class calendar — Select a teacher
+	      </h2>
+	      <p id="cal-docente-sub" class="text-xs text-slate-600">
+	        Click a teacher to load their weekly schedule; click any class block to view Meet link, topic &amp; feedback.
+	      </p>
+	    </div>
+	
+	    <div class="flex flex-wrap items-center gap-2 text-xs">
+	      <select id="cal-select-docente" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-2 font-semibold text-yana-navy">
+	        <option value="">-- Choose teacher --</option>
+	      </select>
+	      <div class="inline-flex rounded-full border border-slate-300 overflow-hidden bg-[#FAF7F0]">
+	        <button type="button" id="cal-prev" class="px-3 py-1.5 hover:bg-slate-200 font-bold">‹</button>
+	        <button type="button" id="cal-today" class="px-3 py-1.5 hover:bg-slate-200 font-semibold">Today</button>
+	        <button type="button" id="cal-next" class="px-3 py-1.5 hover:bg-slate-200 font-bold">›</button>
+	      </div>
+	      <span id="cal-rango-semana" class="px-3 py-1.5 rounded-full bg-yana-navy text-yana-gold font-semibold"></span>
+	    </div>
+	  </div>
+	
+	  <!-- Chips rápidos para hacer clic directo en cada docente -->
+	  <div id="cal-chips-docentes" class="flex flex-wrap gap-2 text-xs"></div>
+	
+	  <!-- Leyenda de estados (similar a la referencia) -->
+	  <div class="flex flex-wrap gap-2 text-[11px]">
+	    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-semibold">Completed</span>
+	    <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 font-semibold">Scheduled</span>
+	    <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 font-semibold">Missed / Cancelled</span>
+	    <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">Rescheduled</span>
+	  </div>
+	
+	  <!-- Grilla semanal -->
+	  <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+	    <div id="cal-grid-semanal" class="min-w-[860px] grid grid-cols-8 text-xs bg-white"></div>
+	  </div>
+	</div>
+	
+	<!-- MODAL FLOTANTE: CLASS DETAILS (GENERAL / FEEDBACK) -->
+	<div id="modal-class-details" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+	  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-xl w-full p-6 space-y-4 shadow-2xl text-xs">
+	    <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+	      <div>
+	        <h3 id="mcd-titulo" class="text-xl font-bold text-yana-navy">Class details</h3>
+	        <p class="text-slate-500">Read-only overview + editable lesson plan &amp; Meet link.</p>
+	      </div>
+	      <button type="button" id="mcd-close" class="w-9 h-9 rounded-full border border-slate-300 font-bold text-base">×</button>
+	    </div>
+	
+	    <div class="flex gap-2">
+	      <button type="button" data-mcd-tab="general" class="mcd-tab px-4 py-1.5 rounded-full bg-yana-navy text-yana-gold font-semibold">General</button>
+	      <button type="button" data-mcd-tab="feedback" class="mcd-tab px-4 py-1.5 rounded-full bg-[#FAF7F0] border border-slate-300 text-yana-navy font-semibold">Feedback &amp; What to Teach</button>
+	    </div>
+	
+	    <!-- Pestaña General -->
+	    <div id="mcd-panel-general" class="space-y-3">
+	      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+	        <div>
+	          <p class="text-[10px] uppercase text-slate-500 font-bold">Schedule</p>
+	          <p id="mcd-horario-local" class="font-semibold text-yana-navy mt-0.5">—</p>
+	          <p id="mcd-horario-alumno" class="text-[11px] text-slate-600">—</p>
+	        </div>
+	        <div>
+	          <p class="text-[10px] uppercase text-slate-500 font-bold">Student &amp; Course</p>
+	          <p id="mcd-estudiante" class="font-bold text-yana-navy mt-0.5">—</p>
+	          <p id="mcd-curso" class="text-[11px] text-slate-600">—</p>
+	        </div>
+	        <div>
+	          <p class="text-[10px] uppercase text-slate-500 font-bold">Teacher</p>
+	          <p id="mcd-docente" class="font-semibold text-yana-navy mt-0.5">—</p>
+	        </div>
+	        <div>
+	          <p class="text-[10px] uppercase text-slate-500 font-bold">Duration &amp; Status</p>
+	          <p id="mcd-duracion-estado" class="font-semibold text-yana-navy mt-0.5">—</p>
+	        </div>
+	      </div>
+	
+	      <div class="space-y-1.5">
+	        <label class="block font-bold text-yana-navy">Google Meet / Classroom Link</label>
+	        <div class="flex gap-2">
+	          <input id="mcd-meet-input" type="url" class="flex-1 bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2" placeholder="https://meet.google.com/..." />
+	          <button type="button" id="mcd-copy-link" class="border border-yana-navy text-yana-navy px-3.5 py-2 rounded-xl font-semibold">Copy</button>
+	          <a id="mcd-open-link" href="#" target="_blank" rel="noopener" class="bg-yana-gold text-yana-navy px-3.5 py-2 rounded-xl font-semibold flex items-center">Join ↗</a>
+	        </div>
+	      </div>
+	    </div>
+	
+	    <!-- Pestaña Feedback / Qué va a dar -->
+	    <div id="mcd-panel-feedback" class="hidden space-y-3">
+	      <div>
+	        <label class="block font-bold text-yana-navy mb-1">Lesson Topic / What to Teach</label>
+	        <input id="mcd-tema-input" type="text" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2" placeholder="e.g., Listening B2 · Connected Speech & Mysteries" />
+	      </div>
+	      <div>
+	        <label class="block font-bold text-yana-navy mb-1">Class Feedback / Pedagogical Notes</label>
+	        <textarea id="mcd-feedback-input" rows="4" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3" placeholder="Activities, pronunciation notes, homework..."></textarea>
+	      </div>
+	    </div>
+	
+	    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+	      <select id="mcd-estado-select" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-3.5 py-2 font-semibold">
+	        <option value="programada">Scheduled</option>
+	        <option value="completed">Completed</option>
+	        <option value="rescheduled">Rescheduled</option>
+	        <option value="cancelled">Cancelled</option>
+	      </select>
+	      <div class="flex gap-2">
+	        <button type="button" id="mcd-save" class="bg-yana-navy text-yana-gold px-5 py-2 rounded-full font-semibold">Save Class Changes</button>
+	      </div>
+	    </div>
+	  </div>
+	</div>
 
-          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
-            <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
-              Planning
-            </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-3">Create New Schedule</h2>
-
-            <form id="form-horario" class="space-y-3">
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Block / Shift Name</label>
-                <input id="hor-nombre" type="text" required placeholder="e.g., Evening Intensive Shift"
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1">Days of the Week</label>
-                <input id="hor-dias" type="text" required placeholder="e.g., Monday, Wednesday & Friday"
-                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Start Time</label>
-                  <input id="hor-inicio" type="time" required value="18:00"
-                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">End Time</label>
-                  <input id="hor-fin" type="time" required value="19:30"
-                    class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Language</label>
-                  <select id="hor-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                    <option value="Inglés">English</option>
-                    <option value="Español">Spanish</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-yana-navy mb-1">Level</label>
-                  <select id="hor-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                    <option value="A1">A1</option>
-                    <option value="A2">A2</option>
-                    <option value="B1">B1</option>
-                    <option value="B2">B2</option>
-                    <option value="C1">C1</option>
-                  </select>
-                </div>
-              </div>
-              <button type="submit"
-                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
-                Save Schedule →
-              </button>
-            </form>
-            <p id="msg-horario" class="text-xs mt-2.5 text-emerald-700 font-semibold min-h-[1rem]"></p>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
-            <h3 class="text-lg font-semibold text-yana-navy mb-3">Created Schedules</h3>
-            <div id="lista-horarios" class="space-y-2.5 text-xs">
-              <p class="text-slate-500">Loading schedules...</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- =======================================================
            5. VIEW: CLASSES & ATTENDANCE LOG
@@ -2753,61 +2787,231 @@
     // =========================================================
     // 3. SCHEDULES MANAGEMENT
     // =========================================================
-    document.getElementById("form-horario").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("msg-horario");
-      msg.textContent = "Saving schedule...";
-      try {
-        await addDoc(collection(db, "horarios"), {
-          nombre: document.getElementById("hor-nombre").value.trim(),
-          dias: document.getElementById("hor-dias").value.trim(),
-          horaInicio: document.getElementById("hor-inicio").value,
-          horaFin: document.getElementById("hor-fin").value,
-          idioma: document.getElementById("hor-idioma").value,
-          nivel: document.getElementById("hor-nivel").value,
-          creadoEn: serverTimestamp()
-        });
-        e.target.reset();
-        msg.textContent = "Schedule created successfully.";
-      } catch (err) {
-        msg.textContent = err.message;
-      }
-    });
-
-    onSnapshot(query(collection(db, "horarios"), orderBy("creadoEn", "desc")), (snap) => {
-      const cont = document.getElementById("lista-horarios");
-      const selectHor = document.getElementById("asig-horario");
-      selectHor.innerHTML = `<option value="">-- No fixed block / Custom --</option>`;
-      cont.innerHTML = "";
-      if (snap.empty) {
-        cont.innerHTML = `<p class="text-slate-500">No schedules created yet.</p>`;
-        return;
-      }
-      snap.forEach((docSnap) => {
-        const h = docSnap.data();
-        const etiqueta = `${h.nombre} (${h.dias} · ${h.horaInicio} - ${h.horaFin})`;
-        const opt = document.createElement("option");
-        opt.value = docSnap.id;
-        opt.textContent = etiqueta;
-        selectHor.appendChild(opt);
-
-        const item = document.createElement("div");
-        item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex items-center justify-between gap-2";
-        item.innerHTML = `
-          <div>
-            <p class="font-bold text-yana-navy text-sm">${h.nombre} <span class="text-xs text-yana-gold">[${h.idioma} ${h.nivel}]</span></p>
-            <p class="text-slate-600">${h.dias} · ${h.horaInicio} to ${h.horaFin}</p>
-          </div>
-          <button class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
-        `;
-        item.querySelector("button").addEventListener("click", async () => {
-          if (!confirm(`Delete schedule "${h.nombre}"?`)) return;
-          await deleteDoc(doc(db, "horarios", docSnap.id));
-        });
-        cont.appendChild(item);
-      });
-    });
-
+      const selDoc = document.getElementById("cal-select-docente");
+	  const chipsDoc = document.getElementById("cal-chips-docentes");
+	  const gridSemanal = document.getElementById("cal-grid-semanal");
+	  const modalDet = document.getElementById("modal-class-details");
+	
+	  let docenteCalId = "";
+	  let semanaOffset = 0;
+	  let clasesDocente = [];
+	  let claseActual = null;
+	  let unsubClasesCal = null;
+	
+	  function getInicioSemana(offset = 0) {
+	    const base = new Date();
+	    const day = base.getDay(); // 0=Dom, 1=Lun
+	    const diff = day === 0 ? -6 : 1 - day;
+	    const lunes = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diff + offset * 7, 0, 0, 0);
+	    return lunes;
+	  }
+	
+	  function formatRangoSemana(lunes) {
+	    const dom = new Date(lunes);
+	    dom.setDate(lunes.getDate() + 6);
+	    const opts = { month: "short", day: "numeric" };
+	    return `${lunes.toLocaleDateString("en-US", opts)} – ${dom.toLocaleDateString("en-US", opts)}, ${dom.getFullYear()}`;
+	  }
+	
+	  function pintarChipsDocentes(docentes) {
+	    chipsDoc.innerHTML = "";
+	    docentes.forEach((d) => {
+	      const id = d.uid || d.id;
+	      const active = id === docenteCalId;
+	      const btn = document.createElement("button");
+	      btn.type = "button";
+	      btn.textContent = d.nombre || d.email;
+	      btn.className = active
+	        ? "px-3.5 py-1.5 rounded-full bg-yana-navy text-yana-gold font-bold"
+	        : "px-3.5 py-1.5 rounded-full bg-[#FAF7F0] border border-yana-gold/60 text-yana-navy hover:bg-[#efe2c4]";
+	      btn.addEventListener("click", () => seleccionarDocenteCalendario(id, d.nombre || d.email));
+	      chipsDoc.appendChild(btn);
+	    });
+	  }
+	
+	  let docentesCache = [];
+	  onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "profesor")), (snap) => {
+	    docentesCache = [];
+	    const prev = selDoc.value;
+	    selDoc.innerHTML = `<option value="">-- Choose teacher --</option>`;
+	    snap.forEach((d) => {
+	      const u = { id: d.id, ...d.data() };
+	      docentesCache.push(u);
+	      const opt = document.createElement("option");
+	      opt.value = u.uid || d.id;
+	      opt.textContent = u.nombre || u.email;
+	      selDoc.appendChild(opt);
+	    });
+	    if (prev) selDoc.value = prev;
+	    else if (docentesCache.length) {
+	      const first = docentesCache[0];
+	      selDoc.value = first.uid || first.id;
+	      seleccionarDocenteCalendario(first.uid || first.id, first.nombre || first.email);
+	    }
+	    pintarChipsDocentes(docentesCache);
+	  });
+	
+	  function seleccionarDocenteCalendario(id, nombre = "") {
+	    docenteCalId = id;
+	    selDoc.value = id;
+	    pintarChipsDocentes(docentesCache);
+	    document.getElementById("cal-docente-titulo").textContent = `Class calendar — ${nombre || id}`;
+	    if (unsubClasesCal) unsubClasesCal();
+	    if (!id) return;
+	
+	    unsubClasesCal = onSnapshot(query(collection(db, "clases"), where("profesorId", "==", id)), (snap) => {
+	      clasesDocente = [];
+	      snap.forEach((d) => clasesDocente.push({ id: d.id, ...d.data() }));
+	      renderCalendarioSemanal();
+	    });
+	  }
+	
+	  selDoc?.addEventListener("change", (e) => {
+	    const found = docentesCache.find((d) => (d.uid || d.id) === e.target.value);
+	    seleccionarDocenteCalendario(e.target.value, found?.nombre || found?.email || "");
+	  });
+	
+	  document.getElementById("cal-prev")?.addEventListener("click", () => { semanaOffset--; renderCalendarioSemanal(); });
+	  document.getElementById("cal-next")?.addEventListener("click", () => { semanaOffset++; renderCalendarioSemanal(); });
+	  document.getElementById("cal-today")?.addEventListener("click", () => { semanaOffset = 0; renderCalendarioSemanal(); });
+	
+	  function renderCalendarioSemanal() {
+	    const lunes = getInicioSemana(semanaOffset);
+	    document.getElementById("cal-rango-semana").textContent = formatRangoSemana(lunes);
+	
+	    const dias = Array.from({ length: 7 }, (_, i) => {
+	      const f = new Date(lunes);
+	      f.setDate(lunes.getDate() + i);
+	      return f;
+	    });
+	
+	    const horas = Array.from({ length: 15 }, (_, i) => i + 7); // 07:00 a 21:00
+	    gridSemanal.innerHTML = "";
+	
+	    // Encabezado
+	    const corner = document.createElement("div");
+	    corner.className = "p-2.5 bg-yana-navy text-yana-gold font-bold border-b border-r border-slate-200";
+	    corner.textContent = "Time";
+	    gridSemanal.appendChild(corner);
+	
+	    dias.forEach((d) => {
+	      const th = document.createElement("div");
+	      th.className = "p-2.5 bg-yana-navy text-white font-semibold text-center border-b border-r border-slate-700";
+	      th.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+	      gridSemanal.appendChild(th);
+	    });
+	
+	    // Filas por hora
+	    horas.forEach((h) => {
+	      const lbl = document.createElement("div");
+	      lbl.className = "p-2 bg-[#FAF7F0] text-slate-500 font-semibold border-b border-r border-slate-200";
+	      lbl.textContent = `${String(h).padStart(2, "0")}:00`;
+	      gridSemanal.appendChild(lbl);
+	
+	      dias.forEach((dia) => {
+	        const celda = document.createElement("div");
+	        celda.className = "min-h-[74px] p-1.5 border-b border-r border-slate-200 space-y-1";
+	
+	        const clasesCelda = clasesDocente.filter((c) => {
+	          const dt = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+	          if (!dt) return false;
+	          return (
+	            dt.getFullYear() === dia.getFullYear() &&
+	            dt.getMonth() === dia.getMonth() &&
+	            dt.getDate() === dia.getDate() &&
+	            dt.getHours() === h
+	          );
+	        });
+	
+	        clasesCelda.forEach((c) => {
+	          const dt = c.fechaHora.toDate();
+	          const est = (c.estado || "programada").toLowerCase();
+	          const color =
+	            est === "completed" || est === "completada"
+	              ? "bg-emerald-100 border-emerald-400 text-emerald-950"
+	              : est === "cancelled" || est === "cancelada"
+	                ? "bg-rose-100 border-rose-400 text-rose-950"
+	                : est === "rescheduled"
+	                  ? "bg-amber-100 border-amber-400 text-amber-950"
+	                  : "bg-sky-100 border-sky-400 text-sky-950";
+	
+	          const card = document.createElement("button");
+	          card.type = "button";
+	          card.className = `w-full text-left border rounded-xl p-1.5 leading-tight hover:brightness-95 transition ${color}`;
+	          card.innerHTML = `
+	            <div class="font-bold truncate">${c.estudianteNombre || c.titulo || "Class"}</div>
+	            <div class="text-[10px] opacity-85">${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${c.idioma || "Inglés"}</div>
+	          `;
+	          card.addEventListener("click", () => abrirModalDetallesClase(c));
+	          celda.appendChild(card);
+	        });
+	
+	        gridSemanal.appendChild(celda);
+	      });
+	    });
+	  }
+	
+	  function abrirModalDetallesClase(c) {
+	    claseActual = c;
+	    const dt = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+	    const meet = c.meetUrl || c.zoomUrl || "";
+	
+	    document.getElementById("mcd-titulo").textContent = `Class details — ${c.titulo || c.estudianteNombre || "Class"}`;
+	    document.getElementById("mcd-horario-local").textContent = dt ? dt.toLocaleString() : "—";
+	    document.getElementById("mcd-horario-alumno").textContent = `Student TZ: ${c.zonaHorariaAlumno || "UTC-5"}`;
+	    document.getElementById("mcd-estudiante").textContent = c.estudianteNombre || "Assigned group / student";
+	    document.getElementById("mcd-curso").textContent = `${c.idioma || "Inglés"} · Level ${c.nivel || "—"}`;
+	    document.getElementById("mcd-docente").textContent = c.profesorNombre || "—";
+	    document.getElementById("mcd-duracion-estado").textContent = `${c.duracionMinutos || 45} min · ${c.estado || "programada"}`;
+	
+	    document.getElementById("mcd-meet-input").value = meet;
+	    document.getElementById("mcd-open-link").href = meet || "#";
+	    document.getElementById("mcd-tema-input").value = c.temaClase || c.titulo || "";
+	    document.getElementById("mcd-feedback-input").value = c.feedback || "";
+	    document.getElementById("mcd-estado-select").value = c.estado || "programada";
+	
+	    modalDet.classList.remove("hidden");
+	    modalDet.classList.add("flex");
+	  }
+	
+	  document.querySelectorAll(".mcd-tab").forEach((btn) => {
+	    btn.addEventListener("click", () => {
+	      document.querySelectorAll(".mcd-tab").forEach((b) => {
+	        b.className = "mcd-tab px-4 py-1.5 rounded-full bg-[#FAF7F0] border border-slate-300 text-yana-navy font-semibold";
+	      });
+	      btn.className = "mcd-tab px-4 py-1.5 rounded-full bg-yana-navy text-yana-gold font-semibold";
+	      const isFb = btn.dataset.mcdTab === "feedback";
+	      document.getElementById("mcd-panel-general").classList.toggle("hidden", isFb);
+	      document.getElementById("mcd-panel-feedback").classList.toggle("hidden", !isFb);
+	    });
+	  });
+	
+	  document.getElementById("mcd-close")?.addEventListener("click", () => {
+	    modalDet.classList.add("hidden");
+	    modalDet.classList.remove("flex");
+	  });
+	
+	  document.getElementById("mcd-copy-link")?.addEventListener("click", () => {
+	    const val = document.getElementById("mcd-meet-input")?.value || "";
+	    if (val && navigator.clipboard) navigator.clipboard.writeText(val);
+	  });
+	
+	  document.getElementById("mcd-save")?.addEventListener("click", async () => {
+	    if (!claseActual?.id) return;
+	    const meet = document.getElementById("mcd-meet-input").value.trim();
+	    await updateDoc(doc(db, "clases", claseActual.id), {
+	      meetUrl: meet,
+	      zoomUrl: meet,
+	      temaClase: document.getElementById("mcd-tema-input").value.trim(),
+	      feedback: document.getElementById("mcd-feedback-input").value.trim(),
+	      estado: document.getElementById("mcd-estado-select").value,
+	      actualizadoEn: serverTimestamp()
+	    });
+	    modalDet.classList.add("hidden");
+	    modalDet.classList.remove("flex");
+	  });
+	
+	  renderCalendarioSemanal();
     // =========================================================
     // 4. SCHEDULED CLASSES & FULL ATTENDANCE LOG
     // =========================================================
