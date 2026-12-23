@@ -3596,8 +3596,11 @@
     // =========================================================
     // 8. GOOGLE DOCS & DRIVE WORKSPACE
     // =========================================================
-   
-	    // Botón rápido para visualizar directo desde el formulario
+   const formGdoc = document.getElementById("form-gdoc");
+   const btnCancelarGdoc = document.getElementById("btn-cancelar-gdoc");
+   const msgGdoc = document.getElementById("msg-gdoc");
+
+    // Botón rápido para visualizar directo desde el formulario
     const formGdocActions = formGdoc?.querySelector('button[type="submit"]')?.parentElement;
     if (formGdocActions && !document.getElementById("btn-gdoc-preview-now")) {
       const btnPreviewNow = document.createElement("button");
