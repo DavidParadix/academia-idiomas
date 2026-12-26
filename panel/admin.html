@@ -3597,62 +3597,76 @@
     // 8. GOOGLE DOCS & DRIVE WORKSPACE
     // =========================================================
     // Reemplaza el onSnapshot de documentos_google_drive por este:
-    onSnapshot(
-      collection(db, "documentos_google_drive"),
-      (snap) => {
-        const cont = document.getElementById("lista-gdocs");
-        if (!cont) return;
-        cont.innerHTML = "";
-        if (snap.empty) {
-          cont.innerHTML = `<p class="text-slate-500">No Google Docs or Drive files linked yet.</p>`;
-          return;
-        }
-        const docs = [];
-        snap.forEach((docSnap) => docs.push({ id: docSnap.id, ...docSnap.data() }));
-        docs.sort((a, b) => (b.actualizadoEn?.seconds || 0) - (a.actualizadoEn?.seconds || 0));
+    // Suscripción segura a documentos_google_drive (sin depender de índices ni orden de carga)
+    let unsubscribeGdocs = null;
 
-        docs.forEach((d) => {
-          const card = document.createElement("div");
-          card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
-          card.innerHTML = `
-            <div class="space-y-1 min-w-0">
-              <p class="font-bold text-yana-navy text-sm truncate">${d.titulo || "Sin título"}</p>
-              <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
-              ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
-              <button type="button" data-gdoc-edit-inline class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Edit Inline</button>
-              <button type="button" data-gdoc-edit-meta class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Info</button>
-              <button type="button" data-gdoc-del class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
-            </div>
-          `;
-          card.querySelector("[data-gdoc-view]").addEventListener("click", () => abrirVisorGdoc(d, "preview"));
-          card.querySelector("[data-gdoc-edit-inline]").addEventListener("click", () => abrirVisorGdoc(d, "edit"));
-          card.querySelector("[data-gdoc-edit-meta]").addEventListener("click", () => {
-            document.getElementById("gdoc-id").value = d.id;
-            document.getElementById("gdoc-titulo").value = d.titulo || "";
-            document.getElementById("gdoc-url").value = d.url || "";
-            document.getElementById("gdoc-categoria").value = d.categoria || "Curriculum / Lesson Plans";
-            document.getElementById("gdoc-modo").value = d.modo || "edit";
-            document.getElementById("gdoc-notas").value = d.notas || "";
-            document.getElementById("titulo-form-gdoc").textContent = `Editing: ${d.titulo}`;
-            document.getElementById("btn-cancelar-gdoc")?.classList.remove("hidden");
-          });
-          card.querySelector("[data-gdoc-del]").addEventListener("click", async () => {
-            if (!confirm(`Remove "${d.titulo}" from this panel?`)) return;
-            await deleteDoc(doc(db, "documentos_google_drive", d.id));
-          });
-          cont.appendChild(card);
-        });
-      },
-      (err) => {
-        const cont = document.getElementById("lista-gdocs");
-        if (cont) {
-          cont.innerHTML = `<p class="text-rose-700 font-semibold">Error Firestore: ${err.code || err.message}</p>`;
-        }
+    onAuthStateChanged(auth, (user) => {
+      if (unsubscribeGdocs) {
+        unsubscribeGdocs();
+        unsubscribeGdocs = null;
       }
-    );
+      const cont = document.getElementById("lista-gdocs");
+      if (!user) {
+        if (cont) cont.innerHTML = `<p class="text-slate-500">Sign in to view linked documents.</p>`;
+        return;
+      }
+
+      unsubscribeGdocs = onSnapshot(
+        collection(db, "documentos_google_drive"),
+        (snap) => {
+          if (!cont) return;
+          cont.innerHTML = "";
+          if (snap.empty) {
+            cont.innerHTML = `<p class="text-slate-500">No Google Docs or Drive files linked yet.</p>`;
+            return;
+          }
+          const docs = [];
+          snap.forEach((docSnap) => docs.push({ id: docSnap.id, ...docSnap.data() }));
+          docs.sort((a, b) => (b.actualizadoEn?.seconds || 0) - (a.actualizadoEn?.seconds || 0));
+
+          docs.forEach((d) => {
+            const card = document.createElement("div");
+            card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+            card.innerHTML = `
+              <div class="space-y-1 min-w-0">
+                <p class="font-bold text-yana-navy text-sm truncate">${d.titulo || "Sin título"}</p>
+                <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
+                ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
+                <button type="button" data-gdoc-edit-inline class="bg-yana-navy hover:bg-[#203868] text-yana-gold px-3 py-1 rounded-full font-semibold">Edit Inline</button>
+                <button type="button" data-gdoc-edit-meta class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Info</button>
+                <button type="button" data-gdoc-del class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+              </div>
+            `;
+            card.querySelector("[data-gdoc-view]").addEventListener("click", () => abrirVisorGdoc(d, "preview"));
+            card.querySelector("[data-gdoc-edit-inline]").addEventListener("click", () => abrirVisorGdoc(d, "edit"));
+            card.querySelector("[data-gdoc-edit-meta]").addEventListener("click", () => {
+              document.getElementById("gdoc-id").value = d.id;
+              document.getElementById("gdoc-titulo").value = d.titulo || "";
+              document.getElementById("gdoc-url").value = d.url || "";
+              document.getElementById("gdoc-categoria").value = d.categoria || "Curriculum / Lesson Plans";
+              document.getElementById("gdoc-modo").value = d.modo || "edit";
+              document.getElementById("gdoc-notas").value = d.notas || "";
+              document.getElementById("titulo-form-gdoc").textContent = `Editing: ${d.titulo}`;
+              document.getElementById("btn-cancelar-gdoc")?.classList.remove("hidden");
+            });
+            card.querySelector("[data-gdoc-del]").addEventListener("click", async () => {
+              if (!confirm(`Remove "${d.titulo}" from this panel?`)) return;
+              await deleteDoc(doc(db, "documentos_google_drive", d.id));
+            });
+            cont.appendChild(card);
+          });
+        },
+        (err) => {
+          if (cont) {
+            cont.innerHTML = `<p class="text-rose-700 font-semibold">Error Firestore: ${err.code || err.message}</p>`;
+          }
+        }
+      );
+    });
+
 
 
 </script>
