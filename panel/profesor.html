@@ -16,57 +16,32 @@
       --yana-charcoal: #292929;
       --yana-cream: #FAF7F0;
     }
-
-    body {
-      background-color: var(--yana-cream);
-      color: var(--yana-charcoal);
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: 0.01em;
-    }
-
-    h1, h2, h3, .font-serif-editorial {
-      font-family: 'Playfair Display', serif;
-    }
-
+    body { background-color: var(--yana-cream); color: var(--yana-charcoal); font-family: 'Montserrat', sans-serif; letter-spacing: 0.01em; }
+    h1, h2, h3, .font-serif-editorial { font-family: 'Playfair Display', serif; }
     .bg-yana-navy { background-color: #17294D !important; }
     .text-yana-navy { color: #17294D !important; }
     .text-yana-gold { color: #D6AF5C !important; }
     .bg-yana-gold { background-color: #D6AF5C !important; }
     .border-yana-gold { border-color: rgba(214, 175, 92, 0.65); }
-
     .prof-vista { display: none; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
     .prof-vista.activa { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .sidebar-vertical { width: 100%; transition: width 0.22s ease; }
     @media (min-width: 1024px) {
       .sidebar-vertical { width: 18rem; flex-shrink: 0; }
       .sidebar-vertical.collapsed { width: 5.25rem; }
-      .sidebar-vertical.collapsed .nav-label,
-      .sidebar-vertical.collapsed .sidebar-section-title { display: none; }
+      .sidebar-vertical.collapsed .nav-label, .sidebar-vertical.collapsed .sidebar-section-title { display: none; }
       .sidebar-vertical.collapsed .prof-tab { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
     }
-
-    .mobile-menu-row {
-      display: flex; flex-direction: row; flex-wrap: nowrap;
-      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0.4rem;
-    }
+    .mobile-menu-row { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0.4rem; }
     .mobile-menu-row::-webkit-scrollbar { display: none; }
-    @media (min-width: 1024px) {
-      .mobile-menu-row { flex-direction: column; overflow-x: visible; gap: 0.35rem; }
-    }
-
+    @media (min-width: 1024px) { .mobile-menu-row { flex-direction: column; overflow-x: visible; gap: 0.35rem; } }
     .prof-tab { flex: 0 0 auto; white-space: nowrap; display: flex; align-items: center; gap: 0.6rem; text-align: left; }
     @media (min-width: 1024px) { .prof-tab { flex: unset; white-space: normal; width: 100%; } }
-
     [data-es] { position: relative; cursor: help; border-bottom: 1px dashed rgba(214, 175, 92, 0.75); border-radius: 3px; }
     #yana-translator-tooltip {
-      position: fixed; z-index: 9999; max-width: 340px;
-      background: rgba(23, 41, 77, 0.98); color: #FAF7F0; border: 1px solid #D6AF5C;
-      border-radius: 14px; padding: 12px 16px; font-size: 0.8rem; pointer-events: none;
+      position: fixed; z-index: 9999; max-width: 340px; background: rgba(23, 41, 77, 0.98); color: #FAF7F0;
+      border: 1px solid #D6AF5C; border-radius: 14px; padding: 12px 16px; font-size: 0.8rem; pointer-events: none;
       opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease;
     }
     #yana-translator-tooltip.visible { opacity: 1; transform: translateY(0); }
@@ -115,10 +90,10 @@
         <span>Faculty Menu</span><span>LIYA</span>
       </div>
       <nav class="mobile-menu-row text-xs font-medium">
-        <button type="button" data-ptab="estudiantes-dir" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>👥</span><span class="nav-label">Students &amp; Availability</span></button>
+        <button type="button" data-ptab="estudiantes-dir" class="prof-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold"><span>👥</span><span class="nav-label">Students &amp; Availability</span></button>
         <button type="button" data-ptab="evaluaciones" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎯</span><span class="nav-label">Placement &amp; Eval Builder</span></button>
         <button type="button" data-ptab="calendario" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🗓️</span><span class="nav-label">Class Calendar &amp; Feedback</span></button>
-        <button type="button" data-ptab="programar" class="prof-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold"><span>📅</span><span class="nav-label">Schedule Classes</span></button>
+        <button type="button" data-ptab="programar" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📅</span><span class="nav-label">Schedule Classes</span></button>
         <button type="button" data-ptab="clases" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📚</span><span class="nav-label">My Classes &amp; Plans</span></button>
         <button type="button" data-ptab="meet-sala" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎥</span><span class="nav-label">Google Meet Classroom</span></button>
         <button type="button" data-ptab="notas-asistencia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📝</span><span class="nav-label">Grades Sheet &amp; Drive</span></button>
@@ -132,12 +107,9 @@
     <main class="flex-1 min-w-0 px-4 sm:px-7 py-7 space-y-6">
       <div id="bloque-institucional-rol"></div>
 
-      <!-- =======================================================
-           NEW: STUDENTS DIRECTORY, TEACHER AVAILABILITY & CHANGE REQUEST
-      ======================================================== -->
-      <section id="vista-estudiantes-dir" class="prof-vista space-y-6">
+      <!-- 1. STUDENTS DIRECTORY, AVAILABILITY & CHANGE REQUEST -->
+      <section id="vista-estudiantes-dir" class="prof-vista activa space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          <!-- Teacher Timezone & Availability for Admin Scheduling -->
           <div class="xl:col-span-7 bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -146,7 +118,6 @@
               </div>
               <span id="badge-tz-profesor" class="text-xs font-semibold bg-yana-navy text-yana-gold px-3.5 py-1 rounded-full">TZ: Detecting...</span>
             </div>
-
             <form id="form-disponibilidad-docente" class="space-y-3 text-xs">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -175,7 +146,6 @@
             </form>
           </div>
 
-          <!-- Request Student Change -->
           <div class="xl:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Faculty Transfer</span>
             <h2 class="text-xl font-semibold text-yana-navy mt-1">Request Student Change</h2>
@@ -198,15 +168,20 @@
           </div>
         </div>
 
-        <!-- Student Personal Data Cards -->
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-xl font-semibold text-yana-navy">Assigned &amp; Registered Students (Personal Data Cards)</h2>
-              <p class="text-xs text-slate-600">Live Firestore listener · Includes timezone equivalence against your schedule.</p>
+              <p class="text-xs text-slate-600">Prioritizes students assigned to you by Admin · Includes timezone equivalence.</p>
             </div>
-            <input id="filtro-busqueda-estudiante" type="search" placeholder="Search name, email, level, country..."
-              class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-2 text-xs w-full sm:w-72" />
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-yana-navy bg-[#FAF7F0] border border-slate-300 rounded-full px-3.5 py-2">
+                <input id="filtro-solo-asignados" type="checkbox" checked class="accent-[#17294D]" />
+                Only my assigned students
+              </label>
+              <input id="filtro-busqueda-estudiante" type="search" placeholder="Search name, email, level, country..."
+                class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-2 text-xs w-full sm:w-64" />
+            </div>
           </div>
           <div id="cards-estudiantes-personales" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs">
             <p class="text-slate-500">Loading students...</p>
@@ -214,9 +189,7 @@
         </div>
       </section>
 
-      <!-- =======================================================
-           0. PLACEMENT EVALUATION & FULL EVALUATION BUILDER (CRUD + MEDIA)
-      ======================================================== -->
+      <!-- 2. PLACEMENT & EVAL BUILDER -->
       <section id="vista-evaluaciones" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
           <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
@@ -246,7 +219,7 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div><label class="block text-xs font-medium mb-1">Language</label><select id="act-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="Inglés">English</option><option value="Español">Spanish</option></select></div>
-                <div><label class="block text-xs font-medium mb-1">Plan</label><select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"></select></div>
+                <div><label class="block text-xs font-medium mb-1">Plan</label><select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="">-- Custom --</option></select></div>
                 <div><label class="block text-xs font-medium mb-1">Flow</label><select id="act-estado-flujo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="habilitado_pago">Enable Payment</option><option value="activo_pagado">Paid &amp; Active</option><option value="bloqueado_pago">Blocked</option></select></div>
               </div>
               <div class="grid grid-cols-3 gap-3">
@@ -261,7 +234,6 @@
           </div>
         </div>
 
-        <!-- Evaluations CRUD Manager (Create, Modify, Delete, Edit Questions, Images, Audio, Embedded Video) -->
         <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -287,7 +259,6 @@
                 <input id="eval-video-url" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2" />
               </div>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
                 <label class="block font-semibold text-yana-navy">Upload Image (stored as text in Firestore)</label>
@@ -300,8 +271,6 @@
                 <audio id="eval-audio-preview" controls class="hidden w-full h-8"></audio>
               </div>
             </div>
-
-            <!-- Question Editor -->
             <div class="bg-white border border-yana-gold/50 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h4 class="font-bold text-yana-navy">Questions Builder (Add, Edit or Remove Questions)</h4>
@@ -309,20 +278,16 @@
               </div>
               <div id="eval-preguntas-lista" class="space-y-2.5"></div>
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-3">
               <p id="msg-eval-studio" class="text-emerald-700 font-semibold"></p>
               <button type="submit" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-6 py-2.5 rounded-full">Save Evaluation</button>
             </div>
           </form>
-
           <div id="lista-evaluaciones-docente" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
         </div>
       </section>
 
-      <!-- =======================================================
-           CALENDAR / SCHEDULE / CLASSES / MEET / GRADES / AI / MATERIALS
-      ======================================================== -->
+      <!-- 3. CALENDAR & FEEDBACK -->
       <section id="vista-calendario" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -338,14 +303,15 @@
         <div class="bg-white rounded-3xl border border-yana-gold p-6">
           <form id="form-feedback-sesion" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end text-xs">
             <div class="md:col-span-4"><label class="block font-medium mb-1">Class</label><select id="fb-clase-id" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2"></select></div>
-            <div class="md:col-span-3"><label class="block font-medium mb-1">Status</label><select id="fb-estado" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2"><option>Completed</option><option>Trial Completed</option><option>Recovery Completed</option><option>Missed</option></select></div>
+            <div class="md:col-span-3"><label class="block font-medium mb-1">Status</label><select id="fb-estado" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="completed">Completed</option><option value="completed">Trial Completed</option><option value="completed">Recovery Completed</option><option value="absent">Missed</option></select></div>
             <div class="md:col-span-5"><label class="block font-medium mb-1">Feedback</label><textarea id="fb-texto" rows="2" required class="w-full bg-[#FAF7F0] border rounded-xl p-2"></textarea></div>
             <div class="md:col-span-12"><button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2 rounded-full">Save Feedback &amp; Update Quota →</button><span id="msg-feedback-sesion" class="ml-3 text-emerald-700 font-semibold"></span></div>
           </form>
         </div>
       </section>
 
-      <section id="vista-programar" class="prof-vista activa space-y-6">
+      <!-- 4. SCHEDULE CLASSES -->
+      <section id="vista-programar" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 sm:p-7 max-w-3xl">
           <h2 class="text-xl font-semibold text-yana-navy mb-4">Schedule a New Live Class (Google Meet)</h2>
           <form id="form-clase" class="space-y-3">
@@ -355,8 +321,9 @@
               <select id="clase-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
               <select id="clase-tipo" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="Regular">Regular</option><option value="Trial">Free Trial</option><option value="Recovery">Recovery</option></select>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-3">
               <input id="clase-fecha" type="datetime-local" required class="bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
+              <input id="clase-duracion" type="number" value="45" min="15" max="180" class="bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
               <input id="clase-tolerancia" type="number" value="5" class="bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
             </div>
             <input id="clase-meet" type="url" required placeholder="https://meet.google.com/xxx-yyyy-zzz" class="w-full bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
@@ -366,6 +333,7 @@
         </div>
       </section>
 
+      <!-- 5. MY CLASSES & LESSON PLANS -->
       <section id="vista-clases" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6"><h2 class="text-xl font-semibold text-yana-navy mb-3">My Scheduled Classes</h2><div id="lista-clases-profesor" class="space-y-2.5 text-xs"></div></div>
@@ -384,6 +352,7 @@
         <div class="bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Saved Lesson Plans</h3><div id="lista-planificaciones" class="space-y-2.5 text-xs"></div></div>
       </section>
 
+      <!-- 6. GOOGLE MEET CLASSROOM -->
       <section id="vista-meet-sala" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -406,6 +375,7 @@
         </div>
       </section>
 
+      <!-- 7. GRADES SHEET & DRIVE -->
       <section id="vista-notas-asistencia" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
@@ -467,6 +437,7 @@
         <div class="bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Recorded Grades</h3><div id="lista-calificaciones" class="space-y-2 text-xs"></div></div>
       </section>
 
+      <!-- 8. GEMINI AI ASSISTANT -->
       <section id="vista-ia" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-4">
           <h2 class="text-xl font-semibold text-yana-navy">Gemini AI Teaching Assistant</h2>
@@ -519,6 +490,7 @@
         </div>
       </section>
 
+      <!-- 9. MATERIALS -->
       <section id="vista-materiales" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6">
@@ -544,9 +516,7 @@
         </div>
       </section>
 
-      <!-- =======================================================
-           HOMEWORK, EMBEDDED PRESENTATIONS & QUIZ BUILDER (CRUD)
-      ======================================================== -->
+      <!-- 10. HOMEWORK & QUIZZES -->
       <section id="vista-deberes" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-3">
@@ -564,7 +534,6 @@
                 <input id="deb-presentacion-url" type="url" placeholder="Embed Slides (Google Slides/Canva)" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
               </div>
               <textarea id="deb-instrucciones" rows="3" required placeholder="Instructions..." class="w-full bg-[#FAF7F0] border rounded-xl p-2.5 text-sm"></textarea>
-
               <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3 space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-bold text-yana-navy">Quiz Questions (optional)</span>
@@ -572,7 +541,6 @@
                 </div>
                 <div id="deb-preguntas-lista" class="space-y-2"></div>
               </div>
-
               <div class="flex gap-2">
                 <button type="submit" class="flex-1 bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Task / Quiz →</button>
                 <button id="btn-limpiar-deber" type="button" class="border px-4 py-2.5 rounded-full">Reset</button>
@@ -584,6 +552,7 @@
         </div>
       </section>
 
+      <!-- 11. ADMIN REQUESTS -->
       <section id="vista-admin-enlace" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6">
@@ -609,31 +578,28 @@
     import * as profMod from "../js/profesor.js";
     import { compartirMaterialConAlumnos } from "../js/ia-materiales.js";
     import {
-      collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc,
-      query, where, orderBy, onSnapshot, serverTimestamp
+      collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+      query, where, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
     const GEMINI_MODEL = "gemini-2.5-flash";
 
-    function escapeHTML(str = "") {
-      return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-    }
+    const escapeHTML = (str = "") => String(str)
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
-    function archivoABase64(file) {
-      return new Promise((resolve, reject) => {
-        if (!file) return resolve(null);
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
+    const archivoABase64 = (file) => new Promise((resolve, reject) => {
+      if (!file) return resolve(null);
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
 
     function convertirVideoEmbed(url = "") {
       const u = url.trim();
-      if (!u) return "";
       const yt = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
       if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
       const vm = u.match(/vimeo\.com\/(\d+)/);
@@ -644,11 +610,13 @@
     }
 
     function convertirSlidesEmbed(url = "") {
-      const u = url.trim();
-      if (!u) return "";
-      const gs = u.match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
-      if (gs) return `https://docs.google.com/presentation/d/${gs[1]}/embed`;
-      return u;
+      const gs = url.trim().match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      return gs ? `https://docs.google.com/presentation/d/${gs[1]}/embed` : url.trim();
+    }
+
+    function convertirSheetEmbed(url = "") {
+      const m = url.trim().match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? `https://docs.google.com/spreadsheets/d/${m[1]}/edit?rm=minimal` : url.trim();
     }
 
     function getOffsetMinutesForZone(timeZone) {
@@ -656,8 +624,7 @@
         const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" }).formatToParts(new Date());
         const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
         const m = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
-        if (!m) return 0;
-        return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+        return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0)) : 0;
       } catch { return 0; }
     }
 
@@ -696,13 +663,16 @@
       pVistas.forEach((v) => v.classList.remove("activa"));
       document.getElementById(`vista-${nombre}`)?.classList.add("activa");
       pTabs.forEach((b) => {
-        if (b.dataset.ptab === nombre) { b.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold"); b.classList.remove("text-slate-200"); }
-        else { b.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold"); b.classList.add("text-slate-200"); }
+        const active = b.dataset.ptab === nombre;
+        b.classList.toggle("bg-yana-gold", active);
+        b.classList.toggle("text-yana-navy", active);
+        b.classList.toggle("font-semibold", active);
+        b.classList.toggle("text-slate-200", !active);
       });
     }
     pTabs.forEach((b) => b.addEventListener("click", () => activarMenuProfesor(b.dataset.ptab)));
 
-    // Gemini key
+    // Gemini API Key
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
     const estadoGeminiHeader = document.getElementById("estado-gemini-header");
     const obtenerGeminiKey = () => (localStorage.getItem(GEMINI_STORAGE_KEY) || inputGeminiKey?.value || "").trim();
@@ -723,24 +693,29 @@
     let usuarioActual = null;
     let perfilDocente = {};
     let estudiantesCache = [];
+    let planesCache = [];
     let clasesCache = [];
     let evaluacionesCache = [];
     let evaluacionesDocenteCache = [];
     let calificacionesCache = [];
+    let materialesCache = [];
     let deberesCache = [];
     let matrizEdiciones = {};
     let evalImgBase64 = null;
     let evalAudioBase64 = null;
     let evalPreguntasDraft = [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
     let debPreguntasDraft = [];
+    let slidesDeck = [];
+    let slideIdx = 0;
     let semanaOffset = 0;
-    let desuscribirAsistencia = null;
+    let unsubAsistSala = null;
+    let unsubAsistLog = null;
 
     const crearClaseFn = profMod.crearClaseGoogleMeet || profMod.crearClaseZoom;
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
     const observarAsistFn = profMod.observarAsistenciaDeClase;
 
-    // Evaluation question builder helpers
+    // Evaluation builder
     function renderEvalPreguntasEditor() {
       const cont = document.getElementById("eval-preguntas-lista");
       cont.innerHTML = "";
@@ -758,13 +733,10 @@
           <div class="flex gap-3 items-center">
             <label>Correct: <select data-q-corr="${idx}" class="bg-white border rounded px-2 py-1"><option value="a" ${p.correcta === "a" ? "selected" : ""}>A</option><option value="b" ${p.correcta === "b" ? "selected" : ""}>B</option><option value="c" ${p.correcta === "c" ? "selected" : ""}>C</option></select></label>
             <label>Points: <input type="number" min="1" value="${p.puntos || 1}" data-q-pts="${idx}" class="w-16 bg-white border rounded px-2 py-1" /></label>
-          </div>
-        `;
+          </div>`;
         div.querySelector(`[data-del-q="${idx}"]`).addEventListener("click", () => { evalPreguntasDraft.splice(idx, 1); renderEvalPreguntasEditor(); });
         div.querySelector(`[data-q-txt="${idx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].pregunta = e.target.value; });
-        [0, 1, 2].forEach((oIdx) => {
-          div.querySelector(`[data-q-opt="${idx}-${oIdx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].opciones[oIdx] = e.target.value; });
-        });
+        [0, 1, 2].forEach((oIdx) => div.querySelector(`[data-q-opt="${idx}-${oIdx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].opciones[oIdx] = e.target.value; }));
         div.querySelector(`[data-q-corr="${idx}"]`).addEventListener("change", (e) => { evalPreguntasDraft[idx].correcta = e.target.value; });
         div.querySelector(`[data-q-pts="${idx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].puntos = Number(e.target.value) || 1; });
         cont.appendChild(div);
@@ -786,7 +758,6 @@
       const aud = document.getElementById("eval-audio-preview");
       if (evalAudioBase64) { aud.src = evalAudioBase64; aud.classList.remove("hidden"); }
     });
-
     document.getElementById("btn-nueva-evaluacion").addEventListener("click", () => {
       document.getElementById("form-eval-studio").reset();
       document.getElementById("eval-edit-id").value = "";
@@ -795,25 +766,6 @@
       document.getElementById("eval-audio-preview").classList.add("hidden");
       evalPreguntasDraft = [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
       renderEvalPreguntasEditor();
-    });
-
-    document.getElementById("form-eval-studio").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!usuarioActual) return;
-      const editId = document.getElementById("eval-edit-id").value;
-      const payload = {
-        profesorId: usuarioActual.uid,
-        titulo: document.getElementById("eval-titulo").value.trim(),
-        nivel: document.getElementById("eval-nivel").value,
-        videoUrl: document.getElementById("eval-video-url").value.trim(),
-        imagenBase64: evalImgBase64 || null,
-        audioBase64: evalAudioBase64 || null,
-        preguntas: evalPreguntasDraft,
-        actualizadoEn: serverTimestamp()
-      };
-      if (editId) await updateDoc(doc(db, "evaluaciones_docente", editId), payload);
-      else await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });
-      document.getElementById("msg-eval-studio").textContent = editId ? "Evaluation updated." : "Evaluation created.";
     });
 
     function renderEvaluacionesDocente() {
@@ -833,15 +785,13 @@
           </div>
           ${ev.imagenBase64 ? `<img src="${ev.imagenBase64}" class="max-h-32 rounded-lg border" alt="" />` : ""}
           ${ev.audioBase64 ? `<audio controls src="${ev.audioBase64}" class="w-full h-8"></audio>` : ""}
-          ${vid ? `<iframe src="${escapeHTML(vid)}" class="w-full h-40 rounded-xl border bg-black" allowfullscreen></iframe>` : ""}
-        `;
+          ${vid ? `<iframe src="${escapeHTML(vid)}" class="w-full h-40 rounded-xl border bg-black" allowfullscreen></iframe>` : ""}`;
         card.querySelector("[data-edit]").addEventListener("click", () => {
           document.getElementById("eval-edit-id").value = ev.id;
           document.getElementById("eval-titulo").value = ev.titulo || "";
           document.getElementById("eval-nivel").value = ev.nivel || "B1";
           document.getElementById("eval-video-url").value = ev.videoUrl || "";
-          evalImgBase64 = ev.imagenBase64 || null;
-          evalAudioBase64 = ev.audioBase64 || null;
+          evalImgBase64 = ev.imagenBase64 || null; evalAudioBase64 = ev.audioBase64 || null;
           if (evalImgBase64) { const img = document.getElementById("eval-img-preview"); img.src = evalImgBase64; img.classList.remove("hidden"); }
           if (evalAudioBase64) { const aud = document.getElementById("eval-audio-preview"); aud.src = evalAudioBase64; aud.classList.remove("hidden"); }
           evalPreguntasDraft = Array.isArray(ev.preguntas) && ev.preguntas.length ? JSON.parse(JSON.stringify(ev.preguntas)) : [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
@@ -862,41 +812,42 @@
         div.innerHTML = `
           <div class="flex justify-between"><strong>Q${idx + 1}</strong><button type="button" data-dq="${idx}" class="text-rose-600">Remove</button></div>
           <input type="text" value="${escapeHTML(q.pregunta)}" data-dqt="${idx}" placeholder="Quiz question..." class="w-full border rounded px-2.5 py-1" />
-          <input type="text" value="${escapeHTML(q.respuestaEsperada || "")}" data-dqr="${idx}" placeholder="Expected answer / key" class="w-full border rounded px-2.5 py-1" />
-        `;
+          <input type="text" value="${escapeHTML(q.respuestaEsperada || "")}" data-dqr="${idx}" placeholder="Expected answer / key" class="w-full border rounded px-2.5 py-1" />`;
         div.querySelector(`[data-dq="${idx}"]`).addEventListener("click", () => { debPreguntasDraft.splice(idx, 1); renderDebPreguntasEditor(); });
         div.querySelector(`[data-dqt="${idx}"]`).addEventListener("input", (e) => { debPreguntasDraft[idx].pregunta = e.target.value; });
         div.querySelector(`[data-dqr="${idx}"]`).addEventListener("input", (e) => { debPreguntasDraft[idx].respuestaEsperada = e.target.value; });
         cont.appendChild(div);
       });
     }
-    document.getElementById("btn-agregar-pregunta-deb").addEventListener("click", () => {
-      debPreguntasDraft.push({ pregunta: "", respuestaEsperada: "" });
-      renderDebPreguntasEditor();
-    });
-    document.getElementById("btn-limpiar-deber").addEventListener("click", () => {
-      document.getElementById("form-deber").reset();
-      document.getElementById("deb-edit-id").value = "";
-      debPreguntasDraft = [];
-      renderDebPreguntasEditor();
-    });
+    document.getElementById("btn-agregar-pregunta-deb").addEventListener("click", () => { debPreguntasDraft.push({ pregunta: "", respuestaEsperada: "" }); renderDebPreguntasEditor(); });
+    document.getElementById("btn-limpiar-deber").addEventListener("click", () => { document.getElementById("form-deber").reset(); document.getElementById("deb-edit-id").value = ""; debPreguntasDraft = []; renderDebPreguntasEditor(); });
 
-    // Student personal cards + timezone equivalence
+    // Student cards & selectors (prioritizing assigned teacher)
+    function esEstudianteAsignado(est) {
+      if (!usuarioActual) return false;
+      return est.docenteAsignadoId === usuarioActual.uid ||
+        (usuarioActual.email && (est.docenteAsignadoEmail || "").toLowerCase() === usuarioActual.email.toLowerCase());
+    }
+
     function renderCardsEstudiantesPersonales() {
       const cont = document.getElementById("cards-estudiantes-personales");
       const term = (document.getElementById("filtro-busqueda-estudiante")?.value || "").toLowerCase().trim();
+      const soloAsignados = document.getElementById("filtro-solo-asignados")?.checked ?? true;
       const tzProf = perfilDocente.zonaHoraria || "America/Guayaquil";
       const dispProf = perfilDocente.disponibilidadTexto || "";
 
-      const filtrados = estudiantesCache.filter((e) => {
-        if (!term) return true;
-        return [e.nombre, e.email, e.telefono, e.pais, e.nivel, e.idioma, e.zonaHoraria].some((v) => String(v || "").toLowerCase().includes(term));
-      });
+      const base = soloAsignados && estudiantesCache.some(esEstudianteAsignado)
+        ? estudiantesCache.filter(esEstudianteAsignado)
+        : estudiantesCache;
 
-      cont.innerHTML = filtrados.length ? "" : `<p class="text-slate-500">No students match.</p>`;
+      const filtrados = base.filter((e) => !term || [e.nombre, e.email, e.telefono, e.pais, e.nivel, e.idioma, e.zonaHoraria]
+        .some((v) => String(v || "").toLowerCase().includes(term)));
+
+      cont.innerHTML = filtrados.length ? "" : `<p class="text-slate-500">No students match this filter.</p>`;
       filtrados.forEach((est) => {
         const tzEst = est.zonaHoraria || "America/Guayaquil";
         const equiv = dispProf ? convertirHoraEntreZonas(dispProf, tzProf, tzEst) : "Set your availability first";
+        const assigned = esEstudianteAsignado(est);
         const card = document.createElement("div");
         card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
         card.innerHTML = `
@@ -908,13 +859,14 @@
             <p>📞 ${escapeHTML(est.telefono || est.whatsapp || "—")} · 🌍 ${escapeHTML(est.pais || "—")}</p>
             <p>🕒 Student TZ: <strong>${escapeHTML(tzEst)}</strong></p>
             <p>🔄 Your slots in student TZ: <strong class="text-emerald-800">${escapeHTML(equiv)}</strong></p>
-            <p>📦 Plan: <strong>${escapeHTML(est.paqueteNombre || est.planAcordado || "Pending")}</strong> · Status: <strong>${escapeHTML(est.estadoPago || "pendiente")}</strong></p>
-          </div>
-        `;
+            <p>📦 Plan: <strong>${escapeHTML(est.paqueteNombre || "Pending")}</strong> · Quota: <strong>${est.sesionesUsadas ?? 0}/${est.sesionesTotal ?? 8}</strong></p>
+            <p class="text-[11px]">${assigned ? '<span class="text-emerald-800 font-semibold">Assigned to you</span>' : '<span class="text-slate-500">Academy directory</span>'}</p>
+          </div>`;
         cont.appendChild(card);
       });
     }
     document.getElementById("filtro-busqueda-estudiante")?.addEventListener("input", renderCardsEstudiantesPersonales);
+    document.getElementById("filtro-solo-asignados")?.addEventListener("change", renderCardsEstudiantesPersonales);
 
     function refrescarSelectoresEstudiantes() {
       const ids = ["act-estudiante", "asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante", "adm-estudiante", "req-cambio-est-id"];
@@ -935,6 +887,20 @@
       renderCardsEstudiantesPersonales();
     }
 
+    function refrescarSelectoresPlanes() {
+      const sel = document.getElementById("act-paquete");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Custom --</option>`;
+      planesCache.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.nombre || p.codigo || p.id;
+        opt.textContent = `${p.nombre} · ${p.duracionMinutos || 45}m · USD ${Number(p.precioMensualUsd || 0).toFixed(0)}`;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    }
+
     function refrescarSelectoresClases() {
       const ids = ["plan-clase", "sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase", "fb-clase-id"];
       ids.forEach((id) => {
@@ -946,19 +912,170 @@
         clasesCache.forEach((c) => {
           const opt = document.createElement("option");
           opt.value = c.id;
-          opt.textContent = `${c.titulo} (${c.idioma} ${c.nivel})`;
+          opt.textContent = `${c.titulo} (${c.idioma || ""} ${c.nivel || ""})`;
           sel.appendChild(opt);
         });
         if (prev) sel.value = prev;
       });
+      sincronizarSalaMeet();
     }
 
-    // Listeners
+    // Calendar rendering
+    function getInicioSemana(offset = 0) {
+      const now = new Date();
+      const day = now.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff + offset * 7, 0, 0, 0);
+    }
+    function renderCalendarioProfesor() {
+      const lunes = getInicioSemana(semanaOffset);
+      const dom = new Date(lunes); dom.setDate(lunes.getDate() + 6);
+      document.getElementById("cal-rango-semana").textContent = `${lunes.toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${dom.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+      const grid = document.getElementById("grid-calendario-semanal");
+      grid.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const dia = new Date(lunes); dia.setDate(lunes.getDate() + i);
+        const col = document.createElement("div");
+        col.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3 space-y-2 min-h-[180px]";
+        col.innerHTML = `<p class="font-bold text-yana-navy border-b pb-1">${dia.toLocaleDateString("en-US", { weekday: "short", day: "numeric" })}</p>`;
+        const delDia = clasesCache.filter((c) => {
+          const dt = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
+          return dt && dt.getFullYear() === dia.getFullYear() && dt.getMonth() === dia.getMonth() && dt.getDate() === dia.getDate();
+        });
+        if (!delDia.length) col.innerHTML += `<p class="text-slate-400">No classes</p>`;
+        delDia.forEach((c) => {
+          const dt = c.fechaHora.toDate();
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "w-full text-left bg-white border border-yana-gold/60 rounded-xl p-2 hover:bg-[#efe2c4]";
+          b.innerHTML = `<p class="font-bold text-yana-navy truncate">${escapeHTML(c.titulo)}</p><p class="text-[10px] text-slate-600">${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${escapeHTML(c.estado || "scheduled")}</p>`;
+          b.addEventListener("click", () => { document.getElementById("fb-clase-id").value = c.id; });
+          col.appendChild(b);
+        });
+        grid.appendChild(col);
+      }
+    }
+    document.getElementById("btn-cal-prev").addEventListener("click", () => { semanaOffset--; renderCalendarioProfesor(); });
+    document.getElementById("btn-cal-next").addEventListener("click", () => { semanaOffset++; renderCalendarioProfesor(); });
+
+    // Meet room helpers
+    function sincronizarSalaMeet() {
+      const id = document.getElementById("sala-clase-select")?.value;
+      const clase = clasesCache.find((c) => c.id === id);
+      const url = clase?.meetUrl || clase?.zoomUrl || "https://meet.google.com/new";
+      document.getElementById("sala-titulo-activa").textContent = clase ? `${clase.titulo} (${clase.idioma || ""} ${clase.nivel || ""})` : "Select a class";
+      document.getElementById("sala-meet-url-texto").textContent = url;
+      document.getElementById("btn-lanzar-meet-principal").href = url;
+      document.getElementById("btn-abrir-meet-ext").href = url;
+
+      if (unsubAsistSala) unsubAsistSala();
+      if (!id) return;
+      if (typeof observarAsistFn === "function") {
+        unsubAsistSala = observarAsistFn(id, ({ profesor, estudiantes }) => {
+          document.getElementById("sala-asist-profesor").textContent = profesor ? `Teacher check-in: ${profesor.estado}` : "No teacher check-in yet.";
+          document.getElementById("sala-asist-estudiantes").innerHTML = estudiantes.map((s) => `<li>• ${escapeHTML(s.nombreUsuario || s.usuarioId)} (${escapeHTML(s.estado)})</li>`).join("");
+        });
+      }
+    }
+    document.getElementById("sala-clase-select").addEventListener("change", sincronizarSalaMeet);
+    document.getElementById("btn-copiar-meet-sala").addEventListener("click", () => {
+      const url = document.getElementById("sala-meet-url-texto").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      document.getElementById("msg-sala-meet").textContent = "Meet link copied.";
+    });
+
+    // Grades matrix rendering
+    function renderMatrizCalificaciones() {
+      const tbody = document.getElementById("cuerpo-matriz-calificaciones");
+      tbody.innerHTML = "";
+      let totalMarks = 0, sumNotas = 0;
+      estudiantesCache.forEach((est) => {
+        const notasEst = calificacionesCache.filter((c) => c.estudianteId === est.id);
+        const cells = Array.from({ length: 8 }, (_, i) => {
+          const key = `${est.id}_s${i + 1}`;
+          const val = matrizEdiciones[key] ?? notasEst[i]?.nota ?? "";
+          if (val !== "" && !Number.isNaN(Number(val))) { totalMarks++; sumNotas += Number(val); }
+          return `<td class="p-1"><input type="number" step="0.1" value="${escapeHTML(String(val))}" data-mkey="${key}" class="w-12 border rounded px-1 py-0.5 text-center" /></td>`;
+        });
+        const nums = cells.map((_, i) => Number(matrizEdiciones[`${est.id}_s${i + 1}`] ?? notasEst[i]?.nota)).filter((n) => !Number.isNaN(n));
+        const avg = nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1) : "0.0";
+        const tr = document.createElement("tr");
+        tr.className = "border-t";
+        tr.innerHTML = `<td class="p-2 font-mono text-[10px]">${escapeHTML(est.id.slice(0, 6))}</td><td class="p-2 font-semibold">${escapeHTML(est.nombre || est.email)}</td><td class="p-2">${escapeHTML(est.paqueteNombre || "-")}</td><td class="p-2">${escapeHTML(est.nivel || "-")}</td>${cells.join("")}<td class="p-2 font-bold text-yana-navy">${avg}</td>`;
+        tr.querySelectorAll("input[data-mkey]").forEach((inp) => inp.addEventListener("change", (e) => { matrizEdiciones[e.target.dataset.mkey] = e.target.value; renderMatrizCalificaciones(); }));
+        tbody.appendChild(tr);
+      });
+      document.getElementById("grid-total-clases").textContent = String(totalMarks);
+      document.getElementById("grid-promedio-notas").textContent = totalMarks ? (sumNotas / totalMarks).toFixed(1) : "0.0";
+    }
+
+    // Gemini slides & generation
+    function renderSlideDeck() {
+      const s = slidesDeck[slideIdx];
+      if (!s) return;
+      document.getElementById("ia-slide-tag").textContent = `Slide ${slideIdx + 1} / ${slidesDeck.length}`;
+      document.getElementById("ia-slide-heading").textContent = s.title || "Slide";
+      document.getElementById("ia-slide-bullets").innerHTML = (s.bullets || []).map((b) => `<li>${escapeHTML(b)}</li>`).join("");
+      const actBox = document.getElementById("ia-slide-activity-box");
+      if (s.activity) { actBox.classList.remove("hidden"); document.getElementById("ia-slide-activity-text").textContent = s.activity; } else actBox.classList.add("hidden");
+      const notesBox = document.getElementById("ia-slide-notes-box");
+      if (s.notes) { notesBox.classList.remove("hidden"); document.getElementById("ia-slide-notes-text").textContent = s.notes; } else notesBox.classList.add("hidden");
+    }
+    document.getElementById("btn-slide-prev").addEventListener("click", () => { if (slidesDeck.length) { slideIdx = (slideIdx - 1 + slidesDeck.length) % slidesDeck.length; renderSlideDeck(); } });
+    document.getElementById("btn-slide-next").addEventListener("click", () => { if (slidesDeck.length) { slideIdx = (slideIdx + 1) % slidesDeck.length; renderSlideDeck(); } });
+
+    function descargarArchivo(nombre, contenido, mime) {
+      const blob = new Blob([contenido], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = nombre;
+      a.click();
+    }
+    document.getElementById("btn-descargar-ia-md").addEventListener("click", () => descargarArchivo("liya-lesson.md", document.getElementById("ia-resultado").value, "text/markdown"));
+    document.getElementById("btn-descargar-ia-html").addEventListener("click", () => descargarArchivo("liya-slides.html", `<pre>${escapeHTML(document.getElementById("ia-resultado").value)}</pre>`, "text/html"));
+
+    document.getElementById("btn-generar-ia").addEventListener("click", async () => {
+      const apiKey = obtenerGeminiKey();
+      const tema = document.getElementById("ia-tema").value.trim();
+      if (!apiKey) { document.getElementById("estado-ia").textContent = "Save Gemini API Key first."; return; }
+      if (!tema) { document.getElementById("estado-ia").textContent = "Enter a topic."; return; }
+      document.getElementById("estado-ia").textContent = "Generating...";
+      const prompt = `Create ${document.getElementById("ia-tipo").value} for ${document.getElementById("ia-idioma").value} level ${document.getElementById("ia-nivel").value} about "${tema}". ${document.getElementById("ia-extra").value}. Return JSON with { "deckTitle": "", "slides": [{ "title": "", "bullets": [""], "activity": "", "notes": "" }] } when possible.`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        document.getElementById("ia-resultado").value = raw;
+        if (!document.getElementById("ia-titulo-compartir").value) document.getElementById("ia-titulo-compartir").value = tema;
+        try {
+          const clean = raw.replace(/```json|```/g, "").trim();
+          const parsed = JSON.parse(clean);
+          if (Array.isArray(parsed.slides) && parsed.slides.length) {
+            slidesDeck = parsed.slides; slideIdx = 0;
+            document.getElementById("ia-slide-deck-title").textContent = parsed.deckTitle || tema;
+            renderSlideDeck();
+          }
+        } catch {}
+        document.getElementById("estado-ia").textContent = "Done.";
+      } catch (err) { document.getElementById("estado-ia").textContent = `Error: ${err.message}`; }
+    });
+
+    // Global Firestore listeners
     onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (snap) => {
       estudiantesCache = [];
       snap.forEach((d) => estudiantesCache.push({ id: d.id, ...d.data() }));
       refrescarSelectoresEstudiantes();
-    });
+      renderMatrizCalificaciones();
+    }, (err) => console.error("usuarios:", err));
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      planesCache = [];
+      snap.forEach((d) => planesCache.push({ id: d.id, ...d.data() }));
+      refrescarSelectoresPlanes();
+    }, () => {});
 
     onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
       evaluacionesCache = [];
@@ -974,9 +1091,9 @@
         div.querySelector("button").addEventListener("click", () => { if (ev.estudianteId) document.getElementById("act-estudiante").value = ev.estudianteId; });
         cont.appendChild(div);
       });
-    });
+    }, (err) => console.error("evaluaciones_diagnosticas:", err));
 
-    onAuthStateChanged(auth, async (user) => {
+    onAuthStateChanged(auth, (user) => {
       if (!user) return;
       usuarioActual = user;
       document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
@@ -992,14 +1109,13 @@
         renderCardsEstudiantesPersonales();
       });
 
+      // Availability & transfer
       document.getElementById("form-disponibilidad-docente").addEventListener("submit", async (e) => {
         e.preventDefault();
         const zonaHoraria = document.getElementById("prof-zona-horaria").value;
         const disponibilidadTexto = document.getElementById("prof-disponibilidad-texto").value.trim();
-        await updateDoc(profRef, { zonaHoraria, disponibilidadTexto, disponibilidadActualizadaEn: serverTimestamp() });
-        await setDoc(doc(db, "disponibilidad_docentes", user.uid), {
-          profesorId: user.uid, profesorEmail: user.email || "", zonaHoraria, disponibilidadTexto, actualizadoEn: serverTimestamp()
-        }, { merge: true });
+        await setDoc(profRef, { zonaHoraria, disponibilidadTexto, disponibilidadActualizadaEn: serverTimestamp() }, { merge: true });
+        await setDoc(doc(db, "disponibilidad_docentes", user.uid), { profesorId: user.uid, profesorEmail: user.email || "", zonaHoraria, disponibilidadTexto, actualizadoEn: serverTimestamp() }, { merge: true });
         document.getElementById("msg-disponibilidad-docente").textContent = "Availability saved for admin scheduling.";
       });
 
@@ -1007,11 +1123,11 @@
         e.preventDefault();
         const estId = document.getElementById("req-cambio-est-id").value;
         const est = estudiantesCache.find((x) => x.id === estId);
-        const motivo = document.getElementById("req-cambio-est-motivo").value.trim();
         await addDoc(collection(db, "solicitudes_cambio_estudiante"), {
           profesorId: user.uid, profesorEmail: user.email || "",
           estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
-          motivo, estado: "pendiente", creadoEn: serverTimestamp()
+          motivo: document.getElementById("req-cambio-est-motivo").value.trim(),
+          estado: "pendiente", creadoEn: serverTimestamp()
         });
         e.target.reset();
         document.getElementById("msg-cambio-estudiante").textContent = "Request sent to Admin.";
@@ -1020,13 +1136,48 @@
       onSnapshot(query(collection(db, "solicitudes_cambio_estudiante"), where("profesorId", "==", user.uid)), (snap) => {
         const cont = document.getElementById("lista-solicitudes-cambio-est");
         cont.innerHTML = "";
-        snap.forEach((d) => {
-          const s = d.data();
-          const div = document.createElement("div");
-          div.className = "bg-[#FAF7F0] border rounded-xl p-2.5 flex justify-between";
-          div.innerHTML = `<span><strong>${escapeHTML(s.estudianteNombre)}</strong> · ${escapeHTML(s.motivo)}</span><span class="font-bold">${escapeHTML(s.estado)}</span>`;
-          cont.appendChild(div);
-        });
+        snap.forEach((d) => { const s = d.data(); cont.innerHTML += `<div class="bg-[#FAF7F0] border rounded-xl p-2.5 flex justify-between"><span><strong>${escapeHTML(s.estudianteNombre)}</strong> · ${escapeHTML(s.motivo)}</span><span class="font-bold">${escapeHTML(s.estado)}</span></div>`; });
+      });
+
+      // Assign level & plan
+      document.getElementById("form-activar-nivel").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const estId = document.getElementById("act-estudiante").value;
+        const plan = document.getElementById("act-paquete").value;
+        const flujo = document.getElementById("act-estado-flujo").value;
+        await setDoc(doc(db, "usuarios", estId), {
+          nivel: document.getElementById("act-nivel").value,
+          idioma: document.getElementById("act-idioma").value,
+          paqueteNombre: plan || undefined,
+          estadoFlujo: flujo,
+          estadoPago: flujo === "activo_pagado" ? "activo" : "pendiente",
+          clasesHabilitadas: flujo === "activo_pagado",
+          sesionesTotal: Number(document.getElementById("act-sesiones-total").value || 8),
+          sesionesUsadas: Number(document.getElementById("act-sesiones-usadas").value || 0),
+          duracionMinutos: Number(document.getElementById("act-duracion-min").value || 45),
+          feedbackDiagnostico: document.getElementById("act-feedback").value.trim(),
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+        document.getElementById("msg-activar-nivel").textContent = "Student level & plan updated.";
+      });
+
+      // Evaluations CRUD
+      document.getElementById("form-eval-studio").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("eval-edit-id").value;
+        const payload = {
+          profesorId: user.uid,
+          titulo: document.getElementById("eval-titulo").value.trim(),
+          nivel: document.getElementById("eval-nivel").value,
+          videoUrl: document.getElementById("eval-video-url").value.trim(),
+          imagenBase64: evalImgBase64 || null,
+          audioBase64: evalAudioBase64 || null,
+          preguntas: evalPreguntasDraft,
+          actualizadoEn: serverTimestamp()
+        };
+        if (editId) await updateDoc(doc(db, "evaluaciones_docente", editId), payload);
+        else await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });
+        document.getElementById("msg-eval-studio").textContent = editId ? "Evaluation updated." : "Evaluation created.";
       });
 
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (snap) => {
@@ -1035,27 +1186,260 @@
         renderEvaluacionesDocente();
       });
 
+      // Classes & calendar
+      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (snap) => {
+        clasesCache = [];
+        snap.forEach((d) => clasesCache.push({ id: d.id, ...d.data() }));
+        clasesCache.sort((a, b) => (b.fechaHora?.seconds || 0) - (a.fechaHora?.seconds || 0));
+        const cont = document.getElementById("lista-clases-profesor");
+        cont.innerHTML = clasesCache.length ? "" : `<p class="text-slate-500">No classes scheduled.</p>`;
+        clasesCache.forEach((c) => {
+          const item = document.createElement("div");
+          item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3 flex justify-between items-center";
+          item.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-slate-600">${escapeHTML(c.idioma || "")} ${escapeHTML(c.nivel || "")} · ${escapeHTML(c.estado || "scheduled")}</p></div><button type="button" class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Meet</button>`;
+          item.querySelector("button").addEventListener("click", () => { document.getElementById("sala-clase-select").value = c.id; activarMenuProfesor("meet-sala"); sincronizarSalaMeet(); });
+          cont.appendChild(item);
+        });
+        refrescarSelectoresClases();
+        renderCalendarioProfesor();
+      });
+
+      document.getElementById("form-clase").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const meetUrl = document.getElementById("clase-meet").value.trim();
+        const payload = {
+          titulo: document.getElementById("clase-titulo").value.trim(),
+          idioma: document.getElementById("clase-idioma").value,
+          nivel: document.getElementById("clase-nivel").value,
+          tipoSesion: document.getElementById("clase-tipo").value,
+          fechaHora: new Date(document.getElementById("clase-fecha").value),
+          duracionMinutos: Number(document.getElementById("clase-duracion").value || 45),
+          toleranciaMinutos: Number(document.getElementById("clase-tolerancia").value || 5),
+          meetUrl, zoomUrl: meetUrl,
+          profesorId: user.uid, profesorNombre: perfilDocente.nombre || user.email,
+          estado: "scheduled", creadoEn: serverTimestamp()
+        };
+        if (typeof crearClaseFn === "function") {
+          await crearClaseFn({ ...payload, fechaHoraISO: document.getElementById("clase-fecha").value });
+        } else {
+          await addDoc(collection(db, "clases"), payload);
+        }
+        e.target.reset();
+        document.getElementById("msg-clase").textContent = "Class scheduled.";
+      });
+
+      document.getElementById("form-feedback-sesion").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const claseId = document.getElementById("fb-clase-id").value;
+        const estado = document.getElementById("fb-estado").value;
+        const feedback = document.getElementById("fb-texto").value.trim();
+        await updateDoc(doc(db, "clases", claseId), { estado, feedback, actualizadoEn: serverTimestamp() });
+        const clase = clasesCache.find((c) => c.id === claseId);
+        if (estado === "completed" && clase?.estudianteId) {
+          const est = estudiantesCache.find((x) => x.id === clase.estudianteId);
+          if (est) await setDoc(doc(db, "usuarios", est.id), { sesionesUsadas: Number(est.sesionesUsadas || 0) + 1 }, { merge: true });
+        }
+        e.target.reset();
+        document.getElementById("msg-feedback-sesion").textContent = "Feedback saved.";
+      });
+
+      // Lesson plans
+      document.getElementById("form-planificacion").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const claseId = document.getElementById("plan-clase").value;
+        const clase = clasesCache.find((c) => c.id === claseId);
+        await addDoc(collection(db, "planificaciones"), {
+          profesorId: user.uid, claseId, tituloClase: clase?.titulo || "",
+          objetivo: document.getElementById("plan-objetivo").value.trim(),
+          detalle: document.getElementById("plan-detalle").value.trim(),
+          recursoUrl: document.getElementById("plan-recurso").value.trim(),
+          creadoEn: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("msg-planificacion").textContent = "Lesson plan saved.";
+      });
+      onSnapshot(query(collection(db, "planificaciones"), where("profesorId", "==", user.uid)), (snap) => {
+        const cont = document.getElementById("lista-planificaciones");
+        cont.innerHTML = "";
+        snap.forEach((d) => { const p = d.data(); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(p.objetivo)} <span class="text-slate-500">(${escapeHTML(p.tituloClase || "")})</span></p><p class="text-slate-700">${escapeHTML(p.detalle)}</p></div>`; });
+      });
+
+      // Meet attendance
+      document.getElementById("btn-registrar-asist-sala").addEventListener("click", async () => {
+        const claseId = document.getElementById("sala-clase-select").value;
+        if (!claseId) return;
+        if (typeof entrarClaseFn === "function") {
+          await entrarClaseFn(claseId, "profesor");
+        } else {
+          await addDoc(collection(db, "asistencias"), { claseId, usuarioId: user.uid, nombreUsuario: perfilDocente.nombre || user.email, rol: "profesor", estado: "a_tiempo", horaIngreso: serverTimestamp() });
+        }
+        document.getElementById("msg-sala-meet").textContent = "Teacher attendance logged.";
+      });
+
+      // Grades, attendance log, matrix & Drive sheet
+      document.getElementById("asist-clase-filtro").addEventListener("change", (e) => {
+        if (unsubAsistLog) unsubAsistLog();
+        const cid = e.target.value;
+        if (!cid) return;
+        unsubAsistLog = onSnapshot(query(collection(db, "asistencias"), where("claseId", "==", cid)), (snap) => {
+          const ests = [];
+          let profTxt = "No teacher check-in.";
+          snap.forEach((d) => {
+            const a = d.data();
+            if (a.rol === "profesor") profTxt = `Teacher: ${escapeHTML(a.nombreUsuario || a.usuarioId)} (${escapeHTML(a.estado)})`;
+            else ests.push(`<li>• ${escapeHTML(a.nombreUsuario || a.usuarioId)} — <strong>${escapeHTML(a.estado)}</strong></li>`);
+          });
+          document.getElementById("asistencia-profesor").textContent = profTxt;
+          document.getElementById("asistencia-estudiantes").innerHTML = ests.join("");
+        });
+      });
+
+      document.getElementById("btn-marcar-asist-manual").addEventListener("click", async () => {
+        const claseId = document.getElementById("asist-clase-filtro").value;
+        const estId = document.getElementById("asist-est-manual").value;
+        if (!claseId || !estId) return;
+        const est = estudiantesCache.find((x) => x.id === estId);
+        const clase = clasesCache.find((c) => c.id === claseId);
+        await addDoc(collection(db, "asistencias"), {
+          claseId, tituloClase: clase?.titulo || "", usuarioId: estId,
+          nombreUsuario: est?.nombre || est?.email || estId, rol: "estudiante",
+          estado: "a_tiempo", horaIngreso: serverTimestamp()
+        });
+      });
+
+      document.getElementById("form-calificacion").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const estId = document.getElementById("cal-estudiante").value;
+        const est = estudiantesCache.find((x) => x.id === estId);
+        const claseId = document.getElementById("cal-clase").value || null;
+        const clase = clasesCache.find((c) => c.id === claseId);
+        await addDoc(collection(db, "calificaciones"), {
+          profesorId: user.uid, profesorEmail: user.email || "",
+          estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
+          claseId, tituloClase: clase?.titulo || "General",
+          actividad: document.getElementById("cal-actividad").value.trim(),
+          nota: Number(document.getElementById("cal-nota").value),
+          observacion: document.getElementById("cal-observacion").value.trim(),
+          creadoEn: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("msg-calificacion").textContent = "Grade saved.";
+      });
+
+      onSnapshot(query(collection(db, "calificaciones"), where("profesorId", "==", user.uid)), (snap) => {
+        calificacionesCache = [];
+        const cont = document.getElementById("lista-calificaciones");
+        cont.innerHTML = "";
+        snap.forEach((d) => {
+          const c = d.data();
+          calificacionesCache.push(c);
+          cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-xl p-3 flex justify-between"><span><strong>${escapeHTML(c.estudianteNombre)}</strong> · ${escapeHTML(c.actividad)}</span><span class="font-bold text-yana-navy">${escapeHTML(String(c.nota))}</span></div>`;
+        });
+        renderMatrizCalificaciones();
+      });
+
+      document.getElementById("btn-guardar-matriz-admin").addEventListener("click", async () => {
+        await setDoc(doc(db, "matrices_calificaciones", user.uid), {
+          profesorId: user.uid, profesorEmail: user.email || "",
+          ediciones: matrizEdiciones, actualizadoEn: serverTimestamp()
+        }, { merge: true });
+        document.getElementById("msg-matriz-admin").textContent = "Matrix synced with Admin.";
+      });
+
+      document.getElementById("form-drive-sheet").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const urlOriginal = document.getElementById("drive-url").value.trim();
+        const titulo = document.getElementById("drive-titulo").value.trim() || "Faculty Sheet";
+        const urlEmbed = convertirSheetEmbed(urlOriginal);
+        await addDoc(collection(db, "planillas_drive_admin"), {
+          profesorId: user.uid, profesorEmail: user.email || "",
+          titulo, urlOriginal, urlEmbed, estadoAdmin: "synced", creadoEn: serverTimestamp()
+        });
+        document.getElementById("iframe-google-drive").src = urlEmbed;
+        document.getElementById("drive-estado-actual").textContent = `Loaded: ${titulo}`;
+        const ext = document.getElementById("drive-enlace-externo"); ext.href = urlOriginal; ext.classList.remove("hidden");
+        document.getElementById("msg-drive-sheet").textContent = "Sheet loaded & synced to Admin.";
+      });
+
+      // AI share & materials
+      document.getElementById("btn-compartir-ia").addEventListener("click", async () => {
+        const titulo = document.getElementById("ia-titulo-compartir").value.trim() || document.getElementById("ia-tema").value.trim() || "AI Resource";
+        const contenido = document.getElementById("ia-resultado").value.trim();
+        if (!contenido) return;
+        const payload = {
+          profesorId: user.uid, titulo,
+          tipo: document.getElementById("ia-tipo").value,
+          idioma: document.getElementById("ia-idioma").value,
+          nivel: document.getElementById("ia-nivel").value,
+          destino: document.getElementById("ia-destino").value,
+          contenido, creadoEn: serverTimestamp()
+        };
+        if (typeof compartirMaterialConAlumnos === "function") await compartirMaterialConAlumnos(payload);
+        else await addDoc(collection(db, "materiales"), payload);
+        document.getElementById("msg-compartir").textContent = "Material published.";
+      });
+
+      document.getElementById("form-material-asignado").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await addDoc(collection(db, "materiales"), {
+          profesorId: user.uid,
+          titulo: document.getElementById("mat-titulo").value.trim(),
+          claseId: document.getElementById("mat-clase").value || null,
+          estudianteId: document.getElementById("mat-estudiante").value || null,
+          formato: document.getElementById("mat-formato").value,
+          idioma: document.getElementById("mat-idioma").value,
+          nivel: document.getElementById("mat-nivel").value,
+          url: document.getElementById("mat-url").value.trim(),
+          contenido: document.getElementById("mat-contenido").value.trim(),
+          creadoEn: serverTimestamp()
+        });
+        e.target.reset();
+        document.getElementById("msg-material-asignado").textContent = "Material published.";
+      });
+
+      onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (snap) => {
+        materialesCache = [];
+        const cont = document.getElementById("lista-materiales-prof");
+        cont.innerHTML = "";
+        snap.forEach((d) => {
+          const m = d.data(); materialesCache.push(m);
+          cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(m.titulo)} <span class="text-slate-500">(${escapeHTML(m.nivel || "")})</span></p>${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" class="underline text-yana-navy">Open link ↗</a>` : ""}</div>`;
+        });
+      });
+
+      // Homework CRUD
+      document.getElementById("form-deber").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("deb-edit-id").value;
+        const claseId = document.getElementById("deb-clase").value || null;
+        const clase = clasesCache.find((c) => c.id === claseId);
+        const estId = document.getElementById("deb-estudiante").value || null;
+        const est = estudiantesCache.find((x) => x.id === estId);
+        const payload = {
+          profesorId: user.uid, titulo: document.getElementById("deb-titulo").value.trim(),
+          claseId, tituloClase: clase?.titulo || "General",
+          estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "All",
+          tipo: document.getElementById("deb-tipo").value,
+          fechaLimite: document.getElementById("deb-fecha").value || null,
+          presentacionUrl: document.getElementById("deb-presentacion-url").value.trim(),
+          instrucciones: document.getElementById("deb-instrucciones").value.trim(),
+          preguntas: debPreguntasDraft, actualizadoEn: serverTimestamp()
+        };
+        if (editId) await updateDoc(doc(db, "deberes", editId), payload);
+        else await addDoc(collection(db, "deberes"), { ...payload, creadoEn: serverTimestamp() });
+        document.getElementById("msg-deber").textContent = editId ? "Task updated." : "Task published.";
+      });
+
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (snap) => {
         deberesCache = [];
         const cont = document.getElementById("lista-deberes");
         cont.innerHTML = "";
         snap.forEach((d) => {
-          const deb = { id: d.id, ...d.data() };
-          deberesCache.push(deb);
+          const deb = { id: d.id, ...d.data() }; deberesCache.push(deb);
           const slideEmbed = convertirSlidesEmbed(deb.presentacionUrl);
           const card = document.createElement("div");
           card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
-          card.innerHTML = `
-            <div class="flex justify-between gap-2">
-              <div><p class="font-bold text-yana-navy text-sm">${escapeHTML(deb.titulo)}</p><p class="text-slate-600">${escapeHTML(deb.tipo || "deber")} · ${(deb.preguntas || []).length} quiz Qs</p></div>
-              <div class="flex gap-1.5">
-                <button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Edit</button>
-                <button type="button" data-del class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button>
-              </div>
-            </div>
-            <p class="text-slate-700">${escapeHTML(deb.instrucciones)}</p>
-            ${slideEmbed ? `<iframe src="${escapeHTML(slideEmbed)}" class="w-full h-44 rounded-xl border bg-white" allowfullscreen></iframe>` : ""}
-          `;
+          card.innerHTML = `<div class="flex justify-between gap-2"><div><p class="font-bold text-yana-navy text-sm">${escapeHTML(deb.titulo)}</p><p class="text-slate-600">${escapeHTML(deb.tipo || "deber")} · ${(deb.preguntas || []).length} quiz Qs</p></div><div class="flex gap-1.5"><button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Edit</button><button type="button" data-del class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button></div></div><p class="text-slate-700">${escapeHTML(deb.instrucciones)}</p>${slideEmbed ? `<iframe src="${escapeHTML(slideEmbed)}" class="w-full h-44 rounded-xl border bg-white" allowfullscreen></iframe>` : ""}`;
           card.querySelector("[data-edit]").addEventListener("click", () => {
             document.getElementById("deb-edit-id").value = deb.id;
             document.getElementById("deb-titulo").value = deb.titulo || "";
@@ -1071,95 +1455,25 @@
         });
       });
 
-      document.getElementById("form-deber").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const editId = document.getElementById("deb-edit-id").value;
-        const claseId = document.getElementById("deb-clase").value || null;
-        const clase = clasesCache.find((c) => c.id === claseId);
-        const estId = document.getElementById("deb-estudiante").value || null;
-        const est = estudiantesCache.find((x) => x.id === estId);
-        const payload = {
-          profesorId: user.uid,
-          titulo: document.getElementById("deb-titulo").value.trim(),
-          claseId, tituloClase: clase?.titulo || "General",
-          estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "All",
-          tipo: document.getElementById("deb-tipo").value,
-          fechaLimite: document.getElementById("deb-fecha").value || null,
-          presentacionUrl: document.getElementById("deb-presentacion-url").value.trim(),
-          instrucciones: document.getElementById("deb-instrucciones").value.trim(),
-          preguntas: debPreguntasDraft,
-          actualizadoEn: serverTimestamp()
-        };
-        if (editId) await updateDoc(doc(db, "deberes", editId), payload);
-        else await addDoc(collection(db, "deberes"), { ...payload, creadoEn: serverTimestamp() });
-        document.getElementById("msg-deber").textContent = editId ? "Task updated." : "Task published.";
-      });
-
-      // Institutional assignments listener (replaces broken non-module script at bottom)
-      onSnapshot(
-        query(collection(db, "asignaciones_institucionales"), where("profesorId", "==", user.uid), orderBy("creadoEn", "desc")),
-        (snap) => {
-          const box = document.getElementById("bloque-institucional-rol");
-          if (!box) return;
-          if (snap.empty) { box.innerHTML = ""; return; }
-          box.innerHTML = "";
-          snap.forEach((d) => {
-            const a = d.data();
-            const card = document.createElement("div");
-            card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 text-xs space-y-1";
-            card.innerHTML = `<p class="font-bold text-yana-navy">${escapeHTML(a.tipoActividad || "Institutional Activity")} · <span class="text-yana-gold">${escapeHTML(a.institucion || "")}</span></p><p class="text-slate-600">Period: <strong>${escapeHTML(a.fechaPeriodo || "-")}</strong></p><p class="text-slate-700">${escapeHTML(a.notasAcademicas || "")}</p>`;
-            box.appendChild(card);
-          });
-        }
-      );
-
-      // Core teacher listeners (classes, plans, grades, materials, admin tickets)
-      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid), orderBy("fechaHora", "desc")), (snap) => {
-        clasesCache = [];
-        const cont = document.getElementById("lista-clases-profesor");
-        cont.innerHTML = "";
+      // Institutional & admin tickets
+      onSnapshot(query(collection(db, "asignaciones_institucionales"), where("profesorId", "==", user.uid)), (snap) => {
+        const box = document.getElementById("bloque-institucional-rol");
+        if (!box) return;
+        box.innerHTML = "";
         snap.forEach((d) => {
-          const c = { id: d.id, ...d.data() };
-          clasesCache.push(c);
-          const item = document.createElement("div");
-          item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3 flex justify-between items-center";
-          item.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-slate-600">${escapeHTML(c.idioma || "")} ${escapeHTML(c.nivel || "")}</p></div><button type="button" class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Meet</button>`;
-          item.querySelector("button").addEventListener("click", () => { document.getElementById("sala-clase-select").value = c.id; activarMenuProfesor("meet-sala"); });
-          cont.appendChild(item);
+          const a = d.data();
+          box.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 text-xs space-y-1"><p class="font-bold text-yana-navy">${escapeHTML(a.tipoActividad || "Institutional Activity")} · <span class="text-yana-gold">${escapeHTML(a.institucion || "")}</span></p><p class="text-slate-600">Period: <strong>${escapeHTML(a.fechaPeriodo || "-")}</strong></p><p class="text-slate-700">${escapeHTML(a.notasAcademicas || "")}</p></div>`;
         });
-        refrescarSelectoresClases();
       });
 
       onSnapshot(query(collection(db, "solicitudes_admin"), where("profesorId", "==", user.uid)), (snap) => {
         document.getElementById("count-admin-sync").textContent = String(snap.size);
         const cont = document.getElementById("lista-solicitudes-admin");
         cont.innerHTML = "";
-        snap.forEach((d) => {
-          const s = d.data();
-          const div = document.createElement("div");
-          div.className = "border bg-[#FAF7F0] rounded-2xl p-3";
-          div.innerHTML = `<p class="font-bold text-yana-navy">${escapeHTML(s.tipo)}</p><p>${escapeHTML(s.mensaje)}</p>`;
-          cont.appendChild(div);
-        });
+        snap.forEach((d) => { const s = d.data(); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(s.tipo)}</p><p>${escapeHTML(s.mensaje)}</p></div>`; });
       });
 
-      document.getElementById("form-clase")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const meetUrl = document.getElementById("clase-meet").value.trim();
-        await crearClaseFn({
-          titulo: document.getElementById("clase-titulo").value,
-          idioma: document.getElementById("clase-idioma").value,
-          nivel: document.getElementById("clase-nivel").value,
-          tipoSesion: document.getElementById("clase-tipo").value,
-          fechaHoraISO: document.getElementById("clase-fecha").value,
-          meetUrl, zoomUrl: meetUrl,
-          toleranciaMinutos: document.getElementById("clase-tolerancia").value
-        });
-        e.target.reset();
-        document.getElementById("msg-clase").textContent = "Class scheduled.";
-      });
-
-      document.getElementById("form-solicitud-admin")?.addEventListener("submit", async (e) => {
+      document.getElementById("form-solicitud-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
         await addDoc(collection(db, "solicitudes_admin"), {
           profesorId: user.uid, profesorEmail: user.email || "",
