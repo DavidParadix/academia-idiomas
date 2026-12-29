@@ -236,6 +236,12 @@
           <span class="nav-label" data-es="Crea, edita, elimina y aprueba planes y precios mensuales">Plans &amp; Pricing Catalog</span>
         </button>
 
+		<button type="button" data-tab="config-convenios" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Toggles & Convenios">
+          <span>⚙️</span>
+          <span class="nav-label" data-es="Interruptores del docente y convenios/porcentajes">Toggles &amp; Agreements</span>
+        </button>
+
+
         <button type="button" data-tab="institucional" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Institucional">
           <span>🏫</span>
           <span class="nav-label" data-es="Solicitudes institucionales, LIYA Purpose y asignaciones a profesores">Institutional &amp; LIYA Purpose</span>
@@ -672,6 +678,113 @@
           </div>
         </div>
       </section>
+
+          <!-- =======================================================
+           2B-2. VIEW: TEACHER TOGGLES & AGREEMENTS / COMMISSIONS
+      ======================================================== -->
+      <section id="vista-config-convenios" class="admin-vista space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 3 Interruptores -> configuracion_academia/toggles_docente -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-5">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                configuracion_academia/toggles_docente
+              </span>
+              <h2 class="text-xl font-semibold text-yana-navy mt-2">
+                Teacher Portal Feature Switches
+              </h2>
+              <p class="text-xs text-slate-600 mt-1"
+                data-es="Activa o desactiva en tiempo real el promedio en calificaciones, certificados y cuestionarios en tareas.">
+                Enable or disable grade averages, certificates, and task quizzes in Firestore.
+              </p>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <label class="flex items-center justify-between gap-4 border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-4 cursor-pointer">
+                <div>
+                  <p class="font-bold text-yana-navy text-sm">Average in Grades</p>
+                  <p class="text-slate-600">mostrarPromedio · Show grade average to faculty/students</p>
+                </div>
+                <input id="toggle-mostrar-promedio" type="checkbox" class="w-5 h-5 accent-[#17294D] cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between gap-4 border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-4 cursor-pointer">
+                <div>
+                  <p class="font-bold text-yana-navy text-sm">Certificates</p>
+                  <p class="text-slate-600">habilitarCertificado · Enable certificate generation/issuance</p>
+                </div>
+                <input id="toggle-habilitar-certificado" type="checkbox" class="w-5 h-5 accent-[#17294D] cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between gap-4 border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-4 cursor-pointer">
+                <div>
+                  <p class="font-bold text-yana-navy text-sm">Quizzes in Assignments</p>
+                  <p class="text-slate-600">habilitarQuizzesDeberes · Enable quizzes inside homework/tasks</p>
+                </div>
+                <input id="toggle-habilitar-quizzes" type="checkbox" class="w-5 h-5 accent-[#17294D] cursor-pointer" />
+              </label>
+            </div>
+
+            <p id="msg-toggles-docente" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 hidden"></p>
+          </div>
+
+          <!-- Convenios y porcentajes -> convenios_institucionales_admin -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+                  convenios_institucionales_admin
+                </span>
+                <h2 class="text-xl font-semibold text-yana-navy mt-1.5">
+                  Agreements &amp; Commission Percentages
+                </h2>
+              </div>
+              <button type="button" id="btn-cancelar-convenio" class="hidden text-xs text-rose-600 font-semibold underline">
+                Cancel edit
+              </button>
+            </div>
+
+            <form id="form-convenio-admin" class="grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+              <input type="hidden" id="conv-doc-id" value="" />
+              <div class="sm:col-span-3">
+                <label class="block font-bold text-yana-navy mb-1">Institution / Agreement Name *</label>
+                <input id="conv-nombre" type="text" required placeholder="e.g., Cámara de Comercio / Partner"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-yana-navy mb-1">Commission (%) *</label>
+                <input id="conv-porcentaje" type="number" step="0.01" min="0" max="100" required placeholder="15"
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-yana-navy" />
+              </div>
+              <div class="sm:col-span-1">
+                <label class="block font-bold text-yana-navy mb-1">Status</label>
+                <select id="conv-estado" class="w-full bg-white border border-slate-300 rounded-xl px-2 py-2 text-sm font-semibold">
+                  <option value="activo">Active</option>
+                  <option value="pausado">Paused</option>
+                </select>
+              </div>
+              <div class="sm:col-span-6">
+                <label class="block font-bold text-yana-navy mb-1">Terms / Notes</label>
+                <input id="conv-notas" type="text" placeholder="Referral code, billing cycle, conditions..."
+                  class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-6">
+                <button type="submit"
+                  class="bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition">
+                  Save Agreement &amp; Percentage →
+                </button>
+              </div>
+            </form>
+
+            <p id="msg-convenio-admin" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 hidden"></p>
+
+            <div id="lista-convenios-admin" class="space-y-2.5 text-xs">
+              <p class="text-slate-500">Loading agreements...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+		
 
       <!-- =======================================================
            2C. VIEW: INSTITUTIONAL REQUESTS, LIYA PURPOSE & FACULTY ASSIGNMENT
@@ -3501,6 +3614,156 @@
         cont.appendChild(card);
       });
     });
+    // =========================================================
+    // 0C. TEACHER TOGGLES (configuracion_academia/toggles_docente)
+    //     & AGREEMENTS / COMMISSIONS (convenios_institucionales_admin)
+    // =========================================================
+    const togglePromedioEl = document.getElementById("toggle-mostrar-promedio");
+    const toggleCertificadoEl = document.getElementById("toggle-habilitar-certificado");
+    const toggleQuizzesEl = document.getElementById("toggle-habilitar-quizzes");
+    const msgTogglesEl = document.getElementById("msg-toggles-docente");
+
+    const togglesDocRef = doc(db, "configuracion_academia", "toggles_docente");
+    let sincronizandoToggles = false;
+
+    onSnapshot(
+      togglesDocRef,
+      (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        sincronizandoToggles = true;
+        if (togglePromedioEl) togglePromedioEl.checked = Boolean(data.mostrarPromedio);
+        if (toggleCertificadoEl) toggleCertificadoEl.checked = Boolean(data.habilitarCertificado);
+        if (toggleQuizzesEl) toggleQuizzesEl.checked = Boolean(data.habilitarQuizzesDeberes);
+        sincronizandoToggles = false;
+      },
+      (err) => {
+        if (msgTogglesEl) {
+          mostrarAviso(msgTogglesEl, `Error reading toggles: ${err.code || err.message}`, true);
+        }
+      }
+    );
+
+    async function guardarTogglesDocente() {
+      if (sincronizandoToggles) return;
+      const payload = {
+        mostrarPromedio: Boolean(togglePromedioEl?.checked),
+        habilitarCertificado: Boolean(toggleCertificadoEl?.checked),
+        habilitarQuizzesDeberes: Boolean(toggleQuizzesEl?.checked),
+        actualizadoEn: serverTimestamp(),
+        actualizadoPor: auth.currentUser?.uid || "admin"
+      };
+      try {
+        await setDoc(togglesDocRef, payload, { merge: true });
+        if (msgTogglesEl) {
+          mostrarAviso(
+            msgTogglesEl,
+            `Saved: Average=${payload.mostrarPromedio ? "ON" : "OFF"} · Certificates=${payload.habilitarCertificado ? "ON" : "OFF"} · Quizzes=${payload.habilitarQuizzesDeberes ? "ON" : "OFF"}`
+          );
+        }
+      } catch (err) {
+        if (msgTogglesEl) {
+          mostrarAviso(msgTogglesEl, `Error saving toggles: ${err.code || err.message}`, true);
+        }
+      }
+    }
+
+    [togglePromedioEl, toggleCertificadoEl, toggleQuizzesEl].forEach((el) => {
+      el?.addEventListener("change", guardarTogglesDocente);
+    });
+
+    // Convenios y porcentajes
+    const formConvenio = document.getElementById("form-convenio-admin");
+    const btnCancelarConvenio = document.getElementById("btn-cancelar-convenio");
+    const msgConvenio = document.getElementById("msg-convenio-admin");
+    const listaConveniosEl = document.getElementById("lista-convenios-admin");
+
+    function resetFormConvenio() {
+      formConvenio?.reset();
+      document.getElementById("conv-doc-id").value = "";
+      document.getElementById("conv-estado").value = "activo";
+      btnCancelarConvenio?.classList.add("hidden");
+    }
+
+    btnCancelarConvenio?.addEventListener("click", resetFormConvenio);
+
+    formConvenio?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const docId = document.getElementById("conv-doc-id").value.trim();
+      const payload = {
+        nombre: document.getElementById("conv-nombre").value.trim(),
+        porcentajeComision: Number(document.getElementById("conv-porcentaje").value || 0),
+        estado: document.getElementById("conv-estado").value,
+        notas: document.getElementById("conv-notas").value.trim(),
+        actualizadoEn: serverTimestamp()
+      };
+      try {
+        if (docId) {
+          await updateDoc(doc(db, "convenios_institucionales_admin", docId), payload);
+          mostrarAviso(msgConvenio, `Agreement "${payload.nombre}" updated (${payload.porcentajeComision}%).`);
+        } else {
+          await addDoc(collection(db, "convenios_institucionales_admin"), {
+            ...payload,
+            creadoEn: serverTimestamp()
+          });
+          mostrarAviso(msgConvenio, `Agreement "${payload.nombre}" created (${payload.porcentajeComision}%).`);
+        }
+        resetFormConvenio();
+      } catch (err) {
+        mostrarAviso(msgConvenio, `Error saving agreement: ${err.code || err.message}`, true);
+      }
+    });
+
+    onSnapshot(
+      collection(db, "convenios_institucionales_admin"),
+      (snap) => {
+        if (!listaConveniosEl) return;
+        listaConveniosEl.innerHTML = "";
+        if (snap.empty) {
+          listaConveniosEl.innerHTML = `<p class="text-slate-500">No agreements registered in convenios_institucionales_admin yet.</p>`;
+          return;
+        }
+        snap.forEach((docSnap) => {
+          const c = docSnap.data();
+          const pct = Number(c.porcentajeComision ?? c.porcentaje ?? 0);
+          const activo = (c.estado || "activo") === "activo";
+          const row = document.createElement("div");
+          row.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+          row.innerHTML = `
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="font-bold text-yana-navy text-sm">${c.nombre || "Agreement"}</p>
+                <span class="px-2.5 py-0.5 rounded-full bg-yana-navy text-yana-gold font-bold">${pct}%</span>
+                <span class="px-2.5 py-0.5 rounded-full font-semibold ${activo ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${activo ? "Active" : "Paused"}</span>
+              </div>
+              ${c.notas ? `<p class="text-slate-600">${c.notas}</p>` : ""}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit-conv class="bg-[#efe2c4] hover:bg-[#e5d1a4] text-yana-navy px-3 py-1 rounded-full font-semibold">Edit</button>
+              <button type="button" data-del-conv class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full font-semibold">Delete</button>
+            </div>
+          `;
+          row.querySelector("[data-edit-conv]").addEventListener("click", () => {
+            document.getElementById("conv-doc-id").value = docSnap.id;
+            document.getElementById("conv-nombre").value = c.nombre || "";
+            document.getElementById("conv-porcentaje").value = pct;
+            document.getElementById("conv-estado").value = c.estado || "activo";
+            document.getElementById("conv-notas").value = c.notas || "";
+            btnCancelarConvenio?.classList.remove("hidden");
+          });
+          row.querySelector("[data-del-conv]").addEventListener("click", async () => {
+            if (!confirm(`Delete agreement "${c.nombre || docSnap.id}"?`)) return;
+            await deleteDoc(doc(db, "convenios_institucionales_admin", docSnap.id));
+          });
+          listaConveniosEl.appendChild(row);
+        });
+      },
+      (err) => {
+        if (listaConveniosEl) {
+          listaConveniosEl.innerHTML = `<p class="text-rose-700 font-semibold">Error reading convenios_institucionales_admin: ${err.code || err.message}</p>`;
+        }
+      }
+    );
+	  
   </script>
 <script type="module">
   import { auth, db } from "../js/firebase-config.js"; // Ajusta la ruta según la página
