@@ -38,12 +38,24 @@
     @media (min-width: 1024px) { .mobile-menu-row { flex-direction: column; overflow-x: visible; gap: 0.35rem; } }
     .prof-tab { flex: 0 0 auto; white-space: nowrap; display: flex; align-items: center; gap: 0.6rem; text-align: left; }
     @media (min-width: 1024px) { .prof-tab { flex: unset; white-space: normal; width: 100%; } }
+    [data-es] { position: relative; cursor: help; border-bottom: 1px dashed rgba(214, 175, 92, 0.75); border-radius: 3px; }
+    #yana-translator-tooltip {
+      position: fixed; z-index: 9999; max-width: 340px; background: rgba(23, 41, 77, 0.98); color: #FAF7F0;
+      border: 1px solid #D6AF5C; border-radius: 14px; padding: 12px 16px; font-size: 0.8rem; pointer-events: none;
+      opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #yana-translator-tooltip.visible { opacity: 1; transform: translateY(0); }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
+
+  <div id="yana-translator-tooltip" role="tooltip">
+    <div class="text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">🇪🇸 Traducción al Español</div>
+    <p id="yana-translator-text" class="text-slate-100"></p>
+  </div>
 
   <!-- TOP HEADER -->
   <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
@@ -66,9 +78,9 @@
         <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
           Admin Sync: <strong id="count-admin-sync">0</strong>
         </span>
-        <button id="btn-forzar-sync" type="button" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] bg-emerald-500/20 border border-emerald-300/50 text-emerald-100 px-3 py-1.5 rounded-full hover:bg-emerald-500/30">
+        <span class="hidden xl:inline-flex items-center gap-1.5 text-[11px] bg-emerald-500/20 border border-emerald-300/50 text-emerald-100 px-3 py-1.5 rounded-full">
           Live Sync: <strong id="estado-sync-admin">Connected</strong>
-        </button>
+        </span>
         <button id="btn-salir" type="button" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full">Sign Out</button>
       </div>
     </div>
@@ -81,18 +93,19 @@
         <span>Faculty Menu</span><span>LIYA</span>
       </div>
       <nav class="mobile-menu-row text-xs font-medium">
-        <button type="button" data-ptab="estudiantes-dir" class="prof-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold"><span>👥</span><span class="nav-label">Students &amp; Schedules</span></button>
-        <button type="button" data-ptab="evaluaciones" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎧</span><span class="nav-label">Speaking &amp; Eval Lab</span></button>
-        <button type="button" data-ptab="calendario" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🏆</span><span class="nav-label">Calendar, Trophies &amp; FB</span></button>
-        <button type="button" data-ptab="programar" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📅</span><span class="nav-label">Schedule &amp; Recovery</span></button>
-        <button type="button" data-ptab="clases" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📚</span><span class="nav-label">Weekly Plans &amp; Classes</span></button>
+        <button type="button" data-ptab="estudiantes-dir" class="prof-tab px-3.5 py-2.5 rounded-2xl bg-yana-gold text-yana-navy font-semibold"><span>👥</span><span class="nav-label">Students &amp; Availability</span></button>
+        <button type="button" data-ptab="evaluaciones" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎯</span><span class="nav-label">Placement &amp; Eval Builder</span></button>
+        <button type="button" data-ptab="calendario" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🗓️</span><span class="nav-label">Class Calendar &amp; Feedback</span></button>
+        <button type="button" data-ptab="programar" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📅</span><span class="nav-label">Schedule Classes</span></button>
+        <button type="button" data-ptab="clases" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📚</span><span class="nav-label">My Classes &amp; Plans</span></button>
         <button type="button" data-ptab="meet-sala" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎥</span><span class="nav-label">Google Meet Classroom</span></button>
-        <button type="button" data-ptab="notas-asistencia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📝</span><span class="nav-label">Grades, Attendance &amp; Drive</span></button>
-        <button type="button" data-ptab="ia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>✨</span><span class="nav-label">Gemini AI &amp; Padlet</span></button>
-        <button type="button" data-ptab="materiales" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📂</span><span class="nav-label">Materials &amp; Motivation</span></button>
-        <button type="button" data-ptab="deberes" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🎙️</span><span class="nav-label">Audio/Video Homework</span></button>
-        <button type="button" data-ptab="alianzas" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🤝</span><span class="nav-label">Tools &amp; Alliances</span></button>
-        <button type="button" data-ptab="admin-enlace" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🛡️</span><span class="nav-label">Admin Requests</span></button>
+        <button type="button" data-ptab="notas-asistencia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📝</span><span class="nav-label">Grades Sheet &amp; Drive</span></button>
+        <button type="button" data-ptab="ia" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>✨</span><span class="nav-label">Gemini AI Assistant</span></button>
+        <button type="button" data-ptab="materiales" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📂</span><span class="nav-label">Materials</span></button>
+        <button type="button" data-ptab="deberes" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>📌</span><span class="nav-label">Homework &amp; Quizzes</span></button>
+        <<button type="button" data-ptab="admin-enlace" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🛡️</span><span class="nav-label">Admin Requests</span></button>
+		<button type="button" data-ptab="tools-alianzas" class="prof-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10"><span>🧰</span><span class="nav-label">Tools &amp; Alliances</span></button>
+
       </nav>
     </aside>
 
@@ -103,7 +116,7 @@
         <button id="btn-ir-clases-sync" type="button" class="bg-yana-navy text-yana-gold px-3.5 py-1 rounded-full font-semibold">Review Assigned Classes</button>
       </div>
 
-      <!-- 1. STUDENTS DIRECTORY, SCHEDULES & RECOVERY QUICK ASSIGN -->
+      <!-- 1. STUDENTS DIRECTORY, AVAILABILITY & CHANGE REQUEST -->
       <section id="vista-estudiantes-dir" class="prof-vista activa space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
           <div class="xl:col-span-7 bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-4">
@@ -137,7 +150,7 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <p id="msg-disponibilidad-docente" class="text-emerald-700 font-semibold"></p>
-                <button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-6 py-2.5 rounded-full">Save &amp; Sync Availability</button>
+                <button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-6 py-2.5 rounded-full">Save Availability for Admin</button>
               </div>
             </form>
           </div>
@@ -167,8 +180,8 @@
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl font-semibold text-yana-navy">Assigned &amp; Registered Students (Schedules &amp; Recovery)</h2>
-              <p class="text-xs text-slate-600">Inspect student schedules, timezone equivalents, and assign recovery slots directly.</p>
+              <h2 class="text-xl font-semibold text-yana-navy">Assigned &amp; Registered Students (Personal Data Cards)</h2>
+              <p class="text-xs text-slate-600">Prioritizes students assigned to you by Admin · Includes timezone equivalence.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-yana-navy bg-[#FAF7F0] border border-slate-300 rounded-full px-3.5 py-2">
@@ -180,17 +193,25 @@
             </div>
           </div>
           <div id="cards-estudiantes-personales" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs">
-            <p class="text-slate-500">Loading students...</p>
+            
+			<div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-3">
+			  <div class="flex flex-wrap items-center justify-between gap-2">
+				<h3 class="text-lg font-semibold text-yana-navy">Schedules &amp; Recovery Slots (Cards)</h3>
+				<span class="text-[11px] bg-[#efe2c4] text-yana-navy font-semibold px-3 py-1 rounded-full">Synced with Teacher Availability</span>
+			  </div>
+			  <div id="cards-horarios-recuperacion" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-xs"></div>
+			</div>
+          <p class="text-slate-500">Loading students...</p>
           </div>
         </div>
       </section>
 
-      <!-- 2. LISTENING, SPEAKING & CONVERSATION PRACTICE (NO QUIZZES) -->
+      <!-- 2. PLACEMENT & EVAL BUILDER -->
       <section id="vista-evaluaciones" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          <div class="xl:col-span-5 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+          <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-xl font-semibold text-yana-navy">Placement &amp; Audio Submissions</h2>
+              <h2 class="text-xl font-semibold text-yana-navy">Student Placement Evaluations</h2>
               <select id="filtro-eval-estado" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold">
                 <option value="todos">All</option>
                 <option value="pendiente_revision">Pending</option>
@@ -198,78 +219,91 @@
                 <option value="pagado_activo">Active</option>
               </select>
             </div>
-            <div id="lista-evaluaciones-diagnosticas" class="space-y-3 max-h-[520px] overflow-y-auto text-xs"></div>
+            <div id="lista-evaluaciones-diagnosticas" class="space-y-3 max-h-[500px] overflow-y-auto text-xs"></div>
           </div>
 
-          <div class="xl:col-span-7 bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-4">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Practical Speaking &amp; Listening Lab</span>
-              <h2 class="text-xl font-semibold text-yana-navy mt-1">Listening → Native Vocabulary → Shadowing &amp; Student Audio</h2>
-              <p class="text-xs text-slate-600">No quizzes: students listen to native audio, train with vocabulary/shadowing, and upload or record their own spoken audio.</p>
-            </div>
-
-            <form id="form-eval-studio" class="space-y-4 text-xs bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-5">
-              <input id="eval-edit-id" type="hidden" />
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div class="md:col-span-2">
-                  <label class="block font-semibold text-yana-navy mb-1">Practice Session Title *</label>
-                  <input id="eval-titulo" type="text" required placeholder="e.g., Connected Speech & Coffee Shop Listening" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2" />
-                </div>
+          <div class="xl:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+            <h2 class="text-xl font-semibold text-yana-navy">Assign Level &amp; Agreed Plan</h2>
+            <form id="form-activar-nivel" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-medium mb-1">Student</label><select id="act-estudiante" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"></select></div>
                 <div>
-                  <label class="block font-semibold text-yana-navy mb-1">Level</label>
-                  <select id="eval-nivel" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+                  <label class="block text-xs font-medium mb-1">Level</label>
+                  <select id="act-nivel" required class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold">
+                    <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+                  </select>
                 </div>
               </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                  <label class="block font-semibold text-yana-navy">1. Native Listening Audio (Base64)</label>
-                  <input id="eval-audio-file" type="file" accept="audio/*" class="w-full text-[11px]" />
-                  <audio id="eval-audio-preview" controls class="hidden w-full h-8"></audio>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
-                  <label class="block font-semibold text-yana-navy">Reference Video / Image (Optional)</label>
-                  <input id="eval-video-url" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-[#FAF7F0] border rounded-lg px-2.5 py-1.5 mb-1" />
-                  <input id="eval-img-file" type="file" accept="image/*" class="w-full text-[11px]" />
-                  <img id="eval-img-preview" class="hidden max-h-28 rounded-lg border object-contain" alt="Preview" />
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div><label class="block text-xs font-medium mb-1">Language</label><select id="act-idioma" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="Inglés">English</option><option value="Español">Spanish</option></select></div>
+                <div><label class="block text-xs font-medium mb-1">Plan</label><select id="act-paquete" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="">-- Custom --</option></select></div>
+                <div><label class="block text-xs font-medium mb-1">Flow</label><select id="act-estado-flujo" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm"><option value="habilitado_pago">Enable Payment</option><option value="activo_pagado">Paid &amp; Active</option><option value="bloqueado_pago">Blocked</option></select></div>
               </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label class="block font-semibold text-yana-navy mb-1">2. Native Vocabulary &amp; Idioms (comma or line separated)</label>
-                  <textarea id="eval-vocabulario" rows="3" placeholder="gonna, wanna, catch up, break the ice, heads up" class="w-full bg-white border rounded-xl p-2.5"></textarea>
-                </div>
-                <div>
-                  <label class="block font-semibold text-yana-navy mb-1">3. Speaking &amp; Shadowing Training Script</label>
-                  <textarea id="eval-entrenamiento" rows="3" placeholder="Listen 3 times, repeat out loud matching rhythm, then summarize in your own words." class="w-full bg-white border rounded-xl p-2.5"></textarea>
-                </div>
+              <div class="grid grid-cols-3 gap-3">
+                <div><label class="block text-xs font-medium mb-1">Quota</label><input id="act-sesiones-total" type="number" value="8" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm" /></div>
+                <div><label class="block text-xs font-medium mb-1">Used</label><input id="act-sesiones-usadas" type="number" value="0" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm" /></div>
+                <div><label class="block text-xs font-medium mb-1">Min/Class</label><input id="act-duracion-min" type="number" value="45" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm" /></div>
               </div>
-
-              <div class="bg-white border-2 border-[#D6AF5C]/60 rounded-2xl p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <strong class="text-yana-navy">4. Student Spoken Audio (Record Live or Upload)</strong>
-                  <div class="flex gap-2">
-                    <button id="btn-grabar-eval-audio" type="button" class="bg-rose-600 text-white font-semibold px-3.5 py-1.5 rounded-full">🎙️ Record</button>
-                    <button id="btn-detener-eval-audio" type="button" disabled class="bg-slate-700 disabled:opacity-40 text-white font-semibold px-3.5 py-1.5 rounded-full">⏹ Stop</button>
-                  </div>
-                </div>
-                <input id="eval-student-audio-file" type="file" accept="audio/*" class="w-full text-[11px]" />
-                <audio id="eval-student-audio-preview" controls class="hidden w-full h-9"></audio>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <p id="msg-eval-studio" class="text-emerald-700 font-semibold"></p>
-                <button type="submit" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-6 py-2.5 rounded-full">Save Speaking Practice</button>
-              </div>
+              <textarea id="act-feedback" rows="2" placeholder="Diagnostic feedback..." class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl p-3 text-sm"></textarea>
+              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm">Save Level &amp; Plan →</button>
+              <p id="msg-activar-nivel" class="text-xs text-emerald-700 font-semibold"></p>
             </form>
-
-            <div id="lista-evaluaciones-docente" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
           </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Evaluations Studio (CRUD)</span>
+              <h3 class="text-xl font-semibold text-yana-navy mt-1">Create, Edit &amp; Delete Evaluations (Questions, Images, Audio &amp; Video)</h3>
+            </div>
+            <button id="btn-nueva-evaluacion" type="button" class="bg-[#FAF7F0] border border-yana-gold text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">+ New Evaluation</button>
+          </div>
+          <form id="form-eval-studio" class="space-y-4 text-xs bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-5">
+            <input id="eval-edit-id" type="hidden" />
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class="md:col-span-2">
+                <label class="block font-semibold text-yana-navy mb-1">Evaluation Title *</label>
+                <input id="eval-titulo" type="text" required placeholder="e.g., B1 Accent & Listening Checkpoint" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2" />
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Level</label>
+                <select id="eval-nivel" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select>
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Video Embed URL (YouTube / Vimeo / Drive)</label>
+                <input id="eval-video-url" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
+                <label class="block font-semibold text-yana-navy">Upload Image (Base64 in Firestore)</label>
+                <input id="eval-img-file" type="file" accept="image/*" class="w-full text-[11px]" />
+                <img id="eval-img-preview" class="hidden max-h-36 rounded-lg border object-contain" alt="Preview" />
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
+                <label class="block font-semibold text-yana-navy">Upload Audio / Sound (Base64 in Firestore)</label>
+                <input id="eval-audio-file" type="file" accept="audio/*" class="w-full text-[11px]" />
+                <audio id="eval-audio-preview" controls class="hidden w-full h-8"></audio>
+              </div>
+            </div>
+            <div class="bg-white border border-yana-gold/50 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-yana-navy">Questions Builder</h4>
+                <button id="btn-agregar-pregunta-eval" type="button" class="bg-yana-navy text-yana-gold font-semibold px-3.5 py-1.5 rounded-full">+ Add Question</button>
+              </div>
+              <div id="eval-preguntas-lista" class="space-y-2.5"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p id="msg-eval-studio" class="text-emerald-700 font-semibold"></p>
+              <button type="submit" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-6 py-2.5 rounded-full">Save Evaluation</button>
+            </div>
+          </form>
+          <div id="lista-evaluaciones-docente" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
         </div>
       </section>
 
-      <!-- 3. CALENDAR, TROPHIES (1-6) & POST-CLASS FEEDBACK -->
+      <!-- 3. CALENDAR & FEEDBACK (WITH COMPLETION GATE) -->
       <section id="vista-calendario" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -283,64 +317,53 @@
           <div id="grid-calendario-semanal" class="grid grid-cols-1 md:grid-cols-7 gap-3 text-xs"></div>
         </div>
 
-        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4">
+        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-semibold text-yana-navy">Post-Class Feedback, Attendance &amp; Multi-Level Trophies (1–6)</h3>
-              <p class="text-xs text-slate-600">1) Confirm class completion → 2) Attendance &amp; message → 3) Pick Trophy 1–6.</p>
+              <h3 class="text-lg font-semibold text-yana-navy">Completion Control &amp; Session Feedback</h3>
+              <p class="text-xs text-slate-600">1) Confirm class completion first → 2) Status activates automatically → 3) Write feedback.</p>
             </div>
             <button id="btn-marcar-completada-fb" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-full text-xs">✓ Confirm Class Completed</button>
           </div>
-
           <form id="form-feedback-sesion" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end text-xs">
             <div class="md:col-span-4">
               <label class="block font-medium mb-1">Class</label>
               <select id="fb-clase-id" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2"></select>
             </div>
             <div class="md:col-span-3">
-              <label class="block font-medium mb-1">Attendance Status</label>
+              <label class="block font-medium mb-1">Status (auto-unlocked after completion)</label>
               <select id="fb-estado" disabled class="w-full bg-slate-100 border rounded-xl px-3 py-2 font-semibold">
-                <option value="scheduled">Scheduled</option>
-                <option value="completed">Present / Completed</option>
-                <option value="absent">Absent (Needs Recovery)</option>
+                <option value="scheduled">Scheduled (Pending Completion)</option>
+                <option value="completed">Completed</option>
+                <option value="absent">Missed / Justified</option>
               </select>
             </div>
             <div class="md:col-span-5">
-              <label class="block font-medium mb-1">Trophy Tier (1–6)</label>
-              <select id="fb-trofeo" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 font-semibold">
-                <option value="1">Tier 1 · Great Job!</option>
-                <option value="2">Tier 2 · Well Done!</option>
-                <option value="3">Tier 3 · You're Amazing!</option>
-                <option value="4">Tier 4 · Keep it Up!</option>
-                <option value="5">Tier 5 · Outstanding!</option>
-                <option value="6">Tier 6 · Fantastic!</option>
-              </select>
-            </div>
-            <div class="md:col-span-12">
-              <label class="block font-medium mb-1">Encouragement Message / Feedback</label>
+              <label class="block font-medium mb-1">Feedback / Comments</label>
               <textarea id="fb-texto" rows="2" required disabled placeholder="Complete the class first to unlock comments..." class="w-full bg-slate-50 border rounded-xl p-2"></textarea>
             </div>
             <div class="md:col-span-12 flex flex-wrap items-center gap-3">
-              <button id="btn-guardar-feedback-fb" type="submit" disabled class="bg-yana-navy disabled:opacity-40 text-yana-gold font-semibold px-5 py-2 rounded-full">Send Feedback &amp; Trophy →</button>
+              <button id="btn-guardar-feedback-fb" type="submit" disabled class="bg-yana-navy disabled:opacity-40 text-yana-gold font-semibold px-5 py-2 rounded-full">Save Feedback &amp; Sync Admin →</button>
               <span id="msg-feedback-sesion" class="text-emerald-700 font-semibold"></span>
             </div>
           </form>
-
-          <div id="grid-trofeos-1-6" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2"></div>
         </div>
       </section>
 
-      <!-- 4. SCHEDULE CLASSES & RECOVERY CLASSES -->
+      <!-- 4. SCHEDULE CLASSES (ADMIN ASSIGNED + TEACHER MEET & MATERIAL) -->
       <section id="vista-programar" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
           <div class="xl:col-span-5 bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-3">
             <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Admin Assignment Queue</span>
             <h2 class="text-xl font-semibold text-yana-navy">Classes Assigned by Admin</h2>
-            <div id="lista-clases-asignadas-admin" class="space-y-2.5 text-xs max-h-[340px] overflow-y-auto"></div>
+            <p class="text-xs text-slate-600">Select an assigned class to attach your Google Meet link, upload material, and complete it.</p>
+            <div id="lista-clases-asignadas-admin" class="space-y-2.5 text-xs max-h-[420px] overflow-y-auto">
+              <p class="text-slate-500">Waiting for Admin assignments...</p>
+            </div>
           </div>
 
           <div class="xl:col-span-7 bg-white rounded-3xl border border-yana-gold p-6 sm:p-7">
-            <h2 class="text-xl font-semibold text-yana-navy mb-4">Configure / Schedule Live or Recovery Class</h2>
+            <h2 class="text-xl font-semibold text-yana-navy mb-4">Configure / Schedule Live Class (Google Meet &amp; Material)</h2>
             <form id="form-clase" class="space-y-3">
               <input id="clase-asignacion-id" type="hidden" />
               <input id="clase-titulo" type="text" required placeholder="Class Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
@@ -361,57 +384,38 @@
                 <input id="clase-material-file" type="file" class="w-full text-[11px]" />
                 <input id="clase-material-url" type="url" placeholder="https://docs.google.com/... or Drive link" class="w-full bg-white border rounded-xl px-3 py-2" />
               </div>
-              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Class &amp; Sync Admin →</button>
+              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Live Class &amp; Sync Admin →</button>
             </form>
             <p id="msg-clase" class="text-xs mt-2 text-emerald-700 font-semibold"></p>
           </div>
         </div>
-
-        <!-- RECOVERY CLASSES MANAGER -->
-        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4">
-          <h3 class="text-xl font-semibold text-yana-navy">Recovery Classes (Missed Student Makeup)</h3>
-          <form id="form-recuperacion" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
-            <select id="rec-estudiante" required class="md:col-span-3 bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- Student --</option></select>
-            <input id="rec-fecha" type="datetime-local" required class="md:col-span-3 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <input id="rec-meet" type="url" placeholder="https://meet.google.com/..." class="md:col-span-3 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <input id="rec-motivo" type="text" required placeholder="Absence reason / topic" class="md:col-span-2 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <button type="submit" class="md:col-span-1 bg-yana-gold text-yana-navy font-semibold rounded-full py-2">Assign</button>
-          </form>
-          <p id="msg-recuperacion" class="text-xs text-emerald-700 font-semibold"></p>
-          <div id="lista-recuperaciones" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
-        </div>
       </section>
 
-      <!-- 5. WEEKLY CLASS PLANS & MY CLASSES -->
+      <!-- 5. MY CLASSES & LESSON PLANS (BASE64 + GOOGLE DRIVE) -->
       <section id="vista-clases" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6">
             <h2 class="text-xl font-semibold text-yana-navy mb-3">My Scheduled Classes</h2>
             <div id="lista-clases-profesor" class="space-y-2.5 text-xs"></div>
           </div>
-
-          <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6">
-            <h2 class="text-xl font-semibold text-yana-navy mb-3">Weekly Class Plan (Per Student)</h2>
-            <form id="form-plan-semanal" class="space-y-3 text-xs">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <select id="plan-sem-estudiante" required class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- Student Name --</option></select>
-                <input id="plan-sem-horario" type="text" required placeholder="Student Schedule (e.g., Mon/Wed/Fri)" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+          <div class="bg-white rounded-3xl border border-yana-gold p-6">
+            <h2 class="text-xl font-semibold text-yana-navy mb-3">Save Lesson Plan (Base64 + Google Drive)</h2>
+            <form id="form-planificacion" class="space-y-3 text-xs">
+              <select id="plan-clase" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- Class --</option></select>
+              <input id="plan-objetivo" type="text" required placeholder="Objective" class="w-full bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
+              <textarea id="plan-detalle" rows="3" required placeholder="Lesson plan notes..." class="w-full bg-[#FAF7F0] border rounded-xl p-3 text-sm"></textarea>
+              <input id="plan-recurso" type="url" placeholder="Google Drive / Slides URL" class="w-full bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
+              <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-xl p-3 space-y-1">
+                <label class="block font-semibold text-yana-navy">Attach Plan File (saved as Base64 in Firestore)</label>
+                <input id="plan-archivo" type="file" class="w-full text-[11px]" />
+                <span id="plan-archivo-info" class="text-[11px] text-slate-500">No file selected.</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input id="plan-sem-hora" type="time" required class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-                <input id="plan-sem-descripcion" type="text" required placeholder="Weekly focus / description" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-              </div>
-              <textarea id="plan-sem-actividades" rows="3" required placeholder="Activities (e.g., Shadowing, roleplay, pronunciation drill)" class="w-full bg-[#FAF7F0] border rounded-xl p-2.5"></textarea>
-              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Weekly Plan →</button>
+              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Lesson Plan (Base64 + Drive) →</button>
             </form>
-            <p id="msg-plan-semanal" class="text-xs mt-2 text-emerald-700 font-semibold"></p>
+            <p id="msg-planificacion" class="text-xs mt-2 text-emerald-700 font-semibold"></p>
           </div>
         </div>
-
-        <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
-          <h3 class="text-lg font-semibold text-yana-navy">Saved Weekly Plans</h3>
-          <div id="lista-planes-semanales" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
-        </div>
+        <div class="bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Saved Lesson Plans</h3><div id="lista-planificaciones" class="space-y-2.5 text-xs"></div></div>
       </section>
 
       <!-- 6. GOOGLE MEET CLASSROOM -->
@@ -443,8 +447,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-xl font-semibold text-yana-navy">Student Attendance</h2>
-              <button id="btn-export-asistencia-xls" type="button" class="bg-emerald-700 text-white font-semibold px-3.5 py-1.5 rounded-full text-xs">⬇ Excel (.xls)</button>
+              <h2 class="text-xl font-semibold text-yana-navy">Student Attendance (Auto + Manual Justification)</h2>
+              <button id="btn-export-asistencia-xls" type="button" class="bg-emerald-700 text-white font-semibold px-3.5 py-1.5 rounded-full text-xs">⬇ Attendance Excel (.xls)</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
               <select id="asist-clase-filtro" class="sm:col-span-2 bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- Select Class --</option></select>
@@ -453,23 +457,24 @@
             <div id="asistencia-profesor" class="text-xs bg-[#FAF7F0] p-2.5 rounded-xl"></div>
             <div class="overflow-x-auto border rounded-2xl">
               <table class="w-full text-xs">
-                <thead><tr class="bg-yana-navy text-white"><th class="p-2 text-left">Student</th><th class="p-2">Auto</th><th class="p-2">Manual</th><th class="p-2">Reason</th></tr></thead>
+                <thead><tr class="bg-yana-navy text-white"><th class="p-2 text-left">Student</th><th class="p-2">Auto Status</th><th class="p-2">Manual Action</th><th class="p-2">Reason</th></tr></thead>
                 <tbody id="tabla-asistencia-estudiantes"></tbody>
               </table>
             </div>
+            <ul id="asistencia-estudiantes" class="hidden"></ul>
           </div>
 
           <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
-            <h2 class="text-xl font-semibold text-yana-navy">Record Practical Feedback / Score</h2>
+            <h2 class="text-xl font-semibold text-yana-navy">Record Grade</h2>
             <form id="form-calificacion" class="space-y-3">
               <select id="cal-estudiante" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"></select>
               <select id="cal-clase" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- General --</option></select>
               <div class="grid grid-cols-2 gap-3">
-                <input id="cal-actividad" type="text" required placeholder="Activity / Speaking session" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
+                <input id="cal-actividad" type="text" required placeholder="Activity" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
                 <input id="cal-nota" type="number" step="0.1" required placeholder="Score" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
               </div>
-              <input id="cal-observacion" type="text" placeholder="Encouraging feedback message..." class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
-              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save →</button>
+              <input id="cal-observacion" type="text" placeholder="Feedback" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
+              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Grade →</button>
             </form>
             <p id="msg-calificacion" class="text-xs text-emerald-700 font-semibold"></p>
           </div>
@@ -481,63 +486,110 @@
             <div class="flex flex-wrap gap-2 text-xs">
               <span class="bg-[#FAF7F0] border px-3 py-1.5 rounded-xl">Marks: <strong id="grid-total-clases">0</strong></span>
               <span class="bg-[#FAF7F0] border px-3 py-1.5 rounded-xl">Avg: <strong id="grid-promedio-notas">0.0</strong></span>
-              <button id="btn-export-notas-xls" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-1.5 rounded-full">⬇ Excel (.xls)</button>
+              <button id="btn-export-notas-xls" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-1.5 rounded-full">⬇ Grades Excel (.xls)</button>
               <button id="btn-guardar-matriz-admin" type="button" class="bg-yana-gold text-yana-navy font-semibold px-4 py-1.5 rounded-full">Sync with Admin</button>
             </div>
           </div>
           <div class="overflow-x-auto border rounded-2xl">
             <table class="w-full text-xs">
-              <thead><tr class="bg-yana-navy text-white"><th class="p-2">ID</th><th class="p-2">Student</th><th class="p-2">Plan</th><th class="p-2">Level</th><th class="p-2">S1</th><th class="p-2">S2</th><th class="p-2">S3</th><th class="p-2">S4</th><th class="p-2">S5</th><th class="p-2">S6</th><th class="p-2">S7</th><th class="p-2">S8</th><th class="p-2 text-yana-gold">Avg</th></tr></thead>
+              <thead><tr class="bg-yana-navy text-white"><th class="p-2">ID</th><th class="p-2">Student</th><th class="p-2">Plan</th><th class="p-2">Type</th><th class="p-2">S1</th><th class="p-2">S2</th><th class="p-2">S3</th><th class="p-2">S4</th><th class="p-2">S5</th><th class="p-2">S6</th><th class="p-2">S7</th><th class="p-2">S8</th><th class="p-2 text-yana-gold">Avg</th></tr></thead>
               <tbody id="cuerpo-matriz-calificaciones"></tbody>
             </table>
           </div>
           <p id="msg-matriz-admin" class="text-xs text-emerald-700 font-semibold"></p>
         </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold text-yana-navy">Google Workspace &amp; Drive Hub</h3>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Drive</a>
+              <a href="https://docs.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Docs</a>
+              <a href="https://sheets.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Sheets</a>
+              <a href="https://slides.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Slides</a>
+              <a href="https://meet.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Meet</a>
+              <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="bg-[#FAF7F0] border border-yana-gold px-3 py-1 rounded-full font-semibold">Calendar</a>
+            </div>
+          </div>
+          <form id="form-drive-sheet" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+            <input id="drive-titulo" type="text" placeholder="Title" class="md:col-span-4 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+            <input id="drive-url" type="url" required placeholder="https://docs.google.com/spreadsheets/d/... or Drive file URL" class="md:col-span-6 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+            <button type="submit" class="md:col-span-2 bg-yana-navy text-yana-gold font-semibold rounded-full py-2">Load &amp; Save</button>
+          </form>
+          <p id="msg-drive-sheet" class="text-xs text-emerald-700 font-semibold"></p>
+          <div class="flex justify-between text-xs bg-[#FAF7F0] p-3 rounded-xl"><span id="drive-estado-actual">No sheet loaded.</span><a id="drive-enlace-externo" href="#" target="_blank" rel="noopener noreferrer" class="underline hidden">Open ↗</a></div>
+          <iframe id="iframe-google-drive" src="about:blank" class="w-full min-h-[420px] rounded-2xl border bg-white"></iframe>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
+          <h3 class="text-lg font-semibold text-yana-navy">Recorded Grades List</h3>
+          <div class="overflow-x-auto border rounded-2xl">
+            <table class="w-full text-xs">
+              <thead><tr class="bg-[#FAF7F0] text-yana-navy border-b"><th class="p-2.5 text-left">Student</th><th class="p-2.5 text-left">Class</th><th class="p-2.5 text-left">Activity</th><th class="p-2.5">Score</th><th class="p-2.5 text-left">Feedback</th></tr></thead>
+              <tbody id="lista-calificaciones"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- 8. GEMINI AI, AUDIO/VIDEO PROMPTS & PADLET -->
+      <!-- 8. GEMINI AI ASSISTANT (ENHANCED + EDIT/DELETE LIBRARY) -->
       <section id="vista-ia" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-4">
-          <h2 class="text-xl font-semibold text-yana-navy">Gemini AI Studio (Materials, Audio/Video Prompts &amp; Padlet)</h2>
+          <h2 class="text-xl font-semibold text-yana-navy">Gemini AI Teaching Assistant</h2>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="input-gemini-api-key" type="password" placeholder="Gemini API Key (AIzaSy...)" class="flex-1 bg-[#FAF7F0] border rounded-xl px-3.5 py-2 text-sm" />
             <button id="btn-guardar-gemini-key" type="button" class="bg-yana-navy text-yana-gold font-semibold px-4 py-2 rounded-xl text-xs">Save Key</button>
             <button id="btn-borrar-gemini-key" type="button" class="border border-rose-200 text-rose-700 px-4 py-2 rounded-xl text-xs">Clear</button>
           </div>
+          <p id="msg-gemini-key" class="text-xs text-slate-600"></p>
           <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm">
             <select id="ia-idioma" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="Inglés">English</option><option value="Español">Spanish</option></select>
             <select id="ia-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
             <select id="ia-tipo" class="bg-[#FAF7F0] border rounded-xl px-3 py-2">
               <option value="ia_presentacion">Slides Deck</option>
-              <option value="ia_audio_script">Native Audio Script</option>
-              <option value="ia_video_prompt">AI Video &amp; Image Prompts</option>
+              <option value="ia_guia">Study Guide</option>
+              <option value="ia_ejercicios">Exercises</option>
               <option value="ia_pronunciacion">Phonetics &amp; Accent Lab</option>
+              <option value="ia_quiz">Quiz + Answer Key</option>
               <option value="ia_roleplay">Roleplay Script</option>
             </select>
             <input id="ia-tema" type="text" placeholder="Topic" class="md:col-span-2 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
           </div>
-          <input id="ia-extra" type="text" placeholder="Extra instructions (voice, scene, accent recommendations...)" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
+          <input id="ia-extra" type="text" placeholder="Extra instructions (target accent, duration, examples...)" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
           <div class="flex flex-wrap items-center gap-3">
             <button id="btn-generar-ia" type="button" class="bg-yana-gold text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs">✨ Generate with Gemini AI</button>
-            <button id="btn-guardar-ia-archivo" type="button" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2.5 rounded-full text-xs">💾 Save in AI Library</button>
+            <button id="btn-guardar-ia-archivo" type="button" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2.5 rounded-full text-xs">💾 Save / Update in AI Library</button>
+            <button id="btn-nueva-ia" type="button" class="border border-slate-300 px-4 py-2 rounded-full text-xs">New Draft</button>
             <span id="estado-ia" class="text-xs text-slate-600"></span>
           </div>
           <input id="ia-edit-id" type="hidden" />
-          <input id="ia-titulo-compartir" type="text" placeholder="Material Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
-          <textarea id="ia-resultado" rows="7" class="w-full bg-[#FAF7F0] border rounded-2xl p-3 text-xs font-mono"></textarea>
-
-          <!-- PADLET EMBED -->
-          <div class="bg-[#FAF7F0] border border-yana-gold rounded-2xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-yana-navy text-sm">Padlet Board Embed</h3>
-              <div class="flex gap-2 flex-1 max-w-xl">
-                <input id="padlet-url" type="url" placeholder="https://padlet.com/..." class="flex-1 bg-white border rounded-xl px-3 py-1.5 text-xs" />
-                <button id="btn-cargar-padlet" type="button" class="bg-yana-navy text-yana-gold font-semibold px-4 py-1.5 rounded-full text-xs">Load Padlet</button>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input id="ia-titulo-compartir" type="text" placeholder="Title" class="md:col-span-2 bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
+            <select id="ia-destino" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="estudiantes">Students</option><option value="solo_docente">Only Teacher</option></select>
+          </div>
+          <textarea id="ia-resultado" rows="8" class="w-full bg-[#FAF7F0] border rounded-2xl p-3 text-xs font-mono"></textarea>
+          <div class="bg-[#101e38] text-white rounded-3xl border-2 border-[#D6AF5C] p-5 space-y-3">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h3 id="ia-slide-deck-title" class="text-base font-semibold">Slide Preview Ready</h3>
+              <div class="flex gap-2 text-xs">
+                <button id="btn-descargar-ia-html" type="button" class="bg-yana-gold text-yana-navy font-semibold px-3 py-1.5 rounded-full">⬇ .html</button>
+                <button id="btn-descargar-ia-md" type="button" class="bg-white/10 text-white px-3 py-1.5 rounded-full">⬇ .md</button>
               </div>
             </div>
-            <iframe id="iframe-padlet" src="about:blank" class="w-full h-80 rounded-xl border bg-white"></iframe>
+            <div class="bg-[#FAF7F0] text-slate-900 rounded-2xl p-5 space-y-2">
+              <span id="ia-slide-tag" class="text-[11px] font-bold bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Slide 1 / 1</span>
+              <span id="ia-slide-meta" class="text-xs text-slate-500 ml-2">LIYA ACCENT METHOD</span>
+              <h4 id="ia-slide-heading" class="text-xl font-bold text-yana-navy">Generate a presentation</h4>
+              <ul id="ia-slide-bullets" class="list-disc pl-5 text-sm space-y-1"></ul>
+              <div id="ia-slide-activity-box" class="hidden bg-white p-3 rounded-xl border text-xs"><strong id="ia-slide-activity-text"></strong></div>
+              <div id="ia-slide-notes-box" class="hidden bg-[#efe2c4] p-3 rounded-xl border text-xs"><span id="ia-slide-notes-text"></span></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <button id="btn-slide-prev" type="button" class="bg-white/10 px-4 py-2 rounded-full text-xs">← Prev</button>
+              <div id="ia-slide-dots" class="flex gap-1.5"></div>
+              <button id="btn-slide-next" type="button" class="bg-yana-gold text-yana-navy px-4 py-2 rounded-full text-xs font-semibold">Next →</button>
+            </div>
           </div>
-
           <div class="flex flex-wrap items-center gap-3">
             <button id="btn-compartir-ia" type="button" class="bg-yana-navy text-yana-gold font-semibold px-6 py-2.5 rounded-full text-xs">Publish Material →</button>
             <p id="msg-compartir" class="text-xs text-emerald-700 font-semibold"></p>
@@ -545,16 +597,52 @@
         </div>
 
         <div class="bg-white rounded-3xl border border-yana-gold p-6 space-y-3">
-          <h3 class="text-lg font-semibold text-yana-navy">Saved AI Files</h3>
+          <h3 class="text-lg font-semibold text-yana-navy">Saved AI Educational Files (Edit / Delete / Download)</h3>
           <div id="lista-ia-archivos" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
         </div>
+		<div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4 text-xs">
+		  <div>
+			<span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Free Stack Playbook</span>
+			<h3 class="text-lg font-semibold text-yana-navy mt-1">Listening, Vocabulary &amp; Video Workflow (LIYA Accent Method)</h3>
+		  </div>
+		  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+			<div class="bg-[#FAF7F0] border rounded-2xl p-3 space-y-1">
+			  <p class="font-bold text-yana-navy">1. Listening &amp; Pronunciation</p>
+			  <p><strong>Cartesia AI / MiniMax Audio:</strong> Diálogos con voz natural, pausas y velocidad controlada.</p>
+			  <p><strong>NotebookLM (Google):</strong> Sube un PDF, texto o YouTube y genera Audio Overview en inglés.</p>
+			</div>
+			<div class="bg-[#FAF7F0] border rounded-2xl p-3 space-y-1">
+			  <p class="font-bold text-yana-navy">2. Vocabulary &amp; Interactive</p>
+			  <p><strong>Gemini / ChatGPT:</strong> Listas de vocabulario contextualizado, IPA y quizzes.</p>
+			  <p><strong>Canva / Genially (Free):</strong> Flashcards, infografías y actividades interactivas incrustables.</p>
+			</div>
+			<div class="bg-[#FAF7F0] border rounded-2xl p-3 space-y-1">
+			  <p class="font-bold text-yana-navy">3. Educational Videos</p>
+			  <p><strong>Google Flow (Veo 3.1 Lite):</strong> Clips cortos (4–8 s) con audio integrado.</p>
+			  <p><strong>WaveSpeedAI (Talking Photo):</strong> Sincronización labial (hasta 30 s) sin marca de agua.</p>
+			</div>
+		  </div>
+		  <details class="bg-[#FAF7F0] border border-yana-gold/60 rounded-2xl p-4">
+			<summary class="font-bold text-yana-navy cursor-pointer">Ver Ejemplo Completo C1–C2 (Subtle Negotiation &amp; Diplomatic Reframing)</summary>
+			<div class="mt-3 space-y-2 text-slate-700 leading-relaxed">
+			  <p><strong>Speaker A (Elena – Project Director):</strong> "Look, Marcus, I appreciate the thoroughness of the rollout proposal, I really do. That said, pushing the migration up by three weeks strikes me as somewhat overly ambitious—especially given how thinly stretched our QA team already is. I'm wary of trading long-term stability for a short-term optics win."</p>
+			  <p><strong>Speaker B (Marcus – VP of Operations):</strong> "Fair point, and I'm certainly not dismissing the bandwidth constraints. Where I'm coming from is that the board's patience is wearing thin. If we drag our feet into Q3, we risk losing momentum with our anchor clients. Would you be open to a phased deployment? We could quarantine the core ledger and only expose the client-facing UI to the beta group."</p>
+			  <p><strong>Speaker A (Elena):</strong> "Now that I can get behind, provided we carve out a forty-eight-hour freeze window for stress-testing before anything goes live. Let's not bite off more than we can chew."</p>
+			  <p><strong>Vocabulario clave:</strong> Thinly stretched · Optics win · Bandwidth constraints · Drag one's feet · Phased deployment · Carve out · Bite off more than one can chew.</p>
+			</div>
+		  </details>
+		</div>
+
+		
+		<div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4 text-xs">
+
       </section>
 
-      <!-- 9. MATERIALS & MONTHLY MOTIVATION VIDEOS -->
+      <!-- 9. MATERIALS -->
       <section id="vista-materiales" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6">
-            <h2 class="text-xl font-semibold text-yana-navy mb-3">Upload Material (Video / Audio / Link)</h2>
+            <h2 class="text-xl font-semibold text-yana-navy mb-3">Upload Material</h2>
             <form id="form-material-asignado" class="space-y-3">
               <input id="mat-titulo" type="text" required placeholder="Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
               <div class="grid grid-cols-2 gap-3">
@@ -562,7 +650,7 @@
                 <select id="mat-estudiante" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- All students --</option></select>
               </div>
               <div class="grid grid-cols-3 gap-3">
-                <select id="mat-formato" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="audio_video">Audio/Video</option><option value="presentacion">Slides</option><option value="documento">Guide</option><option value="enlace">Link</option></select>
+                <select id="mat-formato" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="presentacion">Slides</option><option value="documento">Guide</option><option value="audio_video">Audio/Video</option><option value="enlace">Link</option></select>
                 <select id="mat-idioma" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="Inglés">English</option><option value="Español">Spanish</option></select>
                 <select id="mat-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
               </div>
@@ -572,80 +660,47 @@
             </form>
             <p id="msg-material-asignado" class="text-xs mt-2 text-emerald-700 font-semibold"></p>
           </div>
-
-          <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-3">
-            <h2 class="text-xl font-semibold text-yana-navy">Monthly Motivation Videos</h2>
-            <form id="form-motivacion-mes" class="space-y-3 text-xs">
-              <div class="grid grid-cols-2 gap-3">
-                <input id="mot-mes" type="month" required class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-                <input id="mot-titulo" type="text" required placeholder="Video title" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-              </div>
-              <input id="mot-url" type="url" required placeholder="YouTube / Vimeo / Drive video URL" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-              <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full">Publish Monthly Video →</button>
-            </form>
-            <p id="msg-motivacion-mes" class="text-xs text-emerald-700 font-semibold"></p>
-            <div id="lista-motivacion-mes" class="space-y-2 text-xs max-h-64 overflow-y-auto"></div>
-          </div>
+          <div class="bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Shared Materials</h3><div id="lista-materiales-prof" class="space-y-2.5 text-xs"></div></div>
         </div>
-        <div class="bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Shared Materials</h3><div id="lista-materiales-prof" class="space-y-2.5 text-xs"></div></div>
       </section>
 
-      <!-- 10. PRACTICAL AUDIO / VIDEO HOMEWORK -->
+      <!-- 10. HOMEWORK & QUIZZES -->
       <section id="vista-deberes" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-3">
-            <h2 class="text-xl font-semibold text-yana-navy">Practical Homework (Audio / Video Submission)</h2>
+            <h2 class="text-xl font-semibold text-yana-navy">Task Manager (Homework, Slides &amp; Quizzes)</h2>
             <form id="form-deber" class="space-y-3 text-xs">
               <input id="deb-edit-id" type="hidden" />
-              <input id="deb-titulo" type="text" required placeholder="Task Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
-              <div class="grid grid-cols-3 gap-3">
+              <input id="deb-titulo" type="text" required placeholder="Task / Quiz Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
+              <div class="grid grid-cols-2 gap-3">
+                <select id="deb-clase" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- General --</option></select>
                 <select id="deb-estudiante" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- All --</option></select>
-                <select id="deb-entrega-tipo" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 font-semibold">
-                  <option value="audio">Audio Recording</option>
-                  <option value="video">Video Recording</option>
-                  <option value="audio_o_video">Audio or Video</option>
-                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <select id="deb-tipo" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="deber">Homework</option><option value="cuestionario">Quiz / Questionnaire</option><option value="presentacion_tarea">Slides Task</option><option value="practica_oral">Speaking</option></select>
                 <input id="deb-fecha" type="date" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+                <input id="deb-presentacion-url" type="url" placeholder="Embed Slides (Google Slides/Canva)" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
               </div>
-              <textarea id="deb-instrucciones" rows="3" required placeholder="Speaking / listening instructions..." class="w-full bg-[#FAF7F0] border rounded-xl p-2.5 text-sm"></textarea>
-
-              <div class="bg-[#FAF7F0] border border-yana-gold/60 rounded-2xl p-3 space-y-2">
-                <strong class="text-yana-navy">Student Result Upload (Audio / Video Base64)</strong>
-                <input id="deb-resultado-file" type="file" accept="audio/*,video/*" class="w-full text-[11px]" />
-                <div id="deb-resultado-preview"></div>
+              <textarea id="deb-instrucciones" rows="3" required placeholder="Instructions..." class="w-full bg-[#FAF7F0] border rounded-xl p-2.5 text-sm"></textarea>
+              <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-yana-navy">Quiz Questions (optional)</span>
+                  <button id="btn-agregar-pregunta-deb" type="button" class="bg-yana-navy text-yana-gold px-3 py-1 rounded-full">+ Question</button>
+                </div>
+                <div id="deb-preguntas-lista" class="space-y-2"></div>
               </div>
-
               <div class="flex gap-2">
-                <button type="submit" class="flex-1 bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Practical Homework →</button>
+                <button type="submit" class="flex-1 bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Task / Quiz →</button>
                 <button id="btn-limpiar-deber" type="button" class="border px-4 py-2.5 rounded-full">Reset</button>
               </div>
             </form>
             <p id="msg-deber" class="text-emerald-700 font-semibold"></p>
           </div>
-          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Assigned Practical Homework</h3><div id="lista-deberes" class="space-y-3 text-xs"></div></div>
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold p-6"><h3 class="text-lg font-semibold text-yana-navy mb-3">Assigned Tasks &amp; Quizzes</h3><div id="lista-deberes" class="space-y-3 text-xs"></div></div>
         </div>
       </section>
 
-      <!-- 11. TOOLS & ALLIANCES (REFERRAL / INSTITUTIONAL COMMISSION) -->
-      <section id="vista-alianzas" class="prof-vista space-y-6">
-        <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Referral &amp; Institutional Revenue</span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-1">Tools &amp; Alliance Links</h2>
-            <p class="text-xs text-slate-600">Create alliance registration links with a commission percentage for the institution when a student registers.</p>
-          </div>
-          <form id="form-alianza" class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
-            <input id="ali-institucion" type="text" required placeholder="Institution / Partner name" class="md:col-span-4 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <input id="ali-url" type="url" required placeholder="https://liya.edu/registro?ref=..." class="md:col-span-4 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <input id="ali-porcentaje" type="number" min="1" max="80" step="0.5" value="15" required placeholder="% Commission" class="md:col-span-2 bg-[#FAF7F0] border rounded-xl px-3 py-2" />
-            <button type="submit" class="md:col-span-2 bg-yana-navy text-yana-gold font-semibold rounded-full py-2">Create Link</button>
-          </form>
-          <p id="msg-alianza" class="text-xs text-emerald-700 font-semibold"></p>
-          <div id="lista-alianzas" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
-        </div>
-      </section>
-
-      <!-- 12. ADMIN REQUESTS -->
+      <!-- 11. ADMIN REQUESTS -->
       <section id="vista-admin-enlace" class="prof-vista space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-yana-gold p-6">
@@ -664,6 +719,126 @@
       </section>
     </main>
   </div>
+  
+  <!-- 11. Tools & Alliances -->
+  <section id="vista-tools-alianzas" class="prof-vista space-y-6">
+  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] shadow-sm p-6 space-y-4">
+    <div>
+      <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Partner Platforms</span>
+      <h2 class="text-xl font-semibold text-yana-navy mt-1">Teaching Tools &amp; Alliances</h2>
+      <p class="text-xs text-slate-600">Access recommended listening, grammar, vocabulary, and interactive platforms for live classes or homework. (Agreements &amp; commissions are managed exclusively by Admin.)</p>
+    </div>
+    <div id="grid-tools-docente" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
+  </div>
+</section>
+
+<!-- MODAL GENÉRICO DE CALENDARIO / CLASE / REPROGRAMACIÓN (Punto 4) -->
+<div id="modal-clase-cal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto text-xs">
+    <div class="flex justify-between items-center">
+      <h3 id="mc-titulo" class="text-lg font-bold text-yana-navy">Class Details</h3>
+      <button type="button" onclick="cerrarModal('modal-clase-cal')" class="text-slate-500 font-bold text-base">✕</button>
+    </div>
+    <div id="mc-info" class="bg-[#FAF7F0] border rounded-2xl p-3 space-y-1"></div>
+    <form id="form-reprogramar-clase" class="hidden space-y-3 border-t pt-3">
+      <input id="rep-clase-id" type="hidden" />
+      <p class="font-bold text-yana-navy">Reschedule / Recovery Class</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="rep-fecha" type="datetime-local" required class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+        <input id="rep-meet" type="url" required placeholder="New Meet Link" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+      </div>
+      <textarea id="rep-motivo" rows="2" required placeholder="Reason / justification..." class="w-full bg-[#FAF7F0] border rounded-xl p-2"></textarea>
+      <input id="rep-archivo" type="file" accept="image/*,.pdf,.doc,.docx" class="w-full text-[11px]" />
+      <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full">Save Rescheduled Class</button>
+    </form>
+    <div class="flex flex-wrap gap-2 justify-end">
+      <button id="btn-abrir-reprogramar" type="button" class="bg-amber-500 text-white font-semibold px-4 py-2 rounded-full">↻ Reschedule / Recover</button>
+      <button id="btn-mc-completar" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-2 rounded-full">✓ Mark Completed</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR TIPO WORD PARA MY CLASSES & PLANS (Punto 5) -->
+<div id="modal-word-plan" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-3xl w-full p-6 space-y-3 max-h-[92vh] overflow-y-auto text-xs">
+    <div class="flex justify-between items-center">
+      <h3 id="mw-titulo" class="text-lg font-bold text-yana-navy">New Class Evaluation / Lesson Plan</h3>
+      <button type="button" onclick="cerrarModal('modal-word-plan')" class="text-slate-500 font-bold text-base">✕</button>
+    </div>
+    <form id="form-modal-word-plan" class="space-y-3">
+      <input id="mw-edit-id" type="hidden" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <select id="mw-clase-id" required class="bg-[#FAF7F0] border rounded-xl px-3 py-2"></select>
+        <input id="mw-drive-url" type="url" placeholder="Google Drive / Docs Link (optional)" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+      </div>
+      <div id="mw-resumen-clase" class="bg-[#FAF7F0] border rounded-xl p-2.5 text-[11px] text-slate-700">Select a class to preview student, schedule &amp; link.</div>
+      <!-- Barra tipo Word -->
+      <div class="flex flex-wrap gap-1 bg-[#17294D] text-white p-2 rounded-xl">
+        <button type="button" onclick="fmtDoc('bold')" class="px-2 py-1 rounded hover:bg-white/20 font-bold">B</button>
+        <button type="button" onclick="fmtDoc('italic')" class="px-2 py-1 rounded hover:bg-white/20 italic">I</button>
+        <button type="button" onclick="fmtDoc('underline')" class="px-2 py-1 rounded hover:bg-white/20 underline">U</button>
+        <button type="button" onclick="fmtDoc('insertUnorderedList')" class="px-2 py-1 rounded hover:bg-white/20">• List</button>
+        <button type="button" onclick="fmtDoc('insertOrderedList')" class="px-2 py-1 rounded hover:bg-white/20">1. List</button>
+        <button type="button" onclick="insertarTablaWord('mw-editor')" class="px-2 py-1 rounded hover:bg-white/20">⊞ Table</button>
+        <button type="button" onclick="insertarLinkWord('mw-editor')" class="px-2 py-1 rounded hover:bg-white/20">🔗 Link</button>
+        <button type="button" onclick="document.getElementById('mw-img-inline').click()" class="px-2 py-1 rounded hover:bg-white/20">🖼️ Image</button>
+        <input id="mw-img-inline" type="file" accept="image/*" class="hidden" />
+      </div>
+      <div id="mw-editor" contenteditable="true" class="min-h-[180px] bg-white border-2 border-slate-200 rounded-2xl p-3 focus:outline-none focus:border-[#D6AF5C]"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <input id="mw-archivo" type="file" class="text-[11px]" />
+        <button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-6 py-2.5 rounded-full">Save Plan (Optimized Base64)</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL CALIFICAR CON TROFEO 1-6 + VIDEO MENSUAL (Punto 7) -->
+<div id="modal-trofeo-nota" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-2xl w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto text-xs">
+    <div class="flex justify-between items-center">
+      <h3 class="text-lg font-bold text-yana-navy">Assign Feedback, Trophy &amp; Grade</h3>
+      <button type="button" onclick="cerrarModal('modal-trofeo-nota')" class="text-slate-500 font-bold text-base">✕</button>
+    </div>
+    <form id="form-modal-trofeo" class="space-y-3">
+      <input id="mt-estudiante-id" type="hidden" />
+      <input id="mt-clase-id" type="hidden" />
+      <div id="mt-datos-est" class="bg-[#FAF7F0] border rounded-xl p-3 font-semibold text-yana-navy"></div>
+      <textarea id="mt-frase" rows="2" required placeholder="Motivational feedback phrase for this class..." class="w-full bg-[#FAF7F0] border rounded-xl p-2.5"></textarea>
+      <div>
+        <p class="font-bold text-yana-navy mb-2">Choose Trophy Card (1 to 6):</p>
+        <div id="mt-grid-trofeos" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="mt-video-mensual" type="url" placeholder="Monthly Motivation Video URL (optional)" class="bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+        <div id="mt-box-promedio" class="hidden">
+          <input id="mt-nota-numerica" type="number" step="0.1" min="0" max="10" placeholder="Numeric Grade (Admin enabled)" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2" />
+        </div>
+      </div>
+      <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full">Send Trophy &amp; Feedback to Student</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL REVISAR TAREA / AUDIO (Punto 10) -->
+<div id="modal-revisar-tarea" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-xl w-full p-6 space-y-3 max-h-[90vh] overflow-y-auto text-xs">
+    <div class="flex justify-between items-center">
+      <h3 class="text-lg font-bold text-yana-navy">Review Student Submission</h3>
+      <button type="button" onclick="cerrarModal('modal-revisar-tarea')" class="text-slate-500 font-bold text-base">✕</button>
+    </div>
+    <div id="mrt-detalle" class="space-y-2 bg-[#FAF7F0] border rounded-2xl p-3"></div>
+    <form id="form-revisar-tarea" class="space-y-2">
+      <input id="mrt-id" type="hidden" />
+      <select id="mrt-estado" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 font-semibold">
+        <option value="cumplido">Cumplido (Completed)</option>
+        <option value="no_cumplido">No cumplido (Incomplete)</option>
+      </select>
+      <textarea id="mrt-obs" rows="3" placeholder="Teacher observations..." class="w-full bg-[#FAF7F0] border rounded-xl p-2"></textarea>
+      <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full">Save Review &amp; Notify Student</button>
+    </form>
+  </div>
+</div>
 
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
@@ -678,15 +853,6 @@
 
     const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
     const GEMINI_MODEL = "gemini-2.5-flash";
-
-    const TROFEOS_MULTINIVEL = [
-      { nivel: 1, titulo: "Great Job!", sub: "Making excellent progress", img: "../assets/1.jpeg" },
-      { nivel: 2, titulo: "Well Done!", sub: "Effort is paying off", img: "../assets/2.jpeg" },
-      { nivel: 3, titulo: "You're Amazing!", sub: "Listening & speaking growing", img: "../assets/3.jpeg" },
-      { nivel: 4, titulo: "Keep it Up!", sub: "Reaching new goals", img: "../assets/4.jpeg" },
-      { nivel: 5, titulo: "Outstanding!", sub: "Dedication is inspiring", img: "../assets/5.jpeg" },
-      { nivel: 6, titulo: "Fantastic!", sub: "Speaking with confidence", img: "../assets/6.jpeg" }
-    ];
 
     const escapeHTML = (str = "") => String(str)
       .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -711,9 +877,31 @@
       return u;
     }
 
+    function convertirSlidesEmbed(url = "") {
+      const gs = url.trim().match(/docs\.google\.com\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+      return gs ? `https://docs.google.com/presentation/d/${gs[1]}/embed` : url.trim();
+    }
+
+    function convertirDriveEmbed(url = "") {
+      const u = url.trim();
+      const sh = u.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+      if (sh) return `https://docs.google.com/spreadsheets/d/${sh[1]}/edit?rm=minimal`;
+      const docMatch = u.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+      if (docMatch) return `https://docs.google.com/document/d/${docMatch[1]}/edit?rm=minimal`;
+      const fileMatch = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch) return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+      return u;
+    }
+
     function descargarExcelTabla(nombreArchivo, encabezados, filas) {
       const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><thead><tr>${encabezados.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${filas.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></body></html>`;
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head>
+        <body><table border="1">
+          <thead><tr>${encabezados.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${filas.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></body></html>`;
       const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -740,6 +928,21 @@
       });
     }
 
+    // Tooltip
+    const tooltip = document.getElementById("yana-translator-tooltip");
+    const tooltipText = document.getElementById("yana-translator-text");
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest("[data-es]");
+      if (!el) return;
+      tooltipText.textContent = el.getAttribute("data-es");
+      tooltip.classList.add("visible");
+      tooltip.style.left = `${Math.min(window.innerWidth - 350, e.clientX + 14)}px`;
+      tooltip.style.top = `${Math.min(window.innerHeight - 120, e.clientY + 14)}px`;
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest("[data-es]")) tooltip.classList.remove("visible");
+    });
+
     protegerPanel(["profesor", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
     document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => document.getElementById("sidebar-profesor").classList.toggle("collapsed"));
@@ -760,26 +963,7 @@
     pTabs.forEach((b) => b.addEventListener("click", () => activarMenuProfesor(b.dataset.ptab)));
     document.getElementById("btn-ir-clases-sync")?.addEventListener("click", () => activarMenuProfesor("programar"));
 
-    // Render trophies 1-6
-    function renderTrofeosGrid() {
-      const cont = document.getElementById("grid-trofeos-1-6");
-      if (!cont) return;
-      cont.innerHTML = TROFEOS_MULTINIVEL.map((t) => `
-        <button type="button" data-trofeo-tier="${t.nivel}" class="border-2 border-yana-gold/50 hover:border-[#17294D] bg-[#FAF7F0] rounded-2xl p-2 text-center space-y-1">
-          <img src="${t.img}" alt="${escapeHTML(t.titulo)}" class="w-full h-24 object-cover rounded-xl" />
-          <p class="font-bold text-yana-navy text-[11px]">Tier ${t.nivel} · ${escapeHTML(t.titulo)}</p>
-        </button>`).join("");
-      cont.querySelectorAll("[data-trofeo-tier]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("fb-trofeo").value = btn.dataset.trofeoTier;
-          cont.querySelectorAll("[data-trofeo-tier]").forEach((x) => x.classList.remove("ring-2", "ring-[#17294D]"));
-          btn.classList.add("ring-2", "ring-[#17294D]");
-        });
-      });
-    }
-    renderTrofeosGrid();
-
-    // Gemini Key
+    // Gemini API Key
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
     const estadoGeminiHeader = document.getElementById("estado-gemini-header");
     const obtenerGeminiKey = () => (localStorage.getItem(GEMINI_STORAGE_KEY) || inputGeminiKey?.value || "").trim();
@@ -789,6 +973,7 @@
     document.getElementById("btn-guardar-gemini-key")?.addEventListener("click", () => {
       localStorage.setItem(GEMINI_STORAGE_KEY, inputGeminiKey.value.trim());
       refrescarEstadoGemini();
+      document.getElementById("msg-gemini-key").textContent = "Saved.";
     });
     document.getElementById("btn-borrar-gemini-key")?.addEventListener("click", () => {
       localStorage.removeItem(GEMINI_STORAGE_KEY);
@@ -799,24 +984,27 @@
     let usuarioActual = null;
     let perfilDocente = {};
     let estudiantesCache = [];
+    let planesCache = [];
     let asignacionesAdminCache = [];
     let clasesCache = [];
     let asistenciasClaseCache = [];
     let evaluacionesCache = [];
     let evaluacionesDocenteCache = [];
     let calificacionesCache = [];
+    let materialesCache = [];
     let materialesIACache = [];
     let deberesCache = [];
     let matrizEdiciones = {};
     let evalImgBase64 = null;
     let evalAudioBase64 = null;
-    let evalStudentAudioBase64 = null;
+    let planArchivoBase64 = null;
+    let planArchivoNombre = "";
     let claseMaterialBase64 = null;
     let claseMaterialNombre = "";
-    let debResultadoBase64 = null;
-    let debResultadoMime = "";
-    let mediaRecorder = null;
-    let audioChunks = [];
+    let evalPreguntasDraft = [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
+    let debPreguntasDraft = [];
+    let slidesDeck = [];
+    let slideIdx = 0;
     let semanaOffset = 0;
     let unsubAsistSala = null;
     let unsubAsistLog = null;
@@ -825,74 +1013,187 @@
     const entrarClaseFn = profMod.entrarClaseYRegistrarAsistencia;
     const observarAsistFn = profMod.observarAsistenciaDeClase;
 
-    // Audio recorder for Speaking Practice (Point 3)
-    document.getElementById("btn-grabar-eval-audio")?.addEventListener("click", async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const reader = new FileReader();
-          reader.onload = () => {
-            evalStudentAudioBase64 = reader.result;
-            const aud = document.getElementById("eval-student-audio-preview");
-            aud.src = evalStudentAudioBase64;
-            aud.classList.remove("hidden");
-          };
-          reader.readAsDataURL(blob);
-          stream.getTracks().forEach((t) => t.stop());
-        };
-        mediaRecorder.start();
-        document.getElementById("btn-grabar-eval-audio").disabled = true;
-        document.getElementById("btn-detener-eval-audio").disabled = false;
-      } catch (err) {
-        document.getElementById("msg-eval-studio").textContent = `Mic error: ${err.message}`;
-      }
-    });
-    document.getElementById("btn-detener-eval-audio")?.addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-      document.getElementById("btn-grabar-eval-audio").disabled = false;
-      document.getElementById("btn-detener-eval-audio").disabled = true;
-    });
-
-    document.getElementById("eval-img-file")?.addEventListener("change", async (e) => {
-      evalImgBase64 = await archivoABase64(e.target.files[0]);
-      if (evalImgBase64) { const img = document.getElementById("eval-img-preview"); img.src = evalImgBase64; img.classList.remove("hidden"); }
-    });
-    document.getElementById("eval-audio-file")?.addEventListener("change", async (e) => {
-      evalAudioBase64 = await archivoABase64(e.target.files[0]);
-      if (evalAudioBase64) { const aud = document.getElementById("eval-audio-preview"); aud.src = evalAudioBase64; aud.classList.remove("hidden"); }
-    });
-    document.getElementById("eval-student-audio-file")?.addEventListener("change", async (e) => {
-      evalStudentAudioBase64 = await archivoABase64(e.target.files[0]);
-      if (evalStudentAudioBase64) { const aud = document.getElementById("eval-student-audio-preview"); aud.src = evalStudentAudioBase64; aud.classList.remove("hidden"); }
+    // Base64 file inputs
+    document.getElementById("plan-archivo")?.addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      planArchivoBase64 = await archivoABase64(f);
+      planArchivoNombre = f?.name || "";
+      document.getElementById("plan-archivo-info").textContent = f ? `${f.name} (${Math.round(f.size / 1024)} KB)` : "No file selected.";
     });
     document.getElementById("clase-material-file")?.addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       claseMaterialBase64 = await archivoABase64(f);
       claseMaterialNombre = f?.name || "";
     });
-    document.getElementById("deb-resultado-file")?.addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      debResultadoBase64 = await archivoABase64(f);
-      debResultadoMime = f?.type || "";
-      const prev = document.getElementById("deb-resultado-preview");
-      if (!debResultadoBase64) { prev.innerHTML = ""; return; }
-      prev.innerHTML = debResultadoMime.startsWith("video/")
-        ? `<video controls src="${debResultadoBase64}" class="w-full max-h-48 rounded-xl"></video>`
-        : `<audio controls src="${debResultadoBase64}" class="w-full"></audio>`;
+
+    // Completion gate helper for Calendar & Feedback
+    function sincronizarControlFeedback(claseId) {
+      const clase = clasesCache.find((c) => c.id === claseId);
+      const selEstado = document.getElementById("fb-estado");
+      const txtFeedback = document.getElementById("fb-texto");
+      const btnGuardar = document.getElementById("btn-guardar-feedback-fb");
+      const completada = clase?.estado === "completed";
+
+      if (completada) {
+        selEstado.disabled = false;
+        selEstado.value = clase.estado || "completed";
+        selEstado.classList.remove("bg-slate-100");
+        txtFeedback.disabled = false;
+        txtFeedback.classList.remove("bg-slate-50");
+        txtFeedback.value = clase.feedback || "";
+        btnGuardar.disabled = false;
+        document.getElementById("msg-feedback-sesion").textContent = "Class verified as COMPLETED. Comments enabled.";
+      } else {
+        selEstado.disabled = true;
+        selEstado.value = "scheduled";
+        selEstado.classList.add("bg-slate-100");
+        txtFeedback.disabled = true;
+        txtFeedback.classList.add("bg-slate-50");
+        btnGuardar.disabled = true;
+        document.getElementById("msg-feedback-sesion").textContent = "Click 'Confirm Class Completed' first to activate status & comments.";
+      }
+    }
+
+    async function marcarClaseCompletada(claseId) {
+      if (!claseId || !usuarioActual) return;
+      const clase = clasesCache.find((c) => c.id === claseId);
+      await updateDoc(doc(db, "clases", claseId), {
+        estado: "completed",
+        completadaPor: usuarioActual.email || usuarioActual.uid,
+        completadaEn: serverTimestamp(),
+        actualizadoEn: serverTimestamp()
+      });
+      if (clase?.estudianteId && !clase?.cuotaDescontada) {
+        const est = estudiantesCache.find((x) => x.id === clase.estudianteId);
+        if (est) {
+          await setDoc(doc(db, "usuarios", est.id), { sesionesUsadas: Number(est.sesionesUsadas || 0) + 1 }, { merge: true });
+          await updateDoc(doc(db, "clases", claseId), { cuotaDescontada: true });
+        }
+      }
+      await addDoc(collection(db, "notificaciones_admin_docente"), {
+        profesorId: usuarioActual.uid,
+        profesorEmail: usuarioActual.email || "",
+        claseId,
+        tituloClase: clase?.titulo || "",
+        evento: "clase_completada",
+        creadoEn: serverTimestamp()
+      });
+      document.getElementById("fb-clase-id").value = claseId;
+      sincronizarControlFeedback(claseId);
+      activarMenuProfesor("calendario");
+    }
+
+    document.getElementById("fb-clase-id")?.addEventListener("change", (e) => sincronizarControlFeedback(e.target.value));
+    document.getElementById("btn-marcar-completada-fb")?.addEventListener("click", () => marcarClaseCompletada(document.getElementById("fb-clase-id").value));
+    document.getElementById("btn-completar-clase-sala")?.addEventListener("click", () => marcarClaseCompletada(document.getElementById("sala-clase-select").value));
+
+    // Evaluation builder
+    function renderEvalPreguntasEditor() {
+      const cont = document.getElementById("eval-preguntas-lista");
+      cont.innerHTML = "";
+      evalPreguntasDraft.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = "bg-[#FAF7F0] border rounded-xl p-3 space-y-2";
+        div.innerHTML = `
+          <div class="flex justify-between items-center"><strong>Question ${idx + 1}</strong><button type="button" data-del-q="${idx}" class="text-rose-600 font-semibold">Remove</button></div>
+          <input type="text" value="${escapeHTML(p.pregunta)}" data-q-txt="${idx}" placeholder="Question text..." class="w-full bg-white border rounded-lg px-3 py-1.5" />
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" value="${escapeHTML(p.opciones?.[0] || "")}" data-q-opt="${idx}-0" placeholder="Option A" class="bg-white border rounded-lg px-2 py-1" />
+            <input type="text" value="${escapeHTML(p.opciones?.[1] || "")}" data-q-opt="${idx}-1" placeholder="Option B" class="bg-white border rounded-lg px-2 py-1" />
+            <input type="text" value="${escapeHTML(p.opciones?.[2] || "")}" data-q-opt="${idx}-2" placeholder="Option C" class="bg-white border rounded-lg px-2 py-1" />
+          </div>
+          <div class="flex gap-3 items-center">
+            <label>Correct: <select data-q-corr="${idx}" class="bg-white border rounded px-2 py-1"><option value="a" ${p.correcta === "a" ? "selected" : ""}>A</option><option value="b" ${p.correcta === "b" ? "selected" : ""}>B</option><option value="c" ${p.correcta === "c" ? "selected" : ""}>C</option></select></label>
+            <label>Points: <input type="number" min="1" value="${p.puntos || 1}" data-q-pts="${idx}" class="w-16 bg-white border rounded px-2 py-1" /></label>
+          </div>`;
+        div.querySelector(`[data-del-q="${idx}"]`).addEventListener("click", () => { evalPreguntasDraft.splice(idx, 1); renderEvalPreguntasEditor(); });
+        div.querySelector(`[data-q-txt="${idx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].pregunta = e.target.value; });
+        [0, 1, 2].forEach((oIdx) => div.querySelector(`[data-q-opt="${idx}-${oIdx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].opciones[oIdx] = e.target.value; }));
+        div.querySelector(`[data-q-corr="${idx}"]`).addEventListener("change", (e) => { evalPreguntasDraft[idx].correcta = e.target.value; });
+        div.querySelector(`[data-q-pts="${idx}"]`).addEventListener("input", (e) => { evalPreguntasDraft[idx].puntos = Number(e.target.value) || 1; });
+        cont.appendChild(div);
+      });
+    }
+    renderEvalPreguntasEditor();
+    document.getElementById("btn-agregar-pregunta-eval").addEventListener("click", () => {
+      evalPreguntasDraft.push({ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 });
+      renderEvalPreguntasEditor();
+    });
+    document.getElementById("eval-img-file").addEventListener("change", async (e) => {
+      evalImgBase64 = await archivoABase64(e.target.files[0]);
+      const img = document.getElementById("eval-img-preview");
+      if (evalImgBase64) { img.src = evalImgBase64; img.classList.remove("hidden"); }
+    });
+    document.getElementById("eval-audio-file").addEventListener("change", async (e) => {
+      evalAudioBase64 = await archivoABase64(e.target.files[0]);
+      const aud = document.getElementById("eval-audio-preview");
+      if (evalAudioBase64) { aud.src = evalAudioBase64; aud.classList.remove("hidden"); }
+    });
+    document.getElementById("btn-nueva-evaluacion").addEventListener("click", () => {
+      document.getElementById("form-eval-studio").reset();
+      document.getElementById("eval-edit-id").value = "";
+      evalImgBase64 = null; evalAudioBase64 = null;
+      document.getElementById("eval-img-preview").classList.add("hidden");
+      document.getElementById("eval-audio-preview").classList.add("hidden");
+      evalPreguntasDraft = [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
+      renderEvalPreguntasEditor();
     });
 
-    // Padlet embed
-    document.getElementById("btn-cargar-padlet")?.addEventListener("click", () => {
-      const url = document.getElementById("padlet-url").value.trim();
-      if (!url) return;
-      document.getElementById("iframe-padlet").src = url.includes("/embed/") ? url : url.replace("padlet.com/", "padlet.com/embed/");
-    });
+    function renderEvaluacionesDocente() {
+      const cont = document.getElementById("lista-evaluaciones-docente");
+      cont.innerHTML = evaluacionesDocenteCache.length ? "" : `<p class="text-slate-500">No evaluations created yet.</p>`;
+      evaluacionesDocenteCache.forEach((ev) => {
+        const vid = convertirVideoEmbed(ev.videoUrl);
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div><p class="font-bold text-yana-navy text-sm">${escapeHTML(ev.titulo)}</p><p class="text-slate-600">Level ${escapeHTML(ev.nivel || "")} · ${(ev.preguntas || []).length} questions</p></div>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Edit</button>
+              <button type="button" data-del class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button>
+            </div>
+          </div>
+          ${ev.imagenBase64 ? `<img src="${ev.imagenBase64}" class="max-h-32 rounded-lg border" alt="" />` : ""}
+          ${ev.audioBase64 ? `<audio controls src="${ev.audioBase64}" class="w-full h-8"></audio>` : ""}
+          ${vid ? `<iframe src="${escapeHTML(vid)}" class="w-full h-40 rounded-xl border bg-black" allowfullscreen></iframe>` : ""}`;
+        card.querySelector("[data-edit]").addEventListener("click", () => {
+          document.getElementById("eval-edit-id").value = ev.id;
+          document.getElementById("eval-titulo").value = ev.titulo || "";
+          document.getElementById("eval-nivel").value = ev.nivel || "B1";
+          document.getElementById("eval-video-url").value = ev.videoUrl || "";
+          evalImgBase64 = ev.imagenBase64 || null; evalAudioBase64 = ev.audioBase64 || null;
+          if (evalImgBase64) { const img = document.getElementById("eval-img-preview"); img.src = evalImgBase64; img.classList.remove("hidden"); }
+          if (evalAudioBase64) { const aud = document.getElementById("eval-audio-preview"); aud.src = evalAudioBase64; aud.classList.remove("hidden"); }
+          evalPreguntasDraft = Array.isArray(ev.preguntas) && ev.preguntas.length ? JSON.parse(JSON.stringify(ev.preguntas)) : [{ pregunta: "", opciones: ["", "", ""], correcta: "a", puntos: 1 }];
+          renderEvalPreguntasEditor();
+        });
+        card.querySelector("[data-del]").addEventListener("click", () => deleteDoc(doc(db, "evaluaciones_docente", ev.id)));
+        cont.appendChild(card);
+      });
+    }
 
-    // Students cards with schedule & recovery assign (Points 1, 2, 6)
+    // Quiz builder inside Homework
+    function renderDebPreguntasEditor() {
+      const cont = document.getElementById("deb-preguntas-lista");
+      cont.innerHTML = "";
+      debPreguntasDraft.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "bg-white border rounded-xl p-2.5 space-y-1.5";
+        div.innerHTML = `
+          <div class="flex justify-between"><strong>Q${idx + 1}</strong><button type="button" data-dq="${idx}" class="text-rose-600">Remove</button></div>
+          <input type="text" value="${escapeHTML(q.pregunta)}" data-dqt="${idx}" placeholder="Quiz question..." class="w-full border rounded px-2.5 py-1" />
+          <input type="text" value="${escapeHTML(q.respuestaEsperada || "")}" data-dqr="${idx}" placeholder="Expected answer / key" class="w-full border rounded px-2.5 py-1" />`;
+        div.querySelector(`[data-dq="${idx}"]`).addEventListener("click", () => { debPreguntasDraft.splice(idx, 1); renderDebPreguntasEditor(); });
+        div.querySelector(`[data-dqt="${idx}"]`).addEventListener("input", (e) => { debPreguntasDraft[idx].pregunta = e.target.value; });
+        div.querySelector(`[data-dqr="${idx}"]`).addEventListener("input", (e) => { debPreguntasDraft[idx].respuestaEsperada = e.target.value; });
+        cont.appendChild(div);
+      });
+    }
+    document.getElementById("btn-agregar-pregunta-deb").addEventListener("click", () => { debPreguntasDraft.push({ pregunta: "", respuestaEsperada: "" }); renderDebPreguntasEditor(); });
+    document.getElementById("btn-limpiar-deber").addEventListener("click", () => { document.getElementById("form-deber").reset(); document.getElementById("deb-edit-id").value = ""; debPreguntasDraft = []; renderDebPreguntasEditor(); });
+
+    // Student cards & selectors
     function esEstudianteAsignado(est) {
       if (!usuarioActual) return false;
       return est.docenteAsignadoId === usuarioActual.uid ||
@@ -906,7 +1207,7 @@
       const tzProf = perfilDocente.zonaHoraria || "America/Guayaquil";
       const dispProf = perfilDocente.disponibilidadTexto || "";
       const base = soloAsignados && estudiantesCache.some(esEstudianteAsignado) ? estudiantesCache.filter(esEstudianteAsignado) : estudiantesCache;
-      const filtrados = base.filter((e) => !term || [e.nombre, e.email, e.telefono, e.pais, e.nivel, e.idioma, e.zonaHoraria, e.horarioTexto].some((v) => String(v || "").toLowerCase().includes(term)));
+      const filtrados = base.filter((e) => !term || [e.nombre, e.email, e.telefono, e.pais, e.nivel, e.idioma, e.zonaHoraria].some((v) => String(v || "").toLowerCase().includes(term)));
       cont.innerHTML = filtrados.length ? "" : `<p class="text-slate-500">No students match this filter.</p>`;
       filtrados.forEach((est) => {
         const tzEst = est.zonaHoraria || "America/Guayaquil";
@@ -919,16 +1220,11 @@
             <span class="bg-yana-navy text-yana-gold font-bold px-2.5 py-0.5 rounded-full">${escapeHTML(est.nivel || "Pending")}</span>
           </div>
           <div class="text-slate-700 space-y-0.5">
-            <p>📅 Schedule: <strong>${escapeHTML(est.horarioTexto || est.disponibilidadTexto || "Pending")}</strong></p>
+            <p>📞 ${escapeHTML(est.telefono || est.whatsapp || "—")} · 🌍 ${escapeHTML(est.pais || "—")}</p>
             <p>🕒 Student TZ: <strong>${escapeHTML(tzEst)}</strong></p>
             <p>🔄 Your slots in student TZ: <strong class="text-emerald-800">${escapeHTML(equiv)}</strong></p>
             <p>📦 Plan: <strong>${escapeHTML(est.paqueteNombre || "Pending")}</strong> · Quota: <strong>${est.sesionesUsadas ?? 0}/${est.sesionesTotal ?? 8}</strong></p>
-          </div>
-          <button type="button" data-rec class="w-full bg-yana-gold text-yana-navy font-semibold py-1.5 rounded-full">Assign Recovery Slot</button>`;
-        card.querySelector("[data-rec]").addEventListener("click", () => {
-          document.getElementById("rec-estudiante").value = est.id;
-          activarMenuProfesor("programar");
-        });
+          </div>`;
         cont.appendChild(card);
       });
     }
@@ -936,7 +1232,7 @@
     document.getElementById("filtro-solo-asignados")?.addEventListener("change", renderCardsEstudiantesPersonales);
 
     function refrescarSelectoresEstudiantes() {
-      const ids = ["clase-estudiante", "asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante", "adm-estudiante", "req-cambio-est-id", "rec-estudiante", "plan-sem-estudiante"];
+      const ids = ["act-estudiante", "clase-estudiante", "asist-est-manual", "cal-estudiante", "mat-estudiante", "deb-estudiante", "adm-estudiante", "req-cambio-est-id"];
       ids.forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -955,8 +1251,22 @@
       renderTablaAsistenciaEstudiantes();
     }
 
+    function refrescarSelectoresPlanes() {
+      const sel = document.getElementById("act-paquete");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Custom --</option>`;
+      planesCache.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.nombre || p.codigo || p.id;
+        opt.textContent = `${p.nombre} · ${p.duracionMinutos || 45}m · USD ${Number(p.precioMensualUsd || 0).toFixed(0)}`;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    }
+
     function refrescarSelectoresClases() {
-      const ids = ["sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "fb-clase-id"];
+      const ids = ["plan-clase", "sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase", "fb-clase-id"];
       ids.forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -975,46 +1285,33 @@
       sincronizarControlFeedback(document.getElementById("fb-clase-id")?.value);
     }
 
-    // Completion gate for post-class feedback + trophy (Point 7)
-    function sincronizarControlFeedback(claseId) {
-      const clase = clasesCache.find((c) => c.id === claseId);
-      const selEstado = document.getElementById("fb-estado");
-      const txtFeedback = document.getElementById("fb-texto");
-      const btnGuardar = document.getElementById("btn-guardar-feedback-fb");
-      const completada = clase?.estado === "completed";
-      selEstado.disabled = !completada;
-      txtFeedback.disabled = !completada;
-      btnGuardar.disabled = !completada;
-      if (completada) {
-        selEstado.value = clase.estado || "completed";
-        txtFeedback.value = clase.feedback || "";
-        document.getElementById("msg-feedback-sesion").textContent = "Class completed. Send feedback & trophy.";
-      } else {
-        document.getElementById("msg-feedback-sesion").textContent = "Confirm class completion first.";
-      }
+    function renderAsignacionesAdmin() {
+      const cont = document.getElementById("lista-clases-asignadas-admin");
+      if (!cont) return;
+      cont.innerHTML = asignacionesAdminCache.length ? "" : `<p class="text-slate-500">No pending class assignments from Admin.</p>`;
+      asignacionesAdminCache.forEach((asig) => {
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3.5 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div><p class="font-bold text-yana-navy">${escapeHTML(asig.titulo || "Assigned Class")}</p><p class="text-slate-600">Student: <strong>${escapeHTML(asig.estudianteNombre || "—")}</strong> · ${escapeHTML(asig.idioma || "Inglés")} ${escapeHTML(asig.nivel || "")}</p></div>
+            <button type="button" data-load class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Attach Meet &amp; Material</button>
+          </div>
+          ${asig.fechaSugerida ? `<p class="text-[11px] text-slate-500">Suggested slot: ${escapeHTML(asig.fechaSugerida)}</p>` : ""}`;
+        card.querySelector("[data-load]").addEventListener("click", () => {
+          document.getElementById("clase-asignacion-id").value = asig.id;
+          document.getElementById("clase-titulo").value = asig.titulo || "";
+          if (asig.estudianteId) document.getElementById("clase-estudiante").value = asig.estudianteId;
+          if (asig.idioma) document.getElementById("clase-idioma").value = asig.idioma;
+          if (asig.nivel) document.getElementById("clase-nivel").value = asig.nivel;
+          if (asig.tipoSesion) document.getElementById("clase-tipo").value = asig.tipoSesion;
+          if (asig.fechaSugerida) document.getElementById("clase-fecha").value = asig.fechaSugerida.slice(0, 16);
+        });
+        cont.appendChild(card);
+      });
     }
 
-    async function marcarClaseCompletada(claseId) {
-      if (!claseId || !usuarioActual) return;
-      const clase = clasesCache.find((c) => c.id === claseId);
-      await updateDoc(doc(db, "clases", claseId), {
-        estado: "completed", completadaPor: usuarioActual.email || usuarioActual.uid,
-        completadaEn: serverTimestamp(), actualizadoEn: serverTimestamp()
-      });
-      await addDoc(collection(db, "notificaciones_admin_docente"), {
-        profesorId: usuarioActual.uid, profesorEmail: usuarioActual.email || "",
-        claseId, tituloClase: clase?.titulo || "", evento: "clase_completada", creadoEn: serverTimestamp()
-      });
-      document.getElementById("fb-clase-id").value = claseId;
-      sincronizarControlFeedback(claseId);
-      activarMenuProfesor("calendario");
-    }
-
-    document.getElementById("fb-clase-id")?.addEventListener("change", (e) => sincronizarControlFeedback(e.target.value));
-    document.getElementById("btn-marcar-completada-fb")?.addEventListener("click", () => marcarClaseCompletada(document.getElementById("fb-clase-id").value));
-    document.getElementById("btn-completar-clase-sala")?.addEventListener("click", () => marcarClaseCompletada(document.getElementById("sala-clase-select").value));
-
-    // Calendar
+    // Calendar rendering
     function getInicioSemana(offset = 0) {
       const now = new Date();
       const day = now.getDay();
@@ -1030,18 +1327,24 @@
       for (let i = 0; i < 7; i++) {
         const dia = new Date(lunes); dia.setDate(lunes.getDate() + i);
         const col = document.createElement("div");
-        col.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3 space-y-2 min-h-[170px]";
+        col.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3 space-y-2 min-h-[180px]";
         col.innerHTML = `<p class="font-bold text-yana-navy border-b pb-1">${dia.toLocaleDateString("en-US", { weekday: "short", day: "numeric" })}</p>`;
         const delDia = clasesCache.filter((c) => {
           const dt = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
           return dt && dt.getFullYear() === dia.getFullYear() && dt.getMonth() === dia.getMonth() && dt.getDate() === dia.getDate();
         });
+        if (!delDia.length) col.innerHTML += `<p class="text-slate-400">No classes</p>`;
         delDia.forEach((c) => {
+          const dt = c.fechaHora.toDate();
+          const badgeClass = c.estado === "completed" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800";
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "w-full text-left bg-white border border-yana-gold/60 rounded-xl p-2 hover:bg-[#efe2c4]";
-          b.innerHTML = `<p class="font-bold text-yana-navy truncate">${escapeHTML(c.titulo)}</p><span class="text-[10px] font-bold">${escapeHTML(c.estado || "scheduled")}</span>`;
-          b.addEventListener("click", () => { document.getElementById("fb-clase-id").value = c.id; sincronizarControlFeedback(c.id); });
+          b.className = "w-full text-left bg-white border border-yana-gold/60 rounded-xl p-2 hover:bg-[#efe2c4] space-y-1";
+          b.innerHTML = `<p class="font-bold text-yana-navy truncate">${escapeHTML(c.titulo)}</p><p class="text-[10px] text-slate-600">${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p><span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHTML(c.estado || "scheduled")}</span>`;
+          b.addEventListener("click", () => {
+            document.getElementById("fb-clase-id").value = c.id;
+            sincronizarControlFeedback(c.id);
+          });
           col.appendChild(b);
         });
         grid.appendChild(col);
@@ -1050,7 +1353,7 @@
     document.getElementById("btn-cal-prev").addEventListener("click", () => { semanaOffset--; renderCalendarioProfesor(); });
     document.getElementById("btn-cal-next").addEventListener("click", () => { semanaOffset++; renderCalendarioProfesor(); });
 
-    // Meet room
+    // Meet room helpers
     function sincronizarSalaMeet() {
       const id = document.getElementById("sala-clase-select")?.value;
       const clase = clasesCache.find((c) => c.id === id);
@@ -1060,34 +1363,41 @@
       document.getElementById("btn-lanzar-meet-principal").href = url;
       document.getElementById("btn-abrir-meet-ext").href = url;
       if (unsubAsistSala) unsubAsistSala();
-      if (!id || typeof observarAsistFn !== "function") return;
-      unsubAsistSala = observarAsistFn(id, ({ profesor, estudiantes }) => {
-        document.getElementById("sala-asist-profesor").textContent = profesor ? `Teacher check-in: ${profesor.estado}` : "No teacher check-in yet.";
-        document.getElementById("sala-asist-estudiantes").innerHTML = estudiantes.map((s) => `<li>• ${escapeHTML(s.nombreUsuario || s.usuarioId)} (${escapeHTML(s.estado)})</li>`).join("");
-      });
+      if (!id) return;
+      if (typeof observarAsistFn === "function") {
+        unsubAsistSala = observarAsistFn(id, ({ profesor, estudiantes }) => {
+          document.getElementById("sala-asist-profesor").textContent = profesor ? `Teacher check-in: ${profesor.estado}` : "No teacher check-in yet.";
+          document.getElementById("sala-asist-estudiantes").innerHTML = estudiantes.map((s) => `<li>• ${escapeHTML(s.nombreUsuario || s.usuarioId)} (${escapeHTML(s.estado)})</li>`).join("");
+        });
+      }
     }
     document.getElementById("sala-clase-select").addEventListener("change", sincronizarSalaMeet);
     document.getElementById("btn-copiar-meet-sala").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("sala-meet-url-texto").textContent);
+      const url = document.getElementById("sala-meet-url-texto").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
       document.getElementById("msg-sala-meet").textContent = "Meet link copied.";
     });
 
-    // Attendance table
+    // Attendance table with automatic status + manual justification
     function renderTablaAsistenciaEstudiantes() {
       const tbody = document.getElementById("tabla-asistencia-estudiantes");
       const claseId = document.getElementById("asist-clase-filtro")?.value || "";
       if (!tbody) return;
       const base = estudiantesCache.some(esEstudianteAsignado) ? estudiantesCache.filter(esEstudianteAsignado) : estudiantesCache;
       tbody.innerHTML = "";
-      if (!claseId) { tbody.innerHTML = `<tr><td colspan="4" class="p-3 text-slate-500">Select a class.</td></tr>`; return; }
+      if (!claseId) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-3 text-slate-500">Select a class to inspect automatic attendance.</td></tr>`;
+        return;
+      }
       base.forEach((est) => {
         const reg = asistenciasClaseCache.find((a) => a.usuarioId === est.id);
         const autoEstado = reg?.estado ? (reg.estado === "justificada" ? "Justified" : "Present") : "Absent";
+        const badge = autoEstado === "Present" ? "bg-emerald-100 text-emerald-800" : autoEstado === "Justified" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800";
         const tr = document.createElement("tr");
         tr.className = "border-t";
         tr.innerHTML = `
           <td class="p-2 font-semibold">${escapeHTML(est.nombre || est.email)}</td>
-          <td class="p-2 text-center">${autoEstado}</td>
+          <td class="p-2 text-center"><span class="px-2 py-0.5 rounded-full font-bold ${badge}">${autoEstado}</span></td>
           <td class="p-2 text-center">
             <select data-ast-sel="${est.id}" class="border rounded px-2 py-1 bg-[#FAF7F0]">
               <option value="a_tiempo" ${reg?.estado === "a_tiempo" ? "selected" : ""}>Present</option>
@@ -1102,9 +1412,11 @@
           const motivoJustificacion = tr.querySelector(`[data-ast-mot="${est.id}"]`).value.trim();
           const clase = clasesCache.find((c) => c.id === claseId);
           await setDoc(doc(db, "asistencias", `${claseId}_${est.id}`), {
-            claseId, tituloClase: clase?.titulo || "", usuarioId: est.id,
-            nombreUsuario: est.nombre || est.email || est.id, rol: "estudiante",
-            estado, motivoJustificacion, actualizadoEn: serverTimestamp()
+            claseId, tituloClase: clase?.titulo || "",
+            usuarioId: est.id, nombreUsuario: est.nombre || est.email || est.id,
+            rol: "estudiante", estado, motivoJustificacion,
+            actualizadoPor: usuarioActual.email || usuarioActual.uid,
+            actualizadoEn: serverTimestamp()
           }, { merge: true });
         };
         tr.querySelector(`[data-ast-sel="${est.id}"]`).addEventListener("change", saveAst);
@@ -1113,7 +1425,7 @@
       });
     }
 
-    // Grades matrix & Excel
+    // Grades matrix & Excel export
     function renderMatrizCalificaciones() {
       const tbody = document.getElementById("cuerpo-matriz-calificaciones");
       tbody.innerHTML = "";
@@ -1137,23 +1449,126 @@
       document.getElementById("grid-total-clases").textContent = String(totalMarks);
       document.getElementById("grid-promedio-notas").textContent = totalMarks ? (sumNotas / totalMarks).toFixed(1) : "0.0";
     }
-    document.getElementById("btn-export-notas-xls")?.addEventListener("click", () => descargarExcelTabla("liya-calificaciones.xls", ["Student", "Class", "Activity", "Score", "Feedback"], calificacionesCache.map((c) => [c.estudianteNombre || "", c.tituloClase || "", c.actividad || "", c.nota ?? "", c.observacion || ""])));
+
+    document.getElementById("btn-export-notas-xls")?.addEventListener("click", () => {
+      const filas = calificacionesCache.map((c) => [c.estudianteNombre || "", c.tituloClase || "", c.actividad || "", c.nota ?? "", c.observacion || ""]);
+      descargarExcelTabla("liya-calificaciones.xls", ["Student", "Class", "Activity", "Score", "Feedback"], filas);
+    });
     document.getElementById("btn-export-asistencia-xls")?.addEventListener("click", () => {
       const claseId = document.getElementById("asist-clase-filtro")?.value || "";
       const clase = clasesCache.find((c) => c.id === claseId);
-      descargarExcelTabla("liya-asistencias.xls", ["Class", "Student", "Status", "Reason"], estudiantesCache.map((est) => {
+      const filas = estudiantesCache.map((est) => {
         const reg = asistenciasClaseCache.find((a) => a.usuarioId === est.id);
         return [clase?.titulo || claseId, est.nombre || est.email || "", reg?.estado || "ausente", reg?.motivoJustificacion || ""];
-      }));
+      });
+      descargarExcelTabla("liya-asistencias.xls", ["Class", "Student", "Status", "Justification"], filas);
     });
 
-    // Global listeners
+    // Gemini slides & AI Library CRUD
+    function renderSlideDeck() {
+      const s = slidesDeck[slideIdx];
+      if (!s) return;
+      document.getElementById("ia-slide-tag").textContent = `Slide ${slideIdx + 1} / ${slidesDeck.length}`;
+      document.getElementById("ia-slide-heading").textContent = s.title || "Slide";
+      document.getElementById("ia-slide-bullets").innerHTML = (s.bullets || []).map((b) => `<li>${escapeHTML(b)}</li>`).join("");
+      const actBox = document.getElementById("ia-slide-activity-box");
+      if (s.activity) { actBox.classList.remove("hidden"); document.getElementById("ia-slide-activity-text").textContent = s.activity; } else actBox.classList.add("hidden");
+      const notesBox = document.getElementById("ia-slide-notes-box");
+      if (s.notes) { notesBox.classList.remove("hidden"); document.getElementById("ia-slide-notes-text").textContent = s.notes; } else notesBox.classList.add("hidden");
+    }
+    document.getElementById("btn-slide-prev").addEventListener("click", () => { if (slidesDeck.length) { slideIdx = (slideIdx - 1 + slidesDeck.length) % slidesDeck.length; renderSlideDeck(); } });
+    document.getElementById("btn-slide-next").addEventListener("click", () => { if (slidesDeck.length) { slideIdx = (slideIdx + 1) % slidesDeck.length; renderSlideDeck(); } });
+
+    function descargarArchivo(nombre, contenido, mime) {
+      const blob = new Blob([contenido], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = nombre;
+      a.click();
+    }
+    document.getElementById("btn-descargar-ia-md").addEventListener("click", () => descargarArchivo("liya-lesson.md", document.getElementById("ia-resultado").value, "text/markdown"));
+    document.getElementById("btn-descargar-ia-html").addEventListener("click", () => descargarArchivo("liya-slides.html", `<pre>${escapeHTML(document.getElementById("ia-resultado").value)}</pre>`, "text/html"));
+
+    document.getElementById("btn-nueva-ia")?.addEventListener("click", () => {
+      document.getElementById("ia-edit-id").value = "";
+      document.getElementById("ia-titulo-compartir").value = "";
+      document.getElementById("ia-tema").value = "";
+      document.getElementById("ia-resultado").value = "";
+      slidesDeck = [];
+    });
+
+    document.getElementById("btn-generar-ia").addEventListener("click", async () => {
+      const apiKey = obtenerGeminiKey();
+      const tema = document.getElementById("ia-tema").value.trim();
+      if (!apiKey) { document.getElementById("estado-ia").textContent = "Save Gemini API Key first."; return; }
+      if (!tema) { document.getElementById("estado-ia").textContent = "Enter a topic."; return; }
+      document.getElementById("estado-ia").textContent = "Generating...";
+      const prompt = `Create ${document.getElementById("ia-tipo").value} for ${document.getElementById("ia-idioma").value} level ${document.getElementById("ia-nivel").value} about "${tema}". ${document.getElementById("ia-extra").value}. Include examples, pronunciation tips, and JSON { "deckTitle": "", "slides": [{ "title": "", "bullets": [""], "activity": "", "notes": "" }] } when possible.`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        document.getElementById("ia-resultado").value = raw;
+        if (!document.getElementById("ia-titulo-compartir").value) document.getElementById("ia-titulo-compartir").value = tema;
+        try {
+          const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+          if (Array.isArray(parsed.slides) && parsed.slides.length) {
+            slidesDeck = parsed.slides; slideIdx = 0;
+            document.getElementById("ia-slide-deck-title").textContent = parsed.deckTitle || tema;
+            renderSlideDeck();
+          }
+        } catch {}
+        document.getElementById("estado-ia").textContent = "Done.";
+      } catch (err) { document.getElementById("estado-ia").textContent = `Error: ${err.message}`; }
+    });
+
+    function renderListaIAArchivos() {
+      const cont = document.getElementById("lista-ia-archivos");
+      if (!cont) return;
+      cont.innerHTML = materialesIACache.length ? "" : `<p class="text-slate-500">No saved AI files yet.</p>`;
+      materialesIACache.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div><p class="font-bold text-yana-navy text-sm">${escapeHTML(m.titulo)}</p><p class="text-slate-600">${escapeHTML(m.tipo || "")} · ${escapeHTML(m.nivel || "")}</p></div>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Edit</button>
+              <button type="button" data-dl class="bg-yana-navy text-white font-semibold px-3 py-1 rounded-full">.md</button>
+              <button type="button" data-del class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button>
+            </div>
+          </div>
+          <p class="text-slate-700 line-clamp-3 font-mono text-[11px]">${escapeHTML(m.contenido || "")}</p>`;
+        card.querySelector("[data-edit]").addEventListener("click", () => {
+          document.getElementById("ia-edit-id").value = m.id;
+          document.getElementById("ia-titulo-compartir").value = m.titulo || "";
+          document.getElementById("ia-tipo").value = m.tipo || "ia_presentacion";
+          document.getElementById("ia-idioma").value = m.idioma || "Inglés";
+          document.getElementById("ia-nivel").value = m.nivel || "B1";
+          document.getElementById("ia-resultado").value = m.contenido || "";
+        });
+        card.querySelector("[data-dl]").addEventListener("click", () => descargarArchivo(`${(m.titulo || "ai-material").replace(/\s+/g, "-")}.md`, m.contenido || "", "text/markdown"));
+        card.querySelector("[data-del]").addEventListener("click", () => deleteDoc(doc(db, "materiales_ia_docente", m.id)));
+        cont.appendChild(card);
+      });
+    }
+
+    // Global Firestore listeners
     onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (snap) => {
       estudiantesCache = [];
       snap.forEach((d) => estudiantesCache.push({ id: d.id, ...d.data() }));
       refrescarSelectoresEstudiantes();
       renderMatrizCalificaciones();
-    });
+    }, (err) => console.error("usuarios:", err));
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      planesCache = [];
+      snap.forEach((d) => planesCache.push({ id: d.id, ...d.data() }));
+      refrescarSelectoresPlanes();
+    }, () => {});
 
     onSnapshot(collection(db, "evaluaciones_diagnosticas"), (snap) => {
       evaluacionesCache = [];
@@ -1161,11 +1576,15 @@
       const cont = document.getElementById("lista-evaluaciones-diagnosticas");
       const filtro = document.getElementById("filtro-eval-estado")?.value || "todos";
       const lista = evaluacionesCache.filter((ev) => filtro === "todos" || (ev.estado || "pendiente_revision") === filtro);
-      cont.innerHTML = lista.length ? "" : `<p class="text-slate-500">No submissions.</p>`;
+      cont.innerHTML = lista.length ? "" : `<p class="text-slate-500">No evaluations.</p>`;
       lista.forEach((ev) => {
-        cont.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(ev.estudianteNombre || ev.estudianteEmail || "Student")}</p>${ev.audioBase64 ? `<audio controls src="${ev.audioBase64}" class="w-full h-8 mt-1"></audio>` : `<p class="text-slate-600">Level check submitted</p>`}</div>`;
+        const div = document.createElement("div");
+        div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center gap-2";
+        div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(ev.estudianteNombre || ev.estudianteEmail || "Student")}</p><p class="text-slate-600">Score: ${escapeHTML(String(ev.puntajeObjetivoAuto ?? ev.puntaje ?? "N/A"))}</p></div><button type="button" class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Load</button>`;
+        div.querySelector("button").addEventListener("click", () => { if (ev.estudianteId) document.getElementById("act-estudiante").value = ev.estudianteId; });
+        cont.appendChild(div);
       });
-    });
+    }, (err) => console.error("evaluaciones_diagnosticas:", err));
 
     onAuthStateChanged(auth, (user) => {
       if (!user) return;
@@ -1176,131 +1595,120 @@
       onSnapshot(profRef, (snap) => {
         if (!snap.exists()) return;
         perfilDocente = snap.data();
-        const tz = perfilDocente.zonaHoraria || "America/Guayaquil";
+        const tz = perfilDocente.zonaHoraria || Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Guayaquil";
         document.getElementById("prof-zona-horaria").value = tz;
         document.getElementById("badge-tz-profesor").textContent = `TZ: ${tz}`;
         if (perfilDocente.disponibilidadTexto) document.getElementById("prof-disponibilidad-texto").value = perfilDocente.disponibilidadTexto;
         renderCardsEstudiantesPersonales();
       });
 
-      document.getElementById("btn-forzar-sync")?.addEventListener("click", async () => {
-        await setDoc(profRef, { ultimoSyncDocente: serverTimestamp() }, { merge: true });
-        document.getElementById("estado-sync-admin").textContent = "Synced ✓";
-      });
+      // Admin class assignments sync
+      onSnapshot(query(collection(db, "asignaciones_clases_admin"), where("profesorId", "==", user.uid)), (snap) => {
+        asignacionesAdminCache = [];
+        snap.forEach((d) => asignacionesAdminCache.push({ id: d.id, ...d.data() }));
+        renderAsignacionesAdmin();
+        const banner = document.getElementById("banner-sync-admin");
+        if (asignacionesAdminCache.length) {
+          banner.classList.remove("hidden");
+          document.getElementById("texto-sync-admin").textContent = `Admin assigned ${asignacionesAdminCache.length} class(es) pending your Meet link & material.`;
+        } else banner.classList.add("hidden");
+      }, () => {});
 
-      // Availability sync
+      // Availability & transfer
       document.getElementById("form-disponibilidad-docente").addEventListener("submit", async (e) => {
         e.preventDefault();
         const zonaHoraria = document.getElementById("prof-zona-horaria").value;
         const disponibilidadTexto = document.getElementById("prof-disponibilidad-texto").value.trim();
         await setDoc(profRef, { zonaHoraria, disponibilidadTexto, disponibilidadActualizadaEn: serverTimestamp() }, { merge: true });
         await setDoc(doc(db, "disponibilidad_docentes", user.uid), { profesorId: user.uid, profesorEmail: user.email || "", zonaHoraria, disponibilidadTexto, actualizadoEn: serverTimestamp() }, { merge: true });
-        document.getElementById("msg-disponibilidad-docente").textContent = "Availability saved & synced.";
+        document.getElementById("msg-disponibilidad-docente").textContent = "Availability saved for admin scheduling.";
       });
 
-      // Change request
       document.getElementById("form-cambio-estudiante").addEventListener("submit", async (e) => {
         e.preventDefault();
         const estId = document.getElementById("req-cambio-est-id").value;
         const est = estudiantesCache.find((x) => x.id === estId);
         await addDoc(collection(db, "solicitudes_cambio_estudiante"), {
-          profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
-          motivo: document.getElementById("req-cambio-est-motivo").value.trim(), estado: "pendiente", creadoEn: serverTimestamp()
+          profesorId: user.uid, profesorEmail: user.email || "",
+          estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
+          motivo: document.getElementById("req-cambio-est-motivo").value.trim(),
+          estado: "pendiente", creadoEn: serverTimestamp()
         });
         e.target.reset();
-        document.getElementById("msg-cambio-estudiante").textContent = "Request sent.";
+        document.getElementById("msg-cambio-estudiante").textContent = "Request sent to Admin.";
       });
 
-      // Practical Listening & Speaking Practice CRUD (Point 3)
+      onSnapshot(query(collection(db, "solicitudes_cambio_estudiante"), where("profesorId", "==", user.uid)), (snap) => {
+        const cont = document.getElementById("lista-solicitudes-cambio-est");
+        cont.innerHTML = "";
+        snap.forEach((d) => { const s = d.data(); cont.innerHTML += `<div class="bg-[#FAF7F0] border rounded-xl p-2.5 flex justify-between"><span><strong>${escapeHTML(s.estudianteNombre)}</strong> · ${escapeHTML(s.motivo)}</span><span class="font-bold">${escapeHTML(s.estado)}</span></div>`; });
+      });
+
+      // Assign level & plan
+      document.getElementById("form-activar-nivel").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const estId = document.getElementById("act-estudiante").value;
+        const plan = document.getElementById("act-paquete").value;
+        const flujo = document.getElementById("act-estado-flujo").value;
+        await setDoc(doc(db, "usuarios", estId), {
+          nivel: document.getElementById("act-nivel").value,
+          idioma: document.getElementById("act-idioma").value,
+          paqueteNombre: plan || undefined,
+          estadoFlujo: flujo,
+          estadoPago: flujo === "activo_pagado" ? "activo" : "pendiente",
+          clasesHabilitadas: flujo === "activo_pagado",
+          sesionesTotal: Number(document.getElementById("act-sesiones-total").value || 8),
+          sesionesUsadas: Number(document.getElementById("act-sesiones-usadas").value || 0),
+          duracionMinutos: Number(document.getElementById("act-duracion-min").value || 45),
+          feedbackDiagnostico: document.getElementById("act-feedback").value.trim(),
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+        document.getElementById("msg-activar-nivel").textContent = "Student level & plan updated.";
+      });
+
+      // Evaluations CRUD
       document.getElementById("form-eval-studio").addEventListener("submit", async (e) => {
         e.preventDefault();
         const editId = document.getElementById("eval-edit-id").value;
         const payload = {
           profesorId: user.uid,
-          tipoPractica: "listening_speaking_no_quiz",
           titulo: document.getElementById("eval-titulo").value.trim(),
           nivel: document.getElementById("eval-nivel").value,
           videoUrl: document.getElementById("eval-video-url").value.trim(),
           imagenBase64: evalImgBase64 || null,
-          audioNativoBase64: evalAudioBase64 || null,
-          vocabularioNativo: document.getElementById("eval-vocabulario").value.trim(),
-          entrenamientoHabla: document.getElementById("eval-entrenamiento").value.trim(),
-          audioEstudianteBase64: evalStudentAudioBase64 || null,
+          audioBase64: evalAudioBase64 || null,
+          preguntas: evalPreguntasDraft,
           actualizadoEn: serverTimestamp()
         };
         if (editId) await updateDoc(doc(db, "evaluaciones_docente", editId), payload);
         else await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });
-        document.getElementById("msg-eval-studio").textContent = "Speaking practice saved.";
+        document.getElementById("msg-eval-studio").textContent = editId ? "Evaluation updated." : "Evaluation created.";
       });
 
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (snap) => {
         evaluacionesDocenteCache = [];
-        const cont = document.getElementById("lista-evaluaciones-docente");
-        cont.innerHTML = "";
-        snap.forEach((d) => {
-          const ev = { id: d.id, ...d.data() };
-          evaluacionesDocenteCache.push(ev);
-          const card = document.createElement("div");
-          card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
-          card.innerHTML = `
-            <div class="flex justify-between gap-2">
-              <p class="font-bold text-yana-navy">${escapeHTML(ev.titulo)} (${escapeHTML(ev.nivel || "")})</p>
-              <div class="flex gap-1">
-                <button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-2.5 py-0.5 rounded-full">Edit</button>
-                <button type="button" data-del class="bg-rose-600 text-white font-semibold px-2.5 py-0.5 rounded-full">Del</button>
-              </div>
-            </div>
-            <p class="text-slate-600">Vocab: ${escapeHTML(ev.vocabularioNativo || "—")}</p>
-            ${ev.audioNativoBase64 ? `<audio controls src="${ev.audioNativoBase64}" class="w-full h-8"></audio>` : ""}
-            ${ev.audioEstudianteBase64 ? `<p class="text-[11px] font-semibold text-emerald-800">Student Audio:</p><audio controls src="${ev.audioEstudianteBase64}" class="w-full h-8"></audio>` : ""}`;
-          card.querySelector("[data-edit]").addEventListener("click", () => {
-            document.getElementById("eval-edit-id").value = ev.id;
-            document.getElementById("eval-titulo").value = ev.titulo || "";
-            document.getElementById("eval-nivel").value = ev.nivel || "B1";
-            document.getElementById("eval-vocabulario").value = ev.vocabularioNativo || "";
-            document.getElementById("eval-entrenamiento").value = ev.entrenamientoHabla || "";
-            evalAudioBase64 = ev.audioNativoBase64 || null;
-            evalStudentAudioBase64 = ev.audioEstudianteBase64 || null;
-          });
-          card.querySelector("[data-del]").addEventListener("click", () => deleteDoc(doc(db, "evaluaciones_docente", ev.id)));
-          cont.appendChild(card);
-        });
+        snap.forEach((d) => evaluacionesDocenteCache.push({ id: d.id, ...d.data() }));
+        renderEvaluacionesDocente();
       });
 
-      // Classes & admin assignments
-      onSnapshot(query(collection(db, "asignaciones_clases_admin"), where("profesorId", "==", user.uid)), (snap) => {
-        asignacionesAdminCache = [];
-        const cont = document.getElementById("lista-clases-asignadas-admin");
-        cont.innerHTML = "";
-        snap.forEach((d) => {
-          const asig = { id: d.id, ...d.data() };
-          asignacionesAdminCache.push(asig);
-          const card = document.createElement("div");
-          card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3 flex justify-between items-center gap-2";
-          card.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(asig.titulo || "Assigned")}</p><p class="text-slate-600">${escapeHTML(asig.estudianteNombre || "")}</p></div><button type="button" class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Load</button>`;
-          card.querySelector("button").addEventListener("click", () => {
-            document.getElementById("clase-asignacion-id").value = asig.id;
-            document.getElementById("clase-titulo").value = asig.titulo || "";
-            if (asig.estudianteId) document.getElementById("clase-estudiante").value = asig.estudianteId;
-          });
-          cont.appendChild(card);
-        });
-        const banner = document.getElementById("banner-sync-admin");
-        if (asignacionesAdminCache.length) { banner.classList.remove("hidden"); document.getElementById("texto-sync-admin").textContent = `Admin assigned ${asignacionesAdminCache.length} class(es).`; }
-        else banner.classList.add("hidden");
-      });
-
+      // Classes & calendar
       onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (snap) => {
         clasesCache = [];
+        snap.forEach((d) => clasesCache.push({ id: d.id, ...d.data() }));
+        clasesCache.sort((a, b) => (b.fechaHora?.seconds || 0) - (a.fechaHora?.seconds || 0));
         const cont = document.getElementById("lista-clases-profesor");
-        cont.innerHTML = "";
-        snap.forEach((d) => {
-          const c = { id: d.id, ...d.data() };
-          clasesCache.push(c);
+        cont.innerHTML = clasesCache.length ? "" : `<p class="text-slate-500">No classes scheduled.</p>`;
+        clasesCache.forEach((c) => {
           const item = document.createElement("div");
-          item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3 flex justify-between items-center gap-2";
-          item.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-slate-600">${escapeHTML(c.tipoSesion || "Regular")} · <strong>${escapeHTML(c.estado || "scheduled")}</strong></p></div><button type="button" class="bg-emerald-700 text-white font-semibold px-3 py-1 rounded-full">${c.estado === "completed" ? "Feedback" : "Complete"}</button>`;
-          item.querySelector("button").addEventListener("click", () => {
+          item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3 flex flex-wrap justify-between items-center gap-2";
+          item.innerHTML = `
+            <div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-slate-600">${escapeHTML(c.idioma || "")} ${escapeHTML(c.nivel || "")} · <strong>${escapeHTML(c.estado || "scheduled")}</strong></p></div>
+            <div class="flex gap-1.5">
+              <button type="button" data-meet class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Meet</button>
+              <button type="button" data-done class="bg-emerald-700 text-white font-semibold px-3 py-1 rounded-full">${c.estado === "completed" ? "Feedback" : "Complete"}</button>
+            </div>`;
+          item.querySelector("[data-meet]").addEventListener("click", () => { document.getElementById("sala-clase-select").value = c.id; activarMenuProfesor("meet-sala"); sincronizarSalaMeet(); });
+          item.querySelector("[data-done]").addEventListener("click", () => {
             if (c.estado === "completed") { document.getElementById("fb-clase-id").value = c.id; sincronizarControlFeedback(c.id); activarMenuProfesor("calendario"); }
             else marcarClaseCompletada(c.id);
           });
@@ -1313,94 +1721,102 @@
       document.getElementById("form-clase").addEventListener("submit", async (e) => {
         e.preventDefault();
         const meetUrl = document.getElementById("clase-meet").value.trim();
+        const asigId = document.getElementById("clase-asignacion-id").value;
         const estId = document.getElementById("clase-estudiante").value || null;
         const est = estudiantesCache.find((x) => x.id === estId);
+        const matUrl = document.getElementById("clase-material-url").value.trim();
         const payload = {
           titulo: document.getElementById("clase-titulo").value.trim(),
           estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
-          idioma: document.getElementById("clase-idioma").value, nivel: document.getElementById("clase-nivel").value,
+          idioma: document.getElementById("clase-idioma").value,
+          nivel: document.getElementById("clase-nivel").value,
           tipoSesion: document.getElementById("clase-tipo").value,
           fechaHora: new Date(document.getElementById("clase-fecha").value),
           duracionMinutos: Number(document.getElementById("clase-duracion").value || 45),
           toleranciaMinutos: Number(document.getElementById("clase-tolerancia").value || 5),
           meetUrl, zoomUrl: meetUrl,
-          materialUrl: document.getElementById("clase-material-url").value.trim(),
-          materialArchivoBase64: claseMaterialBase64 || null, materialArchivoNombre: claseMaterialNombre || "",
+          materialUrl: matUrl,
+          materialArchivoBase64: claseMaterialBase64 || null,
+          materialArchivoNombre: claseMaterialNombre || "",
+          origenAsignacion: asigId ? "admin" : "docente",
+          asignacionId: asigId || null,
           profesorId: user.uid, profesorNombre: perfilDocente.nombre || user.email,
           estado: "scheduled", creadoEn: serverTimestamp()
         };
         if (typeof crearClaseFn === "function") await crearClaseFn({ ...payload, fechaHoraISO: document.getElementById("clase-fecha").value });
         else await addDoc(collection(db, "clases"), payload);
+        if (asigId) await updateDoc(doc(db, "asignaciones_clases_admin", asigId), { estado: "programada", actualizadoEn: serverTimestamp() }).catch(() => {});
+        if (matUrl) {
+          await addDoc(collection(db, "documentos_google_drive"), {
+            titulo: `${payload.titulo} · Material`, url: matUrl, categoria: "Class Materials",
+            modo: "edit", creadoPor: user.email || user.uid, actualizadoEn: serverTimestamp()
+          });
+        }
         e.target.reset();
-        claseMaterialBase64 = null;
-        document.getElementById("msg-clase").textContent = "Class saved & synced.";
+        claseMaterialBase64 = null; claseMaterialNombre = "";
+        document.getElementById("msg-clase").textContent = "Class saved & synced with Admin.";
       });
 
-      // Recovery classes (Point 6)
-      document.getElementById("form-recuperacion").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const estId = document.getElementById("rec-estudiante").value;
-        const est = estudiantesCache.find((x) => x.id === estId);
-        const fechaVal = document.getElementById("rec-fecha").value;
-        const meetUrl = document.getElementById("rec-meet").value.trim() || "https://meet.google.com/new";
-        const motivo = document.getElementById("rec-motivo").value.trim();
-        await addDoc(collection(db, "recuperaciones"), {
-          profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
-          fechaHora: new Date(fechaVal), fechaISO: fechaVal, meetUrl, motivo, estado: "programada", creadoEn: serverTimestamp()
-        });
-        await addDoc(collection(db, "clases"), {
-          titulo: `Recovery Class · ${est?.nombre || "Student"}`, estudianteId: estId, estudianteNombre: est?.nombre || "",
-          tipoSesion: "Recovery", fechaHora: new Date(fechaVal), meetUrl, zoomUrl: meetUrl,
-          profesorId: user.uid, estado: "scheduled", creadoEn: serverTimestamp()
-        });
-        e.target.reset();
-        document.getElementById("msg-recuperacion").textContent = "Recovery class assigned.";
-      });
-      onSnapshot(query(collection(db, "recuperaciones"), where("profesorId", "==", user.uid)), (snap) => {
-        const cont = document.getElementById("lista-recuperaciones");
-        cont.innerHTML = "";
-        snap.forEach((d) => { const r = d.data(); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(r.estudianteNombre)} · ${escapeHTML(r.fechaISO || "")}</p><p class="text-slate-600">${escapeHTML(r.motivo || "")}</p></div>`; });
-      });
-
-      // Weekly plans per student (Point 5)
-      document.getElementById("form-plan-semanal").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const estId = document.getElementById("plan-sem-estudiante").value;
-        const est = estudiantesCache.find((x) => x.id === estId);
-        await addDoc(collection(db, "planes_semanales"), {
-          profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
-          horarioEstudiante: document.getElementById("plan-sem-horario").value.trim(),
-          hora: document.getElementById("plan-sem-hora").value,
-          descripcion: document.getElementById("plan-sem-descripcion").value.trim(),
-          actividades: document.getElementById("plan-sem-actividades").value.trim(),
-          creadoEn: serverTimestamp()
-        });
-        e.target.reset();
-        document.getElementById("msg-plan-semanal").textContent = "Weekly plan saved.";
-      });
-      onSnapshot(query(collection(db, "planes_semanales"), where("profesorId", "==", user.uid)), (snap) => {
-        const cont = document.getElementById("lista-planes-semanales");
-        cont.innerHTML = "";
-        snap.forEach((d) => { const p = d.data(); cont.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1"><p class="font-bold text-yana-navy">${escapeHTML(p.estudianteNombre)} · ${escapeHTML(p.hora || "")}</p><p class="text-slate-600">Schedule: <strong>${escapeHTML(p.horarioEstudiante || "")}</strong></p><p>${escapeHTML(p.descripcion || "")}</p><p class="text-slate-700">${escapeHTML(p.actividades || "")}</p></div>`; });
-      });
-
-      // Post-class feedback + trophy 1-6 (Point 7)
       document.getElementById("form-feedback-sesion").addEventListener("submit", async (e) => {
         e.preventDefault();
         const claseId = document.getElementById("fb-clase-id").value;
-        const clase = clasesCache.find((c) => c.id === claseId);
-        const trofeoNivel = Number(document.getElementById("fb-trofeo").value || 1);
-        const trofeo = TROFEOS_MULTINIVEL.find((t) => t.nivel === trofeoNivel) || TROFEOS_MULTINIVEL[0];
+        const estado = document.getElementById("fb-estado").value;
         const feedback = document.getElementById("fb-texto").value.trim();
-        await updateDoc(doc(db, "clases", claseId), { estado: document.getElementById("fb-estado").value, feedback, trofeoNivel, actualizadoEn: serverTimestamp() });
-        await addDoc(collection(db, "retroalimentaciones"), {
-          profesorId: user.uid, claseId, estudianteId: clase?.estudianteId || null,
-          mensaje: feedback, trofeoNivel, trofeoTitulo: trofeo.titulo, trofeoImg: trofeo.img, creadoEn: serverTimestamp()
+        await updateDoc(doc(db, "clases", claseId), { estado, feedback, actualizadoEn: serverTimestamp() });
+        await addDoc(collection(db, "notificaciones_admin_docente"), {
+          profesorId: user.uid, profesorEmail: user.email || "", claseId,
+          evento: "feedback_guardado", estado, feedback, creadoEn: serverTimestamp()
         });
-        document.getElementById("msg-feedback-sesion").textContent = `Feedback & Trophy Tier ${trofeoNivel} sent.`;
+        document.getElementById("msg-feedback-sesion").textContent = "Feedback saved & synced with Admin.";
       });
 
-      // Attendance log
+      // Lesson plans (Base64 + Google Drive)
+      document.getElementById("form-planificacion").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const claseId = document.getElementById("plan-clase").value;
+        const clase = clasesCache.find((c) => c.id === claseId);
+        const objetivo = document.getElementById("plan-objetivo").value.trim();
+        const recursoUrl = document.getElementById("plan-recurso").value.trim();
+        await addDoc(collection(db, "planificaciones"), {
+          profesorId: user.uid, claseId, tituloClase: clase?.titulo || "",
+          objetivo, detalle: document.getElementById("plan-detalle").value.trim(),
+          recursoUrl,
+          archivoBase64: planArchivoBase64 || null,
+          archivoNombre: planArchivoNombre || "",
+          creadoEn: serverTimestamp()
+        });
+        if (recursoUrl) {
+          await addDoc(collection(db, "documentos_google_drive"), {
+            titulo: `Plan: ${objetivo}`, url: recursoUrl, categoria: "Lesson Plans",
+            modo: "edit", creadoPor: user.email || user.uid, actualizadoEn: serverTimestamp()
+          });
+        }
+        e.target.reset();
+        planArchivoBase64 = null; planArchivoNombre = "";
+        document.getElementById("plan-archivo-info").textContent = "No file selected.";
+        document.getElementById("msg-planificacion").textContent = "Lesson plan saved (Base64 + Drive).";
+      });
+      onSnapshot(query(collection(db, "planificaciones"), where("profesorId", "==", user.uid)), (snap) => {
+        const cont = document.getElementById("lista-planificaciones");
+        cont.innerHTML = "";
+        snap.forEach((d) => {
+          const p = d.data();
+          const dlLink = p.archivoBase64 ? `<a href="${p.archivoBase64}" download="${escapeHTML(p.archivoNombre || "lesson-plan")}" class="underline text-emerald-800 font-semibold ml-2">⬇ ${escapeHTML(p.archivoNombre || "Base64 file")}</a>` : "";
+          const driveLink = p.recursoUrl ? `<a href="${escapeHTML(p.recursoUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-yana-navy ml-2">Drive ↗</a>` : "";
+          cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(p.objetivo)} <span class="text-slate-500">(${escapeHTML(p.tituloClase || "")})</span>${dlLink}${driveLink}</p><p class="text-slate-700">${escapeHTML(p.detalle)}</p></div>`;
+        });
+      });
+
+      // Meet attendance
+      document.getElementById("btn-registrar-asist-sala").addEventListener("click", async () => {
+        const claseId = document.getElementById("sala-clase-select").value;
+        if (!claseId) return;
+        if (typeof entrarClaseFn === "function") await entrarClaseFn(claseId, "profesor");
+        else await setDoc(doc(db, "asistencias", `${claseId}_${user.uid}`), { claseId, usuarioId: user.uid, nombreUsuario: perfilDocente.nombre || user.email, rol: "profesor", estado: "a_tiempo", horaIngreso: serverTimestamp() }, { merge: true });
+        document.getElementById("msg-sala-meet").textContent = "Teacher attendance logged.";
+      });
+
+      // Attendance log per class
       document.getElementById("asist-clase-filtro").addEventListener("change", (e) => {
         if (unsubAsistLog) unsubAsistLog();
         const cid = e.target.value;
@@ -1409,17 +1825,15 @@
         if (!cid) return;
         unsubAsistLog = onSnapshot(query(collection(db, "asistencias"), where("claseId", "==", cid)), (snap) => {
           asistenciasClaseCache = [];
-          snap.forEach((d) => asistenciasClaseCache.push(d.data()));
+          let profTxt = "No teacher check-in.";
+          snap.forEach((d) => {
+            const a = d.data();
+            asistenciasClaseCache.push(a);
+            if (a.rol === "profesor") profTxt = `Teacher: ${escapeHTML(a.nombreUsuario || a.usuarioId)} (${escapeHTML(a.estado)})`;
+          });
+          document.getElementById("asistencia-profesor").textContent = profTxt;
           renderTablaAsistenciaEstudiantes();
         });
-      });
-
-      document.getElementById("btn-registrar-asist-sala").addEventListener("click", async () => {
-        const claseId = document.getElementById("sala-clase-select").value;
-        if (!claseId) return;
-        if (typeof entrarClaseFn === "function") await entrarClaseFn(claseId, "profesor");
-        else await setDoc(doc(db, "asistencias", `${claseId}_${user.uid}`), { claseId, usuarioId: user.uid, rol: "profesor", estado: "a_tiempo", horaIngreso: serverTimestamp() }, { merge: true });
-        document.getElementById("msg-sala-meet").textContent = "Teacher attendance logged.";
       });
 
       // Grades
@@ -1427,173 +1841,203 @@
         e.preventDefault();
         const estId = document.getElementById("cal-estudiante").value;
         const est = estudiantesCache.find((x) => x.id === estId);
+        const claseId = document.getElementById("cal-clase").value || null;
+        const clase = clasesCache.find((c) => c.id === claseId);
         await addDoc(collection(db, "calificaciones"), {
-          profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
+          profesorId: user.uid, profesorEmail: user.email || "",
+          estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "",
+          claseId, tituloClase: clase?.titulo || "General",
           actividad: document.getElementById("cal-actividad").value.trim(),
           nota: Number(document.getElementById("cal-nota").value),
-          observacion: document.getElementById("cal-observacion").value.trim(), creadoEn: serverTimestamp()
+          observacion: document.getElementById("cal-observacion").value.trim(),
+          creadoEn: serverTimestamp()
         });
         e.target.reset();
-        document.getElementById("msg-calificacion").textContent = "Saved.";
+        document.getElementById("msg-calificacion").textContent = "Grade saved.";
       });
+
       onSnapshot(query(collection(db, "calificaciones"), where("profesorId", "==", user.uid)), (snap) => {
         calificacionesCache = [];
-        snap.forEach((d) => calificacionesCache.push(d.data()));
+        const tbody = document.getElementById("lista-calificaciones");
+        tbody.innerHTML = "";
+        snap.forEach((d) => {
+          const c = d.data();
+          calificacionesCache.push(c);
+          tbody.innerHTML += `<tr class="border-t"><td class="p-2.5 font-semibold">${escapeHTML(c.estudianteNombre)}</td><td class="p-2.5">${escapeHTML(c.tituloClase || "General")}</td><td class="p-2.5">${escapeHTML(c.actividad)}</td><td class="p-2.5 text-center font-bold text-yana-navy">${escapeHTML(String(c.nota))}</td><td class="p-2.5">${escapeHTML(c.observacion || "")}</td></tr>`;
+        });
         renderMatrizCalificaciones();
       });
+
       document.getElementById("btn-guardar-matriz-admin").addEventListener("click", async () => {
-        await setDoc(doc(db, "matrices_calificaciones", user.uid), { profesorId: user.uid, ediciones: matrizEdiciones, actualizadoEn: serverTimestamp() }, { merge: true });
-        document.getElementById("msg-matriz-admin").textContent = "Matrix synced.";
+        await setDoc(doc(db, "matrices_calificaciones", user.uid), {
+          profesorId: user.uid, profesorEmail: user.email || "",
+          ediciones: matrizEdiciones, actualizadoEn: serverTimestamp()
+        }, { merge: true });
+        document.getElementById("msg-matriz-admin").textContent = "Matrix synced with Admin.";
       });
 
-      // Gemini AI + audio/video recommendations (Point 8)
-      document.getElementById("btn-generar-ia").addEventListener("click", async () => {
-        const apiKey = obtenerGeminiKey();
-        const tema = document.getElementById("ia-tema").value.trim();
-        if (!apiKey || !tema) { document.getElementById("estado-ia").textContent = "Save API Key and topic."; return; }
-        document.getElementById("estado-ia").textContent = "Generating...";
-        const prompt = `Create ${document.getElementById("ia-tipo").value} for ${document.getElementById("ia-idioma").value} ${document.getElementById("ia-nivel").value} on "${tema}". ${document.getElementById("ia-extra").value}. Include Gemini recommendations for voice/audio, AI video scenes, and visual images.`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      document.getElementById("form-drive-sheet").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const urlOriginal = document.getElementById("drive-url").value.trim();
+        const titulo = document.getElementById("drive-titulo").value.trim() || "Faculty Sheet";
+        const urlEmbed = convertirDriveEmbed(urlOriginal);
+        await addDoc(collection(db, "planillas_drive_admin"), {
+          profesorId: user.uid, profesorEmail: user.email || "",
+          titulo, urlOriginal, urlEmbed, estadoAdmin: "synced", creadoEn: serverTimestamp()
         });
-        const data = await res.json();
-        document.getElementById("ia-resultado").value = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        if (!document.getElementById("ia-titulo-compartir").value) document.getElementById("ia-titulo-compartir").value = tema;
-        document.getElementById("estado-ia").textContent = "Done.";
+        await addDoc(collection(db, "documentos_google_drive"), {
+          titulo, url: urlOriginal, categoria: "Faculty Sheets", modo: "edit",
+          creadoPor: user.email || user.uid, actualizadoEn: serverTimestamp()
+        });
+        document.getElementById("iframe-google-drive").src = urlEmbed;
+        document.getElementById("drive-estado-actual").textContent = `Loaded: ${titulo}`;
+        const ext = document.getElementById("drive-enlace-externo"); ext.href = urlOriginal; ext.classList.remove("hidden");
+        document.getElementById("msg-drive-sheet").textContent = "Sheet loaded & synced to Admin.";
       });
 
+      // AI Library CRUD & Share
       document.getElementById("btn-guardar-ia-archivo")?.addEventListener("click", async () => {
         const editId = document.getElementById("ia-edit-id").value;
+        const titulo = document.getElementById("ia-titulo-compartir").value.trim() || document.getElementById("ia-tema").value.trim() || "AI Resource";
+        const contenido = document.getElementById("ia-resultado").value.trim();
+        if (!contenido) return;
         const payload = {
-          profesorId: user.uid, titulo: document.getElementById("ia-titulo-compartir").value.trim() || "AI Resource",
-          tipo: document.getElementById("ia-tipo").value, contenido: document.getElementById("ia-resultado").value.trim(), actualizadoEn: serverTimestamp()
+          profesorId: user.uid, titulo,
+          tipo: document.getElementById("ia-tipo").value,
+          idioma: document.getElementById("ia-idioma").value,
+          nivel: document.getElementById("ia-nivel").value,
+          contenido, actualizadoEn: serverTimestamp()
         };
         if (editId) await updateDoc(doc(db, "materiales_ia_docente", editId), payload);
-        else { const r = await addDoc(collection(db, "materiales_ia_docente"), { ...payload, creadoEn: serverTimestamp() }); document.getElementById("ia-edit-id").value = r.id; }
-        document.getElementById("msg-compartir").textContent = "Saved to AI library.";
+        else {
+          const refDoc = await addDoc(collection(db, "materiales_ia_docente"), { ...payload, creadoEn: serverTimestamp() });
+          document.getElementById("ia-edit-id").value = refDoc.id;
+        }
+        document.getElementById("msg-compartir").textContent = editId ? "AI file updated." : "AI file saved to library.";
       });
 
       onSnapshot(query(collection(db, "materiales_ia_docente"), where("profesorId", "==", user.uid)), (snap) => {
         materialesIACache = [];
-        const cont = document.getElementById("lista-ia-archivos");
-        cont.innerHTML = "";
-        snap.forEach((d) => {
-          const m = { id: d.id, ...d.data() }; materialesIACache.push(m);
-          const card = document.createElement("div");
-          card.className = "border bg-[#FAF7F0] rounded-2xl p-3 space-y-1";
-          card.innerHTML = `<div class="flex justify-between"><strong class="text-yana-navy">${escapeHTML(m.titulo)}</strong><button type="button" data-del class="text-rose-600 font-semibold">Delete</button></div><p class="font-mono text-[11px] line-clamp-3">${escapeHTML(m.contenido || "")}</p>`;
-          card.querySelector("[data-del]").addEventListener("click", () => deleteDoc(doc(db, "materiales_ia_docente", m.id)));
-          cont.appendChild(card);
-        });
+        snap.forEach((d) => materialesIACache.push({ id: d.id, ...d.data() }));
+        renderListaIAArchivos();
       });
 
       document.getElementById("btn-compartir-ia").addEventListener("click", async () => {
+        const titulo = document.getElementById("ia-titulo-compartir").value.trim() || document.getElementById("ia-tema").value.trim() || "AI Resource";
+        const contenido = document.getElementById("ia-resultado").value.trim();
+        if (!contenido) return;
         const payload = {
-          profesorId: user.uid, titulo: document.getElementById("ia-titulo-compartir").value.trim() || "AI Material",
-          tipo: document.getElementById("ia-tipo").value, contenido: document.getElementById("ia-resultado").value.trim(),
-          destino: "estudiantes", creadoEn: serverTimestamp()
+          profesorId: user.uid, titulo,
+          tipo: document.getElementById("ia-tipo").value,
+          idioma: document.getElementById("ia-idioma").value,
+          nivel: document.getElementById("ia-nivel").value,
+          destino: document.getElementById("ia-destino").value,
+          contenido, creadoEn: serverTimestamp()
         };
         if (typeof compartirMaterialConAlumnos === "function") await compartirMaterialConAlumnos(payload);
         else await addDoc(collection(db, "materiales"), payload);
-        document.getElementById("msg-compartir").textContent = "Published.";
+        document.getElementById("msg-compartir").textContent = "Material published to students.";
       });
 
-      // Materials & Monthly Motivation Videos (Point 7 & 8)
       document.getElementById("form-material-asignado").addEventListener("submit", async (e) => {
         e.preventDefault();
         await addDoc(collection(db, "materiales"), {
-          profesorId: user.uid, titulo: document.getElementById("mat-titulo").value.trim(),
-          formato: document.getElementById("mat-formato").value, url: document.getElementById("mat-url").value.trim(),
-          contenido: document.getElementById("mat-contenido").value.trim(), creadoEn: serverTimestamp()
+          profesorId: user.uid,
+          titulo: document.getElementById("mat-titulo").value.trim(),
+          claseId: document.getElementById("mat-clase").value || null,
+          estudianteId: document.getElementById("mat-estudiante").value || null,
+          formato: document.getElementById("mat-formato").value,
+          idioma: document.getElementById("mat-idioma").value,
+          nivel: document.getElementById("mat-nivel").value,
+          url: document.getElementById("mat-url").value.trim(),
+          contenido: document.getElementById("mat-contenido").value.trim(),
+          creadoEn: serverTimestamp()
         });
         e.target.reset();
-        document.getElementById("msg-material-asignado").textContent = "Published.";
+        document.getElementById("msg-material-asignado").textContent = "Material published.";
       });
+
       onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (snap) => {
+        materialesCache = [];
         const cont = document.getElementById("lista-materiales-prof");
         cont.innerHTML = "";
-        snap.forEach((d) => { const m = d.data(); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><strong>${escapeHTML(m.titulo)}</strong> ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" class="underline ml-2">Open ↗</a>` : ""}</div>`; });
-      });
-
-      document.getElementById("form-motivacion-mes").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        await addDoc(collection(db, "motivacion_mensual"), {
-          profesorId: user.uid, mes: document.getElementById("mot-mes").value,
-          titulo: document.getElementById("mot-titulo").value.trim(), url: document.getElementById("mot-url").value.trim(), creadoEn: serverTimestamp()
+        snap.forEach((d) => {
+          const m = d.data(); materialesCache.push(m);
+          cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(m.titulo)} <span class="text-slate-500">(${escapeHTML(m.nivel || "")})</span></p>${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="underline text-yana-navy">Open link ↗</a>` : ""}</div>`;
         });
-        e.target.reset();
-        document.getElementById("msg-motivacion-mes").textContent = "Monthly video published.";
-      });
-      onSnapshot(query(collection(db, "motivacion_mensual"), where("profesorId", "==", user.uid)), (snap) => {
-        const cont = document.getElementById("lista-motivacion-mes");
-        cont.innerHTML = "";
-        snap.forEach((d) => { const v = d.data(); const emb = convertirVideoEmbed(v.url); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3 space-y-1"><p class="font-bold text-yana-navy">${escapeHTML(v.mes)} · ${escapeHTML(v.titulo)}</p>${emb ? `<iframe src="${escapeHTML(emb)}" class="w-full h-36 rounded-xl" allowfullscreen></iframe>` : ""}</div>`; });
       });
 
-      // Practical Audio/Video Homework (Point 9)
+      // Homework CRUD
       document.getElementById("form-deber").addEventListener("submit", async (e) => {
         e.preventDefault();
         const editId = document.getElementById("deb-edit-id").value;
+        const claseId = document.getElementById("deb-clase").value || null;
+        const clase = clasesCache.find((c) => c.id === claseId);
         const estId = document.getElementById("deb-estudiante").value || null;
         const est = estudiantesCache.find((x) => x.id === estId);
         const payload = {
           profesorId: user.uid, titulo: document.getElementById("deb-titulo").value.trim(),
+          claseId, tituloClase: clase?.titulo || "General",
           estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "All",
-          tipoEntrega: document.getElementById("deb-entrega-tipo").value,
+          tipo: document.getElementById("deb-tipo").value,
           fechaLimite: document.getElementById("deb-fecha").value || null,
+          presentacionUrl: document.getElementById("deb-presentacion-url").value.trim(),
           instrucciones: document.getElementById("deb-instrucciones").value.trim(),
-          resultadoBase64: debResultadoBase64 || null, resultadoMime: debResultadoMime || "",
-          actualizadoEn: serverTimestamp()
+          preguntas: debPreguntasDraft, actualizadoEn: serverTimestamp()
         };
         if (editId) await updateDoc(doc(db, "deberes", editId), payload);
         else await addDoc(collection(db, "deberes"), { ...payload, creadoEn: serverTimestamp() });
-        document.getElementById("msg-deber").textContent = "Practical homework saved.";
+        document.getElementById("msg-deber").textContent = editId ? "Task updated." : "Task published.";
       });
+
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (snap) => {
         deberesCache = [];
         const cont = document.getElementById("lista-deberes");
         cont.innerHTML = "";
         snap.forEach((d) => {
           const deb = { id: d.id, ...d.data() }; deberesCache.push(deb);
-          const media = deb.resultadoBase64
-            ? (deb.resultadoMime?.startsWith("video/") ? `<video controls src="${deb.resultadoBase64}" class="w-full max-h-40 rounded-xl"></video>` : `<audio controls src="${deb.resultadoBase64}" class="w-full h-8"></audio>`)
-            : "";
-          cont.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2"><p class="font-bold text-yana-navy">${escapeHTML(deb.titulo)} · <span class="text-slate-600">${escapeHTML(deb.tipoEntrega || "audio")}</span></p><p>${escapeHTML(deb.instrucciones)}</p>${media}</div>`;
+          const slideEmbed = convertirSlidesEmbed(deb.presentacionUrl);
+          const card = document.createElement("div");
+          card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+          card.innerHTML = `<div class="flex justify-between gap-2"><div><p class="font-bold text-yana-navy text-sm">${escapeHTML(deb.titulo)}</p><p class="text-slate-600">${escapeHTML(deb.tipo || "deber")} · ${(deb.preguntas || []).length} quiz Qs</p></div><div class="flex gap-1.5"><button type="button" data-edit class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Edit</button><button type="button" data-del class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button></div></div><p class="text-slate-700">${escapeHTML(deb.instrucciones)}</p>${slideEmbed ? `<iframe src="${escapeHTML(slideEmbed)}" class="w-full h-44 rounded-xl border bg-white" allowfullscreen></iframe>` : ""}`;
+          card.querySelector("[data-edit]").addEventListener("click", () => {
+            document.getElementById("deb-edit-id").value = deb.id;
+            document.getElementById("deb-titulo").value = deb.titulo || "";
+            document.getElementById("deb-tipo").value = deb.tipo || "deber";
+            document.getElementById("deb-fecha").value = deb.fechaLimite || "";
+            document.getElementById("deb-presentacion-url").value = deb.presentacionUrl || "";
+            document.getElementById("deb-instrucciones").value = deb.instrucciones || "";
+            debPreguntasDraft = Array.isArray(deb.preguntas) ? JSON.parse(JSON.stringify(deb.preguntas)) : [];
+            renderDebPreguntasEditor();
+          });
+          card.querySelector("[data-del]").addEventListener("click", () => deleteDoc(doc(db, "deberes", deb.id)));
+          cont.appendChild(card);
         });
       });
 
-      // Alliances & commission links (Point 4)
-      document.getElementById("form-alianza").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const baseUrl = document.getElementById("ali-url").value.trim();
-        const inst = document.getElementById("ali-institucion").value.trim();
-        const pct = Number(document.getElementById("ali-porcentaje").value || 15);
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        const linkReferido = `${baseUrl}${sep}alliance=${encodeURIComponent(inst.toLowerCase().replace(/\s+/g, "-"))}&pct=${pct}`;
-        await addDoc(collection(db, "alianzas_referidos"), {
-          profesorId: user.uid, institucion: inst, linkReferido, porcentajeComision: pct, registros: 0, creadoEn: serverTimestamp()
+      // Institutional & admin tickets
+      onSnapshot(query(collection(db, "asignaciones_institucionales"), where("profesorId", "==", user.uid)), (snap) => {
+        const box = document.getElementById("bloque-institucional-rol");
+        if (!box) return;
+        box.innerHTML = "";
+        snap.forEach((d) => {
+          const a = d.data();
+          box.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 text-xs space-y-1"><p class="font-bold text-yana-navy">${escapeHTML(a.tipoActividad || "Institutional Activity")} · <span class="text-yana-gold">${escapeHTML(a.institucion || "")}</span></p><p class="text-slate-600">Period: <strong>${escapeHTML(a.fechaPeriodo || "-")}</strong></p><p class="text-slate-700">${escapeHTML(a.notasAcademicas || "")}</p></div>`;
         });
-        e.target.reset();
-        document.getElementById("msg-alianza").textContent = "Alliance link created.";
-      });
-      onSnapshot(query(collection(db, "alianzas_referidos"), where("profesorId", "==", user.uid)), (snap) => {
-        const cont = document.getElementById("lista-alianzas");
-        cont.innerHTML = "";
-        snap.forEach((d) => { const a = d.data(); cont.innerHTML += `<div class="border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1"><p class="font-bold text-yana-navy">${escapeHTML(a.institucion)} · <span class="text-emerald-700">${escapeHTML(String(a.porcentajeComision))}% institution share</span></p><p class="font-mono text-[11px] break-all">${escapeHTML(a.linkReferido)}</p><p class="text-slate-600">Registrations: <strong>${a.registros || 0}</strong></p></div>`; });
       });
 
-      // Admin requests
       onSnapshot(query(collection(db, "solicitudes_admin"), where("profesorId", "==", user.uid)), (snap) => {
         document.getElementById("count-admin-sync").textContent = String(snap.size);
         const cont = document.getElementById("lista-solicitudes-admin");
         cont.innerHTML = "";
         snap.forEach((d) => { const s = d.data(); cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3"><p class="font-bold text-yana-navy">${escapeHTML(s.tipo)}</p><p>${escapeHTML(s.mensaje)}</p></div>`; });
       });
+
       document.getElementById("form-solicitud-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
         await addDoc(collection(db, "solicitudes_admin"), {
-          profesorId: user.uid, tipo: document.getElementById("adm-tipo").value,
+          profesorId: user.uid, profesorEmail: user.email || "",
+          tipo: document.getElementById("adm-tipo").value,
           estudianteId: document.getElementById("adm-estudiante").value || null,
           mensaje: document.getElementById("adm-mensaje").value.trim(),
           evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(),
@@ -1603,6 +2047,129 @@
         document.getElementById("msg-solicitud-admin").textContent = "Sent.";
       });
     });
+	
+	// === HELPERS GLOBALES DE MODALES, COMPRESIÓN BASE64 Y EDITOR TIPO WORD ===
+window.cerrarModal = (id) => document.getElementById(id)?.classList.add("hidden");
+window.abrirModal = (id) => document.getElementById(id)?.classList.remove("hidden");
+window.fmtDoc = (cmd, val = null) => document.execCommand(cmd, false, val);
+window.insertarTablaWord = (id) => {
+  document.getElementById(id)?.focus();
+  document.execCommand("insertHTML", false, `<table border="1" style="border-collapse:collapse;width:100%;margin:6px 0;"><tr><td style="padding:6px;">Header 1</td><td style="padding:6px;">Header 2</td></tr><tr><td style="padding:6px;">Data</td><td style="padding:6px;">Data</td></tr></table>`);
+};
+window.insertarLinkWord = () => {
+  const url = prompt("Paste URL (https://...):");
+  if (url) document.execCommand("createLink", false, url);
+};
+
+// Compresión de imágenes antes de guardar en Base64 (para cuidar cuota gratuita de Firestore)
+async function comprimirImagenABase64(file, maxW = 900, quality = 0.72) {
+  if (!file) return null;
+  if (!file.type.startsWith("image/")) return archivoABase64(file);
+  const dataUrl = await archivoABase64(file);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.src = dataUrl;
+  });
+}
+
+// === PUNTO 3: PLATAFORMAS TOOLS & ALLIANCES (Solo links e íconos para docente) ===
+const TOOLS_PLATAFORMAS = [
+  { nombre: "British Council", icon: "🇬🇧", url: "https://learnenglish.britishcouncil.org/" },
+  { nombre: "Test English", icon: "📝", url: "https://test-english.com/" },
+  { nombre: "News in Levels", icon: "📰", url: "https://www.newsinlevels.com/" },
+  { nombre: "BBC Learning English", icon: "🎙️", url: "https://www.bbc.co.uk/learningenglish/" },
+  { nombre: "Games to Learn English", icon: "🎮", url: "https://www.gamestolearnenglish.com/" },
+  { nombre: "ESL Video", icon: "🎬", url: "https://www.eslvideo.com/" },
+  { nombre: "TED", icon: "💡", url: "https://www.ted.com/talks" },
+  { nombre: "Exam English", icon: "🎓", url: "https://www.examenglish.com/" },
+  { nombre: "Lingoclip", icon: "🎵", url: "https://lingoclip.com/" }
+];
+const gridTools = document.getElementById("grid-tools-docente");
+if (gridTools) {
+  gridTools.innerHTML = TOOLS_PLATAFORMAS.map((t) => `
+    <a href="${t.url}" target="_blank" rel="noopener noreferrer"
+       class="border border-yana-gold/50 bg-[#FAF7F0] hover:bg-[#efe2c4] rounded-2xl p-4 flex items-center justify-between gap-3 transition">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">${t.icon}</span>
+        <span class="font-bold text-yana-navy">${t.nombre}</span>
+      </div>
+      <span class="text-yana-navy font-semibold">Open ↗</span>
+    </a>`).join("");
+}
+
+// === PUNTO 7: TROFEOS 1-6 EN MODAL DE CALIFICACIÓN ===
+let trofeoSeleccionado = "1.jpeg";
+const TROFEOS_LIST = ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg", "5.jpeg", "6.jpeg"];
+function renderSelectorTrofeos() {
+  const grid = document.getElementById("mt-grid-trofeos");
+  if (!grid) return;
+  grid.innerHTML = TROFEOS_LIST.map((img) => `
+    <button type="button" data-trofeo="${img}"
+      class="border-2 rounded-xl overflow-hidden ${trofeoSeleccionado === img ? "border-[#D6AF5C] ring-2 ring-[#17294D]" : "border-slate-200"}">
+      <img src="../assets/trophies/${img}" alt="${img}" class="w-full h-20 object-cover" />
+    </button>`).join("");
+  grid.querySelectorAll("[data-trofeo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      trofeoSeleccionado = btn.dataset.trofeo;
+      renderSelectorTrofeos();
+    });
+  });
+}
+renderSelectorTrofeos();
+
+// Imagen inline optimizada dentro del editor tipo Word (Punto 5)
+document.getElementById("mw-img-inline")?.addEventListener("change", async (e) => {
+  const b64 = await comprimirImagenABase64(e.target.files?.[0], 800, 0.7);
+  if (b64) document.execCommand("insertImage", false, b64);
+});
+
+// Guardar reprogramación desde modal del calendario (Punto 4)
+document.getElementById("form-reprogramar-clase")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const claseId = document.getElementById("rep-clase-id").value;
+  const f = document.getElementById("rep-archivo").files?.[0];
+  const adjuntoBase64 = f ? await comprimirImagenABase64(f, 900, 0.7) : null;
+  const nuevaFecha = document.getElementById("rep-fecha").value;
+  const nuevoMeet = document.getElementById("rep-meet").value.trim();
+  const motivo = document.getElementById("rep-motivo").value.trim();
+  await updateDoc(doc(db, "clases", claseId), {
+    fechaHora: new Date(nuevaFecha),
+    meetUrl: nuevoMeet,
+    zoomUrl: nuevoMeet,
+    estado: "reprogramada",
+    reprogramacion: { motivo, adjuntoBase64, adjuntoNombre: f?.name || "", actualizadoEn: new Date().toISOString() },
+    actualizadoEn: serverTimestamp()
+  });
+  cerrarModal("modal-clase-cal");
+});
+
+// Guardar trofeo + frase + video mensual (Punto 7)
+document.getElementById("form-modal-trofeo")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!usuarioActual) return;
+  const estId = document.getElementById("mt-estudiante-id").value;
+  const claseId = document.getElementById("mt-clase-id").value;
+  await addDoc(collection(db, "calificaciones"), {
+    profesorId: usuarioActual.uid,
+    estudianteId: estId,
+    claseId: claseId || null,
+    fraseMotivadora: document.getElementById("mt-frase").value.trim(),
+    trofeoImagen: `../assets/trophies/${trofeoSeleccionado}`,
+    videoMensualUrl: document.getElementById("mt-video-mensual").value.trim(),
+    nota: Number(document.getElementById("mt-nota-numerica").value || 0) || null,
+    creadoEn: serverTimestamp()
+  });
+  cerrarModal("modal-trofeo-nota");
+});
+
   </script>
 </body>
 </html>
