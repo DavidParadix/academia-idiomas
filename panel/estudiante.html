@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Classroom - LIYA ACCENT METHOD ACADEMY</title>
+  <title>LIYA | Aula del Estudiante</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +100,54 @@
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
+
+    /* LIYA RESPONSIVE STUDENT EXPERIENCE */
+    :root { --liya-navy-deep:#06132d; --liya-navy-card:#0d2144; --liya-gold-bright:#e6bd68; }
+    html { scroll-behavior:smooth; }
+    body { min-width:320px; }
+    button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--yana-gold); outline-offset:3px; }
+    .liya-mobile-bottom-nav { display:none; }
+    .liya-mobile-bottom-nav button { min-width:0;display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cbd5e1;font-size:10px;font-weight:600;padding:7px 2px;border-radius:13px;transition:.2s ease; }
+    .liya-mobile-bottom-nav button .nav-icon { font-size:19px;line-height:1.1; }
+    .liya-mobile-bottom-nav button.active { color:var(--yana-gold); }
+    .liya-mobile-bottom-nav button.active .nav-icon { filter:drop-shadow(0 0 6px rgba(214,175,92,.6)); }
+    .liya-mobile-bottom-nav button.nav-main { flex:0 0 58px;width:58px;height:58px;margin-top:-25px;border:2px solid #f1d18a;border-radius:50%;background:linear-gradient(145deg,#f6d98e,#c89536);color:#102347;box-shadow:0 0 0 5px rgba(214,175,92,.13),0 8px 24px rgba(0,0,0,.35);font-size:22px; }
+    .liya-mobile-bottom-nav button.nav-main .nav-icon { font-size:25px; }
+    @media (max-width:767px) {
+      body { background:radial-gradient(ellipse at 85% 0%,#17335e 0%,#081832 42%,#040d20 100%) !important;color:#f8fafc !important;padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+      header { background:rgba(5,17,40,.97) !important;border-bottom:1px solid rgba(214,175,92,.65) !important;backdrop-filter:blur(16px); }
+      header > div:first-child { padding:10px 14px !important;min-height:65px; }
+      header img { width:43px !important;height:43px !important; }
+      header a span:first-child { font-size:11px !important; }
+      header nav { display:none !important; }
+      #btn-salir { padding:8px 11px !important;font-size:10px !important; }
+      main { padding:18px 13px 28px !important;gap:18px !important; }
+      main > section { gap:16px !important; }
+      #tab-dashboard > div:first-child { border-width:1px !important;border-radius:23px !important;padding:20px 17px !important;align-items:flex-start !important;background:linear-gradient(145deg,#102a55,#07152f 75%) !important;box-shadow:0 15px 34px rgba(0,0,0,.25) !important; }
+      #tab-dashboard > div:first-child > img { display:none !important; }
+      #tab-dashboard > div:first-child p { font-size:25px !important; }
+      #tab-dashboard > div:first-child h1 { font-size:19px !important; }
+      #tab-dashboard > div:first-child .pt-2 { display:grid !important;grid-template-columns:1fr 1fr; }
+      #btn-hero-accion-principal { grid-column:1 / -1; }
+      #box-journey-tracker { overflow:hidden; }
+      #box-journey-tracker > div:last-child { display:flex !important;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x mandatory; }
+      #box-journey-tracker > div:last-child > div { min-width:215px;scroll-snap-align:start; }
+      main .bg-white { background:linear-gradient(145deg,#10264a,#0a1a36) !important;color:#f8fafc !important;border-color:rgba(214,175,92,.48) !important;box-shadow:0 10px 24px rgba(0,0,0,.18); }
+      main .text-yana-navy { color:#f2d18a !important; }
+      main .text-slate-600,main .text-slate-700,main .text-slate-500 { color:#c4d0e2 !important; }
+      main .bg-\\[\\#FAF7F0\\],main .bg-\\[\\#efe2c4\\] { background:rgba(214,175,92,.12) !important;color:#f8e7bf !important;border-color:rgba(214,175,92,.4) !important; }
+      main input,main select,main textarea { background:#07162f !important;color:#f8fafc !important;border-color:rgba(214,175,92,.45) !important;font-size:14px !important; }
+      main input::placeholder,main textarea::placeholder { color:#94a3b8 !important; }
+      main .rounded-3xl { border-radius:21px !important; }
+      main .p-6,main .sm\\:p-7 { padding:17px !important; }
+      main .grid { gap:12px !important; }
+      #lista-clases-estudiante > div,#lista-deberes-estudiante > div,#lista-materiales > div { border-radius:17px !important; }
+      #yana-renewal-toast { left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none;padding:16px !important; }
+      #yana-translator-tooltip { display:none !important; }
+      .liya-mobile-bottom-nav { display:flex;align-items:center;justify-content:space-around;position:fixed;z-index:60;left:0;right:0;bottom:0;min-height:68px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:rgba(4,14,33,.97);border-top:1px solid rgba(214,175,92,.55);box-shadow:0 -12px 30px rgba(0,0,0,.28);backdrop-filter:blur(18px); }
+    }
+    @media (min-width:768px) { .liya-mobile-bottom-nav { display:none !important; }main { padding-top:30px;padding-bottom:42px; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
@@ -900,6 +948,16 @@
     </span>
   </footer>
 
+
+  <!-- Mobile app navigation: shown only on phones -->
+  <nav class="liya-mobile-bottom-nav" aria-label="Navegación principal">
+    <button type="button" data-tab="dashboard" class="active" aria-label="Inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+    <button type="button" data-tab="clases" aria-label="Cursos y clases"><span class="nav-icon">▤</span><span>Clases</span></button>
+    <button type="button" data-tab="deberes" class="nav-main" aria-label="Práctica y deberes"><span class="nav-icon">♛</span></button>
+    <button type="button" data-tab="progreso" aria-label="Progreso"><span class="nav-icon">▥</span><span>Progreso</span></button>
+    <button type="button" data-tab="soporte" aria-label="Perfil y pagos"><span class="nav-icon">♙</span><span>Perfil</span></button>
+  </nav>
+
   <script type="module">
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
@@ -1033,6 +1091,10 @@
           b.classList.add("text-slate-200");
         }
       });
+      document.querySelectorAll(".liya-mobile-bottom-nav [data-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === nombre);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.querySelectorAll("[data-tab]").forEach((el) => {
