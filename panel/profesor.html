@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher Portal - LIYA ACCENT METHOD</title>
+  <title>Panel Docente - LIYA ACCENT METHOD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1284,9 +1284,9 @@
 
     // Gemini Key & C1-C2 kit
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
-    const obtenerGeminiKey = () => (localStorage.getItem(GEMINI_STORAGE_KEY) || inputGeminiKey?.value || "").trim();
+    const obtenerGeminiKey = () => (inputGeminiKey?.value || "").trim();
     const refrescarGeminiBadge = () => { document.getElementById("estado-gemini-header").textContent = obtenerGeminiKey() ? "Active" : "Pending Key"; };
-    if (localStorage.getItem(GEMINI_STORAGE_KEY)) inputGeminiKey.value = localStorage.getItem(GEMINI_STORAGE_KEY);
+    if (inputGeminiKey) inputGeminiKey.value = "";
     refrescarGeminiBadge();
 
     document.getElementById("btn-cargar-ejemplo-c1c2")?.addEventListener("click", () => {
@@ -1336,7 +1336,7 @@
       document.getElementById("fichas-horarios-docente").innerHTML = `
         <div class="bg-[#FAF7F0] border rounded-xl p-3"><strong>Regular:</strong> ${escapeHTML(dispProf || "Not set")}</div>
         <div class="bg-[#FAF7F0] border rounded-xl p-3"><strong>Recovery:</strong> ${escapeHTML(recProf || "Not set")}</div>`;
-      const base = solo && estudiantesCache.some(esAsignado) ? estudiantesCache.filter(esAsignado) : estudiantesCache;
+      const base = solo ? estudiantesCache.filter(esAsignado) : estudiantesCache;
       const list = base.filter((e) => !term || [e.nombre, e.email, e.nivel, e.zonaHoraria].some((v) => String(v || "").toLowerCase().includes(term)));
       cont.innerHTML = list.length ? "" : `<p class="text-slate-500">No students found.</p>`;
       list.forEach((est) => {
@@ -1578,9 +1578,8 @@
     }
 
     // Firestore listeners
-    onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante")), (s) => { estudiantesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); });
+    // Los datos privados de estudiantes y diagnósticos se cargan dentro del contexto del docente autenticado.
     onSnapshot(collection(db, "planes_academia"), (s) => { planesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); });
-    onSnapshot(collection(db, "evaluaciones_diagnosticas"), (s) => { evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderDiagnosticas(); });
     onSnapshot(doc(db, "config_academia", "flags_docente"), (s) => {
       if (!s.exists()) return;
       configAdminFlags = s.data();
@@ -1597,6 +1596,15 @@
       if (!user) return;
       usuarioActual = user;
       document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
+      onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante"), where("docenteAsignadoId", "==", user.uid)), (s) => {
+        estudiantesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        refrescarSelectores();
+        renderCardsEstudiantes();
+      }, (err) => console.error("Error cargando estudiantes asignados:", err));
+      onSnapshot(query(collection(db, "evaluaciones_diagnosticas"), where("profesorId", "==", user.uid)), (s) => {
+        evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderDiagnosticas();
+      }, (err) => console.error("Error cargando diagnósticos del docente:", err));
       onSnapshot(doc(db, "usuarios", user.uid), (s) => { if (s.exists()) { perfilDocente = s.data(); renderCardsEstudiantes(); } });
       onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); });
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (s) => { evaluacionesDocenteCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderEvaluacionesDocente(); });
@@ -1633,7 +1641,7 @@
         e.preventDefault();
         const estId = document.getElementById("act-estudiante").value;
         const flujo = document.getElementById("act-estado-flujo").value;
-        await setDoc(doc(db, "usuarios", estId), { nivel: document.getElementById("act-nivel").value, idioma: document.getElementById("act-idioma").value, paqueteNombre: document.getElementById("act-paquete").value || undefined, estadoFlujo: flujo, estadoPago: flujo === "activo_pagado" ? "activo" : "pendiente", clasesHabilitadas: flujo === "activo_pagado", feedbackDiagnostico: document.getElementById("act-feedback").value.trim(), actualizadoEn: serverTimestamp() }, { merge: true });
+        await setDoc(doc(db, "usuarios", estId), { nivel: document.getElementById("act-nivel").value, idioma: document.getElementById("act-idioma").value, paqueteNombre: document.getElementById("act-paquete").value || null, estadoFlujo: flujo, estadoPago: flujo === "activo_pagado" ? "activo" : "pendiente", clasesHabilitadas: flujo === "activo_pagado", feedbackDiagnostico: document.getElementById("act-feedback").value.trim(), actualizadoEn: serverTimestamp() }, { merge: true });
         const evId = document.getElementById("act-eval-id").value;
         if (evId) await updateDoc(doc(db, "evaluaciones_diagnosticas", evId), { estado: "nivel_activado" });
         cerrarModal("modal-evaluar-free");
@@ -1642,7 +1650,7 @@
       document.getElementById("form-reprogramar-clase").addEventListener("submit", async (e) => {
         e.preventDefault();
         const id = document.getElementById("reprog-clase-id").value;
-        await updateDoc(doc(db, "clases", id), { fechaHora: new Date(document.getElementById("reprog-fecha").value), meetUrl: document.getElementById("reprog-meet").value.trim(), motivoReprogramacion: document.getElementById("reprog-motivo").value.trim(), adjuntoReprogramacionBase64: reprogArchivoBase64, estado: "completed", recuperada: true, actualizadoEn: serverTimestamp() });
+        await updateDoc(doc(db, "clases", id), { fechaHora: new Date(document.getElementById("reprog-fecha").value), meetUrl: document.getElementById("reprog-meet").value.trim(), motivoReprogramacion: document.getElementById("reprog-motivo").value.trim(), adjuntoReprogramacionBase64: reprogArchivoBase64, estado: "scheduled", estadoSesion: "Scheduled", recuperada: true, recuperacionPendiente: true, actualizadoEn: serverTimestamp() });
         cerrarModal("modal-calendario-clase");
       });
       document.getElementById("btn-marcar-no-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "no_cumplida" }); cerrarModal("modal-calendario-clase"); });
