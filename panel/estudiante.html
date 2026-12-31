@@ -214,6 +214,43 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
 @media(min-width:768px){body{background:#fffaf0!important;color:#172033!important}main{max-width:1240px}main h2{color:#10264b}}
 
   </style>
+<script>
+(function(){
+  var estado="inicial", mensajes=[];
+  function banner(){
+    var el=document.getElementById("liya-estado-conexion");
+    if(!el&&document.body){
+      el=document.createElement("div");el.id="liya-estado-conexion";
+      el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+      el.style.cssText="position:relative;z-index:40;padding:12px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
+      var msg=document.createElement("span");msg.id="liya-estado-mensaje";el.appendChild(msg);
+      var b=document.createElement("button");b.type="button";b.textContent="Reintentar / Retry";b.style.cssText="margin-left:12px;text-decoration:underline;font-weight:bold";b.onclick=function(){location.reload();};el.appendChild(b);
+      document.body.prepend(el);
+    }
+    return el;
+  }
+  function pintar(){
+    var el=banner();if(!el)return;
+    var msg=document.getElementById("liya-estado-mensaje");
+    if(mensajes.length){el.hidden=false;msg.textContent=mensajes.join(" | ");}
+    else if(estado==="listo"){el.hidden=true;}
+    else {el.hidden=false;msg.textContent=estado==="sesion"?"Sesión verificada. Cargando datos… / Loading data…":"Conectando con Firebase… / Connecting…";}
+  }
+  window.LIYACarga={
+    sesion:function(){estado="sesion";pintar();},
+    ok:function(){estado="listo";pintar();},
+    error:function(m){m=String(m||"Error desconocido");if(mensajes.indexOf(m)===-1){mensajes.push(m);if(mensajes.length>5)mensajes.shift();}pintar();}
+  };
+  document.addEventListener("DOMContentLoaded",pintar);
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target.tagName==="SCRIPT"&&e.target.type==="module")window.LIYACarga.error("No se cargó un módulo JavaScript. Revisa Console/Network y verifica la publicación de /js/.");
+    else if(e.message)window.LIYACarga.error("JavaScript: "+e.message);
+  },true);
+  window.addEventListener("unhandledrejection",function(e){var x=e.reason;window.LIYACarga.error((x&&x.code?x.code+" · ":"")+(x&&x.message?x.message:String(x)));});
+  setTimeout(function(){if(estado!=="listo"&&!mensajes.length)window.LIYACarga.error("La carga no terminó. Revisa conexión, archivos JS y reglas de Firestore (F12 > Console).");},35000);
+})();
+</script>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
@@ -780,8 +817,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[300px] flex flex-col">
-            <iframe id="alumno-meet-iframe" src="about:blank" allow="camera; microphone; fullscreen; display-capture"
-              class="w-full flex-1 min-h-[300px] bg-white"></iframe>
+            <div id="alumno-meet-iframe" class="w-full flex-1 min-h-[160px] bg-[#FAF7F0] text-yana-navy p-6 flex items-center justify-center font-semibold text-center">Google Meet opens in a new tab. / Google Meet se abre en una nueva pestaña.</div>
           </div>
           <div class="lg:col-span-4 bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
             <h4 class="text-xs font-bold uppercase text-yana-navy">My Class Notes</h4>
@@ -1022,7 +1058,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
   </nav>
 
   <script type="module">
+    import { enlaceClase, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
     import { auth, db } from "../js/firebase-config.js";
     import { entrarClaseYRegistrarAsistencia } from "../js/profesor.js";
     import { registrarTransferencia } from "../js/pagos.js";
@@ -1038,7 +1076,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       query,
       where,
       orderBy,
-      onSnapshot,
+
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -1065,7 +1103,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
     }
 
     function obtenerUrlReunion(clase = {}) {
-      return (clase.meetUrl || clase.zoomUrl || "").trim();
+      return enlaceClase(clase);
     }
 
     // Timezone helpers
@@ -1136,8 +1174,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       if (target && (!e.relatedTarget || !target.contains(e.relatedTarget))) tooltip.classList.remove("visible");
     });
 
-    protegerPanel(["estudiante", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+    const sesionPanel = await protegerPanel(["estudiante", "admin"]);
+    if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
 
     const tabs = document.querySelectorAll(".aula-tab");
     const secciones = document.querySelectorAll(".seccion-aula");
@@ -1248,6 +1287,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
     let usuarioActual = null;
     let materialesCache = [];
     let perfilActual = {};
+    let actualizarGrupoAlumnoPerfil = () => {};
     let docenteActual = null;
     let unsubDocente = null;
     let planesCatalogoCache = [...PLANES_BASE_LIYA];
@@ -1394,8 +1434,8 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         renderDocenteYHorarios(perfilActual);
         return;
       }
-      unsubDocente = onSnapshot(doc(db, "usuarios", docenteId), (snap) => {
-        docenteActual = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+      unsubDocente = onSnapshot(doc(db, "disponibilidad_docentes", docenteId), (snap) => {
+        docenteActual = snap.exists() ? { id: snap.id, ...snap.data(), nombre: snap.data().profesorNombre || snap.data().nombre, email: snap.data().profesorEmail || snap.data().email } : null;
         renderDocenteYHorarios(perfilActual);
       });
     }
@@ -1404,12 +1444,12 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       const select = document.getElementById("select-docente-solicitado");
       if (!select) return;
       try {
-        const snap = await getDocs(query(collection(db, "usuarios"), where("rol", "==", "docente")));
+        const snap = await getDocs(collection(db, "disponibilidad_docentes"));
         const opciones = [];
         snap.forEach((d) => {
           if (d.id !== docenteAsignadoId) {
             const data = d.data();
-            opciones.push({ id: d.id, nombre: data.nombre || data.email || d.id, tz: data.zonaHoraria || "" });
+            if (data.activo !== false) opciones.push({ id: d.id, nombre: data.profesorNombre || data.nombre || data.profesorEmail || data.email || "Teacher / Docente", tz: data.zonaHoraria || "" });
           }
         });
         if (!opciones.length) {
@@ -1498,12 +1538,15 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
     }
 
     function abrirSalaMeetAlumno(clase) {
-      if (!clase) return;
-      const urlReunion = obtenerUrlReunion(clase);
+      const urlReunion = clase && !claseCerrada(clase) ? obtenerUrlReunion(clase) : "";
+      if (!clase) { document.getElementById("alumno-sala-titulo").textContent = "No class selected / Sin clase"; } else {
       document.getElementById("alumno-sala-titulo").textContent = `${clase.titulo || "Live Class"} · ${clase.idioma || ""} ${clase.nivel || ""}`.trim();
-      document.getElementById("alumno-link-meet").href = urlReunion || "#";
-      const iframe = document.getElementById("alumno-meet-iframe");
-      if (urlReunion && !urlReunion.includes("meet.google.com")) iframe.src = urlReunion;
+      }
+      const link = document.getElementById("alumno-link-meet");
+      if (urlReunion) link.href = urlReunion; else link.removeAttribute("href");
+      link.setAttribute("aria-disabled", String(!urlReunion));
+      link.textContent = urlReunion ? "Open Google Meet ↗" : "Meet link pending / Enlace pendiente";
+
     }
 
     function renderMaterialesFiltrados() {
@@ -1532,8 +1575,8 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       usuarioActual = user;
 
       const userRef = doc(db, "usuarios", user.uid);
-      const snap = await getDoc(userRef);
-      const perfilInicial = snap.exists() ? snap.data() : {};
+      const perfilInicial = sesionPanel.perfil;
+      datosListos();
       perfilActual = perfilInicial;
       const nombreInicial = perfilInicial.nombre || user.email.split("@")[0];
       const idiomaInicial = perfilInicial.idioma || "Inglés";
@@ -1550,6 +1593,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         if (!uSnap.exists()) return;
         const prevDocId = perfilActual.docenteAsignadoId || "";
         perfilActual = uSnap.data();
+        actualizarGrupoAlumnoPerfil();
         const nom = perfilActual.nombre || user.email.split("@")[0];
         const idi = perfilActual.idioma || "Inglés";
         document.getElementById("nombre-usuario-top").textContent = nom;
@@ -1563,21 +1607,21 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         actualizarEstadoVisualPerfil(perfilActual, nom, idi);
       });
 
-      // Institutional / LIYA Purpose banner
-      onSnapshot(query(collection(db, "solicitudes_institucionales"), where("liyaPurpose.becaEstudianteUid", "==", user.uid)), (snap) => {
-        const box = document.getElementById("bloque-institucional-rol");
-        if (!box) return;
-        if (snap.empty) { box.innerHTML = ""; return; }
-        snap.forEach((d) => {
-          const s = d.data();
-          box.innerHTML = `
-            <div class="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy">
-              <p class="font-bold">LIYA Purpose · Sponsored Training (3 Months)</p>
-              <p>Institution: <strong>${escapeHTML(s.institucion || "")}</strong> · Status: <strong>${escapeHTML(s.liyaPurpose?.estadoApadrinamiento || "activo")}</strong></p>
-            </div>
-          `;
-        });
-      });
+      // Institutional sponsorship: display only the copy authorized in the student's own profile.
+      // The original institutional requests are admin-only.
+      const boxPurpose=document.getElementById("bloque-institucional-rol");
+      function renderPurposeAlumno(perfil){
+        if(!boxPurpose)return;
+        const p=perfil.liyaPurpose;
+        boxPurpose.replaceChildren();
+        if(!p)return;
+        const div=document.createElement("div");
+        div.className="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy";
+        div.textContent="LIYA Purpose · "+(p.institucion||"Sponsored Training")+" · "+(p.estadoApadrinamiento||"activo");
+        boxPurpose.appendChild(div);
+      }
+      renderPurposeAlumno(perfilActual);
+      onSnapshot(userRef,snap=>{if(snap.exists())renderPurposeAlumno(snap.data());});
 
       // Submit Teacher Change Request
       document.getElementById("form-solicitud-cambio-docente").addEventListener("submit", async (e) => {
@@ -1614,7 +1658,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         if (retorno) {
           const aviso = document.getElementById("aviso-pago");
           aviso.classList.remove("hidden");
-          aviso.textContent = retorno.aprobado ? "Payment approved!" : `Payment status: ${retorno.estadoTexto}`;
+          aviso.textContent = retorno.aprobado ? "Payment reported by provider. Pending administrator validation." : `Payment status: ${retorno.estadoTexto || "Pending validation"}`;
         }
       } catch (err) { console.error(err); }
 
@@ -1640,7 +1684,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         if (readingAns === "a") autoScore += 1;
 
         await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
-          estudianteId: user.uid, estudianteNombre: nombre, estudianteEmail: user.email,
+          estudianteId: user.uid, profesorId: perfilActual.docenteAsignadoId ?? null, estudianteNombre: nombre, estudianteEmail: user.email,
           idioma, objetivo, respuestasQuiz: { q1, q2, q3 }, respuestaListening: listeningAns,
           respuestaReading: readingAns, speakingTexto, speakingAudioBase64: audioDataUrl || null,
           puntajeObjetivoAuto: autoScore, maxPuntajeObjetivoAuto: 5, enviadoEn: serverTimestamp()
@@ -1704,55 +1748,70 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         }
       });
 
-      // Live classes
-      const qClases = query(collection(db, "clases"), where("idioma", "==", idioma), where("nivel", "==", nivel), orderBy("fechaHora", "asc"));
-      onSnapshot(qClases, (cSnap) => {
+      // Live classes: individual classes are selected by Auth UID.
+      // Groups require matching teacher, language and exact level; refresh when profile changes.
+      const clasesPersonales = new Map(), clasesGrupo = new Map();
+      let unsubGrupo = null, firmaGrupo = "", grupoError = "", personalError = "", seleccionadoId = "";
+      const fechaMs = c => c.fechaHora?.toMillis?.() ?? 0;
+      function renderClasesAlumno() {
         const cont = document.getElementById("lista-clases-estudiante");
-        cont.innerHTML = "";
-        if (cSnap.empty) {
-          cont.innerHTML = `<p class="text-xs text-slate-500">No live classes scheduled yet.</p>`;
-          document.getElementById("dash-proxima-clase").textContent = "No classes scheduled yet";
-          return;
+        cont.replaceChildren();
+        const clases = [...new Map([...clasesGrupo,...clasesPersonales]).values()]
+          .filter(c => !claseCerrada(c)).sort((a,b)=>fechaMs(a)-fechaMs(b));
+        const proximas = clases.filter(c => fechaMs(c)+(Number(c.duracionMinutos)||45)*60000 >= Date.now());
+        primeraClase = proximas[0] || null;
+        document.getElementById("dash-proxima-clase").textContent = primeraClase?.titulo || "No upcoming classes / Sin próximas clases";
+        document.getElementById("dash-fecha-clase").textContent = primeraClase?.fechaHora?.toDate?.().toLocaleString() || "—";
+        const actual = clases.find(c=>c.id===seleccionadoId) || primeraClase;
+        seleccionadoId = actual?.id || "";
+        abrirSalaMeetAlumno(actual);
+        if (personalError || grupoError) {
+          const p = document.createElement("p"); p.className="text-rose-800 font-semibold text-sm"; p.textContent = "Schedule could not be loaded / Error de horario: "+(personalError||grupoError); cont.append(p);
         }
-        cSnap.forEach((d, idx) => {
-          const c = { id: d.id, ...d.data() };
-          const fechaStr = c.fechaHora?.toDate ? c.fechaHora.toDate().toLocaleString() : "";
-          const urlReunion = obtenerUrlReunion(c);
-          if (idx === 0) {
-            primeraClase = c;
-            document.getElementById("dash-proxima-clase").textContent = c.titulo;
-            document.getElementById("dash-fecha-clase").textContent = fechaStr;
-            abrirSalaMeetAlumno(c);
-          }
+        if (!clases.length && !personalError && !grupoError) cont.textContent = "No live classes scheduled yet. / No hay clases programadas.";
+        for (const c of clases) {
+          const fecha = c.fechaHora?.toDate?.().toLocaleString() || "—";
+          const url = obtenerUrlReunion(c);
           const div = document.createElement("div");
           div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
-          div.innerHTML = `
-            <div><p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo)}</p><p class="text-xs text-slate-600">${escapeHTML(fechaStr)}</p></div>
-            <div class="flex gap-2">
-              <button type="button" data-sala class="bg-yana-navy text-white text-xs px-3.5 py-2 rounded-full font-semibold">Load Room</button>
-              <button type="button" data-entrar class="bg-yana-gold text-yana-navy text-xs px-4 py-2 rounded-full font-semibold">Join Class →</button>
-            </div>
-          `;
-          div.querySelector("[data-sala]").addEventListener("click", () => abrirSalaMeetAlumno(c));
-          div.querySelector("[data-entrar]").addEventListener("click", async () => {
-            abrirSalaMeetAlumno(c);
-            try {
-              if (typeof entrarClaseYRegistrarAsistencia === "function") {
-                const estado = await entrarClaseYRegistrarAsistencia(c.id);
-                alert(`Attendance logged (${estado}).`);
-              } else if (urlReunion) window.open(urlReunion, "_blank", "noopener,noreferrer");
-            } catch (err) { alert(err.message); }
+          div.innerHTML = `<div><p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo || "Class")}</p>
+          <p class="text-xs text-slate-700">${escapeHTML(fecha)} · ${escapeHTML(c.nivel || "")} · ${escapeHTML(c.duracionMinutos || 45)} min</p>
+          <p class="text-xs text-slate-700 whitespace-pre-wrap">${escapeHTML(c.temaClase || "")}</p>
+          <p class="text-xs font-semibold text-yana-navy">${url ? "Meet ready / Enlace listo" : "Meet pending / Enlace pendiente"}</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" data-sala class="bg-yana-navy text-white text-xs px-3.5 py-2 rounded-full font-semibold">Load Room</button>
+          <button type="button" data-entrar ${url ? "" : "disabled"} class="bg-yana-gold text-yana-navy text-xs px-4 py-2 rounded-full font-semibold disabled:opacity-60">${url ? "Join Class →" : "Pending Meet"}</button></div>`;
+          div.querySelector("[data-sala]").addEventListener("click",()=>{seleccionadoId=c.id; abrirSalaMeetAlumno(c);});
+          div.querySelector("[data-entrar]").addEventListener("click", async ()=>{
+            seleccionadoId=c.id; abrirSalaMeetAlumno(c);
+            try { await entrarClaseYRegistrarAsistencia(c.id); } catch(err) { alert(err.message); }
           });
-          cont.appendChild(div);
-        });
-      });
+          cont.append(div);
+        }
+      }
+      onSnapshot(query(collection(db,"clases"),where("estudianteId","==",user.uid)), snap=>{
+        personalError=""; clasesPersonales.clear(); snap.forEach(d=>clasesPersonales.set(d.id,{...d.data(),id:d.id})); renderClasesAlumno();
+      }, err=>{personalError=err.message; clasesPersonales.clear(); renderClasesAlumno();});
+      function actualizarGrupoAlumno() {
+        const p=perfilActual, f=[p.docenteAsignadoId||"",p.idioma||"Inglés",p.nivel||""].join("|");
+        if(f===firmaGrupo) return;
+        firmaGrupo=f; unsubGrupo?.(); unsubGrupo=null; clasesGrupo.clear(); grupoError="";
+        if(p.docenteAsignadoId && p.nivel && p.nivel!=="Por Evaluar") {
+          unsubGrupo=onSnapshot(query(collection(db,"clases"),where("estudianteId","==",null),where("profesorId","==",p.docenteAsignadoId),where("idioma","==",p.idioma||"Inglés"),where("nivel","==",p.nivel)),snap=>{
+            if(f!==firmaGrupo) return;
+            grupoError=""; clasesGrupo.clear(); snap.forEach(d=>clasesGrupo.set(d.id,{...d.data(),id:d.id})); renderClasesAlumno();
+          },err=>{if(f!==firmaGrupo) return; grupoError=err.message; clasesGrupo.clear(); renderClasesAlumno();});
+        }
+        renderClasesAlumno();
+      }
+      actualizarGrupoAlumnoPerfil = actualizarGrupoAlumno;
+      actualizarGrupoAlumno();
 
       // Materials
       onSnapshot(query(collection(db, "materiales"), where("visibleParaEstudiantes", "==", true)), (mSnap) => {
         const lista = [];
         mSnap.forEach((docM) => {
           const m = { id: docM.id, ...docM.data() };
-          if (m.estudianteId === user.uid || (!m.estudianteId && (!m.idioma || m.idioma === idioma) && (!m.nivel || m.nivel === nivel))) {
+          if (m.estudianteId === user.uid || (!m.estudianteId && (!m.idioma || m.idioma === (perfilActual.idioma || idioma)) && (!m.nivel || m.nivel === perfilActual.nivel))) {
             lista.push(m);
           }
         });
@@ -1806,7 +1865,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       });
 
       // Attendance
-      const qAsist = query(collection(db, "asistencias"), where("usuarioId", "==", user.uid), orderBy("horaIngreso", "desc"));
+      const qAsist = query(collection(db, "asistencias"), where("usuarioId", "==", user.uid));
       onSnapshot(qAsist, (aSnap) => {
         const ul = document.getElementById("lista-asistencias-estudiante");
         ul.innerHTML = "";
@@ -1815,7 +1874,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         const asistenciasCount = Number(perfilActual.sesionesConsumidas ?? perfilActual.sesionesUsadas) || aSnap.size;
         evaluarAlertaRenovacion(asistenciasCount, sesionesTotales, duracionMin);
         if (aSnap.empty) { ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`; return; }
-        aSnap.forEach((docA) => {
+        [...aSnap.docs].sort((x,y)=>(y.data().horaIngreso?.toMillis?.()||0)-(x.data().horaIngreso?.toMillis?.()||0)).forEach((docA) => {
           const a = docA.data();
           const hora = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "";
           const li = document.createElement("li");
@@ -1851,3 +1910,4 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
   </script>
 </body>
 </html>
+
