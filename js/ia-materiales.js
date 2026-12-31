@@ -1,13 +1,11 @@
 // js/ia-materiales.js
 import { auth, db } from "./firebase-config.js";
 import { API_BASE_URL } from "./api-config.js";
+import { consultaPanel, observarOrdenado } from "./panel-runtime.js?v=20261231.2";
 import {
   collection,
   addDoc,
-  query,
   where,
-  orderBy,
-  onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -145,14 +143,13 @@ export async function compartirMaterialConAlumnos({
 }
 
 export function observarMaterialesPorCurso(idioma, nivel, callback) {
-  const q = query(
+  const q = consultaPanel(
     collection(db, "materiales"),
     where("idioma", "==", idioma),
-    where("nivel", "==", nivel),
-    orderBy("creadoEn", "desc")
+    where("nivel", "==", nivel)
   );
 
-  return onSnapshot(q, (snapshot) => {
+  return observarOrdenado(q, "creadoEn", (snapshot) => {
     const lista = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
     callback(lista);
   });

@@ -10,7 +10,7 @@ import {
   collection,
   addDoc,
   doc,
-  updateDoc,
+  runTransaction,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -60,20 +60,35 @@ export async function registrarTransferencia({ monto, concepto, banco, referenci
   return pagoRef.id;
 }
 
+// Valida el registro y la cuenta en una misma transacción. No se procesa dinero
+// desde aquí: únicamente se registra la decisión administrativa tras verificarlo.
 export async function resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado) {
-  if (!["aprobado", "rechazado"].includes(nuevoEstado)) {
-    throw new Error("Estado de pago no válido.");
-  }
+  if (!auth.currentUser) throw new Error("Debes iniciar sesión.");
+  if (!["aprobado", "rechazado"].includes(nuevoEstado)) throw new Error("Estado de pago no válido.");
+  if (!pagoId || !estudianteId) throw new Error("El pago no tiene estudiante asociado.");
 
-  await updateDoc(doc(db, "pagos", pagoId), {
-    estado: nuevoEstado,
-    revisadoEn: serverTimestamp()
+  return runTransaction(db, async tx => {
+    const pagoRef = doc(db, "pagos", pagoId);
+    const pagoSnap = await tx.get(pagoRef);
+    if (!pagoSnap.exists()) throw new Error("El pago ya no existe.");
+    const pago = pagoSnap.data();
+    if (pago.estudianteId !== estudianteId) throw new Error("El estudiante del pago no coincide.");
+    if (pago.estado === nuevoEstado) return {estado:nuevoEstado, sinCambios:true};
+    if (pago.estado !== "pendiente") throw new Error("Este pago ya fue revisado. Actualiza el listado.");
+    let estudianteRef;
+    if (nuevoEstado === "aprobado") {
+      if (!Number.isFinite(Number(pago.monto)) || Number(pago.monto) <= 0) throw new Error("Monto no válido; revisa el registro.");
+      estudianteRef = doc(db,"usuarios",estudianteId);
+      const estudiante = await tx.get(estudianteRef);
+      if (!estudiante.exists() || estudiante.data().rol !== "estudiante") throw new Error("No existe el perfil del estudiante asociado.");
+    }
+    tx.update(pagoRef,{estado:nuevoEstado,revisadoEn:serverTimestamp(),revisadoPor:auth.currentUser.uid});
+    if (estudianteRef) tx.update(estudianteRef,{estadoPago:"activo",actualizadoEn:serverTimestamp()});
+    return {estado:nuevoEstado};
   });
+}
 
-  if (nuevoEstado === "aprobado") {
-    await updateDoc(doc(db, "usuarios", estudianteId), {
-      estadoPago: "activo",
-      actualizadoEn: serverTimestamp()
-    });
-  }
+// Compatibilidad con el administrador alternativo y llamadas antiguas.
+export function actualizarEstadoPago(pagoId, nuevoEstado, estudianteId) {
+  return resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado);
 }
