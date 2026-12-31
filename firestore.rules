@@ -1,0 +1,450 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estaLogueado() {
+      // La cuenta técnica no recibe los permisos genéricos de un alumno.
+      return request.auth != null &&
+        (!exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) ||
+         datosUsuario().get('rol', '') != 'payphone_backend');
+    }
+
+    function datosUsuario() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+
+    function tieneRol(rol) {
+      return request.auth != null && datosUsuario().rol == rol && datosUsuario().get('activo', true) == true && datosUsuario().get('suspendido', false) == false;
+    }
+
+   // Usuarios: el admin puede crear/editar/eliminar cualquier usuario;
+    // el estudiante puede crear su propio perfil inicial al registrarse.
+    // El docente solo actualiza datos académicos de sus estudiantes asignados.
+    // Las cuotas y la aprobación de pagos pertenecen a administración.
+    match /usuarios/{userId} {
+  allow read: if request.auth != null && (request.auth.uid == userId || tieneRol('admin') ||
+    (tieneRol('profesor') && resource.data.rol == 'estudiante' && resource.data.docenteAsignadoId == request.auth.uid));
+  allow create: if tieneRol('admin') || (
+    estaLogueado() && request.auth.uid == userId &&
+    request.resource.data.keys().hasOnly(['uid','nombre','email','telefono','rol','idioma','monedaPreferida','monedaEtiqueta','nivel','cursoInteres','estadoPago','aceptoTerminos','activo','creadoEn']) &&
+    request.resource.data.uid == request.auth.uid &&
+    request.resource.data.rol == 'estudiante' && request.resource.data.nivel == 'Por Evaluar' &&
+    request.resource.data.estadoPago == 'pendiente' && request.resource.data.activo == true
+  );
+  allow update: if tieneRol('admin') || (
+    tieneRol('profesor') && resource.data.rol == 'estudiante' &&
+    resource.data.docenteAsignadoId == request.auth.uid &&
+    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nivel','idioma','nivelActivadoPorDocente','feedbackDiagnostico','estadoFlujo','actualizadoEn']) &&
+    (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['estadoFlujo']) ||
+      (request.resource.data.estadoFlujo in ['habilitado_pago','bloqueado_pago'] &&
+       !(resource.data.get('estadoPago','pendiente') in ['activo','pagado','validado']) &&
+       resource.data.get('estadoFlujo','') != 'activo_pagado'))
+  ) || (
+    estaLogueado() && request.auth.uid == userId &&
+    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre','telefono','zonaHoraria','diasDisponibles','franjaHoraria','horasDetalle','horarioActualizadoEn','evaluacionCompletada','objetivoAprendizaje','solicitudCambioDocente','actualizadoEn','disponibilidadTexto','recuperacionTexto'])
+  );
+  allow delete: if tieneRol('admin');
+}
+    // Clases en vivo (Google Meet; conserva zoomUrl por compatibilidad).
+    match /clases/{claseId} {
+  allow read: if tieneRol('admin') ||
+    (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) ||
+    (tieneRol('estudiante') && (
+      resource.data.estudianteId == request.auth.uid ||
+      (resource.data.estudianteId == null &&
+       resource.data.profesorId == datosUsuario().get('docenteAsignadoId','') &&
+       resource.data.idioma == datosUsuario().get('idioma','Inglés') &&
+       resource.data.nivel == datosUsuario().get('nivel',''))
+    ));
+  allow create: if tieneRol('admin') ||
+    (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+  allow update: if tieneRol('admin') ||
+    (tieneRol('profesor') && resource.data.profesorId == request.auth.uid &&
+     request.resource.data.profesorId == request.auth.uid &&
+     request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+       'meetUrl','zoomUrl','plataforma','actualizadoEn','estado','estadoSesion','fechaHora',
+       'motivoReprogramacion','adjuntoReprogramacionBase64','recuperada','recuperacionPendiente',
+       'completadaPorTimer','feedback','temaClase','completadaEn'
+     ]));
+  allow delete: if tieneRol('admin') ||
+    (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+}
+
+    // Asistencia dual (profesor y estudiante)
+    // AJUSTE NECESARIO 2: Permitir que profesor/admin creen asistencias de estudiantes       //(justificación manual)
+    match /asistencias/{asistenciaId} {
+      allow read: if estaLogueado();
+      allow create: if estaLogueado() && (
+        request.resource.data.usuarioId == request.auth.uid ||
+        tieneRol('admin') ||
+        tieneRol('profesor')
+      );
+      allow update: if estaLogueado() && (
+        tieneRol('admin') ||
+        tieneRol('profesor') ||
+        (
+          resource.data.usuarioId == request.auth.uid &&
+          request.resource.data.usuarioId == resource.data.usuarioId &&
+          request.resource.data.rol == resource.data.rol &&
+          request.resource.data.estado == resource.data.estado
+        )
+      );
+      allow delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+    // Materiales compartidos (IA, guías, ejercicios, etc.)
+    match /materiales/{materialId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // PayPhone: cuenta técnica restringida a la confirmación de cobros.
+    function esBackendPayPhone() {
+      return tieneRol('payphone_backend') && datosUsuario().get('activo', false) == true;
+    }
+
+    match /payphone_intentos/{ref} {
+      allow read: if tieneRol('admin') || esBackendPayPhone();
+      allow create: if esBackendPayPhone() &&
+        ref.matches('LIYA-[a-f0-9]{32}') &&
+        request.resource.data.keys().hasOnly([
+          'clientTxId','estudianteId','estudianteEmail','estudianteNombre','concepto',
+          'montoCentavos','moneda','modo','estado','creadoEn','actualizadoEn'
+        ]) &&
+        request.resource.data.clientTxId == ref &&
+        request.resource.data.estudianteId is string &&
+        request.resource.data.estudianteEmail is string &&
+        request.resource.data.estudianteNombre is string &&
+        request.resource.data.concepto is string &&
+        request.resource.data.montoCentavos is int &&
+        request.resource.data.montoCentavos > 0 &&
+        request.resource.data.montoCentavos <= 1000000 &&
+        request.resource.data.moneda == 'USD' &&
+        request.resource.data.modo in ['test','production'] &&
+        request.resource.data.estado == 'preparando' &&
+        request.resource.data.creadoEn is timestamp &&
+        request.resource.data.actualizadoEn is timestamp;
+      allow update: if esBackendPayPhone() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'estado','paymentId','actualizadoEn','idTransaccionPayPhone','motivo','confirmadoEn'
+        ]) &&
+        request.resource.data.actualizadoEn is timestamp && (
+          (resource.data.estado == 'preparando' &&
+            request.resource.data.estado in ['preparado','error_preparacion']) ||
+          (resource.data.estado == 'preparado' &&
+            request.resource.data.estado == 'confirmando' &&
+            request.resource.data.idTransaccionPayPhone is int &&
+            request.resource.data.idTransaccionPayPhone > 0) ||
+          (resource.data.estado == 'confirmando' &&
+            request.resource.data.idTransaccionPayPhone == resource.data.idTransaccionPayPhone &&
+            (request.resource.data.estado in ['cancelado','revision'] ||
+              (request.resource.data.estado == 'verificado' &&
+                request.resource.data.confirmadoEn is timestamp))) ||
+          (resource.data.estado == 'verificado' &&
+            request.resource.data.idTransaccionPayPhone == resource.data.idTransaccionPayPhone &&
+            request.resource.data.confirmadoEn == resource.data.confirmadoEn &&
+            ((resource.data.modo == 'test' && request.resource.data.estado == 'prueba_confirmada') ||
+              (resource.data.modo == 'production' && request.resource.data.estado == 'confirmado')))
+        );
+      allow delete: if false;
+    }
+
+    function pagoPayPhoneVerificado(pagoId) {
+      let intento = getAfter(/databases/$(database)/documents/payphone_intentos/$(pagoId)).data;
+      let p = request.resource.data;
+      return p.keys().hasOnly([
+        'estudianteId','estudianteEmail','estudianteNombre','concepto','monto','montoCentavos',
+        'moneda','metodo','proveedor','clientTxId','referencia','idTransaccionPayPhone',
+        'estadoPayPhone','confirmadoEn','estado','creadoEn'
+      ]) &&
+        intento.estado == 'confirmado' && intento.modo == 'production' &&
+        intento.clientTxId == pagoId && p.clientTxId == pagoId &&
+        p.estudianteId == intento.estudianteId &&
+        p.estudianteEmail == intento.estudianteEmail &&
+        p.estudianteNombre == intento.estudianteNombre &&
+        p.concepto == intento.concepto &&
+        p.montoCentavos == intento.montoCentavos && p.monto == intento.montoCentavos / 100.0 &&
+        p.idTransaccionPayPhone == intento.idTransaccionPayPhone &&
+        p.confirmadoEn == intento.confirmadoEn &&
+        p.moneda == 'USD' && p.metodo == 'tarjeta' &&
+        p.proveedor == 'payphone' && p.estadoPayPhone == 'Approved' &&
+        p.estado == 'pendiente' && p.creadoEn is timestamp;
+    }
+
+    // Transferencias y PayPal mantienen la validación manual. La tarjeta
+    // PayPhone solo se registra después de la confirmación del servidor.
+    match /pagos/{pagoId} {
+      allow read: if tieneRol('admin') ||
+        (estaLogueado() && resource.data.estudianteId == request.auth.uid);
+      allow create: if (
+        tieneRol('estudiante') &&
+        request.resource.data.estudianteId == request.auth.uid &&
+        request.resource.data.estado == 'pendiente' &&
+        request.resource.data.metodo in ['transferencia','paypal'] &&
+        // Las referencias generadas por Cloudflare son exclusivas de PayPhone.
+        !pagoId.matches('LIYA-[a-f0-9]{32}') &&
+        (request.resource.data.monto is int || request.resource.data.monto is float) &&
+        request.resource.data.monto > 0 &&
+        !request.resource.data.keys().hasAny([
+          'proveedor','estadoPayPhone','idTransaccionPayPhone','clientTxId','confirmadoEn','montoCentavos'
+        ])
+      ) || (esBackendPayPhone() && pagoPayPhoneVerificado(pagoId));
+      allow update, delete: if tieneRol('admin');
+    }
+
+    // Mensajes desde el formulario público de Contacto
+    match /contactos/{contactoId} {
+      allow create: if true
+        && request.resource.data.nombre is string
+        && request.resource.data.email is string
+        && request.resource.data.mensaje is string;
+
+      allow read, update, delete: if tieneRol('admin');
+    }
+
+    // Horarios creados por la administradora
+    match /horarios/{horarioId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin');
+    }
+    // Planes
+    match /planes_academia/{planId} {
+    allow read: if estaLogueado();
+    allow create, update, delete: if request.auth != null
+    && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == "admin";
+   }
+    // Visitas institucionales
+    match /solicitudes_institucionales/{docId} {
+    allow create: if true;
+    allow read, update, delete: if request.auth != null
+    && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == "admin";
+   }
+
+     match /asignaciones_institucionales/{docId} {
+     allow read: if estaLogueado();
+     allow create, update, delete: if request.auth != null
+     && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == "admin";
+    }
+
+   // para google docs
+     // AJUSTE NECESARIO 3: Google Drive Hub (para que el docente también guarde y vea enlaces)
+    match /documentos_google_drive/{docId} {
+      allow read, create, update: if tieneRol('admin') || tieneRol('profesor');
+      allow delete: if tieneRol('admin');
+    }
+
+     // === REGLAS NUEVAS QUE FALTABAN ===
+
+    // 1. Disponibilidad horaria del docente
+    match /disponibilidad_docentes/{profId} {
+      allow read: if estaLogueado();
+      allow create, update: if tieneRol('admin') || (tieneRol('profesor') && request.auth.uid == profId);
+      allow delete: if tieneRol('admin');
+    }
+
+    // 2. Solicitudes de cambio de estudiante
+    match /solicitudes_cambio_estudiante/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid;
+      allow update, delete: if tieneRol('admin');
+    }
+
+    // 3. Evaluaciones diagnósticas (Placement)
+    match /evaluaciones_diagnosticas/{docId} {
+  allow read: if tieneRol('admin') || tieneRol('profesor') ||
+    (estaLogueado() && resource.data.estudianteId == request.auth.uid);
+  allow create: if tieneRol('admin') || tieneRol('profesor') ||
+    (tieneRol('estudiante') && docId == request.auth.uid &&
+     request.resource.data.estudianteId == request.auth.uid &&
+     request.resource.data.get('profesorId',null) == datosUsuario().get('docenteAsignadoId',null));
+  allow update: if tieneRol('admin') || tieneRol('profesor') ||
+    (tieneRol('estudiante') && docId == request.auth.uid &&
+     resource.data.estudianteId == request.auth.uid &&
+     request.resource.data.estudianteId == request.auth.uid &&
+     request.resource.data.get('profesorId',null) == datosUsuario().get('docenteAsignadoId',null) &&
+     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estudianteNombre','estudianteEmail','profesorId','idioma','objetivo','respuestasQuiz','respuestaListening','respuestaReading','speakingTexto','speakingAudioBase64','puntajeObjetivoAuto','maxPuntajeObjetivoAuto','enviadoEn']));
+  allow delete: if tieneRol('admin') || tieneRol('profesor');
+}
+
+    // 4. Evaluaciones creadas por el docente (Studio CRUD)
+    match /evaluaciones_docente/{docId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // 5. Planificaciones de clase (Base64 + enlace Drive)
+    match /planificaciones/{docId} {
+      allow read, create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // 6. Calificaciones individuales y matriz
+    match /calificaciones/{docId} {
+      allow read: if estaLogueado() && (
+        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
+      );
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    match /matrices_calificaciones/{profId} {
+      allow read: if estaLogueado();
+      allow create, update: if tieneRol('admin') || (tieneRol('profesor') && request.auth.uid == profId);
+      allow delete: if tieneRol('admin');
+    }
+
+    // 7. Planillas de Google Sheets/Drive enviadas al admin
+    match /planillas_drive_admin/{docId} {
+      allow read, create, update: if tieneRol('admin') || tieneRol('profesor');
+      allow delete: if tieneRol('admin');
+    }
+
+    // 8. Biblioteca de materiales generados con Gemini AI (editar / eliminar)
+    match /materiales_ia_docente/{docId} {
+      allow read, create, update, delete: if tieneRol('admin') || (
+        tieneRol('profesor') && (
+          resource == null || resource.data.profesorId == request.auth.uid || request.resource.data.profesorId == request.auth.uid
+        )
+      );
+    }
+
+    // 9. Deberes, cuestionarios y tareas
+    match /deberes/{docId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // 10. Tickets / solicitudes al administrador
+    match /solicitudes_admin/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid;
+      allow update, delete: if tieneRol('admin');
+    }
+
+    // 11. Clases asignadas por el administrador al docente
+    match /asignaciones_clases_admin/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create, delete: if tieneRol('admin');
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+    }
+
+    // 12. Notificaciones automáticas docente → admin (clase completada / feedback)
+    match /notificaciones_admin_docente/{docId} {
+      allow read: if tieneRol('admin') || tieneRol('profesor');
+      allow create: if tieneRol('admin') || tieneRol('profesor');
+      allow update, delete: if tieneRol('admin');
+    }
+
+        // Clases de recuperación por ausencia
+    match /recuperaciones/{recId} {
+      allow read: if estaLogueado() && (
+        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
+      );
+      allow create, update: if tieneRol('admin') || tieneRol('profesor');
+      allow delete: if tieneRol('admin');
+    }
+
+    // Planes semanales por estudiante
+    match /planes_semanales/{planId} {
+      allow read: if estaLogueado() && (
+        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
+      );
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // Retroalimentaciones post-clase + trofeos multinivel (1-6)
+    match /retroalimentaciones/{fbId} {
+      allow read: if estaLogueado() && (
+        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
+      );
+      allow create: if tieneRol('admin') || tieneRol('profesor');
+      allow update, delete: if tieneRol('admin');
+    }
+
+    // Videos motivacionales mensuales
+    match /motivacion_mensual/{vidId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // Enlaces de alianzas y comisión institucional
+    match /alianzas_referidos/{aliId} {
+      allow read, create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+        // Solo el ADMINISTRADOR puede ver y editar convenios y porcentajes de comisión
+    match /alianzas_comisiones_admin/{docId} {
+      allow read, create, update, delete: if tieneRol('admin');
+    }
+
+    // Configuración global activada por el administrador
+    // (ej: mostrarPromedio, habilitarCertificado, habilitarQuizzesDeberes)
+    match /configuracion_academia/{docId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin');
+    }
+
+    // Clases pregrabadas (Punto 6)
+    match /clases_pregrabadas/{docId} {
+      allow read: if estaLogueado();
+      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+    // Entregas de tareas y audios grabados por estudiantes (Puntos 2 y 10)
+    match /entregas_deberes/{docId} {
+      allow read: if estaLogueado() && (
+        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
+      );
+      allow create: if estaLogueado() && request.resource.data.estudianteId == request.auth.uid;
+      allow update: if tieneRol('admin') || tieneRol('profesor') || (
+        estaLogueado() && resource.data.estudianteId == request.auth.uid
+      );
+      allow delete: if tieneRol('admin') || tieneRol('profesor');
+    }
+
+        // === REGLA QUE FALTABA (usada en profesor.html) ===
+    // Solo el ADMINISTRADOR puede leer/escribir convenios y % de comisión
+    match /convenios_institucionales_admin/{docId} {
+      allow read, create, update, delete: if tieneRol('admin');
+    }
+     // Convenios institucionales y % de comisión (solo admin)
+
+    // Alianzas / comisiones legacy (si aún lees/escribes esa colección)
+
+    // Auditoría de cambios de docente (admin lectura/escritura, logueados crear)
+    match /cambios_docente/{docId} {
+      allow read: if tieneRol('admin') || tieneRol('profesor');
+      allow create: if estaLogueado();
+      allow update, delete: if tieneRol('admin');
+    }
+
+    // Nómina / liquidaciones docentes y permisos/vacaciones
+    match /liquidaciones_docentes/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create, update, delete: if tieneRol('admin');
+    }
+
+    match /permisos_docentes/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if estaLogueado() && (tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid));
+      allow update, delete: if tieneRol('admin');
+    }
+
+
+    // Colecciones efectivamente usadas por el panel docente.
+    match /pregrabadas/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+    }
+    match /evaluaciones_clase_word/{docId} {
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+    }
+    // Alias histórico; los paneles activos leen configuracion_academia/toggles_docente.
+    match /config_academia/{docId} {
+      allow read: if estaLogueado();
+      allow write: if tieneRol('admin');
+    }
+  }
+}
