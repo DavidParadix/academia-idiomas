@@ -160,6 +160,43 @@
 #liya-asignacion :focus-visible{outline:3px solid #9b6e24;outline-offset:2px}
 @media(max-width:600px){#liya-asignacion form{padding:15px}.liya-form-grid{grid-template-columns:1fr}.liya-form-grid input,.liya-form-grid select,.liya-form-grid textarea{font-size:16px}.liya-dialog-head h2{font-size:18px}}
 </style>
+<script>
+(function(){
+  var estado="inicial", mensajes=[];
+  function banner(){
+    var el=document.getElementById("liya-estado-conexion");
+    if(!el&&document.body){
+      el=document.createElement("div");el.id="liya-estado-conexion";
+      el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+      el.style.cssText="position:relative;z-index:40;padding:12px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
+      var msg=document.createElement("span");msg.id="liya-estado-mensaje";el.appendChild(msg);
+      var b=document.createElement("button");b.type="button";b.textContent="Reintentar / Retry";b.style.cssText="margin-left:12px;text-decoration:underline;font-weight:bold";b.onclick=function(){location.reload();};el.appendChild(b);
+      document.body.prepend(el);
+    }
+    return el;
+  }
+  function pintar(){
+    var el=banner();if(!el)return;
+    var msg=document.getElementById("liya-estado-mensaje");
+    if(mensajes.length){el.hidden=false;msg.textContent=mensajes.join(" | ");}
+    else if(estado==="listo"){el.hidden=true;}
+    else {el.hidden=false;msg.textContent=estado==="sesion"?"Sesión verificada. Cargando datos… / Loading data…":"Conectando con Firebase… / Connecting…";}
+  }
+  window.LIYACarga={
+    sesion:function(){estado="sesion";pintar();},
+    ok:function(){estado="listo";pintar();},
+    error:function(m){m=String(m||"Error desconocido");if(mensajes.indexOf(m)===-1){mensajes.push(m);if(mensajes.length>5)mensajes.shift();}pintar();}
+  };
+  document.addEventListener("DOMContentLoaded",pintar);
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target.tagName==="SCRIPT"&&e.target.type==="module")window.LIYACarga.error("No se cargó un módulo JavaScript. Revisa Console/Network y verifica la publicación de /js/.");
+    else if(e.message)window.LIYACarga.error("JavaScript: "+e.message);
+  },true);
+  window.addEventListener("unhandledrejection",function(e){var x=e.reason;window.LIYACarga.error((x&&x.code?x.code+" · ":"")+(x&&x.message?x.message:String(x)));});
+  setTimeout(function(){if(estado!=="listo"&&!mensajes.length)window.LIYACarga.error("La carga no terminó. Revisa conexión, archivos JS y reglas de Firestore (F12 > Console).");},35000);
+})();
+</script>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
@@ -320,22 +357,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Students</p>
-            <p id="stat-estudiantes" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p id="stat-estudiantes" class="text-3xl font-bold text-yana-navy mt-1">—</p>
             <p data-es="Cuentas de estudiantes registradas en la plataforma" class="text-xs text-slate-500 mt-1">Registered learner accounts</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Active Plans</p>
-            <p id="stat-planes-activos" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p id="stat-planes-activos" class="text-3xl font-bold text-yana-navy mt-1">—</p>
             <p data-es="Planes de entrenamiento y business configurados en el catálogo" class="text-xs text-slate-500 mt-1">Configured training &amp; business plans</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Pending Payments</p>
-            <p id="stat-pagos-pendientes" class="text-3xl font-bold text-rose-600 mt-1">0</p>
+            <p id="stat-pagos-pendientes" class="text-3xl font-bold text-rose-600 mt-1">—</p>
             <p data-es="Transferencias o pagos por adelantado pendientes de validación" class="text-xs text-slate-500 mt-1">Transfers or advance payments awaiting review</p>
           </div>
           <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm">
             <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Scheduled Classes</p>
-            <p id="stat-clases" class="text-3xl font-bold text-yana-navy mt-1">0</p>
+            <p id="stat-clases" class="text-3xl font-bold text-yana-navy mt-1">—</p>
             <p data-es="Sesiones en vivo programadas en el calendario" class="text-xs text-slate-500 mt-1">Live sessions scheduled on calendar</p>
           </div>
         </div>
@@ -1455,6 +1492,7 @@
   <script type="module">
     import { NIVELES_LIYA, seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
     import { auth, db } from "../js/firebase-config.js";
     import * as pagosMod from "../js/pagos.js";
     import * as profMod from "../js/profesor.js";
@@ -1476,7 +1514,7 @@
       query,
       where,
       orderBy,
-      onSnapshot,
+
       serverTimestamp,
       Timestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -1526,8 +1564,9 @@
       }
     });
 
-    protegerPanel(["admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+    const sesionPanel = await protegerPanel(["admin"]);
+    if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
 
     // Sidebar: desktop collapse is persisted; mobile uses an accessible off-canvas drawer.
     const sidebar = document.getElementById("sidebar-admin");
@@ -1598,11 +1637,7 @@
     languageButton?.addEventListener("click", () => applyInterfaceLanguage(interfaceLanguage === "en" ? "es" : "en"));
     applyInterfaceLanguage(interfaceLanguage);
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        document.getElementById("info-admin").textContent = `Administrator: ${user.email}`;
-      }
-    });
+    document.getElementById("info-admin").textContent = `Administrator: ${sesionPanel.user.email || sesionPanel.perfil.nombre || "Admin"}`;
 
     const secondaryApp = initializeApp(
       {
@@ -2147,6 +2182,7 @@
     // Para acentar usuario
 
        onSnapshot(collection(db, "usuarios"), (snap) => {
+      datosListos();
       listaUsuariosCache = [];
       Object.keys(mapaUsuarios).forEach((k) => delete mapaUsuarios[k]);
       snap.forEach((docSnap) => {
@@ -3908,16 +3944,9 @@
       }
     );
 	  
-  </script>
-<script type="module">
-  import { auth, db } from "../js/firebase-config.js"; // Ajusta la ruta según la página
-  import {
-    collection,
-    doc,
-    setDoc,
-    addDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  
+  // Auditoría y Google Drive comparten el contexto del panel autenticado.
+
 
   const ORIGENES_VALIDOS = new Set(["solicitud_alumno", "admin_directo"]);
 
@@ -4005,6 +4034,52 @@
     // =========================================================
     // Reemplaza el onSnapshot de documentos_google_drive por este:
     // Suscripción segura a documentos_google_drive (sin depender de índices ni orden de carga)
+  // Google Docs / Drive: mismo contexto, permisos de Google se mantienen.
+  let gdocActivo=null;
+  function urlGdoc(value) {
+    try { const u=new URL(value); return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&["docs.google.com","drive.google.com"].includes(u.hostname)?u:null; } catch{return null;}
+  }
+  function abrirVisorGdoc(d,modo) {
+    const u=urlGdoc(d.url);
+    if(!u){document.getElementById("msg-gdoc").textContent="URL de Google Docs/Drive inválida.";return;}
+    gdocActivo=d;
+    const original=u.href;
+    // Google puede bloquear la edición dentro de iframe; el enlace externo siempre está disponible.
+    const m=u.pathname.match(/^\/(document|spreadsheets|presentation)\/d\/([^/]+)/);
+    const f=u.pathname.match(/^\/file\/d\/([^/]+)/);
+    if(m)u.pathname="/"+m[1]+"/d/"+m[2]+(modo==="edit"?"/edit":"/preview");
+    else if(f)u.pathname="/file/d/"+f[1]+"/preview";
+    document.getElementById("visor-gdoc-titulo").textContent=d.titulo||"Google Drive";
+    document.getElementById("visor-gdoc-ext").href=original;
+    document.getElementById("iframe-gdoc").src=u.href;
+    document.getElementById("visor-gdoc-wrap").classList.remove("hidden");
+  }
+  function resetGdoc(){
+    document.getElementById("form-gdoc").reset();
+    document.getElementById("gdoc-id").value="";
+    document.getElementById("titulo-form-gdoc").textContent="Link & Save Google Doc / Drive File";
+    document.getElementById("btn-cancelar-gdoc").classList.add("hidden");
+  }
+  document.getElementById("btn-cancelar-gdoc").addEventListener("click",resetGdoc);
+  document.getElementById("btn-gdoc-mode-view").addEventListener("click",()=>{if(gdocActivo)abrirVisorGdoc(gdocActivo,"preview");});
+  document.getElementById("btn-gdoc-mode-edit").addEventListener("click",()=>{if(gdocActivo)abrirVisorGdoc(gdocActivo,"edit");});
+  document.getElementById("btn-gdoc-close-viewer").addEventListener("click",()=>{
+    document.getElementById("visor-gdoc-wrap").classList.add("hidden");document.getElementById("iframe-gdoc").src="about:blank";gdocActivo=null;
+  });
+  document.getElementById("form-gdoc").addEventListener("submit",async e=>{
+    e.preventDefault();const msg=document.getElementById("msg-gdoc");
+    const u=urlGdoc(document.getElementById("gdoc-url").value.trim());
+    const titulo=document.getElementById("gdoc-titulo").value.trim();
+    if(!u||!titulo){msg.textContent="Introduce título y URL HTTPS de Google Docs/Drive.";return;}
+    const payload={titulo,url:u.href,categoria:document.getElementById("gdoc-categoria").value,modo:document.getElementById("gdoc-modo").value,notas:document.getElementById("gdoc-notas").value.trim(),actualizadoEn:serverTimestamp()};
+    const id=document.getElementById("gdoc-id").value;
+    try{
+      if(id)await updateDoc(doc(db,"documentos_google_drive",id),payload);
+      else await addDoc(collection(db,"documentos_google_drive"),{...payload,creadoEn:serverTimestamp(),creadoPor:auth.currentUser.uid});
+      resetGdoc();msg.textContent="Documento guardado / Document saved.";
+    }catch(err){msg.textContent=err.message;}
+  });
+
     let unsubscribeGdocs = null;
 
     onAuthStateChanged(auth, (user) => {
@@ -4036,9 +4111,9 @@
             card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
             card.innerHTML = `
               <div class="space-y-1 min-w-0">
-                <p class="font-bold text-yana-navy text-sm truncate">${d.titulo || "Sin título"}</p>
-                <p class="text-slate-600">${d.categoria || "General"} · Default: <strong>${d.modo || "edit"}</strong></p>
-                ${d.notas ? `<p class="text-[11px] text-slate-500">${d.notas}</p>` : ""}
+                <p class="font-bold text-yana-navy text-sm truncate">${escClase(d.titulo || "Sin título")}</p>
+                <p class="text-slate-600">${escClase(d.categoria || "General")} · Default: <strong>${escClase(d.modo || "edit")}</strong></p>
+                ${d.notas ? `<p class="text-[11px] text-slate-500">${escClase(d.notas)}</p>` : ""}
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-gdoc-view class="bg-slate-700 hover:bg-slate-800 text-white px-3 py-1 rounded-full font-semibold">View</button>
