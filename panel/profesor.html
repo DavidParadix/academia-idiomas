@@ -1591,6 +1591,43 @@
       document.getElementById("btn-agregar-pregunta-deb").disabled = !configAdminFlags.quizDeberesActivo;
       document.getElementById("box-quiz-opcional-admin").classList.toggle("opacity-60", !configAdminFlags.quizDeberesActivo);
     }, () => {});
+    
+	    // Abrir modal de Nuevo Material (botón + New Material)
+    document.getElementById("btn-abrir-modal-material")?.addEventListener("click", () => {
+      document.getElementById("form-material-asignado").reset();
+      matFileBase64 = null;
+      matFileNombre = "";
+      document.getElementById("msg-material-asignado").textContent = "";
+      abrirModal("modal-material");
+    });
+
+    // Renderizar lista de materiales guardados en #lista-materiales-prof
+    function renderMaterialesProf() {
+      const cont = document.getElementById("lista-materiales-prof");
+      if (!cont) return;
+      cont.innerHTML = materialesCache.length ? "" : `<p class="text-slate-500">No materials published yet.</p>`;
+      materialesCache.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2";
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-yana-navy text-yana-gold uppercase">${escapeHTML(m.formato || "material")} · ${escapeHTML(m.nivel || "B1")}</span>
+              <p class="font-bold text-yana-navy text-sm mt-1">${escapeHTML(m.titulo || "Untitled")}</p>
+              <p class="text-slate-600">${escapeHTML(m.contenido || "")}</p>
+            </div>
+            <button type="button" data-del-mat class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="bg-yana-navy text-yana-gold font-semibold px-3 py-1 rounded-full">Open Link ↗</a>` : ""}
+            ${m.archivoBase64 ? `<a href="${m.archivoBase64}" download="${escapeHTML(m.archivoNombre || "material")}" class="bg-emerald-700 text-white font-semibold px-3 py-1 rounded-full">⬇ Download Offline</a>` : ""}
+          </div>`;
+        card.querySelector("[data-del-mat]").addEventListener("click", async () => {
+          await deleteDoc(doc(db, "materiales", m.id));
+        });
+        cont.appendChild(card);
+      });
+    }
 
     onAuthStateChanged(auth, (user) => {
       if (!user) return;
@@ -1605,6 +1642,10 @@
         evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderDiagnosticas();
       }, (err) => console.error("Error cargando diagnósticos del docente:", err));
+	        onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (s) => {
+        materialesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderMaterialesProf();
+      });
       onSnapshot(doc(db, "usuarios", user.uid), (s) => { if (s.exists()) { perfilDocente = s.data(); renderCardsEstudiantes(); } });
       onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); });
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (s) => { evaluacionesDocenteCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderEvaluacionesDocente(); });
