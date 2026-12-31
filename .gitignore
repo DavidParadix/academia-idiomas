@@ -1,0 +1,12 @@
+# Cloudflare Workers
+dist/
+.wrangler/
+
+# Variables privadas
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Dependencias
+node_modules/
