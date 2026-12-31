@@ -144,6 +144,22 @@
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
+<style>
+#liya-asignacion{border:2px solid #D6AF5C;border-radius:22px;width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:0;background:#fff;color:#17294D;box-shadow:0 24px 90px #06132d55;margin:auto;overflow:auto}
+#liya-asignacion::backdrop{background:#06132dbb}
+#liya-asignacion form{padding:24px}
+.liya-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid #d9c9a6;margin-bottom:18px}
+.liya-dialog-head h2{font-size:22px;font-weight:700}.liya-dialog-head p{font-size:13px;color:#43516a}.liya-dialog-head button{font-size:25px;line-height:1;background:#f2e5c9;border-radius:50%;width:36px;height:36px;flex-shrink:0}
+.liya-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.liya-form-grid label{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:13px;min-width:0}.liya-form-grid input,.liya-form-grid select,.liya-form-grid textarea{width:100%;background:#FAF7F0;border:1px solid #aab3c3;border-radius:10px;padding:10px;min-height:42px;font:inherit;font-weight:500;color:#17294D}
+.liya-form-grid small{font-weight:500;color:#43516a}.liya-span{grid-column:1/-1}.liya-dialog-note{background:#fff2d4;color:#5e4010;border:1px solid #D6AF5C;padding:10px;border-radius:10px;margin-top:14px;font-size:13px}
+.liya-dialog-error{color:#9f1239;font-size:13px;font-weight:600;margin:10px 0;white-space:pre-wrap}
+#liya-asignacion footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#liya-asignacion footer button{padding:11px 16px;border-radius:10px;font-size:14px;font-weight:700;background:#e9edf3;color:#17294D}
+#liya-asignacion footer button[type=submit]{background:#17294D;color:#fff}#liya-asignacion button:disabled{opacity:.6;cursor:wait}
+#liya-asignacion :focus-visible{outline:3px solid #9b6e24;outline-offset:2px}
+@media(max-width:600px){#liya-asignacion form{padding:15px}.liya-form-grid{grid-template-columns:1fr}.liya-form-grid input,.liya-form-grid select,.liya-form-grid textarea{font-size:16px}.liya-dialog-head h2{font-size:18px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
@@ -405,18 +421,7 @@
             </div>
             <div>
               <label data-es="Nivel asignado tras evaluación diagnóstica" class="block text-xs font-medium text-yana-navy mb-1">Assigned Level</label>
-              <select id="usr-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                <option value="A0"> Begginers</option>
-				<option value="A1">A1 Basic </option>
-				<option value="A2">A2 Intermediate </option>  
-                <option value="A3">A3 Advanced</option>
-                <option value="B1">B1 Basic </option>
-				<option value="B2">B2 Intermediate </option 
-                <option value="B3">B3 Advanced </option>
-                <option value="C1">C1 Basic </option>
-				<option value="C2">C2 Intermediate  </option>
-				<option value="C3">C3 Advanced </option>   
-              </select>
+              <select id="usr-nivel" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-sm focus:border-[#D6AF5C] focus:outline-none"><option value="" selected>Pending / Por evaluar</option><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic">B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
             </div>
             <div class="md:col-span-2">
               <label class="block text-xs font-medium text-yana-navy mb-1">Assigned Teacher (for Students)</label>
@@ -1217,6 +1222,7 @@
 	    </div>
 	
 	    <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" data-asignar-clase="horarios" class="bg-yana-gold text-yana-navy px-4 py-2 rounded-full font-bold">+ Assign Class / Asignar clase</button>
 	      <select id="cal-select-docente" class="bg-[#FAF7F0] border border-slate-300 rounded-full px-4 py-2 font-semibold text-yana-navy">
 	        <option value="">-- Choose teacher --</option>
 	      </select>
@@ -1313,6 +1319,7 @@
 	        <option value="completed">Completed</option>
 	        <option value="rescheduled">Rescheduled</option>
 	        <option value="cancelled">Cancelled</option>
+        <option value="no_cumplida">Missed / No cumplida</option>
 	      </select>
 	      <div class="flex gap-2">
 	        <button type="button" id="mcd-save" class="bg-yana-navy text-yana-gold px-5 py-2 rounded-full font-semibold">Save Class Changes</button>
@@ -1333,6 +1340,7 @@
             Scheduled Classes Across All Teachers
           </h2>
 
+          <button type="button" data-asignar-clase="clases" class="mb-4 bg-yana-navy text-white px-5 py-2.5 rounded-full font-semibold">+ Assign Class / Asignar clase</button>
           <div id="lista-clases-admin" class="space-y-2.5 text-xs">
             <p class="text-slate-500">Loading classes...</p>
           </div>
@@ -1420,7 +1428,32 @@
   <!-- =========================================================
        ADMIN PANEL SCRIPTS
   ========================================================== -->
+  <dialog id="liya-asignacion" aria-labelledby="liya-asignacion-titulo">
+    <form id="liya-form-clase">
+      <header class="liya-dialog-head">
+        <div><h2 id="liya-asignacion-titulo">Assign class / Asignar clase</h2><p>LIYA ACCENT METHOD · Google Meet</p></div>
+        <button type="button" id="liya-cerrar-clase" aria-label="Cerrar / Close">×</button>
+      </header>
+      <div class="liya-form-grid">
+        <label>Teacher / Docente <select id="liya-clase-profesor" required><option value="">Seleccionar / Select</option></select></label>
+        <label>Student / Estudiante <select id="liya-clase-estudiante" required><option value="">Seleccionar / Select</option></select></label>
+        <label>Language / Idioma <select id="liya-clase-idioma"><option value="Inglés">English / Inglés</option><option value="Español">Spanish / Español</option></select></label>
+        <label>Level / Nivel <select id="liya-clase-nivel" required><option value="" selected>Seleccionar / Select</option><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic">B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select></label>
+        <label>Date &amp; time / Fecha y hora <input id="liya-clase-fecha" type="datetime-local" required><small id="liya-clase-zona"></small></label>
+        <label>Duration / Duración (min) <input id="liya-clase-duracion" type="number" min="1" max="300" value="45" required></label>
+        <label>Session / Tipo <select id="liya-clase-tipo"><option value="Regular">Regular</option><option value="Free Trial">Free Trial / Prueba gratuita</option><option value="Recovery">Recovery / Recuperación</option><option value="Placement">Placement / Diagnóstico</option></select></label>
+        <label>Tolerance / Tolerancia (min) <input id="liya-clase-tolerancia" type="number" min="0" max="60" value="5" required></label>
+        <label class="liya-span">Class title / Título <input id="liya-clase-titulo" maxlength="160" required placeholder="Listening · Session 1"></label>
+        <label class="liya-span">Topics / Temas a tratar <textarea id="liya-clase-tema" rows="3" maxlength="2000" required placeholder="Pronunciation, vocabulary, speaking practice..."></textarea></label>
+      </div>
+      <p id="liya-clase-aviso" class="liya-dialog-note">El docente añadirá el enlace de Google Meet desde su panel. / Teacher will add the Meet link.</p>
+      <p id="liya-clase-error" role="status" aria-live="polite" class="liya-dialog-error"></p>
+      <footer><button type="button" id="liya-cancelar-clase">Cancel / Cancelar</button><button type="submit" id="liya-guardar-clase">Save class / Guardar clase</button></footer>
+    </form>
+  </dialog>
+
   <script type="module">
+    import { NIVELES_LIYA, seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { auth, db } from "../js/firebase-config.js";
     import * as pagosMod from "../js/pagos.js";
@@ -2130,6 +2163,7 @@
       renderizarSolicitudesCambioDocente();
       renderListaUsuarios();
       refrescarSelectorTzEstudiante();
+      if (document.getElementById("liya-asignacion").open) poblarAsignacionClase();
     });
 
 	
@@ -2389,6 +2423,7 @@
 
     function resetFormUsuario() {
       formUsuario.reset();
+      seleccionarNivel(document.getElementById("usr-nivel"), "");
       document.getElementById("usr-doc-id").value = "";
       document.getElementById("usr-docente-asignado").value = "";
       document.getElementById("usr-motivo-docente").value = "";
@@ -2570,7 +2605,7 @@
           document.getElementById("usr-telefono").value = u.telefono || "";
           document.getElementById("usr-rol").value = u.rol || "estudiante";
           document.getElementById("usr-idioma").value = u.idioma || "Inglés";
-          document.getElementById("usr-nivel").value = u.nivel || "A1";
+          seleccionarNivel(document.getElementById("usr-nivel"), u.nivel || "");
           document.getElementById("usr-docente-asignado").value = u.docenteAsignadoId || "";
           document.getElementById("usr-motivo-docente").value = "";
           document.getElementById("usr-plan-select").value = u.planId || u.planCodigo || "";
@@ -2800,7 +2835,7 @@
 	      tr.className = "hover:bg-[#FAF7F0]";
 	      tr.innerHTML = `
 	        <td class="p-3">
-	          <div class="font-bold text-yana-navy">${c.estudianteNombre || c.titulo || "Class"}</div>
+	          <div class="font-bold text-yana-navy">${escClase(c.estudianteNombre || c.titulo || "Class")}</div>
 	          <div class="text-[11px] text-slate-500">${c.codigoEstudiante || c.nivel || ""} · ${min} min</div>
 	        </td>
 	        <td class="p-3">
@@ -3036,6 +3071,107 @@
     // =========================================================
     // 3. SCHEDULES MANAGEMENT
     // =========================================================
+    // LIYA: asignación de una sesión concreta. No modifica el plan ni cuotas.
+    const escClase = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const dlgAsignar = document.getElementById("liya-asignacion");
+    const formAsignar = document.getElementById("liya-form-clase");
+    const campoClase = n => document.getElementById("liya-clase-" + n);
+    const uidClase = u => u.uid || u.id;
+    let claseEditando = null, guardandoClase = false;
+    function poblarAsignacionClase() {
+      for (const [campo,rol] of [["profesor","profesor"],["estudiante","estudiante"]]) {
+        const sel = campoClase(campo), prev = sel.value;
+        sel.replaceChildren(new Option("Seleccionar / Select",""));
+        if (rol === "estudiante") sel.append(new Option("Group by teacher & level / Grupo por docente y nivel","__grupo__"));
+        const users = listaUsuariosCache.filter(u => u.rol === rol && u.activo !== false && u.suspendido !== true && uidClase(u));
+        users.sort((x,y) => String(x.nombre||x.email||"").localeCompare(String(y.nombre||y.email||"")));
+        for (const u of users) sel.append(new Option((u.nombre || u.email || uidClase(u)) + (rol === "estudiante" && u.nivel ? " · "+u.nivel : ""),uidClase(u)));
+        sel.value = prev;
+      }
+    }
+    function abrirAsignacionClase(origen, clase = null) {
+      claseEditando = clase;
+      formAsignar.reset();
+      seleccionarNivel(campoClase("nivel"), "");
+      poblarAsignacionClase();
+      campoClase("error").textContent = "";
+      document.getElementById("liya-asignacion-titulo").textContent = clase ? "Edit class / Editar clase" : "Assign class / Asignar clase";
+      campoClase("zona").textContent = "Local time / Hora local: " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "local");
+      const siguiente = new Date(); siguiente.setMinutes(0,0,0); siguiente.setHours(siguiente.getHours()+1);
+      campoClase("profesor").value = clase?.profesorId || (origen === "horarios" ? selDoc.value : "");
+      campoClase("estudiante").value = clase ? clase.estudianteId || "__grupo__" : "";
+      campoClase("idioma").value = clase?.idioma || "Inglés";
+      seleccionarNivel(campoClase("nivel"), clase?.nivel || "");
+      campoClase("fecha").value = fechaInputLocal(clase?.fechaHora?.toDate?.() || siguiente);
+      campoClase("duracion").value = clase?.duracionMinutos ?? 45;
+      campoClase("tolerancia").value = clase?.toleranciaMinutos ?? 5;
+      if (clase?.tipoSesion && !Array.from(campoClase("tipo").options).some(o => o.value === clase.tipoSesion)) campoClase("tipo").append(new Option(clase.tipoSesion,clase.tipoSesion));
+      campoClase("tipo").value = clase?.tipoSesion || "Regular";
+      campoClase("titulo").value = clase?.titulo || "";
+      campoClase("tema").value = clase?.temaClase || clase?.titulo || "";
+      dlgAsignar.showModal();
+    }
+    document.querySelectorAll("[data-asignar-clase]").forEach(b => b.addEventListener("click", () => abrirAsignacionClase(b.dataset.asignarClase)));
+    for (const id of ["liya-cerrar-clase","liya-cancelar-clase"]) document.getElementById(id).addEventListener("click", () => { if (!guardandoClase) dlgAsignar.close(); });
+    dlgAsignar.addEventListener("cancel", e => { if (guardandoClase) e.preventDefault(); });
+    campoClase("estudiante").addEventListener("change", () => {
+      const u = mapaUsuarios[campoClase("estudiante").value];
+      if (!u) return;
+      if (u.docenteAsignadoId && [...campoClase("profesor").options].some(o => o.value === u.docenteAsignadoId)) campoClase("profesor").value = u.docenteAsignadoId;
+      if (["Inglés","Español"].includes(u.idioma)) campoClase("idioma").value = u.idioma;
+      if (NIVELES_LIYA.includes(u.nivel)) seleccionarNivel(campoClase("nivel"),u.nivel);
+      else seleccionarNivel(campoClase("nivel"),"");
+      campoClase("duracion").value = Number(u.duracionSesionMin || u.duracionMinutos || 45);
+    });
+    formAsignar.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (guardandoClase) return;
+      const errBox = campoClase("error");
+      errBox.textContent = "";
+      const prof = mapaUsuarios[campoClase("profesor").value];
+      const esGrupo = campoClase("estudiante").value === "__grupo__";
+      const est = esGrupo ? null : mapaUsuarios[campoClase("estudiante").value];
+      const nivel = campoClase("nivel").value;
+      const fecha = new Date(campoClase("fecha").value);
+      const titulo = campoClase("titulo").value.trim(), tema = campoClase("tema").value.trim();
+      const duracion = Number(campoClase("duracion").value), tolerancia = Number(campoClase("tolerancia").value);
+      if (!auth.currentUser || !prof || prof.rol !== "profesor" || prof.activo === false || (!esGrupo && (!est || est.rol !== "estudiante" || est.activo === false))) { errBox.textContent = "Seleccione un docente y estudiante activos. / Select active users."; return; }
+      if (!NIVELES_LIYA.includes(nivel) && !(claseEditando && nivel === claseEditando.nivel)) { errBox.textContent = "Seleccione un nivel LIYA. / Select a LIYA level."; return; }
+      if (!titulo || !tema || !Number.isFinite(fecha.getTime()) || !Number.isInteger(duracion) || duracion < 1 || duracion > 300 || !Number.isInteger(tolerancia) || tolerancia < 0 || tolerancia > 60) { errBox.textContent = "Revise fecha, duración, título y temas. / Check required fields."; return; }
+      if (!claseEditando && fecha <= new Date()) { errBox.textContent = "La nueva clase debe ser futura. / Choose a future date."; return; }
+      const cambioDoc = claseEditando && claseEditando.profesorId !== uidClase(prof);
+      if (est?.docenteAsignadoId && est.docenteAsignadoId !== uidClase(prof) && !confirm("El docente de esta clase es distinto al docente del perfil. No se cambiará el tutor permanente. / Different assigned teacher. Continue?")) return;
+      if (cambioDoc && !confirm("Cambiar docente elimina el enlace anterior de Meet. / Change teacher and reset Meet link?")) return;
+      const payload = {
+        profesorId: uidClase(prof), profesorNombre: prof.nombre || prof.email || "",
+        estudianteId: esGrupo ? null : uidClase(est), estudianteNombre: esGrupo ? "" : est.nombre || est.email || "",
+        idioma: campoClase("idioma").value, nivel, titulo, temaClase: tema,
+        fechaHora: Timestamp.fromDate(fecha), duracionMinutos: duracion, toleranciaMinutos: tolerancia,
+        tipoSesion: campoClase("tipo").value, plataforma: "google_meet",
+        zonaHoraria: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Guayaquil",
+        actualizadoEn: serverTimestamp()
+      };
+      payload.zonaHorariaAlumno = est?.zonaHoraria || "";
+      guardandoClase = true;
+      document.getElementById("liya-guardar-clase").disabled = true;
+      try {
+        if (claseEditando) {
+          if (cambioDoc) Object.assign(payload,{meetUrl:"",zoomUrl:""});
+          if (!claseCerrada(claseEditando) && claseEditando.fechaHora?.toMillis?.() !== fecha.getTime()) Object.assign(payload,{estado:"rescheduled",estadoSesion:"Scheduled"});
+          await updateDoc(doc(db,"clases",claseEditando.id),payload);
+        } else {
+          await addDoc(collection(db,"clases"),{...payload,meetUrl:"",zoomUrl:"",estado:"programada",estadoSesion:"Scheduled",creadoEn:serverTimestamp(),creadoPor:auth.currentUser.uid,origen:"admin"});
+        }
+        // Mostrar de inmediato la semana programada en calendario.
+        const inicio = getInicioSemana(0);
+        const dia = new Date(fecha.getFullYear(),fecha.getMonth(),fecha.getDate());
+        semanaOffset = Math.floor(Math.round((dia-inicio)/86400000)/7);
+        seleccionarDocenteCalendario(uidClase(prof),prof.nombre||prof.email);
+        dlgAsignar.close();
+      } catch (err) { errBox.textContent = "No se guardó / Save failed: " + err.message; }
+      finally { guardandoClase = false; document.getElementById("liya-guardar-clase").disabled = false; }
+    });
+
       const selDoc = document.getElementById("cal-select-docente");
 	  const chipsDoc = document.getElementById("cal-chips-docentes");
 	  const gridSemanal = document.getElementById("cal-grid-semanal");
@@ -3106,7 +3242,7 @@
 	    pintarChipsDocentes(docentesCache);
 	    document.getElementById("cal-docente-titulo").textContent = `Class calendar — ${nombre || id}`;
 	    if (unsubClasesCal) unsubClasesCal();
-	    if (!id) return;
+	    if (!id) { clasesDocente = []; renderCalendarioSemanal(); return; }
 	
 	    unsubClasesCal = onSnapshot(query(collection(db, "clases"), where("profesorId", "==", id)), (snap) => {
 	      clasesDocente = [];
@@ -3134,7 +3270,7 @@
 	      return f;
 	    });
 	
-	    const horas = Array.from({ length: 15 }, (_, i) => i + 7); // 07:00 a 21:00
+	    const horas = Array.from({ length: 24 }, (_, i) => i); // 00:00–23:00, zona local
 	    gridSemanal.innerHTML = "";
 	
 	    // Encabezado
@@ -3188,8 +3324,8 @@
 	          card.type = "button";
 	          card.className = `w-full text-left border rounded-xl p-1.5 leading-tight hover:brightness-95 transition ${color}`;
 	          card.innerHTML = `
-	            <div class="font-bold truncate">${c.estudianteNombre || c.titulo || "Class"}</div>
-	            <div class="text-[10px] opacity-85">${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${c.idioma || "Inglés"}</div>
+	            <div class="font-bold truncate">${escClase(c.estudianteNombre || c.titulo || "Class")}</div>
+	            <div class="text-[10px] opacity-85">${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${escClase(c.idioma || "Inglés")}</div>
 	          `;
 	          card.addEventListener("click", () => abrirModalDetallesClase(c));
 	          celda.appendChild(card);
@@ -3203,7 +3339,7 @@
 	  function abrirModalDetallesClase(c) {
 	    claseActual = c;
 	    const dt = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
-	    const meet = c.meetUrl || c.zoomUrl || "";
+	    const meet = enlaceClase(c);
 	
 	    document.getElementById("mcd-titulo").textContent = `Class details — ${c.titulo || c.estudianteNombre || "Class"}`;
 	    document.getElementById("mcd-horario-local").textContent = dt ? dt.toLocaleString() : "—";
@@ -3217,7 +3353,7 @@
 	    document.getElementById("mcd-open-link").href = meet || "#";
 	    document.getElementById("mcd-tema-input").value = c.temaClase || c.titulo || "";
 	    document.getElementById("mcd-feedback-input").value = c.feedback || "";
-	    document.getElementById("mcd-estado-select").value = c.estado || "programada";
+	    document.getElementById("mcd-estado-select").value = ["scheduled","programada"].includes(c.estado || "programada") ? "programada" : c.estado;
 	
 	    modalDet.classList.remove("hidden");
 	    modalDet.classList.add("flex");
@@ -3248,14 +3384,17 @@
 	  document.getElementById("mcd-save")?.addEventListener("click", async () => {
 	    if (!claseActual?.id) return;
 	    const meet = document.getElementById("mcd-meet-input").value.trim();
-	    await updateDoc(doc(db, "clases", claseActual.id), {
-	      meetUrl: meet,
-	      zoomUrl: meet,
+	    if (meet && !urlMeetValida(meet)) { alert("Enter a valid Google Meet link / Enlace de Google Meet válido."); return; }
+        const estado = document.getElementById("mcd-estado-select").value;
+        if (!estado) { alert("Select status / Seleccione estado."); return; }
+        const linkPatch = meet !== enlaceClase(claseActual) ? { meetUrl: urlMeetValida(meet), zoomUrl: urlMeetValida(meet) } : {};
+        try { await updateDoc(doc(db, "clases", claseActual.id), {
+          ...linkPatch,
 	      temaClase: document.getElementById("mcd-tema-input").value.trim(),
 	      feedback: document.getElementById("mcd-feedback-input").value.trim(),
-	      estado: document.getElementById("mcd-estado-select").value,
+	      estado, estadoSesion: ({programada:"Scheduled",completed:"Completed",rescheduled:"Scheduled",cancelled:"Cancelled",no_cumplida:"Missed"})[estado],
 	      actualizadoEn: serverTimestamp()
-	    });
+	    }); } catch (err) { alert(err.message); return; }
 	    modalDet.classList.add("hidden");
 	    modalDet.classList.remove("flex");
 	  });
@@ -3300,15 +3439,19 @@
         item.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2";
         item.innerHTML = `
           <div>
-            <p class="font-bold text-yana-navy text-sm">${c.titulo} <span class="text-xs text-yana-gold">[${c.idioma} ${c.nivel}]</span></p>
-            <p class="text-slate-600">Teacher: <strong>${docNombre}</strong> · ${fechaStr} ${c.horarioTexto ? `· (${c.horarioTexto})` : ""}</p>
+            <p class="font-bold text-yana-navy text-sm">${escClase(c.titulo)} <span class="text-xs text-yana-navy">[${escClase(c.idioma)} ${escClase(c.nivel)}]</span></p>
+            <p class="text-slate-700">${escClase(c.temaClase || "")}</p>
+            <p class="text-slate-700">${escClase(c.estudianteNombre || "Group / Grupo")} · ${escClase(c.estado || "programada")} · ${enlaceClase(c) ? "Meet ready / listo" : "Meet pending / pendiente"}</p>
+            <p class="text-slate-600">Teacher: <strong>${escClase(docNombre)}</strong> · ${fechaStr} ${c.horarioTexto ? `· (${escClase(c.horarioTexto)})` : ""}</p>
           </div>
-          <div class="flex gap-1.5">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-editar-clase type="button" class="bg-[#efe2c4] text-yana-navy px-3.5 py-1.5 rounded-full font-semibold">Edit / Editar</button>
             <button data-ver class="bg-yana-navy hover:bg-[#203868] text-white px-3.5 py-1.5 rounded-full font-semibold">View Attendance</button>
             <button data-del-clase class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-full font-semibold">Delete</button>
           </div>
         `;
 
+        item.querySelector("[data-editar-clase]").addEventListener("click", () => abrirAsignacionClase("clases", { ...c, id: docSnap.id }));
         item.querySelector("[data-ver]").addEventListener("click", () => {
           if (unsubAsist) unsubAsist();
           document.getElementById("detalle-asistencia-admin").classList.remove("hidden");
