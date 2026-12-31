@@ -1,80 +1,61 @@
-// js/pagos-tarjeta.js
-import { auth, db } from "./firebase-config.js";
-import { API_BASE_URL, FRONTEND_BASE_URL } from "./api-config.js";
-import {
-  collection,
-  addDoc,
-  doc,
-  updateDoc,
-  query,
-  where,
-  getDocs,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+// LIYA — cliente PayPhone para Cloudflare Workers. No crea pagos en Firestore.
+import { auth } from "./firebase-config.js";
 
-export async function iniciarPagoTarjeta({ monto, concepto }) {
-  const user = auth.currentUser;
-  if (!user) throw new Error("Debes iniciar sesión.");
-
-  const clientTxId = `tx_${user.uid.slice(0, 8)}_${Date.now()}`;
-
-  await addDoc(collection(db, "pagos"), {
-    estudianteId: user.uid,
-    estudianteEmail: user.email,
-    monto: Number(monto),
-    concepto: concepto.trim(),
-    metodo: "tarjeta",
-    clientTxId,
-    estado: "pendiente",
-    creadoEn: serverTimestamp()
-  });
-
-  const res = await fetch(`${API_BASE_URL}/api/payphone-init.php`, {
+const REF = /^LIYA-[a-f0-9]{32}$/;
+async function api(ruta, datos) {
+  const usuario = auth.currentUser;
+  if (!usuario) throw new Error("Inicia sesión / Sign in first.");
+  const response = await fetch("/api/payphone/" + ruta, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      monto: Number(monto),
-      concepto,
-      clientTxId,
-      responseUrl: `${FRONTEND_BASE_URL}/panel/estudiante.html`
-    })
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + await usuario.getIdToken() },
+    body: JSON.stringify(datos), cache: "no-store"
   });
+  let data;
+  try { data = await response.json(); }
+  catch { throw new Error("PayPhone no está disponible: comprueba el despliegue del Worker."); }
+  if (!response.ok || !data.ok) throw new Error(data.error || "No se pudo consultar PayPhone.");
+  return data;
+}
 
-  const data = await res.json();
-  if (!res.ok || !data.ok || !data.payWithCardUrl) {
-    throw new Error(data.error || "No se pudo abrir la pasarela de tarjeta.");
+export async function iniciarPagoTarjeta({ monto }) {
+  const data = await api("prepare", { importeMostrado: monto });
+  const checkout = new URL(data.checkoutUrl);
+  if (checkout.origin !== "https://pay.payphonetodoesposible.com") {
+    throw new Error("Enlace PayPhone no válido.");
   }
-
-  window.location.href = data.payWithCardUrl;
+  window.location.assign(checkout.href);
 }
 
 export async function verificarRetornoTarjeta() {
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("id");
-  const clientTxId = params.get("clientTxId");
-  const user = auth.currentUser;
-
-  if (!id || !clientTxId || !user) return null;
-
-  const res = await fetch(`${API_BASE_URL}/api/payphone-confirm.php`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id, clientTxId })
-  });
-
-  const data = await res.json();
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || "Error al verificar el pago.");
+  const url = new URL(window.location.href);
+  const retorno = url.searchParams.get("payphone");
+  const ref = url.searchParams.get("ref");
+  if (!retorno) return null;
+  const limpiar = () => {
+    url.searchParams.delete("payphone");
+    url.searchParams.delete("ref");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  };
+  if (retorno === "cancelled") {
+    limpiar();
+    return { mensaje: "Pago cancelado / Payment canceled. Si hubo un cargo, consulta con administración." };
   }
-
-  const q = query(collection(db, "pagos"), where("clientTxId", "==", clientTxId), where("estudianteId", "==", user.uid));
-  const snap = await getDocs(q);
-
-  // No se permite que un navegador del estudiante apruebe un pago o active su cuenta.
-  // El administrador verifica el pago pendiente, o un backend autenticado lo valida.
-  if (snap.empty) throw new Error("No se encontró un pago propio con esta referencia.");
-  // Mantener el pago pendiente; el estado verificado se muestra como información.
-  // Limpia los parámetros de la URL tras procesar
-  window.history.replaceState({}, document.title, window.location.pathname);
-  return data;
+  if (!REF.test(ref || "")) {
+    return { mensaje: "Retorno sin referencia válida. Consulta con administración si hubo un cargo." };
+  }
+  const d = await api("status", { ref });
+  const mensajes = {
+    confirmado: "Pago confirmado por PayPhone. Pendiente de validación de administración / Awaiting admin validation.",
+    prueba_confirmada: "Pago de PRUEBA confirmado. No se registra como pago real ni habilita clases.",
+    cancelado: "Pago cancelado por PayPhone / Payment canceled.",
+    error_preparacion: "No fue posible preparar el pago. Consulta a administración.",
+    revision: "El pago necesita revisión. No vuelvas a pagar hasta consultar con administración.",
+    verificado: "PayPhone confirmado; falta registrar el pago. Recarga esta página para consultar.",
+    confirmando: "Confirmación pendiente. Recarga para revisar; no vuelvas a pagar.",
+    preparado: "Pago pendiente de confirmación. Consulta con administración antes de volver a pagar.",
+    preparando: "Operación pendiente. Consulta antes de volver a pagar."
+  };
+  if (["confirmado", "prueba_confirmada", "cancelado"].includes(d.estado)) limpiar();
+  return { aprobado: d.estado === "confirmado" && d.modo === "production",
+    estado: d.estado, mensaje: (mensajes[d.estado] || "Operación pendiente de revisión.") + " Ref: " + ref };
 }
