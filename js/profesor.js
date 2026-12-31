@@ -1,5 +1,6 @@
 // js/profesor.js
 import { auth, db } from "./firebase-config.js";
+import { enlaceClase, claseCerrada, urlMeetValida } from "./liya-academico.js";
 import {
   collection,
   addDoc,
@@ -18,7 +19,7 @@ const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
 const GEMINI_MODEL = "gemini-2.5-flash";
 
 function resolverUrlMeet(datos = {}) {
-  return (datos.meetUrl || datos.zoomUrl || "").trim();
+  return urlMeetValida(datos.meetUrl) || urlMeetValida(datos.zoomUrl);
 }
 
 /**
@@ -33,10 +34,11 @@ export async function crearClaseGoogleMeet(datos) {
     throw new Error("Ingresa un enlace de Google Meet válido (https://meet.google.com/...).");
   }
 
-  const fechaProgramada = Timestamp.fromDate(new Date(datos.fechaHoraISO));
-  if (Number.isNaN(fechaProgramada.toMillis())) {
+  const fecha = new Date(datos.fechaHoraISO);
+  if (!Number.isFinite(fecha.getTime())) {
     throw new Error("Selecciona una fecha y hora válida para la clase.");
   }
+  const fechaProgramada = Timestamp.fromDate(fecha);
 
   const docRef = await addDoc(collection(db, "clases"), {
     titulo: datos.titulo.trim(),
@@ -83,7 +85,8 @@ export async function entrarClaseYRegistrarAsistencia(claseId) {
   const clase = claseSnap.data();
   const usuario = usuarioSnap.exists() ? usuarioSnap.data() : {};
   const rol = usuario.rol || "estudiante";
-  const urlReunion = clase.meetUrl || clase.zoomUrl;
+  const urlReunion = enlaceClase(clase);
+  if (claseCerrada(clase)) throw new Error("La clase está cerrada.");
 
   if (!urlReunion || !urlReunion.startsWith("http")) {
     throw new Error("Esta clase no tiene un enlace de Google Meet configurado.");
@@ -136,12 +139,11 @@ export async function entrarClaseYRegistrarAsistencia(claseId) {
 export function observarAsistenciaDeClase(claseId, callback) {
   const q = query(
     collection(db, "asistencias"),
-    where("claseId", "==", claseId),
-    orderBy("horaIngreso", "asc")
+    where("claseId", "==", claseId)
   );
 
   return onSnapshot(q, (snapshot) => {
-    const registros = snapshot.docs.map((d) => ({
+    const registros = [...snapshot.docs].sort((a,b)=>(a.data().horaIngreso?.toMillis?.()||0)-(b.data().horaIngreso?.toMillis?.()||0)).map((d) => ({
       id: d.id,
       ...d.data()
     }));

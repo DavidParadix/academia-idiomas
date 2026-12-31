@@ -67,31 +67,13 @@ export async function verificarRetornoTarjeta() {
     throw new Error(data.error || "Error al verificar el pago.");
   }
 
-  const q = query(collection(db, "pagos"), where("clientTxId", "==", clientTxId));
+  const q = query(collection(db, "pagos"), where("clientTxId", "==", clientTxId), where("estudianteId", "==", user.uid));
   const snap = await getDocs(q);
 
-  if (!snap.empty) {
-    const pagoDoc = snap.docs[0];
-    if (data.aprobado) {
-      await updateDoc(doc(db, "pagos", pagoDoc.id), {
-        estado: "aprobado",
-        payphoneId: id,
-        autorizacion: data.autorizacion || null,
-        confirmadoEn: serverTimestamp()
-      });
-      await updateDoc(doc(db, "usuarios", user.uid), {
-        estadoPago: "activo",
-        actualizadoEn: serverTimestamp()
-      });
-    } else {
-      await updateDoc(doc(db, "pagos", pagoDoc.id), {
-        estado: "rechazado",
-        payphoneId: id,
-        actualizadoEn: serverTimestamp()
-      });
-    }
-  }
-
+  // No se permite que un navegador del estudiante apruebe un pago o active su cuenta.
+  // El administrador verifica el pago pendiente, o un backend autenticado lo valida.
+  if (snap.empty) throw new Error("No se encontró un pago propio con esta referencia.");
+  // Mantener el pago pendiente; el estado verificado se muestra como información.
   // Limpia los parámetros de la URL tras procesar
   window.history.replaceState({}, document.title, window.location.pathname);
   return data;
