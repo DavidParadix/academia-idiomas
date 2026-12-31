@@ -162,13 +162,13 @@
 </style>
 <script>
 (function(){
-  var estado="inicial", mensajes=[];
+  var estado="inicial", mensajes=new Map(), consultas=new Map();
   function banner(){
     var el=document.getElementById("liya-estado-conexion");
     if(!el&&document.body){
       el=document.createElement("div");el.id="liya-estado-conexion";
       el.setAttribute("role","status");el.setAttribute("aria-live","polite");
-      el.style.cssText="position:relative;z-index:40;padding:12px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
+      el.style.cssText="position:relative;z-index:40;padding:10px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
       var msg=document.createElement("span");msg.id="liya-estado-mensaje";el.appendChild(msg);
       var b=document.createElement("button");b.type="button";b.textContent="Reintentar / Retry";b.style.cssText="margin-left:12px;text-decoration:underline;font-weight:bold";b.onclick=function(){location.reload();};el.appendChild(b);
       document.body.prepend(el);
@@ -178,14 +178,32 @@
   function pintar(){
     var el=banner();if(!el)return;
     var msg=document.getElementById("liya-estado-mensaje");
-    if(mensajes.length){el.hidden=false;msg.textContent=mensajes.join(" | ");}
-    else if(estado==="listo"){el.hidden=true;}
+    if(mensajes.size){el.hidden=false;msg.textContent=Array.from(mensajes.values()).slice(0,3).join(" | ")+(mensajes.size>3?" · Ver estado de sincronización / See sync status":"");}
+    else if(estado==="listo"){el.hidden=true;msg.textContent="";}
     else {el.hidden=false;msg.textContent=estado==="sesion"?"Sesión verificada. Cargando datos… / Loading data…":"Conectando con Firebase… / Connecting…";}
+    var lista=document.getElementById("liya-consultas"), resumen=document.getElementById("liya-resumen-sinc");
+    if(!lista||!resumen)return;
+    var items=Array.from(consultas.values());
+    var listas=items.filter(v=>v.tipo==="listo").length, errores=items.filter(v=>v.tipo==="error").length;
+    resumen.textContent=items.length?(listas+"/"+items.length+" actualizadas"+(errores?" · "+errores+" con error":"")):"Conectando…";
+    lista.replaceChildren();
+    for(var item of items){
+      var row=document.createElement("div");
+      row.className="border border-slate-200 rounded-xl p-3 flex flex-col gap-1";
+      var label=document.createElement("strong");label.className="text-yana-navy break-words";label.textContent=item.nombre;row.appendChild(label);
+      var info=document.createElement("span");
+      info.className=item.tipo==="error"?"text-rose-800 font-semibold":item.tipo==="listo"?"text-emerald-800 font-semibold":"text-amber-900";
+      info.textContent=item.tipo==="listo"?(item.cantidad+" registro(s) · "+(item.cantidad===0?"Sin datos":"Actualizado")):item.tipo==="cache"?(item.cantidad+" registro(s) en caché · esperando servidor"):item.tipo==="error"?item.detalle:"Cargando…";
+      row.appendChild(info);lista.appendChild(row);
+    }
   }
   window.LIYACarga={
     sesion:function(){estado="sesion";pintar();},
-    ok:function(){estado="listo";pintar();},
-    error:function(m){m=String(m||"Error desconocido");if(mensajes.indexOf(m)===-1){mensajes.push(m);if(mensajes.length>5)mensajes.shift();}pintar();}
+    ok:function(){estado="listo";mensajes.delete("timeout");pintar();},
+    error:function(m,clave){m=String(m||"Error desconocido").replace(/https?:\/\/\S+/g,"[ver enlace en consola]").slice(0,300);mensajes.set(clave||m,m);pintar();},
+    resuelto:function(clave){if(mensajes.delete(clave))pintar();},
+    estadoConsulta:function(clave,nombre,tipo,cantidad,detalle){consultas.set(clave,{nombre,tipo,cantidad,detalle});pintar();},
+    eliminarConsulta:function(clave){consultas.delete(clave);pintar();}
   };
   document.addEventListener("DOMContentLoaded",pintar);
   window.addEventListener("error",function(e){
@@ -193,7 +211,7 @@
     else if(e.message)window.LIYACarga.error("JavaScript: "+e.message);
   },true);
   window.addEventListener("unhandledrejection",function(e){var x=e.reason;window.LIYACarga.error((x&&x.code?x.code+" · ":"")+(x&&x.message?x.message:String(x)));});
-  setTimeout(function(){if(estado!=="listo"&&!mensajes.length)window.LIYACarga.error("La carga no terminó. Revisa conexión, archivos JS y reglas de Firestore (F12 > Console).");},35000);
+  setTimeout(function(){if(estado!=="listo"&&!mensajes.size)window.LIYACarga.error("La carga no terminó. Revisa conexión y reglas de Firestore (F12 > Console).","timeout");},35000);
 })();
 </script>
 
@@ -236,13 +254,13 @@
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <button id="btn-language" type="button" aria-label="Switch interface language" class="text-[11px] border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 px-3 py-2 rounded-full font-bold transition">EN / ES</button>
         <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
-          Teacher Changes: <strong id="count-cambios-docente">0</strong>
+          Teacher Changes: <strong id="count-cambios-docente">—</strong>
         </span>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
-          Institutional: <strong id="count-institucionales">0</strong>
+          Institutional: <strong id="count-institucionales">—</strong>
         </span>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
-          Faculty Tickets: <strong id="count-tickets-prof">0</strong>
+          Faculty Tickets: <strong id="count-tickets-prof">—</strong>
         </span>
         <a href="../index.html"
           class="text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
@@ -397,6 +415,11 @@
             </button>
           </div>
         </div>
+        <details class="bg-white rounded-2xl border border-yana-gold shadow-sm px-5 py-4">
+          <summary class="cursor-pointer text-sm font-bold text-yana-navy">Database connection / Estado de sincronización <span id="liya-resumen-sinc" class="ml-2 font-normal text-slate-600" aria-live="polite">Connecting…</span></summary>
+          <p class="text-[11px] text-slate-600 mt-2">Version / Versión 2026.12.31-2</p>
+          <div id="liya-consultas" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs mt-4" aria-live="polite"></div>
+        </details>
       </section>
 
       <!-- =======================================================
@@ -1033,7 +1056,7 @@
 		        <input id="liq-referencia" type="text" placeholder="PayPal TX ID or bank transfer reference" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2" />
 		      </div>
 		      <div class="md:col-span-6 flex flex-wrap gap-2 pt-1">
-		        <button type="button" id="btn-guardar-liquidacion" class="bg-yana-navy text-yana-gold px-5 py-2 rounded-full font-semibold">
+		        <button type="button" id="btn-guardar-liquidacion" disabled class="disabled:opacity-40 bg-yana-navy text-yana-gold px-5 py-2 rounded-full font-semibold">
 		          Save Payroll Draft
 		        </button>
 		        <button type="submit" id="btn-pagar-docente" disabled class="bg-emerald-600 disabled:opacity-40 hover:bg-emerald-700 text-white px-5 py-2 rounded-full font-semibold">
@@ -1112,6 +1135,21 @@
           <div id="lista-calificaciones-admin" class="space-y-2 text-xs">
             <p class="text-slate-500">Loading grades...</p>
           </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+          <h2 class="text-xl font-semibold text-yana-navy" data-es="Registros académicos de docentes">Faculty Academic Records</h2>
+          <details id="liya-ver-matrices" class="border border-slate-200 rounded-2xl p-4">
+            <summary class="font-semibold text-yana-navy cursor-pointer">Grade matrices / Matrices de calificaciones</summary>
+            <div id="lista-matrices-admin" class="space-y-3 mt-3 text-xs"></div>
+          </details>
+          <details id="liya-ver-materiales" class="border border-slate-200 rounded-2xl p-4">
+            <summary class="font-semibold text-yana-navy cursor-pointer">Materials / Materiales</summary>
+            <div id="lista-materiales-admin" class="space-y-3 mt-3 text-xs"></div>
+          </details>
+          <details id="liya-ver-deberes" class="border border-slate-200 rounded-2xl p-4">
+            <summary class="font-semibold text-yana-navy cursor-pointer">Homework / Deberes</summary>
+            <div id="lista-deberes-admin" class="space-y-3 mt-3 text-xs"></div>
+          </details>
         </div>
       </section>
 
@@ -1289,6 +1327,40 @@
 	  </div>
 	</div>
 	
+    <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h2 data-es="Disponibilidad de docentes" class="text-xl font-semibold text-yana-navy">Teacher Availability</h2>
+          <p data-es="Horarios declarados por el docente y equivalencia aproximada en la zona horaria del estudiante." class="text-xs text-slate-600 mt-1">Teacher's reported availability and approximate time in the student's timezone.</p>
+        </div>
+        <select id="filtro-tz-estudiante" aria-label="Student timezone / Zona horaria del estudiante" class="bg-[#FAF7F0] border border-slate-300 rounded-xl px-3 py-2 text-xs text-yana-navy max-w-full">
+          <option value="">Compare with student timezone / Comparar</option>
+        </select>
+      </div>
+      <div id="lista-disponibilidad-docentes-admin" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><p class="text-slate-500">Loading availability / Cargando disponibilidad…</p></div>
+    </div>
+    <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-6 space-y-4">
+      <h2 data-es="Horarios recurrentes registrados" class="text-xl font-semibold text-yana-navy">Saved Recurring Schedules</h2>
+      <p data-es="Estos bloques guardan la planificación semanal. Para asignar una clase con fecha usa el botón Asignar clase del calendario." class="text-xs text-slate-600">Recurring planning blocks. To assign a specific dated class, use Assign Class in the calendar above.</p>
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <form id="form-horario" class="space-y-3 bg-[#FAF7F0] border border-slate-200 rounded-2xl p-4">
+          <input id="hor-id" type="hidden" />
+          <h3 id="hor-form-titulo" class="font-bold text-yana-navy">Create schedule / Crear horario</h3>
+          <label class="block text-xs font-semibold text-yana-navy">Name / Nombre<input id="hor-nombre" required maxlength="160" class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm" /></label>
+          <label class="block text-xs font-semibold text-yana-navy">Days / Días<input id="hor-dias" required maxlength="160" placeholder="Monday, Wednesday" class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm" /></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="text-xs font-semibold text-yana-navy">Start / Inicio<input id="hor-inicio" type="time" required value="18:00" class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm" /></label>
+            <label class="text-xs font-semibold text-yana-navy">End / Fin<input id="hor-fin" type="time" required value="19:30" class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm" /></label>
+            <label class="text-xs font-semibold text-yana-navy">Language / Idioma<select id="hor-idioma" class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm"><option value="Inglés">English</option><option value="Español">Español</option></select></label>
+            <label class="text-xs font-semibold text-yana-navy">Level / Nivel<select id="hor-nivel" required class="block mt-1 w-full bg-white border border-slate-300 rounded-lg p-2 text-sm"></select></label>
+          </div>
+          <div class="flex flex-wrap gap-2"><button id="hor-guardar" type="submit" class="bg-yana-navy text-white rounded-full px-4 py-2 text-xs font-bold">Save / Guardar</button><button id="hor-cancelar" type="button" class="hidden border border-slate-300 rounded-full px-4 py-2 text-xs font-semibold">Cancel / Cancelar</button></div>
+          <p id="msg-horario" class="text-xs font-semibold" role="status"></p>
+        </form>
+        <div id="lista-horarios" class="space-y-2 text-xs"><p class="text-slate-500">Loading schedules / Cargando horarios…</p></div>
+      </div>
+    </div>
+
 	<!-- MODAL FLOTANTE: CLASS DETAILS (GENERAL / FEEDBACK) -->
 	<div id="modal-class-details" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
 	  <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] max-w-xl w-full p-6 space-y-4 shadow-2xl text-xs">
@@ -1492,10 +1564,9 @@
   <script type="module">
     import { NIVELES_LIYA, seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
-    import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
+    import { observarPanel as onSnapshot, observarOrdenado, consultaPanel as query, datosListos, marcaTiempo } from "../js/panel-runtime.js?v=20261231.2";
     import { auth, db } from "../js/firebase-config.js";
-    import * as pagosMod from "../js/pagos.js";
-    import * as profMod from "../js/profesor.js";
+    import * as pagosMod from "../js/pagos.js?v=20261231.2";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
       getAuth,
@@ -1511,9 +1582,7 @@
       setDoc,
       updateDoc,
       deleteDoc,
-      query,
       where,
-      orderBy,
 
       serverTimestamp,
       Timestamp
@@ -1715,7 +1784,8 @@
     const mapaUsuarios = {};
     const mapaClases = {};
     let listaUsuariosCache = [];
-    let planesCatalogoCache = [...PLANES_BASE_LIYA];
+    let planesCatalogoCache = [];
+    let planesCatalogoConfirmado = false;
     let solicitudesInstCache = [];
 
     function autocompletarUidPorCorreo(emailValor, targetUidInput) {
@@ -1736,6 +1806,7 @@
     const btnCancelarPlan = document.getElementById("btn-cancelar-plan");
     const msgPlanPrecio = document.getElementById("msg-plan-precio");
     const STORAGE_PLANES_KEY = "liya_planes_academia_cache_v1";
+    try {localStorage.removeItem(STORAGE_PLANES_KEY);} catch {}
 
     function mostrarMsgPlan(texto, esError = false) {
       if (!msgPlanPrecio) return;
@@ -1785,23 +1856,17 @@
       const cont = document.getElementById("lista-planes-catalogo");
       const statPlanes = document.getElementById("stat-planes-activos");
       if (statPlanes) {
-        statPlanes.textContent = String(planesCatalogoCache.filter((p) => p.activo !== false).length);
+        statPlanes.textContent = planesCatalogoConfirmado ? String(planesCatalogoCache.filter((p) => p.activo !== false && (p.estadoAprobacion||"aprobado")==="aprobado").length) : "—";
       }
       sincronizarSelectorPlanesEstudiante();
       if (!cont) return;
 
+      if(errorFirestore){cont.textContent="Error al cargar planes / Could not load plans: "+errorFirestore;return;}
       if (!planesCatalogoCache.length) {
-        cont.innerHTML = `<p class="text-slate-500">No plans configured yet. Click "Seed LIYA Defaults" or create one on the left.</p>`;
+        cont.textContent = planesCatalogoConfirmado?'No plans configured / Sin planes guardados. Use Seed LIYA Defaults or create a plan.':'Waiting for Firestore / Cargando planes…';
         return;
       }
-
       cont.innerHTML = "";
-      if (errorFirestore) {
-        const aviso = document.createElement("div");
-        aviso.className = "border border-amber-300 bg-amber-50 text-amber-950 rounded-2xl p-3 text-xs";
-        aviso.textContent = `Firestore sync warning (${errorFirestore}). Showing cached/default plans so you can still review them.`;
-        cont.appendChild(aviso);
-      }
 
       planesCatalogoCache.forEach((pl) => {
         const aprobado = (pl.estadoAprobacion || "aprobado") === "aprobado";
@@ -1908,16 +1973,13 @@
         }
         resetFormPlan();
       } catch (err) {
-        try {
-          const localList = JSON.parse(localStorage.getItem(STORAGE_PLANES_KEY) || "[]");
-          localList.unshift({ id: docId || `local_${Date.now()}`, ...payload, actualizadoEn: new Date().toISOString() });
-          localStorage.setItem(STORAGE_PLANES_KEY, JSON.stringify(localList));
-        } catch {}
+
         mostrarMsgPlan(`Firestore rejected save (${err.code || err.message}). Check firestore.rules for planes_academia.`, true);
       }
     });
 
     document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async () => {
+      if(!planesCatalogoConfirmado){mostrarMsgPlan("Espera la confirmación del servidor antes de crear planes base.",true);return;}
       if (!confirm("Seed the 6 official LIYA Core / Business & Intensive plans into Firestore?")) return;
       mostrarMsgPlan("Seeding official LIYA plans...");
       try {
@@ -1938,21 +2000,12 @@
     onSnapshot(
       collection(db, "planes_academia"),
       (snap) => {
-        if (snap.empty) {
-          planesCatalogoCache = [...PLANES_BASE_LIYA];
-          renderizarCatalogoPlanes();
-          return;
-        }
-        const docs = [];
-        snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
-        planesCatalogoCache = docs;
-        try { localStorage.setItem(STORAGE_PLANES_KEY, JSON.stringify(docs)); } catch {}
+        planesCatalogoConfirmado = !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites;
+        planesCatalogoCache = snap.docs.map(d=>({...d.data(),id:d.id}));
         renderizarCatalogoPlanes();
       },
       (err) => {
-        let cached = [];
-        try { cached = JSON.parse(localStorage.getItem(STORAGE_PLANES_KEY) || "[]"); } catch {}
-        planesCatalogoCache = cached.length ? cached : [...PLANES_BASE_LIYA];
+        planesCatalogoConfirmado=false;planesCatalogoCache=[];
         renderizarCatalogoPlanes(err.code || err.message);
         mostrarMsgPlan(`Cannot read planes_academia (${err.code || err.message}). Update Firestore rules.`, true);
       }
@@ -1963,6 +2016,7 @@
     // =========================================================
     const STORAGE_INST_KEY = "liya_solicitudes_inst_cache_v1";
     const STORAGE_ASIG_INST_KEY = "liya_asignaciones_inst_cache_v1";
+    try {localStorage.removeItem(STORAGE_INST_KEY);localStorage.removeItem(STORAGE_ASIG_INST_KEY);} catch {}
     let asignacionesInstCache = [];
 
     function mostrarMsgInst(texto, esError = false) {
@@ -2002,7 +2056,7 @@
     }
 
     function renderizarSolicitudesInstitucionales(errorFirestore = "") {
-      document.getElementById("count-institucionales").textContent = String(solicitudesInstCache.length);
+      document.getElementById("count-institucionales").textContent = errorFirestore ? "—" : String(solicitudesInstCache.length);
       sincronizarSelectoresInstitucionales();
 
       const cont = document.getElementById("lista-solicitudes-institucionales");
@@ -2012,8 +2066,8 @@
       if (errorFirestore) {
         const aviso = document.createElement("div");
         aviso.className = "border border-amber-300 bg-amber-50 text-amber-950 rounded-2xl p-3 text-xs";
-        aviso.textContent = `Firestore warning (${errorFirestore}) on solicitudes_institucionales. Revisa firestore.rules o crea la colección.`;
-        cont.appendChild(aviso);
+        aviso.textContent = `Error Firestore (${errorFirestore}) en solicitudes_institucionales. Revisa las reglas y conexión.`;
+        cont.appendChild(aviso);return;
       }
 
       if (!solicitudesInstCache.length) {
@@ -2083,16 +2137,15 @@
       });
     }
 
-    onSnapshot(
-      query(collection(db, "solicitudes_institucionales"), orderBy("creadoEn", "desc")),
+    observarOrdenado(collection(db, "solicitudes_institucionales"), "creadoEn",
       (snap) => {
         solicitudesInstCache = [];
         snap.forEach((d) => solicitudesInstCache.push({ id: d.id, ...d.data() }));
-        try { localStorage.setItem(STORAGE_INST_KEY, JSON.stringify(solicitudesInstCache)); } catch {}
+
         renderizarSolicitudesInstitucionales();
       },
       (err) => {
-        try { solicitudesInstCache = JSON.parse(localStorage.getItem(STORAGE_INST_KEY) || "[]"); } catch { solicitudesInstCache = []; }
+        solicitudesInstCache = [];
         renderizarSolicitudesInstitucionales(err.code || err.message);
       }
     );
@@ -2165,16 +2218,15 @@
       });
     }
 
-    onSnapshot(
-      query(collection(db, "asignaciones_institucionales"), orderBy("creadoEn", "desc")),
+    observarOrdenado(collection(db, "asignaciones_institucionales"), "creadoEn",
       (snap) => {
         asignacionesInstCache = [];
         snap.forEach((d) => asignacionesInstCache.push({ id: d.id, ...d.data() }));
-        try { localStorage.setItem(STORAGE_ASIG_INST_KEY, JSON.stringify(asignacionesInstCache)); } catch {}
+
         renderizarAsignacionesInstitucionales();
       },
       (err) => {
-        try { asignacionesInstCache = JSON.parse(localStorage.getItem(STORAGE_ASIG_INST_KEY) || "[]"); } catch { asignacionesInstCache = []; }
+        asignacionesInstCache = [];
         renderizarAsignacionesInstitucionales(err.code || err.message);
       }
     );
@@ -2198,7 +2250,7 @@
       sincronizarSelectoresInstitucionales();
       renderizarSolicitudesCambioDocente();
       renderListaUsuarios();
-      refrescarSelectorTzEstudiante();
+      renderizarDisponibilidadDocentesAdmin();
       if (document.getElementById("liya-asignacion").open) poblarAsignacionClase();
     });
 
@@ -2433,7 +2485,7 @@
       });
     }
 
-    onSnapshot(query(collection(db, "cambios_docente"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "cambios_docente"), "creadoEn", (snap) => {
       const cont = document.getElementById("historial-cambios-docente");
       if (!cont) return;
       if (snap.empty) {
@@ -2720,6 +2772,7 @@
 	
 	  let docenteActivoId = "";
 	  let clasesDocenteCache = [];
+	  let clasesDocenteListas = false;
 	  let permisosDocenteCache = [];
 	  let claseEnModal = null;
 	
@@ -2747,11 +2800,11 @@
 	      opt.textContent = `${u.nombre || u.email} (${u.idioma || "Inglés"})`;
 	      selDocente.appendChild(opt);
 	    });
-	    if (prev) selDocente.value = prev;
+	    if (prev && [...selDocente.options].some(o=>o.value===prev)) selDocente.value = prev;
 	    else if (selDocente.options.length > 1) {
 	      selDocente.selectedIndex = 1;
 	      seleccionarDocente(selDocente.value);
-	    }
+	    } else {seleccionarDocente("");}
 	  });
 	
 	  let unsubClases = null;
@@ -2763,42 +2816,53 @@
 	    if (unsubClases) unsubClases();
 	    if (unsubPermisos) unsubPermisos();
 	    if (unsubLiquidaciones) unsubLiquidaciones();
-	    if (!id) return;
+      clasesDocenteCache=[]; permisosDocenteCache=[]; clasesDocenteListas=false;
+      document.getElementById("tabla-clases-docente").textContent="";
+      document.getElementById("lista-permisos-docente").textContent=id?"Loading / Cargando…":"Choose a teacher / Selecciona docente";
+      document.getElementById("historial-liquidaciones-docente").textContent=id?"Loading / Cargando…":"Choose a teacher / Selecciona docente";
+      calcularTotalesNomina();
+      if (!id) {document.getElementById("doc-detalle-titulo").textContent="Teacher Ledger";return;}
 	
 	    document.getElementById("doc-detalle-titulo").textContent = `Teacher Ledger · ${selDocente.selectedOptions[0]?.textContent || id}`;
 	
 	    unsubClases = onSnapshot(query(collection(db, "clases"), where("profesorId", "==", id)), (snap) => {
 	      clasesDocenteCache = [];
 	      snap.forEach((d) => clasesDocenteCache.push({ id: d.id, ...d.data() }));
-	      renderTablaClasesYCalculo();
-	    });
+	      clasesDocenteListas=!snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites;
+          renderTablaClasesYCalculo();
+        }, () => {
+          clasesDocenteListas=false; clasesDocenteCache=[];
+          document.getElementById("tabla-clases-docente").innerHTML='<tr><td colspan="6" class="p-4 text-rose-800">Error al cargar clases / Could not load classes.</td></tr>';
+          calcularTotalesNomina();
+        });
 	
 	    unsubPermisos = onSnapshot(query(collection(db, "permisos_docentes"), where("profesorId", "==", id)), (snap) => {
 	      permisosDocenteCache = [];
 	      snap.forEach((d) => permisosDocenteCache.push({ id: d.id, ...d.data() }));
 	      renderPermisos();
-	    });
+        }, () => {permisosDocenteCache=[];document.getElementById("lista-permisos-docente").textContent="Error al cargar permisos / Could not load leaves.";});
 	
-	    unsubLiquidaciones = onSnapshot(
-	      query(collection(db, "liquidaciones_docentes"), where("profesorId", "==", id), orderBy("creadoEn", "desc")),
+	    unsubLiquidaciones = observarOrdenado(
+	      query(collection(db, "liquidaciones_docentes"), where("profesorId", "==", id)), "creadoEn",
 	      (snap) => {
 	        const cont = document.getElementById("historial-liquidaciones-docente");
 	        cont.innerHTML = "";
-	        snap.forEach((d) => {
-	          const l = d.data();
+            if (snap.empty) {cont.textContent="Sin liquidaciones registradas / No payouts recorded.";return;}
+            snap.forEach((d) => {
+              const l = d.data();
 	          const row = document.createElement("div");
 	          row.className = "border border-slate-200 bg-[#FAF7F0] rounded-xl p-3 flex flex-wrap justify-between items-center gap-2";
 	          row.innerHTML = `
 	            <div>
-	              <strong>${l.periodo || ""}</strong> · ${l.horasEfectivas || 0} h · <strong>USD ${Number(l.totalPagar || 0).toFixed(2)}</strong>
-	              <span class="text-slate-600">(${l.metodoPago || ""} · ${l.referenciaPago || "sin ref"})</span>
+	              <strong>${escClase(l.periodo || "")}</strong> · ${Number(l.horasEfectivas || 0)} h · <strong>USD ${Number(l.totalPagar || 0).toFixed(2)}</strong>
+	              <span class="text-slate-600">(${escClase(l.metodoPago || "")} · ${escClase(l.referenciaPago || "sin ref")})</span>
 	            </div>
-	            <span class="px-2.5 py-0.5 rounded-full font-bold ${l.estado === "pagada" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${l.estado}</span>
+	            <span class="px-2.5 py-0.5 rounded-full font-bold ${l.estado === "pagada" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${escClase(l.estado || "—")}</span>
 	          `;
 	          cont.appendChild(row);
-	        });
-	      }
-	    );
+            });
+          }, () => {document.getElementById("historial-liquidaciones-docente").textContent="Error al cargar liquidaciones / Could not load payouts.";}
+        );
 	  }
 	
 	  selDocente?.addEventListener("change", (e) => seleccionarDocente(e.target.value));
@@ -2811,7 +2875,8 @@
 	    const mes = inpMes?.value || "";
 	    const filtradas = clasesDocenteCache.filter((c) => {
 	      const f = c.fechaHora?.toDate ? c.fechaHora.toDate() : null;
-	      if (!f || !mes) return true;
+	      if (!mes) return true;
+      if (!f) return false;
 	      const ym = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, "0")}`;
 	      return ym === mes;
 	    });
@@ -2835,12 +2900,13 @@
 	    document.getElementById("kpi-extras-bonos").textContent = `$${(exp + ext + bono).toFixed(2)}`;
 	    document.getElementById("kpi-total-pagar").textContent = `$${total.toFixed(2)}`;
 	
-	    const cumple = cumplidas.length > 0 && total > 0;
+	    const cumple = clasesDocenteListas && cumplidas.length > 0 && total > 0;
 	    const gate = document.getElementById("kpi-cumplimiento");
 	    const btnPagar = document.getElementById("btn-pagar-docente");
-	    gate.textContent = cumple ? "Verified · Ready to pay" : "No completed classes";
+	    gate.textContent = !clasesDocenteListas ? "Waiting for class records / Cargando clases" : cumple ? "Verified · Ready to pay" : "No completed classes";
 	    gate.className = cumple ? "text-xs font-bold text-emerald-700 mt-2" : "text-xs font-bold text-rose-700 mt-2";
 	    if (btnPagar) btnPagar.disabled = !cumple;
+    const btnDraft=document.getElementById("btn-guardar-liquidacion");if(btnDraft)btnDraft.disabled=!clasesDocenteListas;
 	
 	    return { horasEfectivas, cumplidasCount: cumplidas.length, ausentesCount: ausentes.length, total };
 	  }
@@ -2938,7 +3004,7 @@
 	
 	  // Guardar borrador o pagar (PayPal / Transferencia)
 	  async function guardarLiquidacion(marcarPagada) {
-	    if (!docenteActivoId) return;
+	    if (!docenteActivoId || !clasesDocenteListas) return;
 	    const calc = calcularTotalesNomina();
 	    if (marcarPagada && (calc.cumplidasCount === 0 || calc.total <= 0)) return;
 	
@@ -3042,7 +3108,7 @@
       });
     });
 
-    onSnapshot(query(collection(db, "calificaciones"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "calificaciones"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-calificaciones-admin");
       if (!cont) return;
       cont.innerHTML = "";
@@ -3065,7 +3131,7 @@
       });
     });
 
-    onSnapshot(query(collection(db, "solicitudes_admin"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "solicitudes_admin"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-tickets-admin");
       const countEl = document.getElementById("count-tickets-prof");
       if (countEl) countEl.textContent = String(snap.size);
@@ -3263,12 +3329,12 @@
 	      opt.textContent = u.nombre || u.email;
 	      selDoc.appendChild(opt);
 	    });
-	    if (prev) selDoc.value = prev;
+	    if (prev && [...selDoc.options].some(o=>o.value===prev)) selDoc.value = prev;
 	    else if (docentesCache.length) {
 	      const first = docentesCache[0];
 	      selDoc.value = first.uid || first.id;
 	      seleccionarDocenteCalendario(first.uid || first.id, first.nombre || first.email);
-	    }
+	    } else {seleccionarDocenteCalendario("");}
 	    pintarChipsDocentes(docentesCache);
 	  });
 	
@@ -3278,13 +3344,16 @@
 	    pintarChipsDocentes(docentesCache);
 	    document.getElementById("cal-docente-titulo").textContent = `Class calendar — ${nombre || id}`;
 	    if (unsubClasesCal) unsubClasesCal();
-	    if (!id) { clasesDocente = []; renderCalendarioSemanal(); return; }
+        clasesDocente = [];renderCalendarioSemanal();
+        document.getElementById("cal-docente-sub").textContent=id?"Loading classes / Cargando clases…":"Choose a teacher / Selecciona docente";
+        if (!id) return;
 	
 	    unsubClasesCal = onSnapshot(query(collection(db, "clases"), where("profesorId", "==", id)), (snap) => {
 	      clasesDocente = [];
-	      snap.forEach((d) => clasesDocente.push({ id: d.id, ...d.data() }));
-	      renderCalendarioSemanal();
-	    });
+	      snap.forEach((d) => clasesDocente.push({ ...d.data(), id: d.id }));
+          document.getElementById("cal-docente-sub").textContent=clasesDocente.length?"Click a class to view details / Selecciona una clase":"No classes for this teacher / Sin clases registradas";
+          renderCalendarioSemanal();
+        },()=>{clasesDocente=[];renderCalendarioSemanal();document.getElementById("cal-docente-sub").textContent="Could not load classes / Error al cargar clases";});
 	  }
 	
 	  selDoc?.addEventListener("change", (e) => {
@@ -3440,9 +3509,6 @@
     // 4. SCHEDULED CLASSES & FULL ATTENDANCE LOG
     // =========================================================
     function escucharAsistenciaClase(claseId, callback) {
-      if (typeof profMod.observarAsistenciaDeClase === "function") {
-        return profMod.observarAsistenciaDeClase(claseId, callback);
-      }
       const q = query(collection(db, "asistencias"), where("claseId", "==", claseId));
       return onSnapshot(q, (snap) => {
         let profesor = null;
@@ -3457,8 +3523,9 @@
     }
 
     let unsubAsist = null;
-    onSnapshot(query(collection(db, "clases"), orderBy("fechaHora", "desc")), (snap) => {
-      document.getElementById("stat-clases").textContent = snap.size;
+    observarOrdenado(collection(db, "clases"), "fechaHora", (snap) => {
+      document.getElementById("stat-clases").textContent = snap.docs.filter(d => !claseCerrada(d.data()) && !["absent","ausente"].includes(String(d.data().estado||"").toLowerCase())).length;
+      Object.keys(mapaClases).forEach(k=>delete mapaClases[k]);
       const cont = document.getElementById("lista-clases-admin");
       cont.innerHTML = "";
       if (snap.empty) {
@@ -3518,7 +3585,7 @@
       });
     });
 
-    onSnapshot(query(collection(db, "asistencias"), orderBy("horaIngreso", "desc")), (snap) => {
+    observarOrdenado(collection(db, "asistencias"), "horaIngreso", (snap) => {
       const tbody = document.getElementById("tabla-asistencia-total");
       tbody.innerHTML = "";
       if (snap.empty) {
@@ -3548,7 +3615,7 @@
     // =========================================================
     // 5. BILLING VALIDATION
     // =========================================================
-    onSnapshot(query(collection(db, "pagos"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "pagos"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-pagos");
       cont.innerHTML = "";
       let pendientes = 0;
@@ -3565,23 +3632,28 @@
         card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-2 text-xs";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-sm text-yana-navy">$${Number(p.monto || 0).toFixed(2)} · ${p.cursoNombre || ""}</span>
+            <span class="font-bold text-sm text-yana-navy">$${Number(p.monto || 0).toFixed(2)} · ${escClase(p.cursoNombre || p.concepto || "")}</span>
             <span class="px-2.5 py-0.5 rounded-full font-bold uppercase ${badgeColor}">${p.estado}</span>
           </div>
-          <p class="text-slate-700">Student: <strong>${p.estudianteNombre || p.estudianteEmail || p.estudianteId}</strong></p>
+          <p class="text-slate-700">Student: <strong>${escClase(p.estudianteNombre || p.estudianteEmail || p.estudianteId)}</strong></p>
           <p class="text-slate-600">Method: <strong>${p.metodo}</strong> · Ref: <strong>${p.referencia || "N/A"}</strong></p>
           ${p.comprobanteUrl ? `<a href="${p.comprobanteUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-semibold">Open receipt / link →</a>` : ""}
           <div class="flex gap-2 pt-2">
-            <button data-aprobar class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold">Approve</button>
-            <button data-rechazar class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold">Reject</button>
+            <button type="button" data-aprobar ${p.estado!=="pendiente"?"disabled":""} class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold disabled:opacity-40">Approve</button>
+            <button type="button" data-rechazar ${p.estado!=="pendiente"?"disabled":""} class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold disabled:opacity-40">Reject</button>
           </div>
         `;
-        card.querySelector("[data-aprobar]").addEventListener("click", async () => {
-          await pagosMod.actualizarEstadoPago(docSnap.id, "aprobado", p.estudianteId);
-        });
-        card.querySelector("[data-rechazar]").addEventListener("click", async () => {
-          await pagosMod.actualizarEstadoPago(docSnap.id, "rechazado", p.estudianteId);
-        });
+        const mensajePago=document.createElement("p");mensajePago.className="text-xs font-semibold";mensajePago.setAttribute("role","status");card.appendChild(mensajePago);
+        const botonesPago=[card.querySelector("[data-aprobar]"),card.querySelector("[data-rechazar]")];
+        async function validarPago(estado) {
+          if(p.estado!=="pendiente")return;
+          if(!confirm((estado==="aprobado"?"¿Confirmas que verificaste el pago por USD ":"¿Rechazar el pago por USD ")+Number(p.monto||0).toFixed(2)+"?"))return;
+          botonesPago.forEach(b=>b.disabled=true);
+          try {await pagosMod.resolverPagoTransferencia(docSnap.id,p.estudianteId,estado);mensajePago.textContent="Pago revisado / Payment reviewed.";}
+          catch(err){mensajePago.className="text-rose-800 text-xs font-semibold";mensajePago.textContent=err.message;botonesPago.forEach(b=>b.disabled=false);}
+        }
+        botonesPago[0].addEventListener("click",()=>validarPago("aprobado"));
+        botonesPago[1].addEventListener("click",()=>validarPago("rechazado"));
         cont.appendChild(card);
       });
       document.getElementById("stat-pagos-pendientes").textContent = pendientes;
@@ -3590,7 +3662,7 @@
     // =========================================================
     // 6. WEBSITE ENQUIRIES
     // =========================================================
-    onSnapshot(query(collection(db, "contactos"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "contactos"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-contactos");
       cont.innerHTML = "";
       if (snap.empty) {
@@ -3612,7 +3684,57 @@
       });
     });
 	
-	    // =========================================================
+	    // Horarios recurrentes: restauración de la colección histórica horarios.
+    const formHorario = document.getElementById("form-horario");
+    const nivelHorario = document.getElementById("hor-nivel");
+    const msgHorario = document.getElementById("msg-horario");
+    const campoHorario = id => document.getElementById("hor-"+id);
+    let horariosCache=[];
+    nivelHorario.replaceChildren(new Option("Choose level / Nivel",""),...NIVELES_LIYA.map(n=>new Option(n==="Pre-A1"?"Beginners / Pre-A1":n+" / "+n.replace("Basic","Básico").replace("Intermediate","Intermedio").replace("Advanced","Avanzado"),n)));
+    function resetHorario() {
+      formHorario.reset();campoHorario("id").value="";seleccionarNivel(nivelHorario,"");
+      campoHorario("form-titulo").textContent="Create schedule / Crear horario";
+      campoHorario("cancelar").classList.add("hidden");
+    }
+    campoHorario("cancelar").addEventListener("click",()=>{resetHorario();msgHorario.textContent="";});
+    formHorario.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const id=campoHorario("id").value;
+      const payload={nombre:campoHorario("nombre").value.trim(),dias:campoHorario("dias").value.trim(),horaInicio:campoHorario("inicio").value,horaFin:campoHorario("fin").value,idioma:campoHorario("idioma").value,nivel:nivelHorario.value,actualizadoEn:serverTimestamp()};
+      const previo=horariosCache.find(h=>h.id===id);
+      if(!payload.nombre||!payload.dias||!payload.horaInicio||!payload.horaFin||payload.horaInicio===payload.horaFin||(!NIVELES_LIYA.includes(payload.nivel)&&!(id&&previo?.nivel===payload.nivel&&payload.nivel))){
+        mostrarAviso(msgHorario,"Completa los campos y elige horas diferentes y un nivel válido.",true);return;
+      }
+      campoHorario("guardar").disabled=true;
+      try{
+        if(id) {await updateDoc(doc(db,"horarios",id),payload);} else {await addDoc(collection(db,"horarios"),{...payload,creadoEn:serverTimestamp()});}
+        resetHorario();mostrarAviso(msgHorario,"Horario guardado / Schedule saved.");
+      }catch(err){mostrarAviso(msgHorario,"No se guardó: "+err.message,true);}
+      finally{campoHorario("guardar").disabled=false;}
+    });
+    observarOrdenado(collection(db,"horarios"),"creadoEn",snap=>{
+      const cont=document.getElementById("lista-horarios");
+      horariosCache=snap.docs.map(d=>({...d.data(),id:d.id}));
+      cont.replaceChildren();
+      if(!horariosCache.length){cont.textContent="Sin horarios registrados / No schedules yet.";return;}
+      for(const h of horariosCache){
+        const card=document.createElement("div");card.className="border border-yana-gold/50 bg-[#FAF7F0] rounded-xl p-4 space-y-2";
+        card.innerHTML=`<p class="font-bold text-yana-navy text-sm">${escClase(h.nombre||"Horario")}</p><p class="text-slate-700">${escClase(h.idioma||"")} · ${escClase(h.nivel||"—")}</p><p>${escClase(Array.isArray(h.dias)?h.dias.join(", "):h.dias||"—")} · ${escClase(h.horaInicio||"—")} – ${escClase(h.horaFin||"—")}</p><div class="flex gap-2"><button data-edit type="button" class="bg-yana-navy text-white rounded-full px-3 py-1.5 font-semibold">Edit / Editar</button><button data-del type="button" class="border border-rose-600 text-rose-700 rounded-full px-3 py-1.5 font-semibold">Delete / Eliminar</button></div>`;
+        card.querySelector("[data-edit]").addEventListener("click",()=>{
+          campoHorario("id").value=h.id;campoHorario("nombre").value=h.nombre||"";campoHorario("dias").value=Array.isArray(h.dias)?h.dias.join(", "):h.dias||"";
+          campoHorario("inicio").value=h.horaInicio||"";campoHorario("fin").value=h.horaFin||"";campoHorario("idioma").value=h.idioma||"Inglés";seleccionarNivel(nivelHorario,h.nivel||"");
+          campoHorario("form-titulo").textContent="Edit schedule / Editar horario";campoHorario("cancelar").classList.remove("hidden");campoHorario("nombre").focus();
+        });
+        card.querySelector("[data-del]").addEventListener("click",async()=>{
+          if(!confirm("¿Eliminar este horario recurrente? No elimina clases ya programadas."))return;
+          try{await deleteDoc(doc(db,"horarios",h.id));if(campoHorario("id").value===h.id)resetHorario();mostrarAviso(msgHorario,"Horario eliminado / Schedule removed.");}
+          catch(err){mostrarAviso(msgHorario,err.message,true);}
+        });
+        cont.appendChild(card);
+      }
+    },()=>{horariosCache=[];document.getElementById("lista-horarios").textContent="No se cargaron los horarios / Could not load schedules.";});
+
+    // =========================================================
     // 7. SYNC: TEACHER AVAILABILITY (TIMEZONES) & CHANGE REQUESTS
     // =========================================================
     function getOffsetMinutesForZoneAdmin(timeZone) {
@@ -3641,6 +3763,7 @@
     }
 
     let disponibilidadesDocCache = [];
+    let disponibilidadCargada = false;
 
     function refrescarSelectorTzEstudiante() {
       const sel = document.getElementById("filtro-tz-estudiante");
@@ -3665,6 +3788,7 @@
       if (!cont) return;
       const tzDestino = document.getElementById("filtro-tz-estudiante")?.value || "";
 
+      if (!disponibilidadCargada) return;
       if (!disponibilidadesDocCache.length) {
         cont.innerHTML = `<p class="text-slate-500">No teacher availability submitted yet.</p>`;
         return;
@@ -3682,14 +3806,15 @@
         card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1.5";
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <p class="font-bold text-yana-navy text-sm">${profInfo.nombre || d.profesorEmail || d.profesorId}</p>
-            <span class="bg-yana-navy text-yana-gold px-2.5 py-0.5 rounded-full font-semibold">${tzProf}</span>
+            <p class="font-bold text-yana-navy text-sm">${escClase(profInfo.nombre || d.profesorNombre || d.profesorEmail || d.profesorId || d.id)}</p>
+            <span class="bg-yana-navy text-yana-gold px-2.5 py-0.5 rounded-full font-semibold">${escClase(tzProf)}</span>
           </div>
-          <p class="text-slate-700">Teacher local slots: <strong>${d.disponibilidadTexto || "—"}</strong></p>
+          <p class="text-slate-700">Teacher local slots: <strong>${escClase(d.disponibilidadTexto || "—")}</strong></p>
+          <p class="text-slate-700">Recovery / Recuperación: <strong>${escClase(d.recuperacionTexto || "—")}</strong></p>
           ${
             equiv
               ? `<p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
-                   In selected student TZ (<strong>${tzDestino}</strong>): <strong>${equiv}</strong>
+                   In selected student TZ (<strong>${escClase(tzDestino)}</strong>): <strong>${escClase(equiv)}</strong>
                  </p>`
               : `<p class="text-[11px] text-slate-500">Select a student above to preview equivalent hours.</p>`
           }
@@ -3702,12 +3827,65 @@
 
     onSnapshot(collection(db, "disponibilidad_docentes"), (snap) => {
       disponibilidadesDocCache = [];
-      snap.forEach((d) => disponibilidadesDocCache.push({ id: d.id, ...d.data() }));
+      snap.forEach((d) => disponibilidadesDocCache.push({ ...d.data(), id: d.id, profesorId:d.data().profesorId || d.id }));
+      disponibilidadCargada = true;
       renderizarDisponibilidadDocentesAdmin();
+    }, () => {
+      disponibilidadCargada=false; disponibilidadesDocCache=[];
+      document.getElementById("lista-disponibilidad-docentes-admin").textContent="Error al cargar disponibilidad / Could not load availability.";
+    });
+
+    // Lectura de registros académicos que ya existían en Firestore.
+    // No se crean documentos ni se supone la estructura interna de las matrices.
+    [
+      ["liya-ver-matrices","lista-matrices-admin","matrices_calificaciones","actualizadoEn"],
+      ["liya-ver-materiales","lista-materiales-admin","materiales","creadoEn"],
+      ["liya-ver-deberes","lista-deberes-admin","deberes","creadoEn"]
+    ].forEach(([detalleId,listaId,coleccion,campoFecha])=>{
+      const detalle=document.getElementById(detalleId),cont=document.getElementById(listaId);
+      let cancelar=null;
+      detalle.addEventListener("toggle",()=>{
+        if(!detalle.open){cancelar?.();cancelar=null;return;}
+        if(cancelar)return;
+        cont.textContent="Loading / Cargando…";
+        cancelar=observarOrdenado(collection(db,coleccion),campoFecha,snap=>{
+          cont.replaceChildren();
+          if(snap.empty){cont.textContent="No records / Sin registros.";return;}
+          for(const docSnap of snap.docs){
+            const d=docSnap.data(), card=document.createElement("div");
+            card.className="border border-yana-gold/40 rounded-xl bg-[#FAF7F0] p-3 space-y-1 text-slate-700";
+            const titulo=document.createElement("p");titulo.className="font-bold text-yana-navy text-sm";
+            const profesor=mapaUsuarios[d.profesorId||d.creadoPor||docSnap.id];
+            const nombre=profesor?.nombre||d.profesorNombre||d.profesorEmail||d.profesorId||"—";
+            const meta=document.createElement("p");
+            if(coleccion==="matrices_calificaciones"){
+              titulo.textContent="Teacher / Docente: "+(nombre==="—"?docSnap.id:nombre);
+              const ed=d.ediciones;
+              const cantidad=ed&&typeof ed==="object"?Object.keys(ed).length:0;
+              meta.textContent=cantidad+" ediciones guardadas / saved entries";
+              card.append(titulo,meta);
+              const ver=document.createElement("details"),res=document.createElement("summary");res.textContent="View saved matrix / Ver matriz guardada";res.className="cursor-pointer underline text-yana-navy";ver.appendChild(res);
+              const pre=document.createElement("pre");pre.className="max-h-80 overflow-auto whitespace-pre-wrap break-all bg-white rounded-lg p-2 text-xs";
+              pre.textContent=JSON.stringify(ed??{},null,2);ver.appendChild(pre);card.appendChild(ver);
+            }else{
+              titulo.textContent=d.titulo||d.nombre||"Untitled / Sin título";
+              meta.textContent="Docente: "+nombre+" · "+[d.idioma,d.nivel,d.tipo,d.fechaLimite].filter(Boolean).join(" · ");
+              card.append(titulo,meta);
+              if(d.estudianteNombre){const alumno=document.createElement("p");alumno.textContent="Student / Estudiante: "+d.estudianteNombre;card.appendChild(alumno);}
+              const descripcion=d.instrucciones||d.descripcion||"";
+              if(descripcion){const p=document.createElement("p");p.textContent=String(descripcion).slice(0,600);card.appendChild(p);}
+              const raw=d.url||d.presentacionUrl;
+              try{const u=new URL(raw);if(u.protocol==="https:"&&!u.username&&!u.password){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open resource / Abrir recurso";a.className="underline text-yana-navy font-semibold";card.appendChild(a);}}catch{}
+            }
+            const ms=marcaTiempo(d[campoFecha]);if(ms!==null){const fecha=document.createElement("p");fecha.textContent=new Date(ms).toLocaleString();card.appendChild(fecha);}
+            cont.appendChild(card);
+          }
+        },()=>{cont.textContent="Error al cargar registros / Could not load records.";});
+      });
     });
 
     // Teacher-submitted student change requests (solicitudes_cambio_estudiante)
-    onSnapshot(query(collection(db, "solicitudes_cambio_estudiante"), orderBy("creadoEn", "desc")), (snap) => {
+    observarOrdenado(collection(db, "solicitudes_cambio_estudiante"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-solicitudes-cambio-profesor");
       if (!cont) return;
       if (snap.empty) {
