@@ -82,6 +82,43 @@
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
   </style>
+<script>
+(function(){
+  var estado="inicial", mensajes=[];
+  function banner(){
+    var el=document.getElementById("liya-estado-conexion");
+    if(!el&&document.body){
+      el=document.createElement("div");el.id="liya-estado-conexion";
+      el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+      el.style.cssText="position:relative;z-index:40;padding:12px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
+      var msg=document.createElement("span");msg.id="liya-estado-mensaje";el.appendChild(msg);
+      var b=document.createElement("button");b.type="button";b.textContent="Reintentar / Retry";b.style.cssText="margin-left:12px;text-decoration:underline;font-weight:bold";b.onclick=function(){location.reload();};el.appendChild(b);
+      document.body.prepend(el);
+    }
+    return el;
+  }
+  function pintar(){
+    var el=banner();if(!el)return;
+    var msg=document.getElementById("liya-estado-mensaje");
+    if(mensajes.length){el.hidden=false;msg.textContent=mensajes.join(" | ");}
+    else if(estado==="listo"){el.hidden=true;}
+    else {el.hidden=false;msg.textContent=estado==="sesion"?"Sesión verificada. Cargando datos… / Loading data…":"Conectando con Firebase… / Connecting…";}
+  }
+  window.LIYACarga={
+    sesion:function(){estado="sesion";pintar();},
+    ok:function(){estado="listo";pintar();},
+    error:function(m){m=String(m||"Error desconocido");if(mensajes.indexOf(m)===-1){mensajes.push(m);if(mensajes.length>5)mensajes.shift();}pintar();}
+  };
+  document.addEventListener("DOMContentLoaded",pintar);
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target.tagName==="SCRIPT"&&e.target.type==="module")window.LIYACarga.error("No se cargó un módulo JavaScript. Revisa Console/Network y verifica la publicación de /js/.");
+    else if(e.message)window.LIYACarga.error("JavaScript: "+e.message);
+  },true);
+  window.addEventListener("unhandledrejection",function(e){var x=e.reason;window.LIYACarga.error((x&&x.code?x.code+" · ":"")+(x&&x.message?x.message:String(x)));});
+  setTimeout(function(){if(estado!=="listo"&&!mensajes.length)window.LIYACarga.error("La carga no terminó. Revisa conexión, archivos JS y reglas de Firestore (F12 > Console).");},35000);
+})();
+</script>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
 
@@ -449,7 +486,7 @@
               <input id="preg-titulo" type="text" required placeholder="Video / Lesson Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2" />
               <input id="preg-url" type="url" required placeholder="YouTube / Vimeo / Drive / Loom URL" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2" />
               <div class="grid grid-cols-2 gap-2">
-                <select id="preg-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select>
+                <select id="preg-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic" selected>B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
                 <select id="preg-estudiante" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="">-- All students --</option></select>
               </div>
               <textarea id="preg-notas" rows="2" placeholder="Summary / timestamps..." class="w-full bg-[#FAF7F0] border rounded-xl p-2.5"></textarea>
@@ -522,7 +559,7 @@
           <p id="msg-matriz-admin" class="text-xs text-emerald-700 font-semibold"></p>
         </div>
       </section>
-      <!-- 7. GEMINI AI & ASSISTANT (CONFIGURACIÓN POR DOCENTE + GUÍA Y EJEMPLO C1-C2) -->
+      <!-- 7. GEMINI AI & ASSISTANT (CONFIGURACIÓN POR DOCENTE + GUÍA Y EJEMPLO C1 Advanced) -->
       <section id="vista-ia" class="prof-vista space-y-6">
         <div class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -563,7 +600,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm">
             <select id="ia-idioma" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="Inglés">English</option><option value="Español">Spanish</option></select>
-            <select id="ia-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option selected>C1</option><option>C2</option></select>
+            <select id="ia-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic">B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic" selected>C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
             <select id="ia-tipo" class="bg-[#FAF7F0] border rounded-xl px-3 py-2">
               <option value="ia_presentacion">Slides Deck</option>
               <option value="ia_guia">Study Guide</option>
@@ -577,7 +614,7 @@
           <input id="ia-extra" type="text" placeholder="Extra instructions (target accent, duration, IPA, examples...)" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
           <div class="flex flex-wrap items-center gap-3">
             <button id="btn-generar-ia" type="button" class="bg-yana-gold text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs">✨ Generate with Gemini AI</button>
-            <button id="btn-cargar-ejemplo-c1c2" type="button" class="bg-[#efe2c4] text-yana-navy font-semibold px-4 py-2.5 rounded-full text-xs">📋 Load C1–C2 Negotiation Kit</button>
+            <button id="btn-cargar-ejemplo-c1c2" type="button" class="bg-[#efe2c4] text-yana-navy font-semibold px-4 py-2.5 rounded-full text-xs">📋 Load C1 Advanced Negotiation Kit</button>
             <button id="btn-guardar-ia-archivo" type="button" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2.5 rounded-full text-xs">💾 Save / Update in AI Library</button>
             <button id="btn-nueva-ia" type="button" class="border border-slate-300 px-4 py-2 rounded-full text-xs">New Draft</button>
             <span id="estado-ia" class="text-xs text-slate-600"></span>
@@ -618,9 +655,9 @@
           </div>
         </div>
 
-        <!-- Guía Free AI Workflow + Manual C1-C2 -->
+        <!-- Guía Free AI Workflow + Manual C1 Advanced -->
         <details class="bg-white rounded-3xl border border-yana-gold p-6 text-xs space-y-4" open>
-          <summary class="font-bold text-yana-navy text-sm cursor-pointer">📖 Free AI Production Manual &amp; C1–C2 Executive Negotiation Kit (Listening, Vocabulary &amp; Video)</summary>
+          <summary class="font-bold text-yana-navy text-sm cursor-pointer">📖 Free AI Production Manual &amp; C1 Advanced Executive Negotiation Kit (Listening, Vocabulary &amp; Video)</summary>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="bg-[#FAF7F0] rounded-2xl p-4 border border-yana-gold/40 space-y-1.5">
               <p class="font-bold text-yana-navy">1. Listening &amp; Pronunciation</p>
@@ -639,7 +676,7 @@
             </div>
           </div>
           <div class="bg-[#FAF7F0] rounded-2xl p-4 border space-y-2">
-            <p class="font-bold text-yana-navy">C1–C2 Sample Script — Subtle Negotiation &amp; Diplomatic Reframing</p>
+            <p class="font-bold text-yana-navy">C1 Advanced Sample Script — Subtle Negotiation &amp; Diplomatic Reframing</p>
             <p><strong>Elena:</strong> "Look, Marcus, I appreciate the thoroughness of the rollout proposal... pushing the migration up by three weeks strikes me as somewhat overly ambitious..."</p>
             <p><strong>Marcus:</strong> "Fair point... the board's patience is wearing thin... Would you be open to a phased deployment?"</p>
             <p><strong>Elena:</strong> "Now that I can get behind, provided we carve out a forty-eight-hour freeze window... Let's not bite off more than we can chew."</p>
@@ -772,9 +809,7 @@
           </div>
           <div>
             <label class="block font-semibold text-yana-navy mb-1">Level</label>
-            <select id="eval-nivel" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2">
-              <option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option>
-            </select>
+            <select id="eval-nivel" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2"><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic" selected>B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -828,38 +863,28 @@
           <div><label class="block font-semibold mb-1">Student</label><select id="act-estudiante" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"></select></div>
           <div>
             <label class="block font-semibold mb-1">Assigned Level</label>
-            <select id="act-nivel" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm font-semibold">
-                <option value="A0"> Begginers</option>
-				<option value="A1">A1 Basic </option>
-                <option value="A2">A2 Advanced</option>
-                <option value="B1">B1 Basic </option>
-                <option value="B2">B2 Advanced </option>
-                <option value="C1">C1 Basic </option>
-				<option value="C1">C1 Advanced </option>
-				<option value="C2">C1 Basic </option>
-				<option value="C2">C2 Advanced </option>    
-            </select>
+            <select id="act-nivel" required class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm font-semibold"><option value="" selected>Seleccionar / Select</option><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic">A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic">B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div><label class="block font-semibold mb-1">Language</label><select id="act-idioma" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="Inglés">English</option><option value="Español">Spanish</option></select></div>
-          <div><label class="block font-semibold mb-1">Plan</label><select id="act-paquete" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- Custom --</option></select></div>
+          <div><label class="block font-semibold mb-1">Plan</label><select id="act-paquete" disabled title="Assigned by administrator" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- Custom --</option></select></div>
           <div>
             <label class="block font-semibold mb-1">Payment / Flow</label>
             <select id="act-estado-flujo" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm">
               <option value="habilitado_pago">Enable Payment</option>
-              <option value="activo_pagado">Paid &amp; Active</option>
+              
               <option value="bloqueado_pago">Blocked</option>
             </select>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-3">
-          <div><label class="block font-semibold mb-1">Quota</label><input id="act-sesiones-total" type="number" value="8" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
-          <div><label class="block font-semibold mb-1">Used</label><input id="act-sesiones-usadas" type="number" value="0" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
-          <div><label class="block font-semibold mb-1">Min/Class</label><input id="act-duracion-min" type="number" value="45" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="block font-semibold mb-1">Quota</label><input id="act-sesiones-total" type="number" disabled title="Assigned by administrator" value="8" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="block font-semibold mb-1">Used</label><input id="act-sesiones-usadas" type="number" disabled title="Assigned by administrator" value="0" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label class="block font-semibold mb-1">Min/Class</label><input id="act-duracion-min" type="number" disabled title="Assigned by administrator" value="45" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" /></div>
         </div>
         <textarea id="act-feedback" rows="2" placeholder="Listening & speaking feedback..." class="w-full bg-[#FAF7F0] border rounded-xl p-3 text-sm"></textarea>
-        <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Level &amp; Enable Payment →</button>
+        <button type="submit" class="w-full bg-yana-navy text-yana-gold font-semibold py-2.5 rounded-full text-sm">Save Level &amp; Request Payment Approval →</button>
         <p id="msg-activar-nivel" class="text-emerald-700 font-semibold"></p>
       </form>
     </div>
@@ -869,10 +894,23 @@
   <div id="modal-calendario-clase" class="liya-modal">
     <div class="liya-modal-card p-6 space-y-4 text-xs">
       <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="text-lg font-bold text-yana-navy">Class Details &amp; Recovery Rescheduling</h3>
+        <h3 class="text-lg font-bold text-yana-navy">Class Details, Google Meet &amp; Recovery / Detalles de clase</h3>
         <button type="button" data-close-modal="modal-calendario-clase" class="px-3 py-1 rounded-full bg-slate-200 font-bold">✕</button>
       </div>
       <div id="cal-modal-info" class="bg-[#FAF7F0] border rounded-2xl p-4 space-y-1"></div>
+      <section class="bg-white border border-yana-gold rounded-2xl p-4 space-y-2">
+        <h4 class="font-bold text-yana-navy text-sm">Google Meet link / Enlace de la clase</h4>
+        <p class="text-slate-700">Create your meeting, copy its link and save it here. / Crea la reunión, copia el enlace y guárdalo aquí. No cambia la fecha.</p>
+        <form id="form-guardar-meet" class="space-y-2">
+          <label for="clase-meet-docente" class="font-semibold">Meeting URL / Enlace</label>
+          <input id="clase-meet-docente" type="url" required placeholder="https://meet.google.com/abc-defg-hij" class="w-full min-w-0 bg-[#FAF7F0] border border-slate-400 rounded-xl px-3 py-2 text-sm">
+          <div class="flex flex-wrap gap-2">
+            <a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer" class="bg-[#efe2c4] text-yana-navy font-semibold px-4 py-2 rounded-full">Create Meet / Crear Meet ↗</a>
+            <button type="submit" id="btn-guardar-meet-docente" class="bg-yana-navy text-white font-semibold px-4 py-2 rounded-full">Save link / Guardar enlace</button>
+          </div>
+          <p id="msg-guardar-meet" role="status" class="font-semibold text-slate-700 break-words"></p>
+        </form>
+      </section>
       <form id="form-reprogramar-clase" class="space-y-3 border-t pt-3">
         <input id="reprog-clase-id" type="hidden" />
         <p class="font-bold text-yana-navy">Reschedule / Recover Unfulfilled Class</p>
@@ -1038,7 +1076,7 @@
             <option value="audio">Audio</option><option value="documento">Guide / PDF</option><option value="enlace">Web Link</option>
           </select>
           <select id="mat-idioma" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="Inglés">English</option><option value="Español">Spanish</option></select>
-          <select id="mat-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
+          <select id="mat-nivel" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="Pre-A1">Beginners / Pre-A1</option><option value="A1 Basic" selected>A1 Basic / A1 Básico</option><option value="A1 Intermediate">A1 Intermediate / A1 Intermedio</option><option value="A1 Advanced">A1 Advanced / A1 Avanzado</option><option value="A2 Basic">A2 Basic / A2 Básico</option><option value="A2 Intermediate">A2 Intermediate / A2 Intermedio</option><option value="A2 Advanced">A2 Advanced / A2 Avanzado</option><option value="B1 Basic">B1 Basic / B1 Básico</option><option value="B1 Intermediate">B1 Intermediate / B1 Intermedio</option><option value="B1 Advanced">B1 Advanced / B1 Avanzado</option><option value="B2 Basic">B2 Basic / B2 Básico</option><option value="B2 Intermediate">B2 Intermediate / B2 Intermedio</option><option value="B2 Advanced">B2 Advanced / B2 Avanzado</option><option value="C1 Basic">C1 Basic / C1 Básico</option><option value="C1 Intermediate">C1 Intermediate / C1 Intermedio</option><option value="C1 Advanced">C1 Advanced / C1 Avanzado</option></select>
         </div>
         <input id="mat-url" type="url" placeholder="https://padlet.com/... / YouTube / Slides / Drive" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
         <div><label class="block font-semibold mb-1">Offline File (Base64 for Student Download)</label><input id="mat-file" type="file" class="w-full text-[11px]" /></div>
@@ -1109,13 +1147,15 @@
   </div>
 
   <script type="module">
+    import { seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
     import { auth, db } from "../js/firebase-config.js";
     import * as profMod from "../js/profesor.js";
     import { compartirMaterialConAlumnos } from "../js/ia-materiales.js";
     import {
       collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
-      query, where, onSnapshot, serverTimestamp
+      query, where, serverTimestamp, runTransaction
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
@@ -1208,8 +1248,9 @@
       });
     }
 
-    protegerPanel(["profesor", "admin"]);
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+    const sesionPanel = await protegerPanel(["profesor", "admin"]);
+    if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
     document.getElementById("btn-toggle-sidebar")?.addEventListener("click", () => document.getElementById("sidebar-profesor").classList.toggle("collapsed"));
 
     const pTabs = document.querySelectorAll(".prof-tab");
@@ -1290,7 +1331,7 @@
     document.getElementById("reprog-archivo")?.addEventListener("change", async (e) => { reprogArchivoBase64 = await archivoABase64(e.target.files[0]); });
     document.getElementById("mat-file")?.addEventListener("change", async (e) => { const f = e.target.files[0]; matFileBase64 = await archivoABase64(f); matFileNombre = f?.name || ""; });
 
-    // Gemini Key & C1-C2 kit
+    // Gemini Key & C1 Advanced kit
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
     const obtenerGeminiKey = () => (inputGeminiKey?.value || "").trim();
     const refrescarGeminiBadge = () => { document.getElementById("estado-gemini-header").textContent = obtenerGeminiKey() ? "Active" : "Pending Key"; };
@@ -1298,7 +1339,7 @@
     refrescarGeminiBadge();
 
     document.getElementById("btn-cargar-ejemplo-c1c2")?.addEventListener("click", () => {
-      document.getElementById("ia-titulo-compartir").value = "C1–C2 Subtle Negotiation & Diplomatic Reframing";
+      document.getElementById("ia-titulo-compartir").value = "C1 Advanced Subtle Negotiation & Diplomatic Reframing";
       document.getElementById("ia-resultado").value = `SPEAKER A (Elena): "Look, Marcus, I appreciate the thoroughness of the rollout proposal... pushing the migration up by three weeks strikes me as somewhat overly ambitious..."\nSPEAKER B (Marcus): "Fair point... the board's patience is wearing thin... Would you be open to a phased deployment?"\nSPEAKER A (Elena): "Now that I can get behind, provided we carve out a forty-eight-hour freeze window... Let's not bite off more than we can chew."\n\nIPA: Thinly stretched /ˈθɪnli strɛtʃt/ · Optics win /ˈɑptɪks wɪn/ · Phased deployment /feɪzd dɪˈplɔɪmənt/`;
     });
 
@@ -1322,6 +1363,7 @@
         clasesCache.forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.titulo} [${c.estado || "scheduled"}]`; sel.appendChild(o); });
         if (prev) sel.value = prev;
       });
+      actualizarSalaDocente();
       const pSel = document.getElementById("act-paquete");
       if (pSel) {
         const prev = pSel.value; pSel.innerHTML = `<option value="">-- Custom --</option>`;
@@ -1373,7 +1415,7 @@
       });
     }
     document.getElementById("btn-abrir-modal-nueva-eval").addEventListener("click", () => {
-      document.getElementById("form-eval-studio").reset(); document.getElementById("eval-edit-id").value = "";
+      document.getElementById("form-eval-studio").reset(); seleccionarNivel(document.getElementById("eval-nivel"), "B1 Basic"); document.getElementById("eval-edit-id").value = "";
       evalImgBase64 = null; evalAudioBase64 = null;
       evalPreguntasDraft = [{ pregunta: "", tipo: "audio_respuesta", puntos: 1 }];
       renderEvalPreguntas(); abrirModal("modal-eval-builder");
@@ -1404,7 +1446,7 @@
           document.getElementById("eval-edit-id").value = ev.id;
           document.getElementById("eval-tipo").value = ev.tipo || "free";
           document.getElementById("eval-titulo").value = ev.titulo || "";
-          document.getElementById("eval-nivel").value = ev.nivel || "B1";
+          seleccionarNivel(document.getElementById("eval-nivel"), ev.nivel || "B1 Basic");
           document.getElementById("eval-video-url").value = ev.videoUrl || "";
           evalImgBase64 = ev.imagenBase64 || null; evalAudioBase64 = ev.audioBase64 || null;
           evalPreguntasDraft = Array.isArray(ev.preguntas) ? JSON.parse(JSON.stringify(ev.preguntas)) : [];
@@ -1431,6 +1473,7 @@
         card.querySelector("[data-eval-free]")?.addEventListener("click", () => {
           document.getElementById("act-eval-id").value = ev.id;
           if (ev.estudianteId) document.getElementById("act-estudiante").value = ev.estudianteId;
+          seleccionarNivel(document.getElementById("act-nivel"), "");
           document.getElementById("free-eval-audio-box").innerHTML = ev.audioRespuestaBase64 ? `<p class="font-semibold">Student Audio:</p><audio controls src="${ev.audioRespuestaBase64}" class="w-full h-8"></audio>` : `<p>Placement submission: ${escapeHTML(ev.estudianteNombre || "")}</p>`;
           abrirModal("modal-evaluar-free");
         });
@@ -1461,7 +1504,7 @@
           const b = document.createElement("button"); b.type = "button";
           const color = c.estado === "completed" ? "bg-emerald-100 text-emerald-800" : c.estado === "no_cumplida" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800";
           b.className = "w-full text-left bg-white border rounded-xl p-2 hover:bg-[#efe2c4]";
-          b.innerHTML = `<p class="font-bold text-yana-navy truncate">${escapeHTML(c.titulo)}</p><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${color}">${escapeHTML(c.estado || "scheduled")}</span>`;
+          b.innerHTML = `<p class="font-bold text-yana-navy truncate">${escapeHTML(c.titulo)}</p><p class="text-xs text-slate-700">${escapeHTML(c.fechaHora?.toDate?.().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) || "")}</p><span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${color}">${escapeHTML(c.estado || "scheduled")}</span>`;
           b.addEventListener("click", () => abrirModalCalendarioClase(c));
           col.appendChild(b);
         });
@@ -1471,10 +1514,10 @@
       // Ledger table
       const filtroL = document.getElementById("filtro-ledger-clases")?.value || "todas";
       const tbody = document.getElementById("tabla-ledger-clases"); tbody.innerHTML = "";
-      clasesCache.filter((c) => filtroL === "todas" || (c.estado || "scheduled") === filtroL).forEach((c) => {
+      clasesCache.filter((c) => filtroL === "todas" || (c.estado === "programada" ? "scheduled" : (c.estado || "scheduled")) === filtroL).forEach((c) => {
         const monto = c.estado === "completed" ? `$${tarifa.toFixed(2)}` : "$0.00";
         const tr = document.createElement("tr"); tr.className = "border-t";
-        tr.innerHTML = `<td class="p-2 font-semibold">${escapeHTML(c.titulo)}</td><td class="p-2">${escapeHTML(c.estudianteNombre || "—")}</td><td class="p-2"><a href="${escapeHTML(c.meetUrl || "#")}" target="_blank" class="underline text-yana-navy">Meet ↗</a></td><td class="p-2 text-center font-bold">${escapeHTML(c.estado || "scheduled")}</td><td class="p-2 text-center font-bold text-emerald-800">${monto}</td><td class="p-2 text-center"><button type="button" data-open class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Manage</button></td>`;
+        tr.innerHTML = `<td class="p-2 font-semibold">${escapeHTML(c.titulo)}</td><td class="p-2">${escapeHTML(c.estudianteNombre || "—")}</td><td class="p-2">${escapeHTML(c.fechaHora?.toDate?.().toLocaleString() || "—")}<br>${enlaceClase(c) ? `<a href="${escapeHTML(enlaceClase(c))}" target="_blank" rel="noopener noreferrer" class="underline text-yana-navy">Meet ↗</a>` : "Meet pending / Pendiente"}</td><td class="p-2 text-center font-bold">${escapeHTML(c.estado || "scheduled")}</td><td class="p-2 text-center font-bold text-emerald-800">${monto}</td><td class="p-2 text-center"><button type="button" data-open class="bg-yana-gold text-yana-navy font-semibold px-3 py-1 rounded-full">Manage</button></td>`;
         tr.querySelector("[data-open]").addEventListener("click", () => abrirModalCalendarioClase(c));
         tbody.appendChild(tr);
       });
@@ -1482,8 +1525,16 @@
 
     function abrirModalCalendarioClase(c) {
       document.getElementById("reprog-clase-id").value = c.id;
-      document.getElementById("reprog-meet").value = c.meetUrl || "";
-      document.getElementById("cal-modal-info").innerHTML = `<p><strong>Class:</strong> ${escapeHTML(c.titulo)}</p><p><strong>Student:</strong> ${escapeHTML(c.estudianteNombre || "—")}</p><p><strong>Status:</strong> ${escapeHTML(c.estado || "scheduled")}</p><p><strong>Link:</strong> <a href="${escapeHTML(c.meetUrl || "#")}" target="_blank" class="underline">${escapeHTML(c.meetUrl || "—")}</a></p>`;
+      document.getElementById("reprog-fecha").value = fechaInputLocal(c.fechaHora?.toDate?.());
+      document.getElementById("reprog-meet").value = enlaceClase(c);
+      document.getElementById("reprog-motivo").value = "";
+      document.getElementById("reprog-archivo").value = "";
+      reprogArchivoBase64 = null;
+      document.getElementById("clase-meet-docente").value = enlaceClase(c);
+      document.getElementById("msg-guardar-meet").textContent = enlaceClase(c) ? "Meet ready / Enlace listo" : "Meet pending / Enlace pendiente";
+      document.getElementById("btn-guardar-meet-docente").disabled = claseCerrada(c);
+      
+      document.getElementById("cal-modal-info").innerHTML = `<p><strong>Class:</strong> ${escapeHTML(c.titulo)}</p><p><strong>Student:</strong> ${escapeHTML(c.estudianteNombre || "—")}</p><p><strong>Date / Fecha:</strong> ${escapeHTML(c.fechaHora?.toDate?.().toLocaleString() || "—")} · ${escapeHTML(c.duracionMinutos || 45)} min</p><p><strong>Level / Nivel:</strong> ${escapeHTML(c.nivel || "—")}</p><p class="whitespace-pre-wrap"><strong>Topics / Temas:</strong> ${escapeHTML(c.temaClase || c.titulo || "—")}</p><p><strong>Status:</strong> ${escapeHTML(c.estado || "scheduled")}</p><p><strong>Link:</strong> <a href="${escapeHTML(enlaceClase(c) || "#")}" target="_blank" class="underline">${escapeHTML(enlaceClase(c) || "Pending / Pendiente")}</a></p>`;
       abrirModal("modal-calendario-clase");
     }
     document.getElementById("btn-cal-prev").addEventListener("click", () => { semanaOffset--; renderCalendarioYBalance(); });
@@ -1496,15 +1547,19 @@
       const cont = document.getElementById("lista-clases-profesor"); cont.innerHTML = "";
       clasesCache.forEach((c) => {
         const div = document.createElement("div"); div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
-        div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)} · <span class="text-emerald-800">${escapeHTML(c.estado || "scheduled")}</span></p><p class="text-slate-600">Student: ${escapeHTML(c.estudianteNombre || "—")}</p></div>
-          <div class="flex gap-2"><button type="button" data-det class="bg-yana-navy text-yana-gold font-semibold px-3.5 py-1.5 rounded-full">Details / Edit</button></div>`;
+        div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.titulo)} · <span class="text-emerald-800">${escapeHTML(c.estado || "scheduled")}</span></p><p class="text-slate-600">Student: ${escapeHTML(c.estudianteNombre || "Group / Grupo")} · ${escapeHTML(c.fechaHora?.toDate?.().toLocaleString() || "—")} · ${escapeHTML(c.nivel || "")}</p><p class="text-slate-700 whitespace-pre-wrap">${escapeHTML(c.temaClase || "")}</p><p class="font-semibold text-yana-navy">${enlaceClase(c) ? "Meet ready / Listo" : "Meet pending / Pendiente"}</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" data-meet class="bg-yana-gold text-yana-navy font-semibold px-3.5 py-1.5 rounded-full">Configure Meet / Configurar Meet</button><button type="button" data-det class="bg-yana-navy text-yana-gold font-semibold px-3.5 py-1.5 rounded-full">Details / Edit</button></div>`;
+        div.querySelector("[data-meet]").addEventListener("click", () => abrirModalCalendarioClase(c));
         div.querySelector("[data-det]").addEventListener("click", () => {
           claseDetalleActualId = c.id;
           document.getElementById("detalle-clase-contenido").innerHTML = `
             <p><strong>Student:</strong> ${escapeHTML(c.estudianteNombre || "—")}</p>
             <p><strong>Class:</strong> ${escapeHTML(c.titulo)}</p>
+            <p><strong>Date / Fecha:</strong> ${escapeHTML(c.fechaHora?.toDate?.().toLocaleString() || "—")} · ${escapeHTML(c.duracionMinutos || 45)} min</p>
+            <p><strong>Level / Nivel:</strong> ${escapeHTML(c.nivel || "—")}</p>
+            <p class="whitespace-pre-wrap"><strong>Topics / Temas:</strong> ${escapeHTML(c.temaClase || c.titulo || "—")}</p>
             <p><strong>Status:</strong> ${escapeHTML(c.estado || "scheduled")}</p>
-            <p><strong>Meet Link:</strong> <a href="${escapeHTML(c.meetUrl || "#")}" target="_blank" class="underline">${escapeHTML(c.meetUrl || "—")}</a></p>
+            <p><strong>Meet Link:</strong> <a href="${escapeHTML(enlaceClase(c) || "#")}" target="_blank" class="underline">${escapeHTML(enlaceClase(c) || "Pending / Pendiente")}</a></p>
             ${c.motivoReprogramacion ? `<p><strong>Recovery Note:</strong> ${escapeHTML(c.motivoReprogramacion)}</p>` : ""}`;
           abrirModal("modal-detalle-clase");
         });
@@ -1520,10 +1575,62 @@
     document.getElementById("btn-detalle-editar-clase").addEventListener("click", () => { cerrarModal("modal-detalle-clase"); const c = clasesCache.find((x) => x.id === claseDetalleActualId); if (c) abrirModalCalendarioClase(c); });
     document.getElementById("btn-detalle-eliminar-clase").addEventListener("click", async () => { if (claseDetalleActualId) { await deleteDoc(doc(db, "clases", claseDetalleActualId)); cerrarModal("modal-detalle-clase"); } });
 
+    // Guardar el enlace sin cambiar fecha, estado, cuota ni docente.
+    document.getElementById("form-guardar-meet").addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = document.getElementById("reprog-clase-id").value;
+      const url = urlMeetValida(document.getElementById("clase-meet-docente").value);
+      const msg = document.getElementById("msg-guardar-meet");
+      const btn = document.getElementById("btn-guardar-meet-docente");
+      if (!url) { msg.textContent = "Use a meeting link / Usa https://meet.google.com/abc-defg-hij"; return; }
+      if (!auth.currentUser || !id || btn.disabled) return;
+      btn.disabled = true;
+      try {
+        await runTransaction(db, async tx => {
+          const ref = doc(db,"clases",id);
+          const snap = await tx.get(ref);
+          if (!snap.exists() || snap.data().profesorId !== auth.currentUser?.uid || claseCerrada(snap.data())) throw new Error("Class not assigned or closed / Clase no asignada o cerrada.");
+          tx.update(ref,{meetUrl:url,zoomUrl:url,plataforma:"google_meet",actualizadoEn:serverTimestamp()});
+        });
+        document.getElementById("reprog-meet").value = url;
+        msg.textContent = "Link saved / Enlace guardado y sincronizado.";
+      } catch(err) { msg.textContent = "Error: " + err.message; }
+      finally { btn.disabled = false; }
+    });
+
+    function actualizarSalaDocente() {
+      const c = clasesCache.find(x=>x.id===document.getElementById("sala-clase-select").value);
+      const url = c && enlaceClase(c);
+      document.getElementById("sala-titulo-activa").textContent = c ? c.titulo : "Select a class / Seleccionar clase";
+      document.getElementById("sala-meet-url-texto").textContent = url || "Meet pending / Enlace pendiente";
+      const link = document.getElementById("btn-abrir-meet-ext");
+      link.href = url || "https://meet.google.com/new";
+      link.textContent = url ? "Open Meet / Abrir Meet ↗" : "Create Meet / Crear Meet ↗";
+    }
+    document.getElementById("sala-clase-select").addEventListener("change", actualizarSalaDocente);
+    document.getElementById("btn-copiar-meet-sala").addEventListener("click", async () => {
+      const c = clasesCache.find(x=>x.id===document.getElementById("sala-clase-select").value);
+      const url = c && enlaceClase(c);
+      if (!url) return alert("Configure Meet first / Configura Meet primero.");
+      try { await navigator.clipboard.writeText(url); document.getElementById("msg-sala-meet").textContent = "Copied / Copiado"; } catch { alert(url); }
+    });
+    document.getElementById("btn-registrar-asist-sala").addEventListener("click", async () => {
+      const c = clasesCache.find(x=>x.id===document.getElementById("sala-clase-select").value);
+      if (!c || !enlaceClase(c) || claseCerrada(c)) return alert("Choose an open class with Meet / Selecciona una clase abierta con Meet.");
+      try { await profMod.entrarClaseYRegistrarAsistencia(c.id); } catch(err) { alert(err.message); }
+    });
+    document.getElementById("btn-completar-clase-sala").addEventListener("click", async () => {
+      const c = clasesCache.find(x=>x.id===document.getElementById("sala-clase-select").value);
+      if (!c || claseCerrada(c)) return;
+      if (!confirm("Mark class completed? / ¿Marcar clase como completada?")) return;
+      try { await updateDoc(doc(db,"clases",c.id),{estado:"completed",estadoSesion:"Completed",actualizadoEn:serverTimestamp()}); } catch(err) { alert(err.message); }
+    });
+
     // 5. Meet Timer & Pre-recorded Classes
     document.getElementById("btn-iniciar-timer-meet").addEventListener("click", () => {
       const cid = document.getElementById("sala-clase-select").value;
       const clase = clasesCache.find((c) => c.id === cid);
+      if (!clase || !enlaceClase(clase) || claseCerrada(clase)) return alert("Choose an open class with Meet / Selecciona clase abierta con Meet.");
       const targetSeg = Number(clase?.duracionMinutos || 45) * 60;
       if (meetTimerInterval) clearInterval(meetTimerInterval);
       meetSegundos = 0;
@@ -1535,14 +1642,14 @@
         document.getElementById("sala-progreso-tiempo").textContent = `Elapsed: ${mm}:${ss} / Target: ${clase?.duracionMinutos || 45} min`;
         if (cid && meetSegundos >= targetSeg) {
           clearInterval(meetTimerInterval);
-          await updateDoc(doc(db, "clases", cid), { estado: "completed", completadaPorTimer: true, actualizadoEn: serverTimestamp() });
+          await updateDoc(doc(db, "clases", cid), { estado: "completed", estadoSesion: "Completed", completadaPorTimer: true, actualizadoEn: serverTimestamp() });
           document.getElementById("msg-sala-meet").textContent = "Class time completed! Automatically marked as Fulfilled.";
         }
       }, 1000);
     });
     document.getElementById("btn-ver-meet-modal").addEventListener("click", () => {
-      document.getElementById("iframe-meet-flotante").src = document.getElementById("sala-meet-url-texto").textContent;
-      abrirModal("modal-meet-flotante");
+      const url = urlMeetValida(document.getElementById("sala-meet-url-texto").textContent);
+      if (url) window.open(url, "_blank", "noopener,noreferrer"); else alert("Configure Meet first / Configura Meet primero.");
     });
 
     // 6. Grades Sheet, Trophies & Certificate
@@ -1588,9 +1695,10 @@
     // Firestore listeners
     // Los datos privados de estudiantes y diagnósticos se cargan dentro del contexto del docente autenticado.
     onSnapshot(collection(db, "planes_academia"), (s) => { planesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); });
-    onSnapshot(doc(db, "config_academia", "flags_docente"), (s) => {
+    onSnapshot(doc(db, "configuracion_academia", "toggles_docente"), (s) => {
       if (!s.exists()) return;
-      configAdminFlags = s.data();
+      const flags = s.data();
+      configAdminFlags = { promedioActivo: flags.mostrarPromedio ?? flags.promedioActivo ?? false, certificadoActivo: flags.habilitarCertificado ?? flags.certificadoActivo ?? false, quizDeberesActivo: flags.habilitarQuizzesDeberes ?? flags.quizDeberesActivo ?? false };
       document.getElementById("flag-promedio-admin").textContent = configAdminFlags.promedioActivo ? "Enabled" : "Disabled by Admin";
       document.getElementById("cal-nota").disabled = !configAdminFlags.promedioActivo;
       document.getElementById("box-nota-promedio-opcional").classList.toggle("opacity-60", !configAdminFlags.promedioActivo);
@@ -1599,8 +1707,8 @@
       document.getElementById("btn-agregar-pregunta-deb").disabled = !configAdminFlags.quizDeberesActivo;
       document.getElementById("box-quiz-opcional-admin").classList.toggle("opacity-60", !configAdminFlags.quizDeberesActivo);
     }, () => {});
-    
-	    // Abrir modal de Nuevo Material (botón + New Material)
+
+    // Abrir modal de Nuevo Material (botón + New Material)
     document.getElementById("btn-abrir-modal-material")?.addEventListener("click", () => {
       document.getElementById("form-material-asignado").reset();
       matFileBase64 = null;
@@ -1650,12 +1758,12 @@
         evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderDiagnosticas();
       }, (err) => console.error("Error cargando diagnósticos del docente:", err));
-	        onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (s) => {
+        onSnapshot(query(collection(db, "materiales"), where("profesorId", "==", user.uid)), (s) => {
         materialesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderMaterialesProf();
       });
       onSnapshot(doc(db, "usuarios", user.uid), (s) => { if (s.exists()) { perfilDocente = s.data(); renderCardsEstudiantes(); } });
-      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); });
+      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { datosListos(); clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); actualizarSalaDocente(); }, err => { document.getElementById("lista-clases-profesor").textContent = "Could not load classes / Error: " + err.message; });
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (s) => { evaluacionesDocenteCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderEvaluacionesDocente(); });
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (s) => { deberesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderDeberes(); });
       onSnapshot(query(collection(db, "pregrabadas"), where("profesorId", "==", user.uid)), (s) => {
@@ -1674,7 +1782,7 @@
         const disponibilidadTexto = document.getElementById("prof-disponibilidad-texto").value.trim();
         const recuperacionTexto = document.getElementById("prof-recuperacion-texto").value.trim();
         await setDoc(doc(db, "usuarios", user.uid), { zonaHoraria, disponibilidadTexto, recuperacionTexto, actualizadoEn: serverTimestamp() }, { merge: true });
-        await setDoc(doc(db, "disponibilidad_docentes", user.uid), { profesorId: user.uid, zonaHoraria, disponibilidadTexto, recuperacionTexto, actualizadoEn: serverTimestamp() }, { merge: true });
+        await setDoc(doc(db, "disponibilidad_docentes", user.uid), { profesorId: user.uid, profesorNombre: perfilDocente.nombre || user.email || "Docente", profesorEmail: user.email || "", zonaHoraria, disponibilidadTexto, recuperacionTexto, actualizadoEn: serverTimestamp() }, { merge: true });
         document.getElementById("msg-disponibilidad-docente").textContent = "Availability & recovery slots synced.";
       });
 
@@ -1690,7 +1798,11 @@
         e.preventDefault();
         const estId = document.getElementById("act-estudiante").value;
         const flujo = document.getElementById("act-estado-flujo").value;
-        await setDoc(doc(db, "usuarios", estId), { nivel: document.getElementById("act-nivel").value, idioma: document.getElementById("act-idioma").value, paqueteNombre: document.getElementById("act-paquete").value || null, estadoFlujo: flujo, estadoPago: flujo === "activo_pagado" ? "activo" : "pendiente", clasesHabilitadas: flujo === "activo_pagado", feedbackDiagnostico: document.getElementById("act-feedback").value.trim(), actualizadoEn: serverTimestamp() }, { merge: true });
+        const est = estudiantesCache.find(x=>x.id===estId || x.uid===estId);
+        if(!est || !["habilitado_pago","bloqueado_pago"].includes(flujo)) { document.getElementById("msg-activar-nivel").textContent="Selecciona un estudiante asignado y un estado válido.";return; }
+        const academico={nivel:document.getElementById("act-nivel").value,idioma:document.getElementById("act-idioma").value,nivelActivadoPorDocente:true,feedbackDiagnostico:document.getElementById("act-feedback").value.trim(),actualizadoEn:serverTimestamp()};
+        if(!["activo","pagado","validado"].includes(est.estadoPago) && est.estadoFlujo!=="activo_pagado") academico.estadoFlujo=flujo;
+        await updateDoc(doc(db,"usuarios",est.id),academico);
         const evId = document.getElementById("act-eval-id").value;
         if (evId) await updateDoc(doc(db, "evaluaciones_diagnosticas", evId), { estado: "nivel_activado" });
         cerrarModal("modal-evaluar-free");
@@ -1699,11 +1811,14 @@
       document.getElementById("form-reprogramar-clase").addEventListener("submit", async (e) => {
         e.preventDefault();
         const id = document.getElementById("reprog-clase-id").value;
-        await updateDoc(doc(db, "clases", id), { fechaHora: new Date(document.getElementById("reprog-fecha").value), meetUrl: document.getElementById("reprog-meet").value.trim(), motivoReprogramacion: document.getElementById("reprog-motivo").value.trim(), adjuntoReprogramacionBase64: reprogArchivoBase64, estado: "scheduled", estadoSesion: "Scheduled", recuperada: true, recuperacionPendiente: true, actualizadoEn: serverTimestamp() });
+        const url = urlMeetValida(document.getElementById("reprog-meet").value);
+        const fecha = new Date(document.getElementById("reprog-fecha").value);
+        if (!url || !Number.isFinite(fecha.getTime())) return alert("Check date and Google Meet URL / Revisa fecha y enlace.");
+        try { await updateDoc(doc(db, "clases", id), { fechaHora: fecha, meetUrl: url, zoomUrl: url, motivoReprogramacion: document.getElementById("reprog-motivo").value.trim(), adjuntoReprogramacionBase64: reprogArchivoBase64, estado: "scheduled", estadoSesion: "Scheduled", recuperada: true, recuperacionPendiente: true, actualizadoEn: serverTimestamp() }); } catch(err) { alert(err.message); return; }
         cerrarModal("modal-calendario-clase");
       });
-      document.getElementById("btn-marcar-no-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "no_cumplida" }); cerrarModal("modal-calendario-clase"); });
-      document.getElementById("btn-marcar-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "completed" }); cerrarModal("modal-calendario-clase"); });
+      document.getElementById("btn-marcar-no-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "no_cumplida", estadoSesion:"Missed" }); cerrarModal("modal-calendario-clase"); });
+      document.getElementById("btn-marcar-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "completed", estadoSesion:"Completed" }); cerrarModal("modal-calendario-clase"); });
 
       document.getElementById("form-eval-clase-word").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1728,7 +1843,7 @@
 
       document.getElementById("form-material-asignado").addEventListener("submit", async (e) => {
         e.preventDefault();
-        await addDoc(collection(db, "materiales"), { profesorId: user.uid, titulo: document.getElementById("mat-titulo").value.trim(), claseId: document.getElementById("mat-clase").value || null, estudianteId: document.getElementById("mat-estudiante").value || null, formato: document.getElementById("mat-formato").value, idioma: document.getElementById("mat-idioma").value, nivel: document.getElementById("mat-nivel").value, url: document.getElementById("mat-url").value.trim(), archivoBase64: matFileBase64, archivoNombre: matFileNombre, contenido: document.getElementById("mat-contenido").value.trim(), creadoEn: serverTimestamp() });
+        await addDoc(collection(db, "materiales"), { profesorId: user.uid, titulo: document.getElementById("mat-titulo").value.trim(), claseId: document.getElementById("mat-clase").value || null, estudianteId: document.getElementById("mat-estudiante").value || null, formato: document.getElementById("mat-formato").value, visibleParaEstudiantes: true, idioma: document.getElementById("mat-idioma").value, nivel: document.getElementById("mat-nivel").value, url: document.getElementById("mat-url").value.trim(), archivoBase64: matFileBase64, archivoNombre: matFileNombre, contenido: document.getElementById("mat-contenido").value.trim(), creadoEn: serverTimestamp() });
         cerrarModal("modal-material");
       });
 
