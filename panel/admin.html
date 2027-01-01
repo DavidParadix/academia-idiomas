@@ -717,7 +717,7 @@
                 </button>
                 <button type="button" id="btn-restaurar-planes-base"
                   class="border border-yana-gold text-yana-navy hover:bg-[#FAF7F0] font-semibold py-2.5 px-4 rounded-full text-xs transition">
-                  Seed LIYA Defaults
+                  Sync 6 official packages / Sincronizar paquetes
                 </button>
               </div>
             </form>
@@ -938,6 +938,7 @@
             <p class="text-slate-500">Loading teacher assignments...</p>
           </div>
         </div>
+        <div id="liya-reclutamiento" class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7 space-y-4"></div>
       </section>
 
       <!-- =======================================================
@@ -1599,6 +1600,7 @@
   </dialog>
 
   <script type="module">
+    import { activarReclutamiento } from "../js/liya-reclutamiento.js";
     import { activarAdmin } from "../js/liya-admin.js";
     import { esc as escNuevo, link as linkNuevo } from "../js/liya-ui.js";
     import { NIVELES_LIYA, seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
@@ -1625,7 +1627,7 @@
       where,
 
       serverTimestamp,
-      Timestamp
+      Timestamp, getDocsFromServer, runTransaction
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const PLANES_BASE_LIYA = [
@@ -1676,6 +1678,8 @@
     document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
     const sesionPanel = await protegerPanel(["admin"]);
     if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
+
+    const updateRecruitment=activarReclutamiento();
 
     // Sidebar: desktop collapse is persisted; mobile uses an accessible off-canvas drawer.
     const sidebar = document.getElementById("sidebar-admin");
@@ -1904,7 +1908,7 @@
 
       if(errorFirestore){cont.textContent="Error al cargar planes / Could not load plans: "+errorFirestore;return;}
       if (!planesCatalogoCache.length) {
-        cont.textContent = planesCatalogoConfirmado?'No plans configured / Sin planes guardados. Use Seed LIYA Defaults or create a plan.':'Waiting for Firestore / Cargando planes…';
+        cont.textContent = planesCatalogoConfirmado?'No plans configured / Sin planes guardados. Use Sync 6 official packages / Sincronizar paquetes or create a plan.':'Waiting for Firestore / Cargando planes…';
         return;
       }
       cont.innerHTML = "";
@@ -2019,23 +2023,21 @@
       }
     });
 
-    document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async () => {
-      if(!planesCatalogoConfirmado){mostrarMsgPlan("Espera la confirmación del servidor antes de crear planes base.",true);return;}
-      if (!confirm("Seed the 6 official LIYA Core / Business & Intensive plans into Firestore?")) return;
-      mostrarMsgPlan("Seeding official LIYA plans...");
+    document.getElementById("btn-restaurar-planes-base")?.addEventListener("click", async (event) => {
+      if(!confirm("Sincronizar los 6 paquetes oficiales: precios y duración. Se conservan IDs, cuotas existentes, precios asignados a alumnos y demás planes. ¿Continuar?"))return;
+      const button=event.currentTarget;button.disabled=true;mostrarMsgPlan("Synchronizing official packages / Sincronizando...");
       try {
-        let creados = 0;
-        for (const pl of PLANES_BASE_LIYA) {
-          const existe = planesCatalogoCache.some((x) => (x.nombre || "").toLowerCase() === pl.nombre.toLowerCase());
-          if (!existe) {
-            await addDoc(collection(db, "planes_academia"), { ...pl, creadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
-            creados++;
-          }
-        }
-        mostrarMsgPlan(`Synced LIYA plans (${creados} new plans added).`);
-      } catch (err) {
-        mostrarMsgPlan(`Error seeding plans: ${err.code || err.message}`, true);
-      }
+        const docs=(await getDocsFromServer(collection(db,"planes_academia"))).docs.map(d=>({id:d.id,...d.data()}));
+        const norm=v=>String(v||"").trim().toLowerCase();
+        const matches=PLANES_BASE_LIYA.map(p=>({p,found:docs.filter(x=>norm(x.nombre)===norm(p.nombre)||norm(x.codigo)===norm(p.codigo)||x.id===p.codigo)}));
+        if(matches.some(x=>x.found.length>1))throw Error("Duplicate official plan: resolve duplicates manually / Hay planes oficiales duplicados; revisa antes de sincronizar.");
+        await runTransaction(db,async tx=>{
+          const refs=matches.map(({p,found})=>doc(db,"planes_academia",found[0]?.id||p.codigo));
+          const snaps=await Promise.all(refs.map(r=>tx.get(r)));
+          snaps.forEach((snap,i)=>{const {p,found}=matches[i];if(snap.exists()){const old=snap.data();if(norm(old.nombre)!==norm(p.nombre)&&norm(old.codigo)!==norm(p.codigo))throw Error("Plan ID conflict / Conflicto de ID");const {sesionesMes,activo,estadoAprobacion,...catalog}=p;tx.update(refs[i],{...catalog,actualizadoEn:serverTimestamp()});}else{if(found.length)throw Error("Plan changed during sync / Plan cambió");tx.set(refs[i],{...p,creadoEn:serverTimestamp(),actualizadoEn:serverTimestamp()});}});
+        });
+        mostrarMsgPlan("Six official packages synchronized / 6 paquetes oficiales sincronizados.");
+      } catch(err){mostrarMsgPlan("Error: "+err.message,true);}finally{button.disabled=false;}
     });
 
     onSnapshot(
@@ -2078,7 +2080,7 @@
         solicitudesInstCache.forEach((s) => {
           const opt = document.createElement("option");
           opt.value = s.id;
-          opt.textContent = `${s.institucion || "Institution"} · ${s.paqueteInstitucional || ""}`;
+          opt.textContent = `${escNuevo(s.institucion || "Institution")} · ${escNuevo(s.paqueteInstitucional || "")}`;
           selSol.appendChild(opt);
         });
         selSol.value = prev;
@@ -2126,22 +2128,22 @@
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="font-bold text-yana-navy text-sm">${s.institucion || "Institution"} · <span class="text-yana-gold">${s.paqueteInstitucional || ""}</span></p>
-              <p class="text-[11px] text-slate-600">City: <strong>${s.ciudad || "-"}</strong> · Contact: <strong>${s.contacto || "-"}</strong> (${s.canalContacto || "-"})</p>
+              <p class="font-bold text-yana-navy text-sm">${escNuevo(s.institucion || "Institution")} · <span class="text-yana-gold">${escNuevo(s.paqueteInstitucional || "")}</span></p>
+              <p class="text-[11px] text-slate-600">City: <strong>${escNuevo(s.ciudad || "-")}</strong> · Contact: <strong>${escNuevo(s.contacto || "-")}</strong> (${escNuevo(s.canalContacto || "-")})</p>
             </div>
-            <select data-estado-inst="${s.id}" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-semibold">
+            <select data-estado-inst="${escNuevo(s.id)}" class="bg-white border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-semibold">
               <option value="nueva" ${(s.estado || "nueva") === "nueva" ? "selected" : ""}>nueva</option>
               <option value="en_propuesta" ${s.estado === "en_propuesta" ? "selected" : ""}>en_propuesta</option>
               <option value="aprobada" ${s.estado === "aprobada" ? "selected" : ""}>aprobada</option>
               <option value="cerrada" ${s.estado === "cerrada" ? "selected" : ""}>cerrada</option>
             </select>
           </div>
-          <p class="text-slate-700">${s.necesidades || ""}</p>
+          <p class="text-slate-700">${escNuevo(s.necesidades || "")}</p>
           <div class="bg-white/90 border border-yana-gold/40 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span>
-              <strong>LIYA Purpose:</strong> 1 sponsored student (3 months) + 2 rural public school visits · Status: <strong>${purpose.estadoApadrinamiento || "pendiente_asignacion"}</strong>
+              <strong>LIYA Purpose:</strong> 1 sponsored student (3 months) + 2 rural public school visits · Status: <strong>${escNuevo(purpose.estadoApadrinamiento || "pendiente_asignacion")}</strong>
             </span>
-            <button type="button" data-purpose-toggle="${s.id}" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-1 rounded-full">
+            <button type="button" data-purpose-toggle="${escNuevo(s.id)}" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-3 py-1 rounded-full">
               Toggle Purpose Status
             </button>
           </div>
@@ -2159,7 +2161,8 @@
           }
         });
 
-        card.querySelector("[data-purpose-toggle]").addEventListener("click", async () => {
+        if(s.paqueteInstitucional!=="LIYA Institutional Excellence Program")card.querySelector("[data-purpose-toggle]").parentElement.remove();
+        card.querySelector("[data-purpose-toggle]")?.addEventListener("click", async () => {
           const next = (purpose.estadoApadrinamiento || "pendiente_asignacion") === "pendiente_asignacion"
             ? "en_curso_y_visitas_programadas"
             : "pendiente_asignacion";
@@ -2183,6 +2186,7 @@
         solicitudesInstCache = [];
         snap.forEach((d) => solicitudesInstCache.push({ id: d.id, ...d.data() }));
 
+        updateRecruitment(solicitudesInstCache);
         renderizarSolicitudesInstitucionales();
       },
       (err) => {
@@ -3193,7 +3197,7 @@
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="font-bold text-yana-navy text-sm">${escNuevo(t.tipo)} · Student / Estudiante: ${escNuevo(mapaUsuarios[t.estudianteId]?.nombre || t.estudianteNombre || t.estudianteId || "—")}</p>
+              <p class="font-bold text-yana-navy text-sm">${escNuevo(t.tipo)} · Student / Estudiante: ${escNuevo(mapaUsuarios[t.estudianteId]?.nombre || t.estudianteNombre || (t.estudianteId?"Student unavailable / Estudiante no disponible":"General request / Solicitud general"))}</p>
               <p class="text-[11px] text-slate-600">Teacher: <strong>${escNuevo(mapaUsuarios[t.profesorId]?.nombre || t.profesorEmail || t.profesorId)}</strong></p>
             </div>
             <span class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">${escNuevo(t.estado || "In progress")}</span>
@@ -3206,6 +3210,8 @@
             <button data-estado="Rejected" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-1 rounded-full font-semibold">Reject</button>
           </div>
         `;
+        const nombre=mapaUsuarios[t.estudianteId]?.nombre;
+        if(nombre&&(!t.estudianteNombre||t.estudianteNombre===t.estudianteId)){const sync=document.createElement("button");sync.type="button";sync.className="underline text-yana-navy font-semibold text-xs";sync.textContent="Save student name for teacher / Actualizar nombre para docente";sync.onclick=async()=>{sync.disabled=true;try{await updateDoc(doc(db,"solicitudes_admin",d.id),{estudianteNombre:nombre});}catch(e){alert(e.message);}finally{sync.disabled=false;}};card.append(sync);}
         card.querySelectorAll("button[data-estado]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             await updateDoc(doc(db, "solicitudes_admin", d.id), { estado: btn.dataset.estado, actualizadoEn: serverTimestamp() });
