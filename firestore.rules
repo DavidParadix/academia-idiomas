@@ -41,7 +41,7 @@ service cloud.firestore {
        resource.data.get('estadoFlujo','') != 'activo_pagado'))
   ) || (
     estaLogueado() && request.auth.uid == userId &&
-    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre','telefono','zonaHoraria','diasDisponibles','franjaHoraria','horasDetalle','horarioActualizadoEn','evaluacionCompletada','objetivoAprendizaje','solicitudCambioDocente','actualizadoEn','disponibilidadTexto','recuperacionTexto'])
+    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre','telefono','zonaHoraria','evaluacionCompletada','objetivoAprendizaje','solicitudCambioDocente','actualizadoEn','disponibilidadTexto','recuperacionTexto'])
   );
   allow delete: if tieneRol('admin');
 }
@@ -56,18 +56,27 @@ service cloud.firestore {
        resource.data.idioma == datosUsuario().get('idioma','Inglés') &&
        resource.data.nivel == datosUsuario().get('nivel',''))
     ));
-  allow create: if tieneRol('admin') ||
-    (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+  allow create: if tieneRol('admin') || (
+    tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid &&
+    request.resource.data.estado in ['scheduled','programada','rescheduled'] &&
+    request.resource.data.get('estadoSesion','Scheduled') == 'Scheduled' &&
+    request.resource.data.fechaHora > request.time &&
+    request.resource.data.get('duracionMinutos',45) is int && request.resource.data.get('duracionMinutos',45) >= 15 && request.resource.data.get('duracionMinutos',45) <= 240 &&
+    !request.resource.data.keys().hasAny(['completadaEn','completadaPorTimer','cierreVerificadoEn']));
   allow update: if tieneRol('admin') ||
     (tieneRol('profesor') && resource.data.profesorId == request.auth.uid &&
      request.resource.data.profesorId == request.auth.uid &&
      request.resource.data.diff(resource.data).affectedKeys().hasOnly([
        'meetUrl','zoomUrl','plataforma','actualizadoEn','estado','estadoSesion','fechaHora',
        'motivoReprogramacion','adjuntoReprogramacionBase64','recuperada','recuperacionPendiente',
-       'completadaPorTimer','feedback','temaClase','completadaEn'
-     ]));
-  allow delete: if tieneRol('admin') ||
-    (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+       'feedback','temaClase'
+     ]) &&
+     (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['estado','estadoSesion','fechaHora']) ||
+       (resource.data.get('estado','') in ['programada','scheduled','rescheduled','no_cumplida'] &&
+        request.resource.data.estado in ['programada','scheduled','rescheduled','no_cumplida'] &&
+        request.resource.data.get('estadoSesion','Scheduled') in ['Scheduled','Missed'] &&
+        (request.resource.data.fechaHora == resource.data.fechaHora || request.resource.data.fechaHora > request.time))));
+  allow delete: if tieneRol('admin');
 }
 
     // Asistencia dual (profesor y estudiante)
@@ -93,8 +102,13 @@ service cloud.firestore {
     }
     // Materiales compartidos (IA, guías, ejercicios, etc.)
     match /materiales/{materialId} {
-      allow read: if estaLogueado();
-      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) ||
+        (tieneRol('estudiante') && resource.data.visibleParaEstudiantes == true &&
+          (resource.data.estudianteId == request.auth.uid ||
+            (resource.data.estudianteId == null && resource.data.profesorId == datosUsuario().get('docenteAsignadoId',''))));
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
     }
 
     // PayPhone: cuenta técnica restringida a la confirmación de cobros.
@@ -272,7 +286,8 @@ service cloud.firestore {
       allow create: if true
         && request.resource.data.nombre is string
         && request.resource.data.email is string
-        && request.resource.data.mensaje is string;
+        && request.resource.data.mensaje is string
+        && !request.resource.data.keys().hasAny(['leido','leidoEn','leidoPor']);
 
       allow read, update, delete: if tieneRol('admin');
     }
@@ -289,11 +304,52 @@ service cloud.firestore {
     && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == "admin";
    }
     // Visitas institucionales
+    function textoSolicitud(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+    function reclutamientoValido(r) {
+      return r is map && r.keys().hasOnly(['vacantes','perfil','modalidad','fechaObjetivo']) &&
+        r.vacantes is int && r.vacantes >= 1 && r.vacantes <= 1000 &&
+        textoSolicitud(r.perfil,3000) && r.modalidad in ['Presencial','Virtual','Híbrida','Por definir'] &&
+        r.fechaObjetivo is string && r.fechaObjetivo.size() <= 10;
+    }
     match /solicitudes_institucionales/{docId} {
-    allow create: if true;
-    allow read, update, delete: if request.auth != null
-    && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == "admin";
-   }
+      allow create: if request.resource.data.keys().hasOnly(['paqueteInstitucional','institucion','ciudad','contacto','canalContacto','necesidades','liyaPurpose','reclutamiento','estado','creadoEn']) &&
+        request.resource.data.paqueteInstitucional in ['LIYA Institutional Excellence Program','LIYA Teacher Replacement Service','LIYA Educator Selection & Recruitment','LIYA Corporate English Partnerships'] &&
+        textoSolicitud(request.resource.data.institucion,200) &&
+        textoSolicitud(request.resource.data.ciudad,120) &&
+        textoSolicitud(request.resource.data.contacto,180) &&
+        textoSolicitud(request.resource.data.canalContacto,200) &&
+        textoSolicitud(request.resource.data.necesidades,4000) &&
+        request.resource.data.estado == 'nueva' && request.resource.data.creadoEn == request.time &&
+        (!request.resource.data.keys().hasAny(['liyaPurpose']) ||
+          request.resource.data.liyaPurpose == {'becaEstudianteMeses':3,'visitasRuralesFiscales':2,'estadoApadrinamiento':'pendiente_asignacion'}) &&
+        (!request.resource.data.keys().hasAny(['reclutamiento']) ||
+          (request.resource.data.paqueteInstitucional == 'LIYA Educator Selection & Recruitment' &&
+           reclutamientoValido(request.resource.data.reclutamiento)));
+      allow read, update, delete: if tieneRol('admin');
+    }
+    function candidatoValido(d) {
+      return d.keys().hasOnly(['solicitudId','nombre','contacto','cv','perfil','entrevista','etapa','notas','archivado','creadoEn','actualizadoEn']) &&
+        textoSolicitud(d.solicitudId,150) &&
+        get(/databases/$(database)/documents/solicitudes_institucionales/$(d.solicitudId)).data.paqueteInstitucional == 'LIYA Educator Selection & Recruitment' &&
+        textoSolicitud(d.nombre,160) && textoSolicitud(d.perfil,3000) &&
+        d.contacto is string && d.contacto.size() <= 180 &&
+        d.cv is string && d.cv.size() <= 2000 && (d.cv == '' || d.cv.matches('https://.*')) &&
+        d.entrevista is string && d.entrevista.size() <= 10 &&
+        d.etapa in ['revision','entrevista','preseleccionado','presentado','vinculado','descartado'] &&
+        d.notas is string && d.notas.size() <= 4000 && d.archivado is bool &&
+        d.creadoEn is timestamp && d.actualizadoEn == request.time;
+    }
+    match /candidatos_docentes/{id} {
+      allow read: if tieneRol('admin');
+      allow create: if tieneRol('admin') && candidatoValido(request.resource.data) &&
+        request.resource.data.creadoEn == request.time && request.resource.data.archivado == false;
+      allow update: if tieneRol('admin') && candidatoValido(request.resource.data) &&
+        request.resource.data.solicitudId == resource.data.solicitudId &&
+        request.resource.data.creadoEn == resource.data.creadoEn;
+      allow delete: if tieneRol('admin');
+    }
 
      match /asignaciones_institucionales/{docId} {
      allow read: if estaLogueado();
@@ -326,38 +382,53 @@ service cloud.firestore {
 
     // 3. Evaluaciones diagnósticas (Placement)
     match /evaluaciones_diagnosticas/{docId} {
-  allow read: if tieneRol('admin') || tieneRol('profesor') ||
-    (estaLogueado() && resource.data.estudianteId == request.auth.uid);
-  allow create: if tieneRol('admin') || tieneRol('profesor') ||
-    (tieneRol('estudiante') && docId == request.auth.uid &&
-     request.resource.data.estudianteId == request.auth.uid &&
-     request.resource.data.get('profesorId',null) == datosUsuario().get('docenteAsignadoId',null));
-  allow update: if tieneRol('admin') || tieneRol('profesor') ||
-    (tieneRol('estudiante') && docId == request.auth.uid &&
-     resource.data.estudianteId == request.auth.uid &&
-     request.resource.data.estudianteId == request.auth.uid &&
-     request.resource.data.get('profesorId',null) == datosUsuario().get('docenteAsignadoId',null) &&
-     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estudianteNombre','estudianteEmail','profesorId','idioma','objetivo','respuestasQuiz','respuestaListening','respuestaReading','speakingTexto','speakingAudioBase64','puntajeObjetivoAuto','maxPuntajeObjetivoAuto','enviadoEn']));
-  allow delete: if tieneRol('admin') || tieneRol('profesor');
-}
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) || (tieneRol('estudiante') && resource.data.estudianteId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('estudiante') &&
+        request.resource.data.estudianteId == request.auth.uid &&
+        request.resource.data.profesorId == datosUsuario().get('docenteAsignadoId','') &&
+        docId == request.resource.data.evaluacionId + '_' + request.auth.uid &&
+        request.resource.data.keys().hasOnly(['evaluacionId','estudianteId','estudianteNombre','estudianteEmail','profesorId','tipo','titulo','respuestas','audioRespuestaBase64','estado','enviadoEn']) &&
+        request.resource.data.estado == 'pendiente_revision' &&
+        request.resource.data.enviadoEn == request.time &&
+        actividadAsignada('evaluaciones_docente',request.resource.data.evaluacionId) &&
+        request.resource.data.respuestas is list && request.resource.data.respuestas.size() <= 50 &&
+        request.resource.data.get('audioRespuestaBase64','') is string && request.resource.data.get('audioRespuestaBase64','').size() <= 620000);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid && request.resource.data.estudianteId == resource.data.estudianteId);
+      allow delete: if tieneRol('admin');
+    }
 
     // 4. Evaluaciones creadas por el docente (Studio CRUD)
     match /evaluaciones_docente/{docId} {
-      allow read: if estaLogueado();
-      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) ||
+        (tieneRol('estudiante') && resource.data.tipo == 'free' && (resource.data.estudianteId == request.auth.uid ||
+          (resource.data.estudianteId == null && resource.data.profesorId == datosUsuario().get('docenteAsignadoId',''))));
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
     }
 
     // 5. Planificaciones de clase (Base64 + enlace Drive)
     match /planificaciones/{docId} {
-      allow read, create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
     }
 
     // 6. Calificaciones individuales y matriz
     match /calificaciones/{docId} {
-      allow read: if estaLogueado() && (
-        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
-      );
-      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) ||
+        (tieneRol('estudiante') && resource.data.estudianteId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid &&
+        get(/databases/$(database)/documents/usuarios/$(request.resource.data.estudianteId)).data.docenteAsignadoId == request.auth.uid &&
+        (request.resource.data.get('claseId',null) == null ||
+          (claseDatos(request.resource.data.claseId).profesorId == request.auth.uid &&
+           claseDatos(request.resource.data.claseId).estado == 'completed' &&
+           (claseDatos(request.resource.data.claseId).estudianteId == null || claseDatos(request.resource.data.claseId).estudianteId == request.resource.data.estudianteId))));
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid &&
+         request.resource.data.profesorId == request.auth.uid && request.resource.data.estudianteId == resource.data.estudianteId &&
+         request.resource.data.get('claseId',null) == resource.data.get('claseId',null));
+      allow delete: if tieneRol('admin');
     }
 
     match /matrices_calificaciones/{profId} {
@@ -374,17 +445,21 @@ service cloud.firestore {
 
     // 8. Biblioteca de materiales generados con Gemini AI (editar / eliminar)
     match /materiales_ia_docente/{docId} {
-      allow read, create, update, delete: if tieneRol('admin') || (
-        tieneRol('profesor') && (
-          resource == null || resource.data.profesorId == request.auth.uid || request.resource.data.profesorId == request.auth.uid
-        )
-      );
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      allow delete: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
     }
 
     // 9. Deberes, cuestionarios y tareas
     match /deberes/{docId} {
-      allow read: if estaLogueado();
-      allow create, update, delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) ||
+        (tieneRol('estudiante') && (resource.data.estudianteId == request.auth.uid ||
+          (resource.data.estudianteId == null && resource.data.profesorId == datosUsuario().get('docenteAsignadoId',''))));
+      allow create: if tieneRol('admin') || (tieneRol('profesor') && request.resource.data.profesorId == request.auth.uid);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid && request.resource.data.profesorId == request.auth.uid);
+      // Docentes archivan para preservar entregas. Solo admin puede borrar físicamente.
+      allow delete: if tieneRol('admin');
     }
 
     // 10. Tickets / solicitudes al administrador
@@ -465,14 +540,15 @@ service cloud.firestore {
 
     // Entregas de tareas y audios grabados por estudiantes (Puntos 2 y 10)
     match /entregas_deberes/{docId} {
-      allow read: if estaLogueado() && (
-        tieneRol('admin') || tieneRol('profesor') || resource.data.estudianteId == request.auth.uid
-      );
-      allow create: if estaLogueado() && request.resource.data.estudianteId == request.auth.uid;
-      allow update: if tieneRol('admin') || tieneRol('profesor') || (
-        estaLogueado() && resource.data.estudianteId == request.auth.uid
-      );
-      allow delete: if tieneRol('admin') || tieneRol('profesor');
+      allow read: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) || (tieneRol('estudiante') && resource.data.estudianteId == request.auth.uid);
+      allow create: if tieneRol('estudiante') && entregaValida(docId);
+      allow update: if tieneRol('admin') ||
+        (tieneRol('profesor') && resource.data.profesorId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estadoRevision','observacionesDocente','revisadoEn']) &&
+          request.resource.data.estadoRevision in ['revisado','corregir'] && request.resource.data.revisadoEn == request.time) ||
+        (tieneRol('estudiante') && resource.data.estudianteId == request.auth.uid &&
+          resource.data.get('estadoRevision','pendiente') != 'revisado' && entregaValida(docId));
+      allow delete: if tieneRol('admin');
     }
 
         // === REGLA QUE FALTABA (usada en profesor.html) ===
@@ -521,6 +597,92 @@ service cloud.firestore {
     match /config_academia/{docId} {
       allow read: if estaLogueado();
       allow write: if tieneRol('admin');
+    }
+
+    // LIYA: control de sesión separado de los clics históricos de asistencia.
+    function claseDatos(id) {
+      return get(/databases/$(database)/documents/clases/$(id)).data;
+    }
+    function miembroClase(c) {
+      return (tieneRol('profesor') && c.profesorId == request.auth.uid) ||
+        (tieneRol('estudiante') && (c.estudianteId == request.auth.uid ||
+          (c.estudianteId == null && c.profesorId == datosUsuario().get('docenteAsignadoId','') &&
+          c.idioma == datosUsuario().get('idioma','Inglés') && c.nivel == datosUsuario().get('nivel',''))));
+    }
+    function finClase(c) {
+      return c.fechaHora + duration.value(c.get('duracionMinutos',45),'m');
+    }
+    function entradaValida(id,d) {
+      let c = claseDatos(d.claseId);
+      return d.keys().hasOnly(['claseId','usuarioId','profesorId','fechaClase','entradaEn']) &&
+        id == d.claseId + '_' + request.auth.uid && d.usuarioId == request.auth.uid &&
+        miembroClase(c) && d.profesorId == c.profesorId && d.fechaClase == c.fechaHora &&
+        c.estado in ['scheduled','programada','rescheduled'] && request.time >= c.fechaHora - duration.value(10,'m') &&
+        request.time < finClase(c) && d.entradaEn == request.time;
+    }
+    function confirmacionValida(d) {
+      let c = claseDatos(d.claseId);
+      let entradaId = d.claseId + '_' + request.auth.uid;
+      let e = get(/databases/$(database)/documents/entradas_clase/$(entradaId)).data;
+      return miembroClase(c) && d.usuarioId == request.auth.uid && d.profesorId == c.profesorId &&
+        d.fechaClase == c.fechaHora && e.fechaClase == c.fechaHora &&
+        c.estado in ['scheduled','programada','rescheduled'] && request.time >= finClase(c) &&
+        request.time <= finClase(c) + duration.value(7,'d') && d.confirmadoEn == request.time;
+    }
+    match /entradas_clase/{id} {
+      allow get: if tieneRol('admin') || (estaLogueado() && id.matches('.*_' + request.auth.uid)) || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow list: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) || (tieneRol('estudiante') && resource.data.usuarioId == request.auth.uid);
+      allow create: if estaLogueado() && entradaValida(id,request.resource.data);
+      allow update: if estaLogueado() && resource.data.usuarioId == request.auth.uid && resource.data.fechaClase != request.resource.data.fechaClase && entradaValida(id,request.resource.data);
+    }
+    match /confirmaciones_clase/{id} {
+      allow get: if tieneRol('admin') || (estaLogueado() && id.matches('.*_' + request.auth.uid)) || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow list: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid) || (tieneRol('estudiante') && resource.data.usuarioId == request.auth.uid);
+      allow create: if tieneRol('estudiante') && id == request.resource.data.claseId + '_' + request.auth.uid &&
+        request.resource.data.keys().hasOnly(['claseId','usuarioId','profesorId','fechaClase','confirmadoEn']) && confirmacionValida(request.resource.data);
+      allow update: if tieneRol('estudiante') && resource.data.usuarioId == request.auth.uid && resource.data.fechaClase != request.resource.data.fechaClase &&
+        id == request.resource.data.claseId + '_' + request.auth.uid &&
+        request.resource.data.keys().hasOnly(['claseId','usuarioId','profesorId','fechaClase','confirmadoEn']) && confirmacionValida(request.resource.data);
+    }
+    match /solicitudes_cierre/{id} {
+      allow get: if tieneRol('admin') || (tieneRol('profesor') && claseDatos(id).profesorId == request.auth.uid);
+      allow list: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid);
+      allow create: if tieneRol('profesor') && id == request.resource.data.claseId && request.resource.data.estado == 'pendiente' &&
+        request.resource.data.keys().hasOnly(['claseId','usuarioId','profesorId','fechaClase','confirmadoEn','estado']) && confirmacionValida(request.resource.data);
+      allow update: if tieneRol('admin') || (tieneRol('profesor') && resource.data.profesorId == request.auth.uid &&
+        (resource.data.fechaClase != request.resource.data.fechaClase || resource.data.estado == 'rechazado') &&
+        id == request.resource.data.claseId && request.resource.data.estado == 'pendiente' &&
+        request.resource.data.keys().hasOnly(['claseId','usuarioId','profesorId','fechaClase','confirmadoEn','estado']) && confirmacionValida(request.resource.data));
+    }
+    function actividadAsignada(col,id) {
+      let d = get(/databases/$(database)/documents/$(col)/$(id)).data;
+      return d.profesorId == datosUsuario().get('docenteAsignadoId','') &&
+        (d.estudianteId == null || d.estudianteId == request.auth.uid);
+    }
+    function entregaValida(id) {
+      let d = request.resource.data;
+      return id == d.deberId + '_' + request.auth.uid && d.estudianteId == request.auth.uid &&
+        d.profesorId == datosUsuario().get('docenteAsignadoId','') && actividadAsignada('deberes',d.deberId) &&
+        get(/databases/$(database)/documents/deberes/$(d.deberId)).data.get('archivado',false) == false &&
+        d.keys().hasOnly(['deberId','tituloDeber','estudianteId','estudianteNombre','profesorId','respuesta','evidenciaUrl','audioBase64','videoBase64','estadoRevision','entregadoEn']) &&
+        d.estadoRevision == 'pendiente' && d.entregadoEn == request.time &&
+        d.respuesta is string && d.respuesta.size() <= 12000 &&
+        d.evidenciaUrl is string && d.evidenciaUrl.size() <= 2000 &&
+        d.audioBase64 is string && d.videoBase64 is string &&
+        d.audioBase64.size() + d.videoBase64.size() <= 620000 &&
+        (d.respuesta.size() > 0 || d.evidenciaUrl.size() > 0 || d.audioBase64.size() > 0 || d.videoBase64.size() > 0);
+    }
+    match /perfiles_sociales/{id} {
+      allow get: if tieneRol('admin') || (tieneRol('estudiante') && id == request.auth.uid) ||
+        (tieneRol('profesor') && get(/databases/$(database)/documents/usuarios/$(id)).data.docenteAsignadoId == request.auth.uid);
+      allow list: if tieneRol('admin');
+      allow create, update: if tieneRol('estudiante') && id == request.auth.uid &&
+        request.resource.data.estudianteId == id &&
+        request.resource.data.keys().hasOnly(['estudianteId','estadoTexto','cumpleanos','actualizadoEn']) &&
+        request.resource.data.estadoTexto is string && request.resource.data.estadoTexto.size() <= 160 &&
+        request.resource.data.cumpleanos is string && (request.resource.data.cumpleanos == '' || request.resource.data.cumpleanos.matches('^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')) &&
+        request.resource.data.actualizadoEn == request.time;
+      allow delete: if tieneRol('admin') || (tieneRol('estudiante') && id == request.auth.uid);
     }
   }
 }
