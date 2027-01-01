@@ -1,3 +1,4 @@
+import { registrarEntrada } from "./liya-control.js";
 // js/profesor.js
 import { auth, db } from "./firebase-config.js";
 import { enlaceClase, claseCerrada, urlMeetValida } from "./liya-academico.js";
@@ -92,6 +93,7 @@ export async function entrarClaseYRegistrarAsistencia(claseId) {
     throw new Error("Esta clase no tiene un enlace de Google Meet configurado.");
   }
 
+  await registrarEntrada(claseId);
   const ventanaMeet = window.open(urlReunion, "_blank", "noopener,noreferrer");
 
   const ahora = new Date();
