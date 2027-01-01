@@ -188,7 +188,83 @@ service cloud.firestore {
           'proveedor','estadoPayPhone','idTransaccionPayPhone','clientTxId','confirmadoEn','montoCentavos'
         ])
       ) || (esBackendPayPhone() && pagoPayPhoneVerificado(pagoId));
-      allow update, delete: if tieneRol('admin');
+      // Una vez emitido un recibo, se conserva el respaldo financiero original.
+      // Las futuras devoluciones/anulaciones requerirán un flujo propio de auditoría.
+      allow update: if tieneRol('admin') && (
+        request.resource.data.get('estado','') != 'aprobado' ||
+        resource.data.get('estado','') == 'aprobado' ||
+        getAfter(/databases/$(database)/documents/recibos_pago/$(pagoId)).data.pagoId == pagoId
+      ) && (
+        !exists(/databases/$(database)/documents/recibos_pago/$(pagoId)) ||
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'estado','monto','montoCentavos','moneda','estudianteId','estudianteNombre',
+          'estudianteEmail','concepto','cursoNombre','metodo','referencia','creadoEn',
+          'revisadoEn','revisadoPor','proveedor','estadoPayPhone','idTransaccionPayPhone',
+          'clientTxId','confirmadoEn'
+        ])
+      );
+      allow delete: if tieneRol('admin') &&
+        !exists(/databases/$(database)/documents/recibos_pago/$(pagoId));
+    }
+
+    // RECIBOS INTERNOS LIYA: no son comprobantes tributarios SRI.
+    // Una emisión por ID de pago. Numeración interna global, atómica.
+    function reciboInternoValido(pagoId) {
+      let r = request.resource.data;
+      let p = getAfter(/databases/$(database)/documents/pagos/$(pagoId)).data;
+      let c = getAfter(/databases/$(database)/documents/contadores_internos/recibos_pago).data;
+      return r.keys().hasOnly([
+        'version','tipo','pagoId','secuencial','emisorNombre','estudianteId',
+        'estudianteNombre','estudianteEmail','concepto','montoCentavos','moneda',
+        'metodo','referencia','fechaRegistroPago','fechaValidacion','fechaEmision',
+        'emitidoPor','sriEstado'
+      ]) &&
+        r.version == 1 && r.tipo == 'recibo_interno' && r.pagoId == pagoId &&
+        r.emisorNombre == 'LIYA ACCENT METHOD ACADEMY' &&
+        p.estado == 'aprobado' && r.estudianteId == p.estudianteId &&
+        r.estudianteId is string && r.estudianteNombre is string &&
+        r.estudianteEmail is string && r.concepto is string &&
+        r.montoCentavos is int && r.montoCentavos > 0 &&
+        p.monto == r.montoCentavos / 100.0 &&
+        p.get('moneda','USD') in ['USD',null,''] && r.moneda == 'USD' &&
+        (!('montoCentavos' in p) || p.montoCentavos == r.montoCentavos) &&
+        r.metodo is string && r.referencia is string &&
+        (r.fechaRegistroPago == null || r.fechaRegistroPago is timestamp) &&
+        (r.fechaValidacion == null || r.fechaValidacion is timestamp) &&
+        r.fechaEmision == request.time && r.emitidoPor == request.auth.uid &&
+        r.sriEstado == 'no_integrado' &&
+        r.secuencial is int && r.secuencial > 0 && r.secuencial <= 99999999 &&
+        c.ultimo == r.secuencial && c.ultimoPagoId == pagoId;
+    }
+
+    match /recibos_pago/{pagoId} {
+      allow read: if tieneRol('admin') ||
+        (tieneRol('estudiante') && resource.data.estudianteId == request.auth.uid);
+      allow create: if tieneRol('admin') && reciboInternoValido(pagoId);
+      allow update, delete: if false;
+    }
+
+    function contadorRecibosValido() {
+      let c = request.resource.data;
+      return c.keys().hasOnly(['ultimo','ultimoPagoId','actualizadoEn']) &&
+        c.ultimo is int && c.ultimo > 0 && c.ultimo <= 99999999 &&
+        c.ultimoPagoId is string && c.actualizadoEn == request.time &&
+        !exists(/databases/$(database)/documents/recibos_pago/$(c.ultimoPagoId)) &&
+        getAfter(/databases/$(database)/documents/recibos_pago/$(c.ultimoPagoId)).data.secuencial == c.ultimo;
+    }
+
+    match /contadores_internos/recibos_pago {
+      allow get: if tieneRol('admin');
+      allow create: if tieneRol('admin') && request.resource.data.ultimo == 1 && contadorRecibosValido();
+      allow update: if tieneRol('admin') &&
+        request.resource.data.ultimo == resource.data.ultimo + 1 && contadorRecibosValido();
+      allow delete: if false;
+    }
+
+    // Espacio reservado para la futura integración autorizada con el SRI.
+    // No se permite generar facturas electrónicas desde el navegador.
+    match /facturas_electronicas/{pagoId} {
+      allow read, write: if false;
     }
 
     // Mensajes desde el formulario público de Contacto
