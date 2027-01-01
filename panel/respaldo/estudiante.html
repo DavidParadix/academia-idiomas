@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIYA | Aula del Estudiante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yana-navy: #17294D;
+      --yana-gold: #D6AF5C;
+      --yana-charcoal: #292929;
+      --yana-cream: #FAF7F0;
+    }
+
+    body {
+      background-color: var(--yana-cream);
+      color: var(--yana-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3, h4, .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .bg-yana-navy { background-color: #17294D !important; }
+    .text-yana-navy { color: #17294D !important; }
+    .text-yana-gold { color: #D6AF5C !important; }
+    .bg-yana-gold { background-color: #D6AF5C !important; }
+    .border-yana-gold { border-color: rgba(214, 175, 92, 0.65); }
+
+    .seccion-aula { display: none; animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .seccion-aula.activa { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-tab-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.45rem;
+      padding-bottom: 2px;
+    }
+    .mobile-tab-strip::-webkit-scrollbar { display: none; }
+    .aula-tab { flex: 0 0 auto; white-space: nowrap; }
+
+    [data-es] {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dashed rgba(214, 175, 92, 0.75);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-radius: 3px;
+    }
+    [data-es]:hover {
+      background-color: rgba(214, 175, 92, 0.14);
+      border-bottom-color: #D6AF5C;
+    }
+
+    #yana-translator-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 340px;
+      background: rgba(23, 41, 77, 0.98);
+      backdrop-filter: blur(8px);
+      color: #FAF7F0;
+      border: 1px solid #D6AF5C;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      box-shadow: 0 18px 38px -10px rgba(23, 41, 77, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #yana-translator-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #yana-renewal-toast {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 1.25rem;
+      z-index: 50;
+      max-width: 24rem;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF7F0; }
+    ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
+
+    /* LIYA RESPONSIVE STUDENT EXPERIENCE */
+    :root { --liya-navy-deep:#06132d; --liya-navy-card:#0d2144; --liya-gold-bright:#e6bd68; }
+    html { scroll-behavior:smooth; }
+    body { min-width:320px; }
+    button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--yana-gold); outline-offset:3px; }
+    .liya-mobile-bottom-nav { display:none; }
+    .liya-mobile-bottom-nav button { min-width:0;display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cbd5e1;font-size:10px;font-weight:600;padding:7px 2px;border-radius:13px;transition:.2s ease; }
+    .liya-mobile-bottom-nav button .nav-icon { font-size:19px;line-height:1.1; }
+    .liya-mobile-bottom-nav button.active { color:var(--yana-gold); }
+    .liya-mobile-bottom-nav button.active .nav-icon { filter:drop-shadow(0 0 6px rgba(214,175,92,.6)); }
+    .liya-mobile-bottom-nav button.nav-main { flex:0 0 58px;width:58px;height:58px;margin-top:-25px;border:2px solid #f1d18a;border-radius:50%;background:linear-gradient(145deg,#f6d98e,#c89536);color:#102347;box-shadow:0 0 0 5px rgba(214,175,92,.13),0 8px 24px rgba(0,0,0,.35);font-size:22px; }
+    .liya-mobile-bottom-nav button.nav-main .nav-icon { font-size:25px; }
+    @media (max-width:767px) {
+      body { background:radial-gradient(ellipse at 85% 0%,#17335e 0%,#081832 42%,#040d20 100%) !important;color:#f8fafc !important;padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+      header { background:rgba(5,17,40,.97) !important;border-bottom:1px solid rgba(214,175,92,.65) !important;backdrop-filter:blur(16px); }
+      header > div:first-child { padding:10px 14px !important;min-height:65px; }
+      header img { width:43px !important;height:43px !important; }
+      header a span:first-child { font-size:11px !important; }
+      header nav { display:none !important; }
+      #btn-salir { padding:8px 11px !important;font-size:10px !important; }
+      main { padding:18px 13px 28px !important;gap:18px !important; }
+      main > section { gap:16px !important; }
+      #tab-dashboard > div:first-child { border-width:1px !important;border-radius:23px !important;padding:20px 17px !important;align-items:flex-start !important;background:linear-gradient(145deg,#102a55,#07152f 75%) !important;box-shadow:0 15px 34px rgba(0,0,0,.25) !important; }
+      #tab-dashboard > div:first-child > img { display:none !important; }
+      #tab-dashboard > div:first-child p { font-size:25px !important; }
+      #tab-dashboard > div:first-child h1 { font-size:19px !important; }
+      #tab-dashboard > div:first-child .pt-2 { display:grid !important;grid-template-columns:1fr 1fr; }
+      #btn-hero-accion-principal { grid-column:1 / -1; }
+      #box-journey-tracker { overflow:hidden; }
+      #box-journey-tracker > div:last-child { display:flex !important;overflow-x:auto;padding-bottom:5px;scroll-snap-type:x mandatory; }
+      #box-journey-tracker > div:last-child > div { min-width:215px;scroll-snap-align:start; }
+      main .bg-white { background:linear-gradient(145deg,#10264a,#0a1a36) !important;color:#f8fafc !important;border-color:rgba(214,175,92,.48) !important;box-shadow:0 10px 24px rgba(0,0,0,.18); }
+      main .text-yana-navy { color:#f2d18a !important; }
+      main .text-slate-600,main .text-slate-700,main .text-slate-500 { color:#c4d0e2 !important; }
+      main .bg-\\[\\#FAF7F0\\],main .bg-\\[\\#efe2c4\\] { background:rgba(214,175,92,.12) !important;color:#f8e7bf !important;border-color:rgba(214,175,92,.4) !important; }
+      main input,main select,main textarea { background:#07162f !important;color:#f8fafc !important;border-color:rgba(214,175,92,.45) !important;font-size:14px !important; }
+      main input::placeholder,main textarea::placeholder { color:#94a3b8 !important; }
+      main .rounded-3xl { border-radius:21px !important; }
+      main .p-6,main .sm\\:p-7 { padding:17px !important; }
+      main .grid { gap:12px !important; }
+      #lista-clases-estudiante > div,#lista-deberes-estudiante > div,#lista-materiales > div { border-radius:17px !important; }
+      #yana-renewal-toast { left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:none;padding:16px !important; }
+      #yana-translator-tooltip { display:none !important; }
+      .liya-mobile-bottom-nav { display:flex;align-items:center;justify-content:space-around;position:fixed;z-index:60;left:0;right:0;bottom:0;min-height:68px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:rgba(4,14,33,.97);border-top:1px solid rgba(214,175,92,.55);box-shadow:0 -12px 30px rgba(0,0,0,.28);backdrop-filter:blur(18px); }
+    }
+    @media (min-width:768px) { .liya-mobile-bottom-nav { display:none !important; }main { padding-top:30px;padding-bottom:42px; } }
+
+/* LIYA: contraste y legibilidad mejorados */
+:root{--liya-ink:#102447;--liya-gold:#edc66f}
+body{color:#172033;background:#fffaf0}
+main{color:#172033}
+main .text-slate-500{color:#526176!important}
+main .text-slate-600{color:#42516a!important}
+main .text-slate-700{color:#26364f!important}
+main .text-yana-navy{color:#10264b!important}
+main .bg-white{background:#fff!important}
+main input,main select,main textarea{color:#102447!important;background:#fff!important;border-color:#aab6c6!important;min-height:42px}
+main input::placeholder,main textarea::placeholder{color:#64748b!important;opacity:1}
+#box-nivel-activado,#box-formulario-pago{border-color:#c99a3e!important;box-shadow:0 12px 32px rgba(16,36,71,.09)!important}
+#box-nivel-activado>div.grid>div{background:#fff5df!important;border:1px solid #dfbd6b!important}
+#box-nivel-activado>div.grid p:first-child{color:#4b5870!important;font-weight:600}
+#box-nivel-activado>div.grid p:last-child{color:#10264b!important;overflow-wrap:anywhere}
+#box-formulario-pago>.grid>div,#box-formulario-pago>.grid>form{background:#fff8e9!important;border-color:#d4b56e!important}
+#box-formulario-pago h4,#box-formulario-pago label{color:#10264b!important}
+#box-formulario-pago p{color:#3f4e65!important}
+#box-formulario-pago button{min-height:44px}
+@media(max-width:767px){
+ body{background:linear-gradient(160deg,#071a39,#0c2851 48%,#06152f)!important;color:#fff!important;font-size:15px;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ header{background:#071a39!important;border-bottom:2px solid #e7bd65!important}
+ header>div:first-child{min-height:70px!important;padding:10px 13px!important}
+ header a span:first-child{color:#f4d48c!important;font-size:12px!important;font-weight:800!important}
+ header a span:last-child{color:#e5edf8!important;font-size:10px!important}
+ #nombre-usuario-top{color:#fff!important}
+ #btn-salir{background:#edc66f!important;color:#102447!important;font-size:12px!important;font-weight:800!important}
+ main{padding:17px 12px 30px!important;gap:18px!important}
+ main .bg-white,main section .bg-white{background:#fffaf0!important;color:#172033!important;border-color:#d8b45f!important;box-shadow:0 12px 26px rgba(0,0,0,.2)!important}
+ main h1,main h2,main h3,main h4,main .text-yana-navy{color:#10264b!important}
+ main p,main li,main label,main .text-slate-500,main .text-slate-600,main .text-slate-700{color:#34445d!important}
+ main .text-white{color:#fff!important}
+ main .text-slate-200{color:#dce7f5!important}
+ main .rounded-3xl{border-radius:20px!important}
+ main .p-6,main .sm\\:p-7{padding:17px!important}
+ main h2{font-size:21px!important;line-height:1.28!important}
+ main h3{font-size:19px!important;line-height:1.3!important}
+ main h4{font-size:16px!important}
+ main p,main li,main label{font-size:14px!important;line-height:1.55!important}
+ main .text-xs{font-size:13px!important}
+ main .text-\\[10px\\],main .text-\\[11px\\]{font-size:12px!important}
+ main button{font-size:14px!important;min-height:44px}
+ main input,main select,main textarea{font-size:16px!important;min-height:46px!important;padding:10px 12px!important;color:#102447!important;background:#fff!important;border:1px solid #9aa9bc!important}
+ main input::placeholder,main textarea::placeholder{color:#64748b!important}
+ #box-nivel-activado{background:#fffaf0!important;padding:17px!important}
+ #box-nivel-activado>div.grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ #box-nivel-activado>div.grid>div{padding:13px!important;min-width:0;background:#fff1d2!important;border:1px solid #d8b45f!important}
+ #box-nivel-activado>div.grid>div p:first-child{font-size:11px!important;color:#4b5870!important}
+ #box-nivel-activado>div.grid>div p:last-child{font-size:14px!important;line-height:1.4!important;color:#10264b!important;overflow-wrap:anywhere}
+ #box-formulario-pago{padding:17px!important;background:#fffaf0!important}
+ #box-formulario-pago>.grid{grid-template-columns:1fr!important;gap:13px!important}
+ #box-formulario-pago>.grid>div,#box-formulario-pago>.grid>form{padding:15px!important;background:#fff4dc!important;border:1px solid #d8b45f!important}
+ #box-formulario-pago p{color:#3f4e65!important}
+ #box-formulario-pago label{color:#10264b!important}
+ #box-formulario-pago button{width:100%;min-height:48px!important;font-size:14px!important}
+ .liya-mobile-bottom-nav{background:#06152f!important;border-top:2px solid #dcb45b!important;min-height:72px!important}
+ .liya-mobile-bottom-nav button{color:#d8e2f0!important;font-size:11px!important}
+ .liya-mobile-bottom-nav button.active{color:#ffd77e!important}
+ .liya-mobile-bottom-nav button.nav-main{color:#102447!important;background:linear-gradient(145deg,#ffe19a,#d6a33f)!important}
+ #yana-renewal-toast{background:#10264b!important;color:#fff!important;border:2px solid #edc66f!important}
+ #yana-renewal-toast p{color:#f1f5f9!important}
+}
+@media(min-width:768px){body{background:#fffaf0!important;color:#172033!important}main{max-width:1240px}main h2{color:#10264b}}
+
+  </style>
+<script>
+(function(){
+  var estado="inicial", mensajes=[];
+  function banner(){
+    var el=document.getElementById("liya-estado-conexion");
+    if(!el&&document.body){
+      el=document.createElement("div");el.id="liya-estado-conexion";
+      el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+      el.style.cssText="position:relative;z-index:40;padding:12px 16px;background:#fff3cf;color:#663c00;border-bottom:1px solid #d6af5c;font:600 13px/1.5 system-ui,sans-serif;overflow-wrap:anywhere";
+      var msg=document.createElement("span");msg.id="liya-estado-mensaje";el.appendChild(msg);
+      var b=document.createElement("button");b.type="button";b.textContent="Reintentar / Retry";b.style.cssText="margin-left:12px;text-decoration:underline;font-weight:bold";b.onclick=function(){location.reload();};el.appendChild(b);
+      document.body.prepend(el);
+    }
+    return el;
+  }
+  function pintar(){
+    var el=banner();if(!el)return;
+    var msg=document.getElementById("liya-estado-mensaje");
+    if(mensajes.length){el.hidden=false;msg.textContent=mensajes.join(" | ");}
+    else if(estado==="listo"){el.hidden=true;}
+    else {el.hidden=false;msg.textContent=estado==="sesion"?"Sesión verificada. Cargando datos… / Loading data…":"Conectando con Firebase… / Connecting…";}
+  }
+  window.LIYACarga={
+    sesion:function(){estado="sesion";pintar();},
+    ok:function(){estado="listo";pintar();},
+    error:function(m){m=String(m||"Error desconocido");if(mensajes.indexOf(m)===-1){mensajes.push(m);if(mensajes.length>5)mensajes.shift();}pintar();}
+  };
+  document.addEventListener("DOMContentLoaded",pintar);
+  window.addEventListener("error",function(e){
+    if(e.target&&e.target.tagName==="SCRIPT"&&e.target.type==="module")window.LIYACarga.error("No se cargó un módulo JavaScript. Revisa Console/Network y verifica la publicación de /js/.");
+    else if(e.message)window.LIYACarga.error("JavaScript: "+e.message);
+  },true);
+  window.addEventListener("unhandledrejection",function(e){var x=e.reason;window.LIYACarga.error((x&&x.code?x.code+" · ":"")+(x&&x.message?x.message:String(x)));});
+  setTimeout(function(){if(estado!=="listo"&&!mensajes.length)window.LIYACarga.error("La carga no terminó. Revisa conexión, archivos JS y reglas de Firestore (F12 > Console).");},35000);
+})();
+</script>
+
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
+
+  <!-- Floating Instant Translation Tooltip -->
+  <div id="yana-translator-tooltip" role="tooltip">
+    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#D6AF5C] font-semibold mb-1">
+      <span>🇪🇸 Traducción al Español</span>
+    </div>
+    <p id="yana-translator-text" class="text-slate-100 font-normal"></p>
+  </div>
+
+  <!-- Floating Renewal Reminder -->
+  <div id="yana-renewal-toast" class="hidden bg-yana-navy text-white border-2 border-[#D6AF5C] rounded-2xl p-5 shadow-2xl space-y-3">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">⏳</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#D6AF5C]">Session Package Alert</span>
+      </div>
+      <button type="button" id="cerrar-renewal-toast" class="text-slate-300 hover:text-white text-lg leading-none">&times;</button>
+    </div>
+    <h4 id="renewal-titulo" class="font-serif-editorial text-base font-semibold text-[#D6AF5C]">
+      Your session package is almost complete!
+    </h4>
+    <p id="renewal-mensaje" data-es="Tu paquete de clases está por concluir. Habla con tu docente o contrata más sesiones para continuar sin interrupciones."
+      class="text-xs text-slate-200 leading-relaxed">
+      You are on session <strong id="renewal-sesion-actual">7</strong> of <strong id="renewal-sesion-total">8</strong>.
+    </p>
+    <div class="flex flex-wrap gap-2 pt-1">
+      <button type="button" id="btn-renewal-ir-pago"
+        class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full transition">
+        Renew Sessions →
+      </button>
+      <button type="button" id="btn-renewal-hablar-docente"
+        class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white text-xs px-3.5 py-2 rounded-full transition">
+        Talk to Teacher
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="flex items-center gap-3 sm:gap-4 group min-w-0">
+        <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY"
+          class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
+        <div class="min-w-0">
+          <span class="font-serif-editorial font-semibold text-xs sm:text-lg tracking-wider block leading-snug text-[#D6AF5C] truncate">
+            LIYA ACCENT METHOD ACADEMY
+          </span>
+          <span data-es="Entrena tu oído · Habla como un nativo" class="text-[11px] text-slate-300 block truncate">
+            Train Your Ear · Speak Like a Native
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="w-8 h-8 rounded-full bg-yana-gold text-yana-navy font-bold flex items-center justify-center text-sm shadow-xs" id="inicial-usuario">
+          S
+        </div>
+        <span id="nombre-usuario-top" class="hidden sm:inline text-xs sm:text-sm font-medium text-slate-100">Student</span>
+        <a href="../index.html"
+          class="hidden md:inline-block text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
+          Website
+        </a>
+        <button type="button" id="btn-salir"
+          class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs px-4 py-2 rounded-full shadow-md transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- STUDENT CLASSROOM MENU -->
+    <nav style="background-color: #101e38;" class="border-t border-[#D6AF5C]/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5">
+        <div class="mobile-tab-strip lg:flex-wrap text-xs font-medium">
+          <button type="button" data-tab="dashboard" class="aula-tab px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold transition">
+            🏠 Dashboard
+          </button>
+          <button type="button" id="nav-tab-evaluacion" data-tab="evaluacion" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            🎯 Placement &amp; Free Trial
+          </button>
+          <button type="button" data-tab="clases" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            🎥 Live Classes &amp; Schedule
+          </button>
+          <button type="button" data-tab="material" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📚 My Materials
+          </button>
+          <button type="button" data-tab="deberes" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📌 Homework &amp; Practice
+          </button>
+          <button type="button" data-tab="progreso" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            📝 Grades &amp; Attendance
+          </button>
+          <button type="button" id="nav-tab-soporte" data-tab="soporte" class="aula-tab px-4 py-2 rounded-full text-slate-200 hover:bg-white/10 transition">
+            💳 Level, Pricing &amp; Payment
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-7">
+
+    <div id="bloque-institucional-rol"></div>
+    <div id="aviso-pago" class="hidden bg-[#efe2c4] border border-yana-gold text-yana-navy px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold"></div>
+
+    <!-- =====================================================
+         TAB 1: DASHBOARD
+    ====================================================== -->
+    <section id="tab-dashboard" class="seccion-aula activa space-y-6">
+      <div style="background: linear-gradient(135deg, #17294D 0%, #203868 55%, #17294D 100%);"
+        class="text-white rounded-3xl p-6 sm:p-9 border-2 border-[#D6AF5C] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#D6AF5C]">
+              Hello <span id="saludo-nombre">Student</span>,
+            </p>
+            <span id="badge-modo-sesion" class="text-[10px] font-bold uppercase tracking-widest bg-white/15 text-[#D6AF5C] border border-[#D6AF5C]/50 px-3 py-1 rounded-full">
+              Trial &amp; Placement Mode
+            </span>
+          </div>
+          <h1 id="hero-titulo-aula" class="text-xl sm:text-2xl font-semibold leading-snug">
+            Welcome to LIYA's Accent Method Academy
+          </h1>
+          <p id="hero-subtitulo-aula" data-es="Sigue tu ruta paso a paso: evaluación diagnóstica, clase de prueba gratuita en Google Meet, activación de nivel, precio aprobado por administración, pago y elección de horarios."
+            class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Follow your step-by-step journey · <span id="meta-curso" class="text-[#D6AF5C] font-semibold">Pending Assessment · English</span>
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" id="btn-hero-accion-principal" data-tab="evaluacion"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-md transition">
+              Start Placement &amp; Free Trial →
+            </button>
+            <button type="button" id="btn-ir-clase-vivo"
+              class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Join Live Class
+            </button>
+            <button type="button" id="btn-hero-pago-o-horario" data-tab="soporte"
+              class="bg-white/10 hover:bg-white/20 border border-[#D6AF5C]/60 text-white font-medium px-4 py-2.5 rounded-full text-xs sm:text-sm transition">
+              Plan, Price &amp; Payment
+            </button>
+          </div>
+        </div>
+        <img src="../assets/logo-yana-escudo.jpeg" alt="LIYA Mascot"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#D6AF5C] bg-white shadow-xl shrink-0" />
+      </div>
+
+      <!-- 5-Step Journey Tracker -->
+      <div id="box-journey-tracker" class="bg-white rounded-3xl p-5 sm:p-6 border border-yana-gold shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-yana-gold">Your Learning Journey</span>
+          <span id="journey-status-badge" class="text-xs font-semibold bg-[#efe2c4] text-yana-navy px-3.5 py-1 rounded-full">
+            Step 1: Diagnostic &amp; Free Trial
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="bg-[#FAF7F0] border-2 border-[#D6AF5C] rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">1. Diagnostic &amp; Trial</p>
+            <p class="text-slate-600 mt-0.5">Quiz, Listening, Speaking &amp; Reading + Free Google Meet Class.</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">2. Level &amp; Pricing</p>
+            <p class="text-slate-600 mt-0.5">Level &amp; admin-approved plan/price assigned to your profile.</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">3. Payment</p>
+            <p class="text-slate-600 mt-0.5">PayPal, bank deposit, or PayPhone card checkout.</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">4. Validation &amp; Slots</p>
+            <p class="text-slate-600 mt-0.5">Admin validates payment; pick days &amp; hours.</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-3.5">
+            <p class="font-bold text-yana-navy">5. Session Quota</p>
+            <p class="text-slate-600 mt-0.5">Track sessions &amp; renew before completion.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-es="Con tu matrícula apoyas directamente el cuidado y rescate de perritos sin hogar mediante LIYA Care."
+        class="bg-[#efe2c4] text-yana-navy rounded-2xl px-5 py-3.5 text-center text-xs sm:text-sm font-semibold border border-yana-gold">
+        🐾 With your tuition, you help rescue street dogs — You don't just master English · You learn with purpose (LIYA CARE)
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Assigned Teacher</p>
+          <h3 id="dash-docente-nombre" class="text-base font-semibold text-yana-navy">Unassigned</h3>
+          <p id="dash-docente-detalle" class="text-xs text-slate-600">Awaiting assignment</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Assigned Level &amp; Quota</p>
+          <h3 id="dash-nivel-cuota" class="text-base font-semibold text-yana-navy">Awaiting Teacher</h3>
+          <p id="dash-detalle-cuota" class="text-xs text-slate-600">Complete diagnostic &amp; free trial class first.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">My Classes</p>
+          <h3 id="dash-proxima-clase" class="text-base font-semibold text-yana-navy">Loading next class...</h3>
+          <p id="dash-fecha-clase" class="text-xs text-slate-600">Check your schedule in Live Classes.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-yana-gold">Approved Price &amp; Access</p>
+          <h3 id="dash-estado-pago" class="text-base font-semibold text-yana-navy">Status: Pending</h3>
+          <p id="dash-subestado-pago" class="text-xs text-slate-600">Free Trial / Assessment stage</p>
+        </div>
+      </div>
+
+      <!-- Assigned Teacher & Change Request Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Assigned Instructor
+            </span>
+            <span id="badge-zona-docente" class="text-[11px] font-semibold text-yana-navy bg-[#FAF7F0] border border-yana-gold/50 px-3 py-1 rounded-full">
+              TZ: Pending
+            </span>
+          </div>
+
+          <div class="space-y-1">
+            <h3 id="docente-real-nombre" class="text-xl font-semibold text-yana-navy">Not assigned yet</h3>
+            <p id="docente-real-email" class="text-xs text-slate-600">—</p>
+          </div>
+
+          <div class="bg-[#FAF7F0] rounded-2xl p-4 border border-yana-gold/40 space-y-2 text-xs">
+            <p class="font-bold text-yana-navy">Teacher Availability (Teacher Time):</p>
+            <p id="docente-disponibilidad-raw" class="text-slate-700">Not published yet.</p>
+            <p class="font-bold text-yana-navy pt-1">Equivalent in Your Timezone (<span id="label-tz-alumno">Local</span>):</p>
+            <p id="docente-disponibilidad-convertida" class="text-emerald-800 font-semibold">—</p>
+          </div>
+
+          <div class="text-xs text-slate-600 flex flex-wrap gap-3">
+            <span>Homework assigned: <strong id="dash-total-deberes" class="text-yana-navy">0</strong></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-yana-gold shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+                Teacher Change Request
+              </span>
+              <h3 class="text-xl font-semibold text-yana-navy mt-2">Request a Teacher Change</h3>
+            </div>
+            <span id="solicitud-cambio-badge" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
+              No active request
+            </span>
+          </div>
+
+          <div id="solicitud-cambio-detalle" class="hidden bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 text-xs space-y-1">
+            <p class="font-bold text-yana-navy">Current Request Status</p>
+            <p id="solicitud-cambio-texto" class="text-slate-700"></p>
+            <p id="solicitud-cambio-respuesta" class="text-slate-600 italic"></p>
+          </div>
+
+          <form id="form-solicitud-cambio-docente" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Requested Teacher</label>
+                <select id="select-docente-solicitado" required
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none">
+                  <option value="">Loading teachers...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-yana-navy mb-1">Reason for Change</label>
+                <input id="motivo-cambio-docente" type="text" required placeholder="e.g., Schedule overlap or accent focus"
+                  class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="msg-solicitud-cambio" class="text-xs font-semibold text-emerald-700"></p>
+              <button type="submit" id="btn-enviar-solicitud-cambio"
+                class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-6 py-2.5 rounded-full transition">
+                Send Change Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 2: PLACEMENT EVALUATION + FREE TRIAL
+    ====================================================== -->
+    <section id="tab-evaluacion" class="seccion-aula space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Step 1 · Diagnostic &amp; Free Trial Experience
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy mt-2">
+              Initial English Placement Assessment &amp; Free Trial
+            </h2>
+          </div>
+          <span id="eval-estado-badge" class="self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-yana-navy text-[#D6AF5C]">
+            Status: Not Submitted Yet
+          </span>
+        </div>
+
+        <form id="form-evaluacion-diagnostica" class="space-y-8">
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-5">
+            <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz</h3>
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">1. Choose the most natural sentence:</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="a" required />
+                <span>"I've been living here for three years, and I really like the neighborhood."</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="b" />
+                <span>"I am living here since three years."</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q1" value="c" />
+                <span>"I live here since three years ago."</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">2. Connected speech in "What do you want to do?":</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="a" required />
+                <span>Equal heavy stress on every word.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="b" />
+                <span>Key content words stressed while function words reduce smoothly.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q2" value="c" />
+                <span>Last word always drops.</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">3. "If I ______ more time, I would practice shadowing."</p>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="a" required /> <span>have</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="b" /> <span>had</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="q3" value="c" /> <span>will have</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-yana-navy">4. Main learning goal:</p>
+              <select id="eval-objetivo" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs">
+                <option value="Listening & Native-like Accent">Train my ear &amp; sound more natural / clear</option>
+                <option value="Work, Interviews & Meetings">Workplace English, interviews &amp; presentations</option>
+                <option value="Everyday Conversation & Travel">Everyday conversation, confidence &amp; travel</option>
+                <option value="Exam & Academic Preparation">Exam &amp; academic preparation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Check</h3>
+            <div class="bg-white rounded-2xl p-4 border border-yana-gold/40 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-xs font-bold text-yana-navy">🎧 Audio Sample #1</p>
+              <button type="button" id="btn-play-listening"
+                class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2 rounded-full">
+                ▶ Play Audio (<span id="listening-plays-left">2</span> left)
+              </button>
+            </div>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="a" required />
+                <span>Memorize dictionary definitions overnight.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="b" />
+                <span>Spend ten focused minutes daily listening and repeating aloud.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="listening_ans" value="c" />
+                <span>Avoid speaking until grammar is 100% memorized.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Check</h3>
+            <p class="bg-white rounded-2xl p-4 border border-yana-gold/40 text-xs text-yana-navy">
+              "Elena focused on sentence rhythm and stressed sounds rather than translating word for word."
+            </p>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="a" required />
+                <span>Sentence rhythm and stressed sounds.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="b" />
+                <span>Stopping all live meetings.</span>
+              </label>
+              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+                <input type="radio" name="reading_ans" value="c" />
+                <span>Translating word by word mentally.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
+            <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking Sample</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="btn-grabar-voz" class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2.5 rounded-full">🎙️ Record</button>
+              <button type="button" id="btn-detener-voz" disabled class="bg-rose-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2.5 rounded-full">⏹ Stop</button>
+              <span id="estado-grabacion" class="text-xs text-slate-600">No recording yet</span>
+            </div>
+            <audio id="audio-preview-voz" controls class="hidden w-full max-w-md"></audio>
+            <textarea id="eval-speaking-texto" rows="3" placeholder="Optional written speaking note..."
+              class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <p id="msg-evaluacion" class="text-xs font-semibold text-emerald-700"></p>
+            <button type="submit" id="btn-enviar-evaluacion"
+              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3 rounded-full text-xs sm:text-sm">
+              Submit Placement Assessment →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-white/10 text-[#D6AF5C] px-3 py-1 rounded-full">Free Trial Class</span>
+          <h3 class="text-xl sm:text-2xl font-semibold text-[#D6AF5C]">Join Your Free Trial Class on Google Meet</h3>
+        </div>
+        <button type="button" id="btn-trial-ir-meet"
+          class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold text-xs sm:text-sm px-5 py-3 rounded-full">
+          Open Google Meet Trial Room →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 3: LIVE CLASSES & TIMEZONE-AWARE SCHEDULE
+    ====================================================== -->
+    <section id="tab-clases" class="seccion-aula space-y-6">
+      <div id="banner-clases-pagadas" class="hidden bg-[#efe2c4] border-2 border-[#D6AF5C] text-yana-navy rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-[#D6AF5C] px-3 py-0.5 rounded-full">Regular Paid Classes Active</span>
+          <h2 class="text-lg font-semibold text-yana-navy mt-1">Your Paid Course Sessions Are Open</h2>
+        </div>
+        <span id="pill-cuota-clases" class="text-xs font-bold bg-yana-navy text-[#D6AF5C] px-4 py-2 rounded-full">0 / 8 Sessions Used · 45 min</span>
+      </div>
+
+      <div id="box-disponibilidad-horaria" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Timezone &amp; Schedule Sync
+            </span>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Preferred Days, Hours &amp; Timezone</h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Teacher availability is converted automatically to your timezone so you pick compatible slots.
+            </p>
+          </div>
+          <span id="badge-estado-horario" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
+            Awaiting Payment Validation
+          </span>
+        </div>
+
+        <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 text-xs grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <p class="font-bold text-yana-navy">Teacher (<span id="horario-docente-nombre">Unassigned</span>) Schedule:</p>
+            <p id="horario-docente-slots" class="text-slate-700 mt-0.5">No slots published yet.</p>
+          </div>
+          <div>
+            <p class="font-bold text-yana-navy">Converted to Your Timezone (<span id="horario-tz-alumno-resumen">Detecting...</span>):</p>
+            <p id="horario-docente-convertido" class="text-emerald-800 font-semibold mt-0.5">—</p>
+          </div>
+        </div>
+
+        <form id="form-preferencia-horarios" class="space-y-4">
+          <div>
+            <p class="text-xs font-semibold text-yana-navy mb-2">Available Days:</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Monday" class="dia-check" /> Monday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Tuesday" class="dia-check" /> Tuesday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Wednesday" class="dia-check" /> Wednesday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Thursday" class="dia-check" /> Thursday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Friday" class="dia-check" /> Friday
+              </label>
+              <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
+                <input type="checkbox" name="dias" value="Saturday" class="dia-check" /> Saturday
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Your Timezone</label>
+              <select id="horario-zona-alumno" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
+                <option value="America/Argentina/Buenos_Aires">Argentina (ART · UTC-3)</option>
+                <option value="America/Guayaquil">Ecuador (ECT · UTC-5)</option>
+                <option value="America/Bogota">Colombia (COT · UTC-5)</option>
+                <option value="America/Lima">Peru (PET · UTC-5)</option>
+                <option value="America/Santiago">Chile (CLT · UTC-4/-3)</option>
+                <option value="America/Mexico_City">Mexico (CST/CDT)</option>
+                <option value="America/New_York">US Eastern (EST/EDT)</option>
+                <option value="Europe/Madrid">Spain (CET/CEST)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Preferred Time Window</label>
+              <select id="horario-franja" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
+                <option value="Morning (08:00 - 12:00)">Morning (08:00 – 12:00)</option>
+                <option value="Afternoon (12:00 - 17:00)">Afternoon (12:00 – 17:00)</option>
+                <option value="Evening (17:00 - 21:00)">Evening (17:00 – 21:00)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-yana-navy mb-1">Specific Hours (Your Local Time)</label>
+              <input id="horario-horas-detalle" type="text" placeholder="e.g., 18:00 - 19:30"
+                class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" id="btn-guardar-horario"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-2.5 px-5 rounded-full transition">
+                Save My Schedule
+              </button>
+            </div>
+          </div>
+          <p id="msg-horario" class="text-xs font-semibold text-emerald-700"></p>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+        <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">Live Schedule · Google Meet</span>
+        <h2 class="text-xl font-semibold text-yana-navy mt-2 mb-4">My Live Classes</h2>
+        <div id="lista-clases-estudiante" class="space-y-3">
+          <p class="text-xs text-slate-500">Loading classes...</p>
+        </div>
+      </div>
+
+      <div id="box-sala-meet-alumno" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Google Meet Classroom View</span>
+            <h3 id="alumno-sala-titulo" class="text-lg font-semibold text-yana-navy mt-2">Live Class Room</h3>
+          </div>
+          <a id="alumno-link-meet" href="#" target="_blank" rel="noopener noreferrer"
+            class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-4 py-2 rounded-full text-xs shadow-sm transition">
+            Open Google Meet ↗
+          </a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-yana-navy bg-[#101e38] min-h-[300px] flex flex-col">
+            <div id="alumno-meet-iframe" class="w-full flex-1 min-h-[160px] bg-[#FAF7F0] text-yana-navy p-6 flex items-center justify-center font-semibold text-center">Google Meet opens in a new tab. / Google Meet se abre en una nueva pestaña.</div>
+          </div>
+          <div class="lg:col-span-4 bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 space-y-2">
+            <h4 class="text-xs font-bold uppercase text-yana-navy">My Class Notes</h4>
+            <textarea id="alumno-apuntes-clase" rows="10" placeholder="Write down new vocabulary, sounds, or pronunciation examples..."
+              class="w-full border border-slate-300 rounded-xl p-2.5 text-xs bg-white"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 4: MATERIALS
+    ====================================================== -->
+    <section id="tab-material" class="seccion-aula space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">My Study Materials</h2>
+        </div>
+        <select id="filtro-tipo-material" class="border border-slate-300 rounded-full px-4 py-2 text-xs font-semibold bg-white text-yana-navy">
+          <option value="todos">All resources</option>
+          <option value="presentacion">Presentations / Slides</option>
+          <option value="documento">Guides / Documents</option>
+          <option value="audio_video">Audio / Video</option>
+          <option value="enlace">External Links</option>
+        </select>
+      </div>
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm">
+        <div id="lista-materiales" class="space-y-4"><p class="text-xs text-slate-500">Loading materials...</p></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 5: HOMEWORK
+    ====================================================== -->
+    <section id="tab-deberes" class="seccion-aula space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+        <h2 class="text-2xl font-semibold text-yana-navy">My Homework &amp; Practice</h2>
+        <div id="lista-deberes-estudiante" class="space-y-4"><p class="text-xs text-slate-500">Loading assignments...</p></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 6: GRADES & ATTENDANCE
+    ====================================================== -->
+    <section id="tab-progreso" class="seccion-aula space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+          <h2 class="text-xl font-semibold text-yana-navy">My Grades</h2>
+          <div id="lista-calificaciones-estudiante" class="space-y-2.5 text-xs"><p class="text-slate-500">Loading grades...</p></div>
+        </div>
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-4">
+          <h2 class="text-xl font-semibold text-yana-navy">Attendance &amp; Session Quota</h2>
+          <p id="resumen-cuota-sesiones" class="text-xs font-semibold text-yana-navy bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-3">
+            Session package quota: Awaiting activation
+          </p>
+          <ul id="lista-asistencias-estudiante" class="space-y-2 text-xs"><li class="text-slate-500">Loading attendance...</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 7: LEVEL, CUSTOM PRICING & PAYMENTS (PAYPAL, DEPOSIT, PAYPHONE)
+    ====================================================== -->
+    <section id="tab-soporte" class="seccion-aula space-y-6">
+      <div id="box-nivel-activado" class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#D6AF5C] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
+              Level Activation &amp; Approved Tuition Price
+            </span>
+            <h2 class="text-xl sm:text-2xl font-semibold text-yana-navy mt-2">
+              Your Assigned Level, Approved Price &amp; Session Plan
+            </h2>
+          </div>
+          <span id="badge-activacion-nivel" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            Awaiting Teacher Level Activation
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs pt-1">
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Assigned Level</p>
+            <p id="info-nivel-asignado" class="text-base font-bold text-yana-navy mt-0.5">Pending</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Agreed Plan</p>
+            <p id="info-plan-acordado" class="text-base font-bold text-yana-navy mt-0.5">Assigned by Admin</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Effective Price (USD)</p>
+            <p id="info-precio-aprobado" class="text-base font-bold text-yana-navy mt-0.5">Pending Admin</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Sessions &amp; Duration</p>
+            <p id="info-sesiones-plan" class="text-base font-bold text-yana-navy mt-0.5">8 × 45 min</p>
+          </div>
+          <div class="bg-[#FAF7F0] border border-yana-gold/40 rounded-2xl p-4">
+            <p class="text-slate-500">Payment &amp; Admin Status</p>
+            <p id="info-validacion-admin" class="text-base font-bold text-yana-navy mt-0.5">Pending</p>
+          </div>
+        </div>
+
+        <!-- Catálogo general oculto: el alumno solo ve el plan que le asignaron. -->
+        <div id="bloque-catalogo-planes" class="hidden" aria-hidden="true">
+          <div id="catalogo-planes-estudiante"></div>
+        </div>
+      </div>
+
+      <!-- Ordered Payment Methods: 1. PayPal | 2. Bank Deposit/Transfer | 3. PayPhone (Netlify Function) -->
+      <div id="box-formulario-pago" class="bg-white rounded-3xl p-6 sm:p-7 border border-yana-gold shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-semibold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
+              PayPal · Bank Deposit · PayPhone
+            </span>
+            <h3 id="titulo-formulario-pago" class="text-xl font-semibold text-yana-navy mt-2">
+              Tuition Payment Form
+            </h3>
+          </div>
+          <span id="badge-aprobacion-precio-est" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900">
+            Price Approval: Pending Admin
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- 1. PayPal -->
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-semibold text-yana-navy">🅿️ 1. PayPal</h4>
+                <a id="link-paypal-directo" href="https://www.paypal.com/paypalme/yanasacademy" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-semibold text-[#003087] underline">Open PayPal.me ↗</a>
+              </div>
+              <p class="text-xs text-slate-600">Pay via PayPal and optionally log your transaction reference.</p>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
+                <input id="paypal-concepto" type="text" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                <input id="paypal-monto" type="number" step="0.01" min="1" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">PayPal Transaction ID (optional)</label>
+                <input id="paypal-ref" type="text" placeholder="e.g., 5TX88291KL..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+            </div>
+            <div class="space-y-2 pt-2">
+              <button id="btn-pagar-paypal" type="button"
+                class="w-full bg-[#003087] hover:bg-[#002266] text-white font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Pay with PayPal →
+              </button>
+              <p id="msg-paypal" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
+          </div>
+
+          <!-- 2. Bank Deposit / Transfer -->
+          <form id="form-transferencia" class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <h4 class="text-base font-semibold text-yana-navy">🏦 2. Bank Deposit / Transfer</h4>
+              <p class="text-xs text-slate-600">Transfer to academy account and upload your receipt for validation.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Bank</label>
+                  <input id="transf-banco" type="text" required placeholder="e.g., Pichincha" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Receipt #</label>
+                  <input id="transf-ref" type="text" required placeholder="e.g., 992817" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                  <input id="transf-monto" type="number" step="0.01" min="1" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-yana-navy mb-1">Receipt File</label>
+                  <input id="transf-archivo" type="file" accept="image/*,application/pdf" required class="w-full text-[11px] border border-slate-300 rounded-xl p-1.5 bg-white" />
+                </div>
+              </div>
+            </div>
+            <input id="transf-concepto" type="hidden" value="LIYA Academy Tuition" />
+            <div class="space-y-1.5 pt-2">
+              <button type="submit"
+                class="w-full bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Submit Bank Receipt
+              </button>
+              <p id="msg-transf" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
+          </form>
+
+          <!-- 3. PayPhone (via Netlify Function / API backend) -->
+          <div class="border border-yana-gold/50 rounded-2xl p-5 space-y-3 bg-[#FAF7F0] flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-base font-semibold text-yana-navy">💳 3. PayPhone</h4>
+                <span class="text-[10px] font-bold bg-[#efe2c4] text-yana-navy px-2.5 py-0.5 rounded-full">Netlify Fn</span>
+              </div>
+              <p class="text-xs text-slate-600">Uses your Netlify Function endpoint (<code class="text-[11px]">/.netlify/functions/payphone-prepare</code>) so tokens stay server-side.</p>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Concept / Level Plan</label>
+                <input id="tarjeta-concepto" type="text" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-yana-navy mb-1">Amount (USD)</label>
+                <input id="tarjeta-monto" type="number" step="0.01" min="1" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              </div>
+            </div>
+            <div class="space-y-2 pt-2">
+              <button id="btn-pagar-tarjeta" type="button"
+                class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-2.5 rounded-full text-xs sm:text-sm transition">
+                Pay with PayPhone →
+              </button>
+              <p id="msg-payphone" class="text-[11px] text-emerald-700 font-semibold min-h-[1rem]"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="background-color: #17294D;" class="bg-yana-navy text-slate-300 text-center py-4 px-6 text-xs border-t-2 border-[#D6AF5C]">
+    <span data-es="ENTRENA TU OÍDO · HABLA COMO UN NATIVO · LIYA ACCENT METHOD ACADEMY · AYUDANDO A PERRITOS CON CADA CLASE">
+      TRAIN YOUR EAR · SPEAK LIKE A NATIVE · LIYA ACCENT METHOD ACADEMY · HELPING RESCUE DOGS WITH EVERY LESSON
+    </span>
+  </footer>
+
+
+  <!-- Mobile app navigation: shown only on phones -->
+  <nav class="liya-mobile-bottom-nav" aria-label="Navegación principal">
+    <button type="button" data-tab="dashboard" class="active" aria-label="Inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+    <button type="button" data-tab="clases" aria-label="Cursos y clases"><span class="nav-icon">▤</span><span>Clases</span></button>
+    <button type="button" data-tab="deberes" class="nav-main" aria-label="Práctica y deberes"><span class="nav-icon">♛</span></button>
+    <button type="button" data-tab="progreso" aria-label="Progreso"><span class="nav-icon">▥</span><span>Progreso</span></button>
+    <button type="button" data-tab="soporte" aria-label="Perfil y pagos"><span class="nav-icon">♙</span><span>Perfil</span></button>
+  </nav>
+
+  <script type="module">
+    import { enlaceClase, claseCerrada } from "../js/liya-academico.js";
+    import { protegerPanel, cerrarSesion } from "../js/auth.js";
+    import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
+    import { auth, db } from "../js/firebase-config.js";
+    import { entrarClaseYRegistrarAsistencia } from "../js/profesor.js";
+    import { registrarTransferencia } from "../js/pagos.js";
+    import { iniciarPagoTarjeta, verificarRetornoTarjeta } from "../js/pagos-tarjeta.js";
+    import {
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      addDoc,
+      query,
+      where,
+      orderBy,
+
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const PAYPAL_ME_BASE = "https://www.paypal.com/paypalme/yanasacademy";
+    const PAYPHONE_PREPARE_URL = "/.netlify/functions/payphone-prepare";
+
+    const PLANES_BASE_LIYA = [
+      { nombre: "LIYA Core Training", categoria: "Entrenamiento personalizado", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 65, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Extended Training", categoria: "Entrenamiento personalizado", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 85, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Intensive Training", categoria: "Entrenamiento personalizado", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 105, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Core", categoria: "Entrenamiento Business", duracionMinutos: 30, sesionesMes: 8, precioMensualUsd: 120, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Extended", categoria: "Entrenamiento Business", duracionMinutos: 45, sesionesMes: 8, precioMensualUsd: 170, estadoAprobacion: "aprobado" },
+      { nombre: "LIYA Business Intensive", categoria: "Entrenamiento Business", duracionMinutos: 60, sesionesMes: 8, precioMensualUsd: 220, estadoAprobacion: "aprobado" }
+    ];
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function obtenerUrlReunion(clase = {}) {
+      return enlaceClase(clase);
+    }
+
+    // Timezone helpers
+    function getOffsetMinutesForZone(timeZone) {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" });
+        const parts = fmt.formatToParts(now);
+        const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
+        const match = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
+        if (!match) return 0;
+        const sign = match[1] === "-" ? -1 : 1;
+        const h = Number(match[2] || 0);
+        const m = Number(match[3] || 0);
+        return sign * (h * 60 + m);
+      } catch {
+        return 0;
+      }
+    }
+
+    function shiftTimeStr(hhmm, deltaMinutes) {
+      const m = hhmm.trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return hhmm;
+      let total = Number(m[1]) * 60 + Number(m[2]) + deltaMinutes;
+      total = ((total % 1440) + 1440) % 1440;
+      const nh = String(Math.floor(total / 60)).padStart(2, "0");
+      const nm = String(total % 60).padStart(2, "0");
+      return `${nh}:${nm}`;
+    }
+
+    function convertirDisponibilidadDocente(textoDisp, tzDocente, tzAlumno) {
+      if (!textoDisp || !String(textoDisp).trim()) return "No schedule published by teacher yet.";
+      if (!tzDocente || !tzAlumno || tzDocente === tzAlumno) {
+        return `${textoDisp} (${tzAlumno || "Local"})`;
+      }
+      const delta = getOffsetMinutesForZone(tzAlumno) - getOffsetMinutesForZone(tzDocente);
+      const convertido = String(textoDisp).replace(/\b(\d{1,2}:\d{2})\b/g, (match) => shiftTimeStr(match, delta));
+      return `${convertido} (${tzAlumno})`;
+    }
+
+    // Hover translator
+    const tooltip = document.getElementById("yana-translator-tooltip");
+    const tooltipText = document.getElementById("yana-translator-text");
+
+    function posicionarTooltip(e) {
+      const offset = 16;
+      let x = e.clientX + offset;
+      let y = e.clientY + offset;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - offset;
+      if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - offset;
+      tooltip.style.left = `${Math.max(12, x)}px`;
+      tooltip.style.top = `${Math.max(12, y)}px`;
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (!target) return;
+      tooltipText.textContent = target.getAttribute("data-es");
+      tooltip.classList.add("visible");
+      posicionarTooltip(e);
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (tooltip.classList.contains("visible") && e.target.closest("[data-es]")) posicionarTooltip(e);
+    });
+    document.addEventListener("mouseout", (e) => {
+      const target = e.target.closest("[data-es]");
+      if (target && (!e.relatedTarget || !target.contains(e.relatedTarget))) tooltip.classList.remove("visible");
+    });
+
+    document.getElementById("btn-salir").addEventListener("click", cerrarSesion);
+    const sesionPanel = await protegerPanel(["estudiante", "admin"]);
+    if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
+
+    const tabs = document.querySelectorAll(".aula-tab");
+    const secciones = document.querySelectorAll(".seccion-aula");
+
+    function activarTab(nombre) {
+      secciones.forEach((s) => s.classList.remove("activa"));
+      document.getElementById(`tab-${nombre}`)?.classList.add("activa");
+      tabs.forEach((b) => {
+        if (b.dataset.tab === nombre) {
+          b.classList.add("bg-yana-gold", "text-yana-navy", "font-semibold");
+          b.classList.remove("text-slate-200");
+        } else {
+          b.classList.remove("bg-yana-gold", "text-yana-navy", "font-semibold");
+          b.classList.add("text-slate-200");
+        }
+      });
+      document.querySelectorAll(".liya-mobile-bottom-nav [data-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === nombre);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => activarTab(el.dataset.tab));
+    });
+
+    // Renewal toast
+    const renewalToast = document.getElementById("yana-renewal-toast");
+    document.getElementById("cerrar-renewal-toast").addEventListener("click", () => renewalToast.classList.add("hidden"));
+    document.getElementById("btn-renewal-ir-pago").addEventListener("click", () => {
+      renewalToast.classList.add("hidden");
+      activarTab("soporte");
+    });
+    document.getElementById("btn-renewal-hablar-docente").addEventListener("click", () => {
+      renewalToast.classList.add("hidden");
+      activarTab("clases");
+    });
+
+    function evaluarAlertaRenovacion(sesionesConsumidas, sesionesTotales, duracionMin) {
+      const total = Number(sesionesTotales) || 8;
+      const completadas = Number(sesionesConsumidas) || 0;
+      const sesionActual = Math.min(completadas + 1, total);
+      document.getElementById("resumen-cuota-sesiones").textContent =
+        `Session package quota: ${completadas} of ${total} sessions completed (${duracionMin || 45} min each).`;
+      document.getElementById("pill-cuota-clases").textContent =
+        `${completadas} / ${total} Sessions Used · ${duracionMin || 45} min`;
+      if (total >= 2 && sesionActual >= total - 1 && completadas < total) {
+        document.getElementById("renewal-sesion-actual").textContent = String(sesionActual);
+        document.getElementById("renewal-sesion-total").textContent = String(total);
+        renewalToast.classList.remove("hidden");
+      } else {
+        renewalToast.classList.add("hidden");
+      }
+    }
+
+    // Listening & recording
+    let listeningPlaysRemaining = 2;
+    document.getElementById("btn-play-listening").addEventListener("click", () => {
+      if (listeningPlaysRemaining <= 0) return alert("No plays left.");
+      listeningPlaysRemaining -= 1;
+      document.getElementById("listening-plays-left").textContent = String(listeningPlaysRemaining);
+      const phrase = "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud.";
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = "en-US";
+        window.speechSynthesis.speak(utter);
+      }
+    });
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let audioDataUrl = null;
+    document.getElementById("btn-grabar-voz").addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            audioDataUrl = reader.result;
+            const preview = document.getElementById("audio-preview-voz");
+            preview.src = audioDataUrl;
+            preview.classList.remove("hidden");
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach((t) => t.stop());
+          document.getElementById("estado-grabacion").textContent = "Recording ready";
+        };
+        mediaRecorder.start();
+        document.getElementById("btn-grabar-voz").disabled = true;
+        document.getElementById("btn-detener-voz").disabled = false;
+        document.getElementById("estado-grabacion").textContent = "Recording...";
+      } catch {
+        document.getElementById("estado-grabacion").textContent = "Microphone unavailable.";
+      }
+    });
+    document.getElementById("btn-detener-voz").addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      document.getElementById("btn-grabar-voz").disabled = false;
+      document.getElementById("btn-detener-voz").disabled = true;
+    });
+
+    let primeraClase = null;
+    let usuarioActual = null;
+    let materialesCache = [];
+    let perfilActual = {};
+    let actualizarGrupoAlumnoPerfil = () => {};
+    let docenteActual = null;
+    let unsubDocente = null;
+    let planesCatalogoCache = [...PLANES_BASE_LIYA];
+    let montoSeleccionadoManual = null;
+    let conceptoSeleccionadoManual = null;
+
+    function resolverPrecioEfectivo(perfil) {
+      // 1. Custom price assigned by administrator takes priority
+      const customRaw = perfil.precioPersonalizadoUsd ?? perfil.precioAprobadoUsd;
+      if (customRaw !== undefined && customRaw !== null && customRaw !== "" && Number.isFinite(Number(customRaw))) {
+        return { monto: Number(customRaw), origen: "custom_admin" };
+      }
+      // 2. Manual catalog selection made by student in this session
+      if (Number.isFinite(montoSeleccionadoManual) && montoSeleccionadoManual > 0) {
+        return { monto: montoSeleccionadoManual, origen: "catalog_selected" };
+      }
+      // 3. Matching plan in catalog by name
+      const planNombre = (perfil.paqueteNombre || perfil.planAcordado || "").trim().toLowerCase();
+      if (planNombre) {
+        const match = planesCatalogoCache.find((p) => String(p.nombre || "").trim().toLowerCase() === planNombre);
+        if (match && Number.isFinite(Number(match.precioMensualUsd))) {
+          return { monto: Number(match.precioMensualUsd), origen: "catalog_plan" };
+        }
+      }
+      return { monto: null, origen: "pending" };
+    }
+
+    function sincronizarCamposPago(montoUsd, conceptoTexto) {
+      if (Number.isFinite(montoUsd) && montoUsd > 0) {
+        const fijo = montoUsd.toFixed(2);
+        document.getElementById("tarjeta-monto").value = fijo;
+        document.getElementById("paypal-monto").value = fijo;
+        document.getElementById("transf-monto").value = fijo;
+        document.getElementById("link-paypal-directo").href = `${PAYPAL_ME_BASE}/${encodeURIComponent(fijo)}`;
+      }
+      if (conceptoTexto) {
+        document.getElementById("tarjeta-concepto").value = conceptoTexto;
+        document.getElementById("paypal-concepto").value = conceptoTexto;
+        document.getElementById("transf-concepto").value = conceptoTexto;
+      }
+    }
+
+    function renderCatalogoPlanesEstudiante() {
+      const cont = document.getElementById("catalogo-planes-estudiante");
+      if (!cont) return;
+      const aprobados = planesCatalogoCache.filter((p) => (p.estadoAprobacion || "aprobado") === "aprobado" && p.activo !== false);
+      cont.innerHTML = "";
+      aprobados.forEach((pl) => {
+        const precio = Number(pl.precioMensualUsd || 0);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "text-left border border-yana-gold/50 hover:border-yana-navy bg-[#FAF7F0] rounded-2xl p-3.5 space-y-1 transition";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-yana-navy">${escapeHTML(pl.nombre)}</span>
+            <span class="bg-yana-navy text-yana-gold font-bold px-2.5 py-0.5 rounded-full">USD ${precio.toFixed(0)}/mo</span>
+          </div>
+          <p class="text-[11px] text-slate-600">${escapeHTML(pl.categoria || "")} · ${escapeHTML(String(pl.duracionMinutos || 45))} min</p>
+        `;
+        card.addEventListener("click", () => {
+          montoSeleccionadoManual = precio;
+          conceptoSeleccionadoManual = `${pl.nombre} (${pl.duracionMinutos || 45}m)`;
+          sincronizarCamposPago(precio, conceptoSeleccionadoManual);
+        });
+        cont.appendChild(card);
+      });
+    }
+
+    onSnapshot(collection(db, "planes_academia"), (snap) => {
+      if (!snap.empty) {
+        const docs = [];
+        snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
+        planesCatalogoCache = docs;
+      } else {
+        planesCatalogoCache = [...PLANES_BASE_LIYA];
+      }
+      renderCatalogoPlanesEstudiante();
+      if (perfilActual && Object.keys(perfilActual).length) {
+        actualizarEstadoVisualPerfil(perfilActual, perfilActual.nombre || "", perfilActual.idioma || "Inglés");
+      }
+    });
+
+    function renderDocenteYHorarios(perfil) {
+      const tzAlumno = perfil.zonaHoraria || Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Argentina/Buenos_Aires";
+      const selectTz = document.getElementById("horario-zona-alumno");
+      if (selectTz && Array.from(selectTz.options).some((o) => o.value === tzAlumno)) {
+        selectTz.value = tzAlumno;
+      }
+      document.getElementById("label-tz-alumno").textContent = tzAlumno;
+      document.getElementById("horario-tz-alumno-resumen").textContent = tzAlumno;
+
+      const nombreDoc = docenteActual?.nombre || perfil.docenteAsignadoNombre || "Not assigned yet";
+      const emailDoc = docenteActual?.email || perfil.docenteAsignadoEmail || "—";
+      const tzDoc = docenteActual?.zonaHoraria || perfil.docenteZonaHoraria || "America/Guayaquil";
+      const dispDoc = docenteActual?.disponibilidadTexto || docenteActual?.horarioDisponible || perfil.docenteDisponibilidad || "";
+
+      document.getElementById("dash-docente-nombre").textContent = nombreDoc;
+      document.getElementById("dash-docente-detalle").textContent = emailDoc !== "—" ? `${emailDoc} · ${tzDoc}` : "Awaiting assignment";
+      document.getElementById("docente-real-nombre").textContent = nombreDoc;
+      document.getElementById("docente-real-email").textContent = emailDoc;
+      document.getElementById("badge-zona-docente").textContent = `Teacher TZ: ${tzDoc}`;
+      document.getElementById("horario-docente-nombre").textContent = nombreDoc;
+
+      const dispTexto = dispDoc || "No schedule published yet.";
+      document.getElementById("docente-disponibilidad-raw").textContent = `${dispTexto} (${tzDoc})`;
+      document.getElementById("horario-docente-slots").textContent = `${dispTexto} (${tzDoc})`;
+
+      const convertido = convertirDisponibilidadDocente(dispDoc, tzDoc, tzAlumno);
+      document.getElementById("docente-disponibilidad-convertida").textContent = convertido;
+      document.getElementById("horario-docente-convertido").textContent = convertido;
+
+      // Change request status display
+      const sol = perfil.solicitudCambioDocente;
+      const badgeSol = document.getElementById("solicitud-cambio-badge");
+      const boxSol = document.getElementById("solicitud-cambio-detalle");
+      const txtSol = document.getElementById("solicitud-cambio-texto");
+      const respSol = document.getElementById("solicitud-cambio-respuesta");
+
+      if (sol && sol.estado) {
+        boxSol.classList.remove("hidden");
+        const est = String(sol.estado).toLowerCase();
+        badgeSol.textContent = `Request: ${est.toUpperCase()}`;
+        badgeSol.className = est === "aprobado"
+          ? "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900"
+          : est === "rechazado"
+            ? "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-900"
+            : "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900";
+        txtSol.textContent = `Requested teacher: ${sol.docenteSolicitadoNombre || "—"} · Reason: ${sol.motivo || "—"}`;
+        respSol.textContent = sol.respuestaAdmin ? `Admin note: ${sol.respuestaAdmin}` : "";
+      } else {
+        boxSol.classList.add("hidden");
+        badgeSol.textContent = "No active request";
+        badgeSol.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700";
+      }
+    }
+
+    function suscribirDocenteAsignado(docenteId) {
+      if (unsubDocente) {
+        unsubDocente();
+        unsubDocente = null;
+      }
+      docenteActual = null;
+      if (!docenteId) {
+        renderDocenteYHorarios(perfilActual);
+        return;
+      }
+      unsubDocente = onSnapshot(doc(db, "disponibilidad_docentes", docenteId), (snap) => {
+        docenteActual = snap.exists() ? { id: snap.id, ...snap.data(), nombre: snap.data().profesorNombre || snap.data().nombre, email: snap.data().profesorEmail || snap.data().email } : null;
+        renderDocenteYHorarios(perfilActual);
+      });
+    }
+
+    async function cargarListaDocentesParaSolicitud(docenteAsignadoId) {
+      const select = document.getElementById("select-docente-solicitado");
+      if (!select) return;
+      try {
+        const snap = await getDocs(collection(db, "disponibilidad_docentes"));
+        const opciones = [];
+        snap.forEach((d) => {
+          if (d.id !== docenteAsignadoId) {
+            const data = d.data();
+            if (data.activo !== false) opciones.push({ id: d.id, nombre: data.profesorNombre || data.nombre || data.profesorEmail || data.email || "Teacher / Docente", tz: data.zonaHoraria || "" });
+          }
+        });
+        if (!opciones.length) {
+          select.innerHTML = `<option value="">No other teachers available</option>`;
+          return;
+        }
+        select.innerHTML = `<option value="">Select a teacher...</option>` + opciones.map((o) =>
+          `<option value="${escapeHTML(o.id)}" data-nombre="${escapeHTML(o.nombre)}">${escapeHTML(o.nombre)}${o.tz ? ` (${escapeHTML(o.tz)})` : ""}</option>`
+        ).join("");
+      } catch {
+        select.innerHTML = `<option value="">Could not load teachers</option>`;
+      }
+    }
+
+    function actualizarEstadoVisualPerfil(perfil, nombre, idioma) {
+      const nivelActivado = Boolean(
+        perfil.nivelActivadoPorDocente ||
+        perfil.pagoHabilitado ||
+        perfil.estadoFlujo === "habilitado_pago" ||
+        perfil.estadoFlujo === "activo_pagado" ||
+        (perfil.nivel && perfil.nivel !== "Por Evaluar")
+      );
+      const nivelTexto = perfil.nivel || "Pending";
+      const estadoPago = perfil.estadoPago || "pendiente";
+      const pagoValidado = Boolean(
+        perfil.pagoValidadoPorAdmin ||
+        perfil.clasesHabilitadas ||
+        perfil.estadoFlujo === "activo_pagado" ||
+        estadoPago === "activo" ||
+        estadoPago === "pagado" ||
+        estadoPago === "validado"
+      );
+
+      const sesionesTotales = Number(perfil.sesionesContratadas ?? perfil.sesionesTotal) || 8;
+      const duracionMin = Number(perfil.duracionSesionMin ?? perfil.duracionMinutos) || 45;
+      const sesionesConsumidas = Number(perfil.sesionesConsumidas ?? perfil.sesionesUsadas) || 0;
+
+      const precioInfo = resolverPrecioEfectivo(perfil);
+      const precioNum = precioInfo.monto;
+      const estadoAprobPrecio = perfil.estadoAprobacionPrecio || (precioInfo.origen === "custom_admin" ? "aprobado" : "catalogo");
+
+      document.getElementById("meta-curso").textContent = nivelActivado ? `Level ${nivelTexto} · ${idioma}` : `Free Trial · ${idioma}`;
+      document.getElementById("dash-nivel-cuota").textContent = nivelActivado ? `Level ${nivelTexto}` : "Awaiting Teacher";
+      document.getElementById("dash-detalle-cuota").textContent = pagoValidado
+        ? `${sesionesConsumidas}/${sesionesTotales} paid sessions (${duracionMin} min)`
+        : "Complete placement & free trial first.";
+
+      document.getElementById("dash-estado-pago").textContent = precioNum !== null
+        ? `USD ${precioNum.toFixed(2)} · ${estadoPago.toUpperCase()}`
+        : `Status: ${estadoPago.toUpperCase()}`;
+      document.getElementById("dash-subestado-pago").textContent = precioInfo.origen === "custom_admin"
+        ? "Custom admin-assigned package price"
+        : (precioNum !== null ? "Catalog package price" : "Awaiting admin plan/price");
+
+      document.getElementById("info-nivel-asignado").textContent = nivelActivado ? nivelTexto : "Pending Teacher";
+      document.getElementById("info-plan-acordado").textContent = perfil.paqueteNombre || perfil.planAcordado || "Assigned by Admin";
+      document.getElementById("info-precio-aprobado").textContent = precioNum !== null
+        ? `USD ${precioNum.toFixed(2)} (${precioInfo.origen === "custom_admin" ? "custom" : "catalog"})`
+        : "Pending Admin Approval";
+      document.getElementById("info-sesiones-plan").textContent = `${sesionesTotales} × ${duracionMin} min`;
+      document.getElementById("info-validacion-admin").textContent = pagoValidado ? "Validated · Active" : "Pending Admin Validation";
+
+      const badgeAprob = document.getElementById("badge-aprobacion-precio-est");
+      if (precioInfo.origen === "custom_admin" && precioNum !== null) {
+        badgeAprob.textContent = `Custom Admin Price: USD ${precioNum.toFixed(2)}`;
+        badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900";
+      } else if (precioNum !== null) {
+        badgeAprob.textContent = `Catalog Price: USD ${precioNum.toFixed(2)}`;
+        badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#efe2c4] text-yana-navy";
+      } else {
+        badgeAprob.textContent = "Price Approval: Pending Admin";
+        badgeAprob.className = "text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900";
+      }
+
+      const conceptoPlan = conceptoSeleccionadoManual || perfil.paqueteNombre || `${idioma} Level ${nivelTexto} (${sesionesTotales} × ${duracionMin}m)`;
+      sincronizarCamposPago(precioNum !== null && precioNum > 0 ? precioNum : NaN, conceptoPlan);
+
+      if (Array.isArray(perfil.diasDisponibles)) {
+        document.querySelectorAll(".dia-check").forEach((chk) => { chk.checked = perfil.diasDisponibles.includes(chk.value); });
+      }
+      if (perfil.franjaHoraria) document.getElementById("horario-franja").value = perfil.franjaHoraria;
+      if (perfil.horasDetalle) document.getElementById("horario-horas-detalle").value = perfil.horasDetalle;
+
+      evaluarAlertaRenovacion(sesionesConsumidas, sesionesTotales, duracionMin);
+      renderDocenteYHorarios(perfil);
+    }
+
+    function abrirSalaMeetAlumno(clase) {
+      const urlReunion = clase && !claseCerrada(clase) ? obtenerUrlReunion(clase) : "";
+      if (!clase) { document.getElementById("alumno-sala-titulo").textContent = "No class selected / Sin clase"; } else {
+      document.getElementById("alumno-sala-titulo").textContent = `${clase.titulo || "Live Class"} · ${clase.idioma || ""} ${clase.nivel || ""}`.trim();
+      }
+      const link = document.getElementById("alumno-link-meet");
+      if (urlReunion) link.href = urlReunion; else link.removeAttribute("href");
+      link.setAttribute("aria-disabled", String(!urlReunion));
+      link.textContent = urlReunion ? "Open Google Meet ↗" : "Meet link pending / Enlace pendiente";
+
+    }
+
+    function renderMaterialesFiltrados() {
+      const filtroTipo = document.getElementById("filtro-tipo-material").value;
+      const cont = document.getElementById("lista-materiales");
+      const filtrados = filtroTipo === "todos" ? materialesCache : materialesCache.filter((m) => (m.tipo || m.formato) === filtroTipo);
+      cont.innerHTML = filtrados.length ? "" : `<p class="text-xs text-slate-500">No materials match this filter.</p>`;
+      filtrados.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2";
+        card.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <p class="text-sm font-bold text-yana-navy">${escapeHTML(m.titulo)}</p>
+            <span class="text-[11px] bg-yana-navy text-yana-gold font-semibold px-3 py-0.5 rounded-full">${escapeHTML(m.tipo || m.formato || "resource")}</span>
+          </div>
+          ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-yana-navy underline">Open resource →</a>` : ""}
+          ${m.contenido ? `<pre class="whitespace-pre-wrap text-xs bg-white p-3.5 rounded-xl border border-slate-200">${escapeHTML(m.contenido)}</pre>` : ""}
+        `;
+        cont.appendChild(card);
+      });
+    }
+    document.getElementById("filtro-tipo-material").addEventListener("change", renderMaterialesFiltrados);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      usuarioActual = user;
+
+      const userRef = doc(db, "usuarios", user.uid);
+      const perfilInicial = sesionPanel.perfil;
+      datosListos();
+      perfilActual = perfilInicial;
+      const nombreInicial = perfilInicial.nombre || user.email.split("@")[0];
+      const idiomaInicial = perfilInicial.idioma || "Inglés";
+
+      document.getElementById("nombre-usuario-top").textContent = nombreInicial;
+      document.getElementById("saludo-nombre").textContent = nombreInicial;
+      document.getElementById("inicial-usuario").textContent = nombreInicial.charAt(0).toUpperCase();
+
+      suscribirDocenteAsignado(perfilInicial.docenteAsignadoId || "");
+      await cargarListaDocentesParaSolicitud(perfilInicial.docenteAsignadoId || "");
+      actualizarEstadoVisualPerfil(perfilInicial, nombreInicial, idiomaInicial);
+
+      onSnapshot(userRef, async (uSnap) => {
+        if (!uSnap.exists()) return;
+        const prevDocId = perfilActual.docenteAsignadoId || "";
+        perfilActual = uSnap.data();
+        actualizarGrupoAlumnoPerfil();
+        const nom = perfilActual.nombre || user.email.split("@")[0];
+        const idi = perfilActual.idioma || "Inglés";
+        document.getElementById("nombre-usuario-top").textContent = nom;
+        document.getElementById("saludo-nombre").textContent = nom;
+        document.getElementById("inicial-usuario").textContent = nom.charAt(0).toUpperCase();
+        const nextDocId = perfilActual.docenteAsignadoId || "";
+        if (nextDocId !== prevDocId) {
+          suscribirDocenteAsignado(nextDocId);
+          await cargarListaDocentesParaSolicitud(nextDocId);
+        }
+        actualizarEstadoVisualPerfil(perfilActual, nom, idi);
+      });
+
+      // Institutional sponsorship: display only the copy authorized in the student's own profile.
+      // The original institutional requests are admin-only.
+      const boxPurpose=document.getElementById("bloque-institucional-rol");
+      function renderPurposeAlumno(perfil){
+        if(!boxPurpose)return;
+        const p=perfil.liyaPurpose;
+        boxPurpose.replaceChildren();
+        if(!p)return;
+        const div=document.createElement("div");
+        div.className="bg-[#efe2c4] border border-yana-gold rounded-2xl p-4 text-xs text-yana-navy";
+        div.textContent="LIYA Purpose · "+(p.institucion||"Sponsored Training")+" · "+(p.estadoApadrinamiento||"activo");
+        boxPurpose.appendChild(div);
+      }
+      renderPurposeAlumno(perfilActual);
+      onSnapshot(userRef,snap=>{if(snap.exists())renderPurposeAlumno(snap.data());});
+
+      // Submit Teacher Change Request
+      document.getElementById("form-solicitud-cambio-docente").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sel = document.getElementById("select-docente-solicitado");
+        const docenteSolicitadoId = sel.value;
+        const docenteSolicitadoNombre = sel.options[sel.selectedIndex]?.dataset?.nombre || sel.options[sel.selectedIndex]?.text || "";
+        const motivo = document.getElementById("motivo-cambio-docente").value.trim();
+        const msgEl = document.getElementById("msg-solicitud-cambio");
+        if (!docenteSolicitadoId || !motivo) return;
+
+        try {
+          await updateDoc(userRef, {
+            solicitudCambioDocente: {
+              estado: "pendiente",
+              docenteActualId: perfilActual.docenteAsignadoId || "",
+              docenteActualNombre: docenteActual?.nombre || perfilActual.docenteAsignadoNombre || "",
+              docenteSolicitadoId,
+              docenteSolicitadoNombre,
+              motivo,
+              solicitadoEn: serverTimestamp()
+            },
+            actualizadoEn: serverTimestamp()
+          });
+          e.target.reset();
+          msgEl.textContent = "Teacher change request submitted for admin review.";
+        } catch (err) {
+          msgEl.textContent = "Error: " + err.message;
+        }
+      });
+
+      try {
+        const retorno = await verificarRetornoTarjeta();
+        if (retorno) {
+          const aviso = document.getElementById("aviso-pago");
+          aviso.classList.remove("hidden");
+          aviso.textContent = retorno.aprobado ? "Payment reported by provider. Pending administrator validation." : `Payment status: ${retorno.estadoTexto || "Pending validation"}`;
+        }
+      } catch (err) { console.error(err); }
+
+      const idioma = idiomaInicial;
+      const nivel = perfilInicial.nivel || "A1";
+      const nombre = nombreInicial;
+
+      // Placement evaluation submit
+      document.getElementById("form-evaluacion-diagnostica").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const q1 = document.querySelector('input[name="q1"]:checked')?.value || "";
+        const q2 = document.querySelector('input[name="q2"]:checked')?.value || "";
+        const q3 = document.querySelector('input[name="q3"]:checked')?.value || "";
+        const listeningAns = document.querySelector('input[name="listening_ans"]:checked')?.value || "";
+        const readingAns = document.querySelector('input[name="reading_ans"]:checked')?.value || "";
+        const speakingTexto = document.getElementById("eval-speaking-texto").value.trim();
+        const objetivo = document.getElementById("eval-objetivo").value;
+        let autoScore = 0;
+        if (q1 === "a") autoScore += 1;
+        if (q2 === "b") autoScore += 1;
+        if (q3 === "b") autoScore += 1;
+        if (listeningAns === "b") autoScore += 1;
+        if (readingAns === "a") autoScore += 1;
+
+        await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
+          estudianteId: user.uid, profesorId: perfilActual.docenteAsignadoId ?? null, estudianteNombre: nombre, estudianteEmail: user.email,
+          idioma, objetivo, respuestasQuiz: { q1, q2, q3 }, respuestaListening: listeningAns,
+          respuestaReading: readingAns, speakingTexto, speakingAudioBase64: audioDataUrl || null,
+          puntajeObjetivoAuto: autoScore, maxPuntajeObjetivoAuto: 5, enviadoEn: serverTimestamp()
+        }, { merge: true });
+        await updateDoc(userRef, { evaluacionCompletada: true, objetivoAprendizaje: objetivo });
+        document.getElementById("msg-evaluacion").textContent = "Assessment submitted!";
+      });
+
+      // Save schedule + timezone
+      document.getElementById("form-preferencia-horarios").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const dias = Array.from(document.querySelectorAll(".dia-check:checked")).map((c) => c.value);
+        const zonaHoraria = document.getElementById("horario-zona-alumno").value;
+        const franjaHoraria = document.getElementById("horario-franja").value;
+        const horasDetalle = document.getElementById("horario-horas-detalle").value.trim();
+        const msgH = document.getElementById("msg-horario");
+        if (!dias.length) { msgH.textContent = "Select at least one day."; return; }
+        await updateDoc(userRef, { diasDisponibles: dias, zonaHoraria, franjaHoraria, horasDetalle, horarioActualizadoEn: serverTimestamp() });
+        msgH.textContent = `Schedule saved (${zonaHoraria}).`;
+      });
+
+      // PayPal
+      document.getElementById("btn-pagar-paypal").addEventListener("click", async () => {
+        const concepto = document.getElementById("paypal-concepto").value.trim() || "LIYA Academy Tuition";
+        const monto = Number(document.getElementById("paypal-monto").value);
+        const referencia = document.getElementById("paypal-ref").value.trim();
+        const msgPp = document.getElementById("msg-paypal");
+        if (!Number.isFinite(monto) || monto <= 0) { msgPp.textContent = "Invalid amount."; return; }
+        await addDoc(collection(db, "pagos"), {
+          estudianteId: user.uid, estudianteNombre: nombre, estudianteEmail: user.email,
+          metodo: "paypal", concepto, monto, referencia: referencia || "PAYPAL-CHECKOUT",
+          estado: "pendiente", creadoEn: serverTimestamp()
+        });
+        window.open(`${PAYPAL_ME_BASE}/${encodeURIComponent(monto.toFixed(2))}`, "_blank", "noopener,noreferrer");
+        msgPp.textContent = "PayPal payment logged for admin validation.";
+      });
+
+      // PayPhone via Netlify Function (with Firestore fallback if endpoint isn't deployed yet)
+      document.getElementById("btn-pagar-tarjeta").addEventListener("click", async () => {
+        const concepto = document.getElementById("tarjeta-concepto").value.trim() || "LIYA Academy Tuition";
+        const monto = Number(document.getElementById("tarjeta-monto").value);
+        const msgPh = document.getElementById("msg-payphone");
+        if (!Number.isFinite(monto) || monto <= 0) { msgPh.textContent = "Invalid amount."; return; }
+        try {
+          const res = await fetch(PAYPHONE_PREPARE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ uid: user.uid, email: user.email, nombre, concepto, monto })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.payWithCardUrl) {
+              window.open(data.payWithCardUrl, "_blank", "noopener,noreferrer");
+              msgPh.textContent = "PayPhone checkout opened.";
+              return;
+            }
+          }
+          await iniciarPagoTarjeta({ concepto, monto });
+        } catch (err) {
+          msgPh.textContent = err.message || "Could not start PayPhone checkout.";
+        }
+      });
+
+      // Live classes: individual classes are selected by Auth UID.
+      // Groups require matching teacher, language and exact level; refresh when profile changes.
+      const clasesPersonales = new Map(), clasesGrupo = new Map();
+      let unsubGrupo = null, firmaGrupo = "", grupoError = "", personalError = "", seleccionadoId = "";
+      const fechaMs = c => c.fechaHora?.toMillis?.() ?? 0;
+      function renderClasesAlumno() {
+        const cont = document.getElementById("lista-clases-estudiante");
+        cont.replaceChildren();
+        const clases = [...new Map([...clasesGrupo,...clasesPersonales]).values()]
+          .filter(c => !claseCerrada(c)).sort((a,b)=>fechaMs(a)-fechaMs(b));
+        const proximas = clases.filter(c => fechaMs(c)+(Number(c.duracionMinutos)||45)*60000 >= Date.now());
+        primeraClase = proximas[0] || null;
+        document.getElementById("dash-proxima-clase").textContent = primeraClase?.titulo || "No upcoming classes / Sin próximas clases";
+        document.getElementById("dash-fecha-clase").textContent = primeraClase?.fechaHora?.toDate?.().toLocaleString() || "—";
+        const actual = clases.find(c=>c.id===seleccionadoId) || primeraClase;
+        seleccionadoId = actual?.id || "";
+        abrirSalaMeetAlumno(actual);
+        if (personalError || grupoError) {
+          const p = document.createElement("p"); p.className="text-rose-800 font-semibold text-sm"; p.textContent = "Schedule could not be loaded / Error de horario: "+(personalError||grupoError); cont.append(p);
+        }
+        if (!clases.length && !personalError && !grupoError) cont.textContent = "No live classes scheduled yet. / No hay clases programadas.";
+        for (const c of clases) {
+          const fecha = c.fechaHora?.toDate?.().toLocaleString() || "—";
+          const url = obtenerUrlReunion(c);
+          const div = document.createElement("div");
+          div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
+          div.innerHTML = `<div><p class="text-sm font-bold text-yana-navy">${escapeHTML(c.titulo || "Class")}</p>
+          <p class="text-xs text-slate-700">${escapeHTML(fecha)} · ${escapeHTML(c.nivel || "")} · ${escapeHTML(c.duracionMinutos || 45)} min</p>
+          <p class="text-xs text-slate-700 whitespace-pre-wrap">${escapeHTML(c.temaClase || "")}</p>
+          <p class="text-xs font-semibold text-yana-navy">${url ? "Meet ready / Enlace listo" : "Meet pending / Enlace pendiente"}</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" data-sala class="bg-yana-navy text-white text-xs px-3.5 py-2 rounded-full font-semibold">Load Room</button>
+          <button type="button" data-entrar ${url ? "" : "disabled"} class="bg-yana-gold text-yana-navy text-xs px-4 py-2 rounded-full font-semibold disabled:opacity-60">${url ? "Join Class →" : "Pending Meet"}</button></div>`;
+          div.querySelector("[data-sala]").addEventListener("click",()=>{seleccionadoId=c.id; abrirSalaMeetAlumno(c);});
+          div.querySelector("[data-entrar]").addEventListener("click", async ()=>{
+            seleccionadoId=c.id; abrirSalaMeetAlumno(c);
+            try { await entrarClaseYRegistrarAsistencia(c.id); } catch(err) { alert(err.message); }
+          });
+          cont.append(div);
+        }
+      }
+      onSnapshot(query(collection(db,"clases"),where("estudianteId","==",user.uid)), snap=>{
+        personalError=""; clasesPersonales.clear(); snap.forEach(d=>clasesPersonales.set(d.id,{...d.data(),id:d.id})); renderClasesAlumno();
+      }, err=>{personalError=err.message; clasesPersonales.clear(); renderClasesAlumno();});
+      function actualizarGrupoAlumno() {
+        const p=perfilActual, f=[p.docenteAsignadoId||"",p.idioma||"Inglés",p.nivel||""].join("|");
+        if(f===firmaGrupo) return;
+        firmaGrupo=f; unsubGrupo?.(); unsubGrupo=null; clasesGrupo.clear(); grupoError="";
+        if(p.docenteAsignadoId && p.nivel && p.nivel!=="Por Evaluar") {
+          unsubGrupo=onSnapshot(query(collection(db,"clases"),where("estudianteId","==",null),where("profesorId","==",p.docenteAsignadoId),where("idioma","==",p.idioma||"Inglés"),where("nivel","==",p.nivel)),snap=>{
+            if(f!==firmaGrupo) return;
+            grupoError=""; clasesGrupo.clear(); snap.forEach(d=>clasesGrupo.set(d.id,{...d.data(),id:d.id})); renderClasesAlumno();
+          },err=>{if(f!==firmaGrupo) return; grupoError=err.message; clasesGrupo.clear(); renderClasesAlumno();});
+        }
+        renderClasesAlumno();
+      }
+      actualizarGrupoAlumnoPerfil = actualizarGrupoAlumno;
+      actualizarGrupoAlumno();
+
+      // Materials
+      onSnapshot(query(collection(db, "materiales"), where("visibleParaEstudiantes", "==", true)), (mSnap) => {
+        const lista = [];
+        mSnap.forEach((docM) => {
+          const m = { id: docM.id, ...docM.data() };
+          if (m.estudianteId === user.uid || (!m.estudianteId && (!m.idioma || m.idioma === (perfilActual.idioma || idioma)) && (!m.nivel || m.nivel === perfilActual.nivel))) {
+            lista.push(m);
+          }
+        });
+        materialesCache = lista;
+        renderMaterialesFiltrados();
+      });
+
+      // Homework
+      onSnapshot(collection(db, "deberes"), (dSnap) => {
+        const cont = document.getElementById("lista-deberes-estudiante");
+        cont.innerHTML = "";
+        const misDeberes = [];
+        dSnap.forEach((docD) => { const deb = { id: docD.id, ...docD.data() }; if (!deb.estudianteId || deb.estudianteId === user.uid) misDeberes.push(deb); });
+        document.getElementById("dash-total-deberes").textContent = String(misDeberes.length);
+        if (!misDeberes.length) { cont.innerHTML = `<p class="text-xs text-slate-500">No homework assigned.</p>`; return; }
+        misDeberes.forEach((deb) => {
+          const card = document.createElement("div");
+          card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2.5";
+          card.innerHTML = `
+            <p class="text-sm font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p>
+            <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${escapeHTML(deb.instrucciones)}</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" placeholder="Response or link..." class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
+              <button type="button" class="btn-enviar-entrega bg-yana-gold text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">Submit Work</button>
+            </div>
+            <p class="estado-entrega text-[11px] text-emerald-700 font-semibold"></p>
+          `;
+          card.querySelector(".btn-enviar-entrega").addEventListener("click", async () => {
+            const resp = card.querySelector(".entrega-input").value.trim();
+            if (!resp) return;
+            await setDoc(doc(db, "entregas_deberes", `${deb.id}_${user.uid}`), {
+              deberId: deb.id, tituloDeber: deb.titulo, estudianteId: user.uid, estudianteNombre: nombre, respuesta: resp, entregadoEn: serverTimestamp()
+            }, { merge: true });
+            card.querySelector(".estado-entrega").textContent = "Submission saved.";
+          });
+          cont.appendChild(card);
+        });
+      });
+
+      // Grades
+      onSnapshot(query(collection(db, "calificaciones"), where("estudianteId", "==", user.uid)), (calSnap) => {
+        const cont = document.getElementById("lista-calificaciones-estudiante");
+        cont.innerHTML = calSnap.empty ? `<p class="text-slate-500">No grades yet.</p>` : "";
+        calSnap.forEach((docC) => {
+          const c = docC.data();
+          const div = document.createElement("div");
+          div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center";
+          div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.actividad)}</p><p class="text-slate-600">${escapeHTML(c.observacion || "")}</p></div><span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full">${escapeHTML(c.nota)}</span>`;
+          cont.appendChild(div);
+        });
+      });
+
+      // Attendance
+      const qAsist = query(collection(db, "asistencias"), where("usuarioId", "==", user.uid));
+      onSnapshot(qAsist, (aSnap) => {
+        const ul = document.getElementById("lista-asistencias-estudiante");
+        ul.innerHTML = "";
+        const sesionesTotales = Number(perfilActual.sesionesContratadas ?? perfilActual.sesionesTotal) || 8;
+        const duracionMin = Number(perfilActual.duracionSesionMin ?? perfilActual.duracionMinutos) || 45;
+        const asistenciasCount = Number(perfilActual.sesionesConsumidas ?? perfilActual.sesionesUsadas) || aSnap.size;
+        evaluarAlertaRenovacion(asistenciasCount, sesionesTotales, duracionMin);
+        if (aSnap.empty) { ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`; return; }
+        [...aSnap.docs].sort((x,y)=>(y.data().horaIngreso?.toMillis?.()||0)-(x.data().horaIngreso?.toMillis?.()||0)).forEach((docA) => {
+          const a = docA.data();
+          const hora = a.horaIngreso?.toDate ? a.horaIngreso.toDate().toLocaleString() : "";
+          const li = document.createElement("li");
+          li.className = "border border-yana-gold/40 rounded-2xl p-3 flex justify-between items-center bg-[#FAF7F0]";
+          li.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(a.tituloClase || "Live Class")}</p><p class="text-slate-500">${escapeHTML(hora)}</p></div><span class="px-3 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800">${escapeHTML(a.estado)}</span>`;
+          ul.appendChild(li);
+        });
+      });
+    });
+
+    document.getElementById("btn-trial-ir-meet").addEventListener("click", () => { activarTab("clases"); if (primeraClase) abrirSalaMeetAlumno(primeraClase); });
+    document.getElementById("btn-ir-clase-vivo").addEventListener("click", async () => {
+      activarTab("clases");
+      if (primeraClase) abrirSalaMeetAlumno(primeraClase);
+    });
+
+    document.getElementById("form-transferencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msg-transf");
+      msg.textContent = "Uploading receipt...";
+      try {
+        await registrarTransferencia({
+          banco: document.getElementById("transf-banco").value,
+          referencia: document.getElementById("transf-ref").value,
+          monto: document.getElementById("transf-monto").value,
+          concepto: document.getElementById("transf-concepto").value,
+          archivo: document.getElementById("transf-archivo").files[0]
+        });
+        e.target.reset();
+        msg.textContent = "Receipt submitted.";
+      } catch (err) { msg.textContent = err.message; }
+    });
+  </script>
+</body>
+</html>
+
