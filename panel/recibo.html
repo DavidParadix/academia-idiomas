@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>LIYA · Recibo interno de pago</title>
+  <style>
+    :root{--navy:#17294d;--gold:#d6af5c;--cream:#faf7f0;--text:#17294d;--line:#ddd7c8}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+    .shell{max-width:830px;margin:30px auto;padding:0 20px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    button,a.action{font:inherit;font-size:14px;font-weight:700;padding:12px 20px;border:1px solid var(--navy);border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--navy);background:#fff}
+    button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+    #estado{padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+    .receipt{background:#fff;border:1px solid var(--line);border-top:7px solid var(--gold);box-shadow:0 12px 40px rgba(23,41,77,.09);padding:42px;border-radius:10px}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:15px}.brand img{width:76px;height:76px;object-fit:contain;border-radius:50%}.brand strong{font-family:Georgia,serif;font-size:21px;line-height:1.25;display:block}
+    .brand small{font-size:11px;letter-spacing:1.7px;color:#4c566a;display:block;margin-top:6px;text-transform:uppercase}
+    .no{font-size:13px;text-align:right;overflow-wrap:anywhere}.no strong{font-size:16px;display:block}
+    h1{font-family:Georgia,serif;font-size:32px;line-height:1.2;margin:28px 0 6px}.sub{margin:0 0 24px;color:#4c566a;font-size:13px}
+    .status{display:inline-block;border:1px solid #90c4a0;border-radius:20px;padding:4px 12px;color:#14532d;background:#f0f9f2;font-size:12px;font-weight:700}
+    .info{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px 0 28px}.field{min-width:0;overflow-wrap:anywhere}.field label{display:block;text-transform:uppercase;font-size:10px;letter-spacing:1px;color:#4c566a;font-weight:700;margin-bottom:4px}
+    .field p{margin:0;font-size:14px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px}td{padding:16px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:last-child,td:last-child{text-align:right;width:28%}
+    .total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 14px;background:#faf7f0;border-bottom:2px solid var(--gold);margin-top:10px;font-weight:bold}.total span:last-child{font-family:Georgia,serif;font-size:29px}
+    .notice{color:#334155;font-size:12px;padding:15px 0 0;border-top:1px solid var(--line);margin:28px 0 0}.notice strong{display:block;margin-bottom:4px}
+    .foot{color:#4c566a;font-size:11px;margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+    [hidden]{display:none!important}
+    @media(max-width:560px){.shell{padding:0 12px;margin:15px auto}.receipt{padding:20px 16px}.head{align-items:flex-start;flex-direction:column;gap:10px}.no{text-align:left}.brand img{width:58px;height:58px}.brand strong{font-size:18px}h1{font-size:26px}.info{grid-template-columns:1fr;gap:12px}.total span:last-child{font-size:24px}th,td{padding:10px 8px}.toolbar button,.toolbar a{padding:10px 12px;font-size:13px}}
+    @page{size:A4;margin:15mm}
+    @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{max-width:none;margin:0;padding:0}.toolbar,#estado{display:none!important}.receipt{padding:15px;border-radius:0;box-shadow:none;border:0;border-top:5px solid #b38b3a}.info{grid-template-columns:1fr 1fr}.head{flex-direction:row;align-items:center}.no{text-align:right}th{background:#eee!important;color:#17294d!important}table,.total,.notice{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="toolbar">
+      <a id="volver" class="action" href="../index.html">← Volver a LIYA</a>
+      <button class="primary" id="imprimir" disabled>Imprimir / Guardar PDF</button>
+    </div>
+    <p id="estado" role="status">Verificando sesión y recuperando el recibo…</p>
+    <article id="recibo" class="receipt" hidden>
+      <div class="head">
+        <div class="brand"><img src="../assets/logo-yana-escudo.jpeg" alt="Escudo LIYA"><div><strong id="emisor"></strong><small>Academia de idiomas</small></div></div>
+        <div class="no">N.º de recibo interno<strong id="numero"></strong></div>
+      </div>
+      <h1>Recibo interno de pago</h1>
+      <p class="sub">Payment receipt · Documento informativo</p>
+      <span class="status">PAGO APROBADO / APPROVED</span>
+      <div class="info">
+        <div class="field"><label>Estudiante / Student</label><p id="alumno"></p></div>
+        <div class="field"><label>Correo / Email</label><p id="correo"></p></div>
+        <div class="field"><label>Fecha de registro del pago</label><p id="registro"></p></div>
+        <div class="field"><label>Fecha de emisión del recibo</label><p id="emision"></p></div>
+        <div class="field"><label>Forma de pago / Method</label><p id="metodo"></p></div>
+        <div class="field"><label>Referencia / Reference</label><p id="referencia"></p></div>
+        <div class="field"><label>Fecha de validación</label><p id="validacion"></p></div>
+      </div>
+      <table><thead><tr><th>Concepto / Description</th><th>Importe USD</th></tr></thead><tbody><tr><td id="concepto"></td><td id="importe"></td></tr></tbody></table>
+      <div class="total"><span>TOTAL RECIBIDO (USD)</span><span id="total"></span></div>
+      <p class="notice"><strong>DOCUMENTO INTERNO · NO VÁLIDO COMO COMPROBANTE TRIBUTARIO</strong>Constancia administrativa del pago aprobado. No es una factura, nota de venta autorizada ni RIDE del SRI. No reemplaza los comprobantes tributarios que correspondan.</p>
+      <p class="foot">Identificador de pago: <span id="identificador"></span> · Moneda: USD</p>
+    </article>
+  </main>
+  <script type="module">
+    import {protegerPanel} from "../js/auth.js";
+    import {db} from "../js/firebase-config.js";
+    import {doc,getDocFromServer} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {numeroRecibo,metodoPago,monedaRecibo,fechaRecibo} from "../js/recibos-ui.js?v=20261231-r1";
+    const $ = id=>document.getElementById(id);
+    const poner=(id,v)=>{$(id).textContent=String(v??"");};
+    try {
+      const sesion=await protegerPanel(["estudiante","admin"]);
+      if(!sesion)throw new Error("No se pudo verificar tu sesión.");
+      $("volver").href=sesion.perfil.rol==="admin"?"./admin.html":"./estudiante.html";
+      const id=new URL(location.href).searchParams.get("id");
+      if(!id || id.length>1500 || id.includes("/") || id==="." || id==="..")throw new Error("Recibo no válido.");
+      const snap=await getDocFromServer(doc(db,"recibos_pago",id));
+      if(!snap.exists())throw new Error("Este recibo todavía no ha sido emitido.");
+      const r=snap.data();
+      if(r.tipo!=="recibo_interno" || r.pagoId!==id || !(sesion.perfil.rol==="admin" || r.estudianteId===sesion.user.uid) ||
+         !Number.isSafeInteger(r.secuencial)||r.secuencial<1||!Number.isSafeInteger(r.montoCentavos)||r.montoCentavos<1||r.moneda!=="USD")throw new Error("Recibo no disponible.");
+      poner("emisor",r.emisorNombre);poner("numero",numeroRecibo(r.secuencial));poner("alumno",r.estudianteNombre);
+      poner("correo",r.estudianteEmail||"No registrado");poner("registro",fechaRecibo(r.fechaRegistroPago));poner("emision",fechaRecibo(r.fechaEmision));
+      poner("metodo",metodoPago(r.metodo));poner("referencia",r.referencia||"No registrada");poner("validacion",fechaRecibo(r.fechaValidacion));
+      poner("concepto",r.concepto);poner("importe",monedaRecibo(r.montoCentavos));poner("total",monedaRecibo(r.montoCentavos));poner("identificador",r.pagoId);
+      document.title=numeroRecibo(r.secuencial)+" · LIYA";
+      $("estado").hidden=true;$("recibo").hidden=false;$("imprimir").disabled=false;
+      $("imprimir").addEventListener("click",()=>window.print());
+    } catch(e) {
+      $("estado").textContent=e.code==="permission-denied"?"No tienes permiso para consultar este recibo.":e.message||"No se pudo consultar el recibo.";
+    }
+  </script>
+</body>
+</html>
