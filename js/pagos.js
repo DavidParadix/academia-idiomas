@@ -1,4 +1,5 @@
 // js/pagos.js
+import { revisarConRecibo } from "./recibos-core.mjs?v=20261231-r1";
 import { app, auth, db } from "./firebase-config.js";
 import {
   getStorage,
@@ -60,35 +61,27 @@ export async function registrarTransferencia({ monto, concepto, banco, referenci
   return pagoRef.id;
 }
 
-// Valida el registro y la cuenta en una misma transacción. No se procesa dinero
-// desde aquí: únicamente se registra la decisión administrativa tras verificarlo.
-export async function resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado) {
-  if (!auth.currentUser) throw new Error("Debes iniciar sesión.");
-  if (!["aprobado", "rechazado"].includes(nuevoEstado)) throw new Error("Estado de pago no válido.");
+// El pago y su recibo se registran en una única transacción.
+async function ejecutarRevision(pagoId, estudianteId, nuevoEstado, soloRecibo=false) {
+  const user=auth.currentUser;
+  if (!user) throw new Error("Debes iniciar sesión.");
   if (!pagoId || !estudianteId) throw new Error("El pago no tiene estudiante asociado.");
-
-  return runTransaction(db, async tx => {
-    const pagoRef = doc(db, "pagos", pagoId);
-    const pagoSnap = await tx.get(pagoRef);
-    if (!pagoSnap.exists()) throw new Error("El pago ya no existe.");
-    const pago = pagoSnap.data();
-    if (pago.estudianteId !== estudianteId) throw new Error("El estudiante del pago no coincide.");
-    if (pago.estado === nuevoEstado) return {estado:nuevoEstado, sinCambios:true};
-    if (pago.estado !== "pendiente") throw new Error("Este pago ya fue revisado. Actualiza el listado.");
-    let estudianteRef;
-    if (nuevoEstado === "aprobado") {
-      if (!Number.isFinite(Number(pago.monto)) || Number(pago.monto) <= 0) throw new Error("Monto no válido; revisa el registro.");
-      estudianteRef = doc(db,"usuarios",estudianteId);
-      const estudiante = await tx.get(estudianteRef);
-      if (!estudiante.exists() || estudiante.data().rol !== "estudiante") throw new Error("No existe el perfil del estudiante asociado.");
-    }
-    tx.update(pagoRef,{estado:nuevoEstado,revisadoEn:serverTimestamp(),revisadoPor:auth.currentUser.uid});
-    if (estudianteRef) tx.update(estudianteRef,{estadoPago:"activo",actualizadoEn:serverTimestamp()});
-    return {estado:nuevoEstado};
-  });
+  const refs={
+    pago:doc(db,"pagos",pagoId),
+    estudiante:doc(db,"usuarios",estudianteId),
+    recibo:doc(db,"recibos_pago",pagoId),
+    contador:doc(db,"contadores_internos","recibos_pago")
+  };
+  return runTransaction(db,tx=>revisarConRecibo({
+    tx,refs,pagoId,estudianteId,uid:user.uid,nuevoEstado,soloRecibo,marcaTiempo:serverTimestamp
+  }));
 }
-
-// Compatibilidad con el administrador alternativo y llamadas antiguas.
+export function resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado) {
+  return ejecutarRevision(pagoId,estudianteId,nuevoEstado);
+}
+export function emitirReciboPago(pagoId, estudianteId) {
+  return ejecutarRevision(pagoId,estudianteId,"aprobado",true);
+}
 export function actualizarEstadoPago(pagoId, nuevoEstado, estudianteId) {
   return resolverPagoTransferencia(pagoId, estudianteId, nuevoEstado);
 }
