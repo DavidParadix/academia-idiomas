@@ -367,7 +367,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         <div class="space-y-3 max-w-xl">
           <div class="flex flex-wrap items-center gap-2">
             <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#D6AF5C]">
-              Hello <span id="saludo-nombre">Student</span>,
+              Hello <span id="saludo-nombre">Student</span>
             </p>
             <span id="badge-modo-sesion" class="text-[10px] font-bold uppercase tracking-widest bg-white/15 text-[#D6AF5C] border border-[#D6AF5C]/50 px-3 py-1 rounded-full">
               Trial &amp; Placement Mode
@@ -535,6 +535,8 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
           </form>
         </div>
       </div>
+    <div id="liya-social" class="bg-white rounded-3xl p-6 border border-yana-gold space-y-4"></div>
+      <div id="liya-reconocimientos" class="bg-white rounded-3xl p-6 border border-yana-gold space-y-4"></div>
     </section>
 
     <!-- =====================================================
@@ -552,135 +554,11 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
             </h2>
           </div>
           <span id="eval-estado-badge" class="self-start lg:self-center text-xs font-semibold px-4 py-2 rounded-full bg-yana-navy text-[#D6AF5C]">
-            Status: Not Submitted Yet
+            Assigned assessments / Evaluaciones asignadas
           </span>
         </div>
 
-        <form id="form-evaluacion-diagnostica" class="space-y-8">
-          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-5">
-            <h3 class="text-lg font-semibold text-yana-navy">Part A · Placement Quiz</h3>
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">1. Choose the most natural sentence:</p>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="a" required />
-                <span>"I've been living here for three years, and I really like the neighborhood."</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="b" />
-                <span>"I am living here since three years."</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q1" value="c" />
-                <span>"I live here since three years ago."</span>
-              </label>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">2. Connected speech in "What do you want to do?":</p>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="a" required />
-                <span>Equal heavy stress on every word.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="b" />
-                <span>Key content words stressed while function words reduce smoothly.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q2" value="c" />
-                <span>Last word always drops.</span>
-              </label>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">3. "If I ______ more time, I would practice shadowing."</p>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="a" required /> <span>have</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="b" /> <span>had</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="q3" value="c" /> <span>will have</span>
-              </label>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <p class="font-semibold text-yana-navy">4. Main learning goal:</p>
-              <select id="eval-objetivo" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs">
-                <option value="Listening & Native-like Accent">Train my ear &amp; sound more natural / clear</option>
-                <option value="Work, Interviews & Meetings">Workplace English, interviews &amp; presentations</option>
-                <option value="Everyday Conversation & Travel">Everyday conversation, confidence &amp; travel</option>
-                <option value="Exam & Academic Preparation">Exam &amp; academic preparation</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <h3 class="text-lg font-semibold text-yana-navy">Part B · Listening Check</h3>
-            <div class="bg-white rounded-2xl p-4 border border-yana-gold/40 flex flex-wrap items-center justify-between gap-3">
-              <p class="text-xs font-bold text-yana-navy">🎧 Audio Sample #1</p>
-              <button type="button" id="btn-play-listening"
-                class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2 rounded-full">
-                ▶ Play Audio (<span id="listening-plays-left">2</span> left)
-              </button>
-            </div>
-            <div class="space-y-2 text-xs">
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="a" required />
-                <span>Memorize dictionary definitions overnight.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="b" />
-                <span>Spend ten focused minutes daily listening and repeating aloud.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="listening_ans" value="c" />
-                <span>Avoid speaking until grammar is 100% memorized.</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <h3 class="text-lg font-semibold text-yana-navy">Part C · Reading Check</h3>
-            <p class="bg-white rounded-2xl p-4 border border-yana-gold/40 text-xs text-yana-navy">
-              "Elena focused on sentence rhythm and stressed sounds rather than translating word for word."
-            </p>
-            <div class="space-y-2 text-xs">
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="a" required />
-                <span>Sentence rhythm and stressed sounds.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="b" />
-                <span>Stopping all live meetings.</span>
-              </label>
-              <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
-                <input type="radio" name="reading_ans" value="c" />
-                <span>Translating word by word mentally.</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="bg-[#FAF7F0] rounded-2xl p-5 sm:p-6 border border-yana-gold/50 space-y-4">
-            <h3 class="text-lg font-semibold text-yana-navy">Part D · Speaking Sample</h3>
-            <div class="flex flex-wrap items-center gap-3">
-              <button type="button" id="btn-grabar-voz" class="bg-yana-navy text-[#D6AF5C] font-semibold text-xs px-4 py-2.5 rounded-full">🎙️ Record</button>
-              <button type="button" id="btn-detener-voz" disabled class="bg-rose-600 disabled:opacity-40 text-white font-semibold text-xs px-4 py-2.5 rounded-full">⏹ Stop</button>
-              <span id="estado-grabacion" class="text-xs text-slate-600">No recording yet</span>
-            </div>
-            <audio id="audio-preview-voz" controls class="hidden w-full max-w-md"></audio>
-            <textarea id="eval-speaking-texto" rows="3" placeholder="Optional written speaking note..."
-              class="w-full bg-white border border-slate-300 rounded-xl p-3 text-xs"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <p id="msg-evaluacion" class="text-xs font-semibold text-emerald-700"></p>
-            <button type="submit" id="btn-enviar-evaluacion"
-              class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy font-semibold px-7 py-3 rounded-full text-xs sm:text-sm">
-              Submit Placement Assessment →
-            </button>
-          </div>
-        </form>
+        <div id="liya-evaluaciones" class="space-y-4">Loading / Cargando…</div>
       </div>
 
       <div class="bg-yana-navy text-white rounded-3xl p-6 sm:p-8 border-2 border-[#D6AF5C] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -713,9 +591,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
             <span class="text-[10px] font-bold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
               Timezone &amp; Schedule Sync
             </span>
-            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Preferred Days, Hours &amp; Timezone</h2>
+            <h2 class="text-xl font-semibold text-yana-navy mt-2">My Assigned Schedule &amp; Timezone / Horario asignado</h2>
             <p class="text-xs text-slate-600 mt-0.5">
-              Teacher availability is converted automatically to your timezone so you pick compatible slots.
+              Your package determines the class schedule. You can change only your display timezone. / El horario depende del paquete contratado.
             </p>
           </div>
           <span id="badge-estado-horario" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
@@ -723,9 +601,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
           </span>
         </div>
 
-        <div class="bg-[#FAF7F0] border border-yana-gold/50 rounded-2xl p-4 text-xs grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="hidden">
           <div>
-            <p class="font-bold text-yana-navy">Teacher (<span id="horario-docente-nombre">Unassigned</span>) Schedule:</p>
+            <p class="font-bold text-yana-navy">Assigned teacher / Docente: <span id="horario-docente-nombre">Unassigned</span></p>
             <p id="horario-docente-slots" class="text-slate-700 mt-0.5">No slots published yet.</p>
           </div>
           <div>
@@ -735,7 +613,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         </div>
 
         <form id="form-preferencia-horarios" class="space-y-4">
-          <div>
+          <div style="display:none">
             <p class="text-xs font-semibold text-yana-navy mb-2">Available Days:</p>
             <div class="flex flex-wrap gap-2 text-xs">
               <label class="inline-flex items-center gap-1.5 bg-[#FAF7F0] border border-yana-gold/50 px-3.5 py-2 rounded-full cursor-pointer">
@@ -773,7 +651,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
                 <option value="Europe/Madrid">Spain (CET/CEST)</option>
               </select>
             </div>
-            <div>
+            <div style="display:none">
               <label class="block font-semibold text-yana-navy mb-1">Preferred Time Window</label>
               <select id="horario-franja" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5">
                 <option value="Morning (08:00 - 12:00)">Morning (08:00 – 12:00)</option>
@@ -781,7 +659,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
                 <option value="Evening (17:00 - 21:00)">Evening (17:00 – 21:00)</option>
               </select>
             </div>
-            <div>
+            <div style="display:none">
               <label class="block font-semibold text-yana-navy mb-1">Specific Hours (Your Local Time)</label>
               <input id="horario-horas-detalle" type="text" placeholder="e.g., 18:00 - 19:30"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-3.5 py-2.5" />
@@ -789,7 +667,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
             <div class="flex items-end">
               <button type="submit" id="btn-guardar-horario"
                 class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-2.5 px-5 rounded-full transition">
-                Save My Schedule
+                Save Timezone / Guardar zona
               </button>
             </div>
           </div>
@@ -1070,6 +948,8 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
   </nav>
 
   <script type="module">
+    import { activarAlumno, mostrarReconocimiento } from "../js/liya-estudiante.js";
+    import { confirmarClase } from "../js/liya-control.js";
     import { enlaceClase, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
@@ -1243,57 +1123,6 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         renewalToast.classList.add("hidden");
       }
     }
-
-    // Listening & recording
-    let listeningPlaysRemaining = 2;
-    document.getElementById("btn-play-listening").addEventListener("click", () => {
-      if (listeningPlaysRemaining <= 0) return alert("No plays left.");
-      listeningPlaysRemaining -= 1;
-      document.getElementById("listening-plays-left").textContent = String(listeningPlaysRemaining);
-      const phrase = "Instead of rushing through long word lists, spend ten focused minutes a day listening closely to natural phrases and repeating them out loud.";
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(phrase);
-        utter.lang = "en-US";
-        window.speechSynthesis.speak(utter);
-      }
-    });
-
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let audioDataUrl = null;
-    document.getElementById("btn-grabar-voz").addEventListener("click", async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            audioDataUrl = reader.result;
-            const preview = document.getElementById("audio-preview-voz");
-            preview.src = audioDataUrl;
-            preview.classList.remove("hidden");
-          };
-          reader.readAsDataURL(blob);
-          stream.getTracks().forEach((t) => t.stop());
-          document.getElementById("estado-grabacion").textContent = "Recording ready";
-        };
-        mediaRecorder.start();
-        document.getElementById("btn-grabar-voz").disabled = true;
-        document.getElementById("btn-detener-voz").disabled = false;
-        document.getElementById("estado-grabacion").textContent = "Recording...";
-      } catch {
-        document.getElementById("estado-grabacion").textContent = "Microphone unavailable.";
-      }
-    });
-    document.getElementById("btn-detener-voz").addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-      document.getElementById("btn-grabar-voz").disabled = false;
-      document.getElementById("btn-detener-voz").disabled = true;
-    });
 
     let primeraClase = null;
     let usuarioActual = null;
@@ -1572,7 +1401,8 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       const link = document.getElementById("alumno-link-meet");
       if (urlReunion) link.href = urlReunion; else link.removeAttribute("href");
       link.setAttribute("aria-disabled", String(!urlReunion));
-      link.textContent = urlReunion ? "Open Google Meet ↗" : "Meet link pending / Enlace pendiente";
+      link.textContent = urlReunion ? "Join & log entry / Entrar y registrar ↗" : "Meet link pending / Enlace pendiente";
+      link.onclick=async e=>{e.preventDefault();if(clase&&urlReunion)try{await entrarClaseYRegistrarAsistencia(clase.id);}catch(err){alert(err.message);}};
 
     }
 
@@ -1652,6 +1482,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       const perfilInicial = sesionPanel.perfil;
       datosListos();
       perfilActual = perfilInicial;
+      const refrescarActividades=activarAlumno(user,()=>perfilActual);
       const nombreInicial = perfilInicial.nombre || user.email.split("@")[0];
       const idiomaInicial = perfilInicial.idioma || "Inglés";
 
@@ -1667,7 +1498,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         if (!uSnap.exists()) return;
         const prevDocId = perfilActual.docenteAsignadoId || "";
         perfilActual = uSnap.data();
-        actualizarGrupoAlumnoPerfil();
+        actualizarGrupoAlumnoPerfil(); refrescarActividades();
         const nom = perfilActual.nombre || user.email.split("@")[0];
         const idi = perfilActual.idioma || "Inglés";
         document.getElementById("nombre-usuario-top").textContent = nom;
@@ -1751,46 +1582,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       const nivel = perfilInicial.nivel || "A1";
       const nombre = nombreInicial;
 
-      // Placement evaluation submit
-      document.getElementById("form-evaluacion-diagnostica").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const q1 = document.querySelector('input[name="q1"]:checked')?.value || "";
-        const q2 = document.querySelector('input[name="q2"]:checked')?.value || "";
-        const q3 = document.querySelector('input[name="q3"]:checked')?.value || "";
-        const listeningAns = document.querySelector('input[name="listening_ans"]:checked')?.value || "";
-        const readingAns = document.querySelector('input[name="reading_ans"]:checked')?.value || "";
-        const speakingTexto = document.getElementById("eval-speaking-texto").value.trim();
-        const objetivo = document.getElementById("eval-objetivo").value;
-        let autoScore = 0;
-        if (q1 === "a") autoScore += 1;
-        if (q2 === "b") autoScore += 1;
-        if (q3 === "b") autoScore += 1;
-        if (listeningAns === "b") autoScore += 1;
-        if (readingAns === "a") autoScore += 1;
-
-        await setDoc(doc(db, "evaluaciones_diagnosticas", user.uid), {
-          estudianteId: user.uid, profesorId: perfilActual.docenteAsignadoId ?? null, estudianteNombre: nombre, estudianteEmail: user.email,
-          idioma, objetivo, respuestasQuiz: { q1, q2, q3 }, respuestaListening: listeningAns,
-          respuestaReading: readingAns, speakingTexto, speakingAudioBase64: audioDataUrl || null,
-          puntajeObjetivoAuto: autoScore, maxPuntajeObjetivoAuto: 5, enviadoEn: serverTimestamp()
-        }, { merge: true });
-        await updateDoc(userRef, { evaluacionCompletada: true, objetivoAprendizaje: objetivo });
-        document.getElementById("msg-evaluacion").textContent = "Assessment submitted!";
+      document.getElementById("form-preferencia-horarios").addEventListener("submit", async e=>{
+        e.preventDefault(); const msg=document.getElementById("msg-horario");try{await updateDoc(userRef,{zonaHoraria:document.getElementById("horario-zona-alumno").value,actualizadoEn:serverTimestamp()});msg.textContent="Timezone saved / Zona guardada";}catch(err){msg.textContent=err.message;}
       });
-
-      // Save schedule + timezone
-      document.getElementById("form-preferencia-horarios").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const dias = Array.from(document.querySelectorAll(".dia-check:checked")).map((c) => c.value);
-        const zonaHoraria = document.getElementById("horario-zona-alumno").value;
-        const franjaHoraria = document.getElementById("horario-franja").value;
-        const horasDetalle = document.getElementById("horario-horas-detalle").value.trim();
-        const msgH = document.getElementById("msg-horario");
-        if (!dias.length) { msgH.textContent = "Select at least one day."; return; }
-        await updateDoc(userRef, { diasDisponibles: dias, zonaHoraria, franjaHoraria, horasDetalle, horarioActualizadoEn: serverTimestamp() });
-        msgH.textContent = `Schedule saved (${zonaHoraria}).`;
-      });
-
       // PayPal
       document.getElementById("btn-pagar-paypal").addEventListener("click", async () => {
         const concepto = document.getElementById("paypal-concepto").value.trim() || "LIYA Academy Tuition";
@@ -1847,7 +1641,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         }
         if (!clases.length && !personalError && !grupoError) cont.textContent = "No live classes scheduled yet. / No hay clases programadas.";
         for (const c of clases) {
-          const fecha = c.fechaHora?.toDate?.().toLocaleString() || "—";
+          const fecha = c.fechaHora?.toDate?.().toLocaleString(undefined,{timeZone:perfilActual.zonaHoraria||"America/Guayaquil"}) || "—";
           const url = obtenerUrlReunion(c);
           const div = document.createElement("div");
           div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3";
@@ -1862,7 +1656,9 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
             seleccionadoId=c.id; abrirSalaMeetAlumno(c);
             try { await entrarClaseYRegistrarAsistencia(c.id); } catch(err) { alert(err.message); }
           });
-          cont.append(div);
+          const confirmBtn=document.createElement("button");confirmBtn.type="button";confirmBtn.className="bg-emerald-700 text-white text-xs px-4 py-2 rounded-full font-semibold";confirmBtn.textContent="Confirm attendance / Confirmar que recibí la clase";
+          confirmBtn.onclick=async()=>{if(!confirm("¿Confirmas que recibiste la clase?"))return;try{await confirmarClase(c.id);confirmBtn.textContent="Attendance confirmed / Asistencia confirmada";confirmBtn.disabled=true;}catch(err){alert(err.message);}};
+          div.querySelector("div.flex").append(confirmBtn);cont.append(div);
         }
       }
       onSnapshot(query(collection(db,"clases"),where("estudianteId","==",user.uid)), snap=>{
@@ -1883,60 +1679,30 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
       actualizarGrupoAlumnoPerfil = actualizarGrupoAlumno;
       actualizarGrupoAlumno();
 
-      // Materials
-      onSnapshot(query(collection(db, "materiales"), where("visibleParaEstudiantes", "==", true)), (mSnap) => {
-        const lista = [];
-        mSnap.forEach((docM) => {
-          const m = { id: docM.id, ...docM.data() };
-          if (m.estudianteId === user.uid || (!m.estudianteId && (!m.idioma || m.idioma === (perfilActual.idioma || idioma)) && (!m.nivel || m.nivel === perfilActual.nivel))) {
-            lista.push(m);
-          }
-        });
-        materialesCache = lista;
-        renderMaterialesFiltrados();
-      });
-
-      // Homework
-      onSnapshot(collection(db, "deberes"), (dSnap) => {
-        const cont = document.getElementById("lista-deberes-estudiante");
-        cont.innerHTML = "";
-        const misDeberes = [];
-        dSnap.forEach((docD) => { const deb = { id: docD.id, ...docD.data() }; if (!deb.estudianteId || deb.estudianteId === user.uid) misDeberes.push(deb); });
-        document.getElementById("dash-total-deberes").textContent = String(misDeberes.length);
-        if (!misDeberes.length) { cont.innerHTML = `<p class="text-xs text-slate-500">No homework assigned.</p>`; return; }
-        misDeberes.forEach((deb) => {
-          const card = document.createElement("div");
-          card.className = "border border-yana-gold/50 rounded-2xl p-4 bg-[#FAF7F0] space-y-2.5";
-          card.innerHTML = `
-            <p class="text-sm font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p>
-            <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">${escapeHTML(deb.instrucciones)}</p>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" placeholder="Response or link..." class="entrega-input flex-1 border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-white" />
-              <button type="button" class="btn-enviar-entrega bg-yana-gold text-yana-navy font-semibold px-4 py-2 rounded-full text-xs">Submit Work</button>
-            </div>
-            <p class="estado-entrega text-[11px] text-emerald-700 font-semibold"></p>
-          `;
-          card.querySelector(".btn-enviar-entrega").addEventListener("click", async () => {
-            const resp = card.querySelector(".entrega-input").value.trim();
-            if (!resp) return;
-            await setDoc(doc(db, "entregas_deberes", `${deb.id}_${user.uid}`), {
-              deberId: deb.id, tituloDeber: deb.titulo, estudianteId: user.uid, estudianteNombre: nombre, respuesta: resp, entregadoEn: serverTimestamp()
-            }, { merge: true });
-            card.querySelector(".estado-entrega").textContent = "Submission saved.";
-          });
-          cont.appendChild(card);
-        });
-      });
-
+      // Materials: only student's own or assigned teacher's group materials.
+      let matUnsubs=[],matFirma="",matParts=[[],[]];
+      function refreshMaterials(){
+        const p=perfilActual.docenteAsignadoId||"";
+        if(matFirma===p+"|ready")return;
+        matFirma=p+"|ready";matUnsubs.forEach(f=>f());matUnsubs=[];matParts=[[],[]];
+        const render=()=>{materialesCache=[...matParts[0],...matParts[1]].filter(m=>m.estudianteId===user.uid||((!m.idioma||m.idioma===perfilActual.idioma)&&(!m.nivel||m.nivel===perfilActual.nivel)));renderMaterialesFiltrados();};
+        const listen=(f,i)=>onSnapshot(query(collection(db,"materiales"),where("visibleParaEstudiantes","==",true),...f),s=>{matParts[i]=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>{document.getElementById("lista-materiales").textContent=e.message;});
+        matUnsubs.push(listen([where("estudianteId","==",user.uid)],0));
+        if(p)matUnsubs.push(listen([where("profesorId","==",p),where("estudianteId","==",null)],1));
+        render();
+      }
+      refreshMaterials();
+      onSnapshot(userRef,s=>{if(s.exists())refreshMaterials();});
       // Grades
       onSnapshot(query(collection(db, "calificaciones"), where("estudianteId", "==", user.uid)), (calSnap) => {
+        mostrarReconocimiento(calSnap.docs.map(d=>d.data()));
         const cont = document.getElementById("lista-calificaciones-estudiante");
         cont.innerHTML = calSnap.empty ? `<p class="text-slate-500">No grades yet.</p>` : "";
         calSnap.forEach((docC) => {
           const c = docC.data();
           const div = document.createElement("div");
           div.className = "border border-yana-gold/40 bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center";
-          div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.actividad)}</p><p class="text-slate-600">${escapeHTML(c.observacion || "")}</p></div><span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full">${escapeHTML(c.nota)}</span>`;
+          div.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(c.actividad || c.fraseMotivadora || "Feedback")}</p><p class="text-slate-600">${escapeHTML(c.observacion || "")}</p></div><span class="bg-yana-navy text-yana-gold font-bold px-3.5 py-1 rounded-full">${escapeHTML(c.nota ?? "—")}</span>`;
           cont.appendChild(div);
         });
       });
@@ -1948,7 +1714,7 @@ main input::placeholder,main textarea::placeholder{color:#64748b!important;opaci
         ul.innerHTML = "";
         const sesionesTotales = Number(perfilActual.sesionesContratadas ?? perfilActual.sesionesTotal) || 8;
         const duracionMin = Number(perfilActual.duracionSesionMin ?? perfilActual.duracionMinutos) || 45;
-        const asistenciasCount = Number(perfilActual.sesionesConsumidas ?? perfilActual.sesionesUsadas) || aSnap.size;
+        const asistenciasCount = Number(perfilActual.sesionesConsumidas ?? perfilActual.sesionesUsadas) || 0;
         evaluarAlertaRenovacion(asistenciasCount, sesionesTotales, duracionMin);
         if (aSnap.empty) { ul.innerHTML = `<li class="text-slate-500">No attendance records yet.</li>`; return; }
         [...aSnap.docs].sort((x,y)=>(y.data().horaIngreso?.toMillis?.()||0)-(x.data().horaIngreso?.toMillis?.()||0)).forEach((docA) => {
