@@ -312,6 +312,72 @@
       .vista-pagina { animation: none; }
       #vista-nosotros .about-action { transition: none; }
     }
+
+    /* Contact & Enquiries — academic guidance, enquiry form and FAQ. */
+    #vista-contacto { background: var(--yana-cream); }
+    #vista-contacto .contact-hero {
+      color: #fff; background: radial-gradient(ellipse at 75% 0%, #304b78 0%, transparent 65%), #17294d;
+      border-bottom: 2px solid #d6af5c; text-align: center;
+      padding: clamp(1.8rem, 4vw, 3.2rem) 1.15rem;
+    }
+    #vista-contacto .contact-hero h1 { display: inline-block; font-size: clamp(2rem,4.3vw,3.25rem); line-height: 1.13; font-weight: 600; margin-bottom: 1rem; }
+    #vista-contacto .contact-hero p { color: #e6eaf2; max-width: 42rem; margin: 0 auto; font-size: clamp(.88rem,1.5vw,1rem); line-height: 1.8; }
+    #vista-contacto .contact-language { display: inline-flex; gap: .25rem; border: 1px solid #d6af5c; border-radius: 999px; padding: .22rem; margin-top: 1.15rem; }
+    #vista-contacto .contact-language button { color: #fff; font-size: .76rem; font-weight: 600; padding: .45rem .9rem; border-radius: 999px; }
+    #vista-contacto .contact-language button[aria-pressed="true"] { background: #d6af5c; color: #17294d; }
+    #vista-contacto .contact-layout { width: min(1200px,100%); margin: 0 auto; padding: clamp(1.2rem,4vw,3rem) clamp(.85rem,2.7vw,2rem) 1rem; display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,1fr); gap: clamp(1rem,2.6vw,2rem); align-items: start; }
+    #vista-contacto .contact-panel { background: #fff; border: 1px solid #e2cfa8; border-radius: 24px; box-shadow: 0 12px 36px -28px #17294d66; min-width: 0; padding: clamp(1.15rem,2.7vw,2rem); }
+    #vista-contacto .contact-panel h2 { font-size: clamp(1.45rem,2.4vw,1.9rem); font-weight: 600; line-height: 1.27; color: #17294d; margin: 0 0 .65rem; }
+    #vista-contacto .contact-intro { color: #475569; font-size: .86rem; line-height: 1.65; margin-bottom: 1.2rem; }
+    #vista-contacto .contact-topics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    #vista-contacto .contact-topic {
+      text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; min-width: 0; min-height: 11rem;
+      padding: clamp(.85rem,1.55vw,1.2rem); background: #faf7f0; border: 1px solid #e4ddce; border-radius: 16px;
+      color: #17294d; transition: border-color .2s, box-shadow .2s, background .2s, transform .2s;
+    }
+    #vista-contacto .contact-topic:hover { border-color: #b58b39; box-shadow: 0 5px 15px -9px #17294d66; transform: translateY(-2px); }
+    #vista-contacto .contact-topic[aria-pressed="true"] { background: #17294d; border-color: #d6af5c; color: #fff; box-shadow: 0 7px 20px -10px #17294d88; }
+    #vista-contacto .contact-topic .contact-topic-title { font-size: .99rem; font-weight: 700; line-height: 1.35; }
+    #vista-contacto .contact-topic .contact-topic-description { font-size: .81rem; line-height: 1.65; color: #475569; }
+    #vista-contacto .contact-topic[aria-pressed="true"] .contact-topic-description { color: #e3e9f2; }
+    #vista-contacto .contact-topic .contact-topic-action { display: block; color: #795923; font-size: .78rem; font-weight: 700; margin-top: auto; }
+    #vista-contacto .contact-topic[aria-pressed="true"] .contact-topic-action { color: #f4d992; }
+    #vista-contacto .contact-topic [data-es], #vista-contacto summary [data-es] { cursor: pointer; }
+    #vista-contacto .contact-form-panel { scroll-margin-top: 7rem; }
+    #vista-contacto #form-contacto label { font-size: .82rem; line-height: 1.45; color: #17294d; font-weight: 600; }
+    #vista-contacto #form-contacto input, #vista-contacto #form-contacto select, #vista-contacto #form-contacto textarea { font-size: .88rem; min-width: 0; max-width: 100%; color: #17294d; }
+    #vista-contacto #form-contacto button[type="submit"] { color: #f6dc96; min-height: 46px; }
+    #vista-contacto .contact-faq { grid-column: 1 / -1; }
+    #vista-contacto .contact-faq-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; align-items: start; }
+    #vista-contacto .contact-faq details { background: #faf7f0; border: 1px solid #e4ddce; border-radius: 14px; overflow: hidden; min-width: 0; }
+    #vista-contacto .contact-faq details[open] { border-color: #b89242; background: #fff; }
+    #vista-contacto .contact-faq summary { display: flex; align-items: center; justify-content: space-between; gap: .8rem; cursor: pointer; padding: 1rem 1.1rem; list-style: none; font-size: .88rem; font-weight: 650; color: #17294d; line-height: 1.45; }
+    #vista-contacto .contact-faq summary::-webkit-details-marker { display: none; }
+    #vista-contacto .contact-faq summary::after { content: "+"; flex-shrink: 0; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #efe5cf; color: #17294d; font-size: 1.2rem; font-weight: 500; line-height: 1; }
+    #vista-contacto .contact-faq details[open] summary::after { content: "−"; background: #17294d; color: #f4d992; }
+    #vista-contacto .contact-faq summary:focus-visible { outline: 2px solid #b08737; outline-offset: -4px; }
+    #vista-contacto .contact-faq details p { font-size: .86rem; color: #475569; padding: 0 1.1rem 1rem; line-height: 1.75; }
+    #vista-contacto[lang="es"] [data-es] { border-bottom: 0; cursor: inherit; }
+    #vista-contacto[lang="es"] [data-es]:hover { background-color: transparent; }
+    @media (min-width: 901px) {
+      #vista-contacto .contact-layout { align-items: stretch; }
+      #vista-contacto .contact-layout > section:first-child { display: flex; flex-direction: column; }
+      #vista-contacto .contact-topics { flex: 1; grid-auto-rows: 1fr; }
+    }
+    @media (max-width: 900px) {
+      #vista-contacto .contact-layout { grid-template-columns: minmax(0,1fr); }
+      #vista-contacto .contact-form-panel { scroll-margin-top: 5.5rem; }
+    }
+    @media (max-width: 520px) {
+      #vista-contacto .contact-panel { border-radius: 19px; }
+      #vista-contacto .contact-topics, #vista-contacto .contact-faq-list { grid-template-columns: minmax(0,1fr); }
+      #vista-contacto .contact-topic { min-height: 0; gap: .5rem; padding: 1rem; }
+      #vista-contacto #form-contacto input, #vista-contacto #form-contacto select, #vista-contacto #form-contacto textarea { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #vista-contacto .contact-topic { transition: none; }
+      #vista-contacto .contact-topic:hover { transform: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
@@ -1055,6 +1121,16 @@
         <!-- =======================================================
              3. PAQUETES INSTITUCIONALES & 4. LIYA PURPOSE
         ======================================================== -->
+<div id="paquetes-liya" class="bg-white rounded-3xl border-2 border-yana-gold p-7 sm:p-10 shadow-md space-y-8">
+<h2 class="text-3xl font-semibold text-yana-navy" data-es="Planes y precios mensuales">Training Packages &amp; Monthly Pricing</h2>
+<div class="space-y-4"><h3 class="text-xl font-semibold text-yana-navy" data-es="Entrenamiento personalizado en inglés y español">Personalized English &amp; Spanish Training</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Core Training</h4><p class="text-3xl font-bold text-yana-navy">$65 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">30 min / session · clase</p><button type="button" data-curso="LIYA Core Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Extended Training</h4><p class="text-3xl font-bold text-yana-navy">$85 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">45 min / session · clase</p><button type="button" data-curso="LIYA Extended Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Intensive Training</h4><p class="text-3xl font-bold text-yana-navy">$105 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">60 min / session · clase</p><button type="button" data-curso="LIYA Intensive Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article></div></div>
+<div class="space-y-4"><h3 class="text-xl font-semibold text-yana-navy" data-es="Inglés para negocios y comunicación profesional">Business English Training</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Core</h4><p class="text-3xl font-bold text-yana-navy">$120 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">30 min / session · clase</p><button type="button" data-curso="LIYA Business Core" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Extended</h4><p class="text-3xl font-bold text-yana-navy">$170 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">45 min / session · clase</p><button type="button" data-curso="LIYA Business Extended" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Intensive</h4><p class="text-3xl font-bold text-yana-navy">$220 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">60 min / session · clase</p><button type="button" data-curso="LIYA Business Intensive" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article></div></div>
+<p class="text-sm text-slate-700" data-es="Solicita un plan. La academia confirmará el horario, cuota de sesiones y condiciones después de la evaluación.">Request a plan. The academy will confirm your schedule, session allocation and conditions after assessment.</p>
+</div>
         <div id="seccion-institucional-publica" class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-7 sm:p-10 shadow-md space-y-8">
           <div class="space-y-2 max-w-3xl">
             <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
@@ -1247,96 +1323,133 @@
     <!-- =======================================================
          PAGE 4: CONTACT
     ======================================================== -->
-    <section id="vista-contacto" class="vista-pagina">
-      <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
-        <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Get in Touch</span>
-          <h1 class="text-3xl sm:text-5xl font-semibold">Contact &amp; Enquiries</h1>
-          <p data-es="Inicia tu consulta académica, solicita una evaluación diagnóstica gratuita o escríbenos por nuestros canales oficiales."
-            class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Start your academic enquiry, book a free trial evaluation, or reach out through our channels.
-          </p>
+    <section id="vista-contacto" class="vista-pagina" lang="en">
+      <div class="contact-hero">
+        <h1 data-es="Contacto y consultas">Contact &amp; Enquiries</h1>
+        <p data-es="Inicia tu trayectoria académica, solicita una clase de prueba gratuita o comunícate con nuestro equipo.">Start your academic journey, request a free trial or connect with our team.</p>
+        <div class="contact-language" role="group" aria-label="Contact language / Idioma de contacto">
+          <button type="button" data-contact-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-contact-lang="es" lang="es" aria-pressed="false">Español</button>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm overflow-hidden">
-          <iframe
-            title="LIYA ACCENT METHOD Location"
-            src="https://www.google.com/maps?q=Loja,Ecuador&output=embed"
-            class="w-full h-80 border-0"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-          <div class="p-7 space-y-3 text-xs">
-            <p class="font-semibold text-yana-navy text-base font-serif-editorial">Online Pet-Friendly Academy · Personalized Guidance</p>
-            <p data-es="Clases en línea personalizadas en inglés y español con evaluación gratuita previa, propuesta privada según tu objetivo y apoyo a mascotas de la calle." class="text-slate-600 leading-relaxed">
-              Personalized online English and Spanish sessions beginning with a free evaluation, a private proposal tailored to your goal, and street-animal support through YANA CARE.
-            </p>
+      <div class="contact-layout">
+        <section class="contact-panel" aria-labelledby="contact-guidance-title">
+          <h2 id="contact-guidance-title" data-es="¿Cómo podemos ayudarte?">How can we help you?</h2>
+          <p class="contact-intro" data-es="Elige un tema para completar tu área de interés. Nuestro equipo te orientará a partir de allí.">Choose a topic to fill in your area of interest. Our team will guide you from there.</p>
+          <div class="contact-topics">
+              <button type="button" class="contact-topic" data-contact-topic="Free Trial &amp; Assessment" aria-pressed="false" aria-controls="form-contacto">
+                <span class="contact-topic-title" data-es="Clase de prueba y evaluación">Free Trial &amp; Assessment</span>
+                <span class="contact-topic-description" data-es="Conoce tu nivel actual y solicita una clase de prueba gratuita.">Discover your current level and request a complimentary trial lesson.</span>
+                <span class="contact-topic-action" data-es="Elegir esta consulta →">Choose this topic →</span>
+              </button>
+              <button type="button" class="contact-topic" data-contact-topic="Personalized English or Spanish Training" aria-pressed="false" aria-controls="form-contacto">
+                <span class="contact-topic-title" data-es="Orientación académica">Academic Guidance</span>
+                <span class="contact-topic-description" data-es="Encuentra el programa que mejor se adapte a tus metas y necesidades de aprendizaje.">Find the training pathway that fits your language goals and learning needs.</span>
+                <span class="contact-topic-action" data-es="Elegir esta consulta →">Choose this topic →</span>
+              </button>
+              <button type="button" class="contact-topic" data-contact-topic="Institutional &amp; Corporate Enquiry" aria-pressed="false" aria-controls="form-contacto">
+                <span class="contact-topic-title" data-es="Instituciones y empresas">Institutional &amp; Corporate</span>
+                <span class="contact-topic-description" data-es="Consulta sobre programas escolares, selección docente, reemplazos o convenios empresariales.">Ask about school programs, teacher selection, replacements or corporate partnerships.</span>
+                <span class="contact-topic-action" data-es="Elegir esta consulta →">Choose this topic →</span>
+              </button>
+              <button type="button" class="contact-topic" data-contact-topic="Student Support" aria-pressed="false" aria-controls="form-contacto">
+                <span class="contact-topic-title" data-es="Apoyo al estudiante">Student Support</span>
+                <span class="contact-topic-description" data-es="¿Ya estudias en LIYA? Consulta sobre tus clases, cuenta o recursos de aprendizaje.">Already studying with LIYA? Ask us about your classes, account or learning resources.</span>
+                <span class="contact-topic-action" data-es="Elegir esta consulta →">Choose this topic →</span>
+              </button>
           </div>
-        </div>
+        </section>
 
-        <div class="lg:col-span-6 bg-white rounded-3xl border border-yana-gold shadow-sm p-8 sm:p-10">
-          <h2 class="text-2xl font-semibold text-yana-navy">Send an Enquiry</h2>
-          <p data-es="Cuéntanos sobre tu objetivo (inglés o español, moneda preferida o evaluación gratuita) y nos pondremos en contacto."
-            class="text-xs text-slate-500 mt-1 mb-6">
-            Share your goal (English or Spanish, preferred currency, or free trial request) and our team will respond.
-          </p>
-
+        <section class="contact-panel contact-form-panel" aria-labelledby="contact-form-title">
+          <h2 id="contact-form-title" data-es="Envía una consulta">Send an Enquiry</h2>
+          <p class="contact-intro" data-es="Cuéntanos cómo podemos ayudarte y deja tus datos de contacto para que nuestro equipo pueda responderte.">Tell us how we can help and leave your contact details so our team can respond.</p>
           <form id="form-contacto" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1.5">Full Name</label>
-                <input id="cont-nombre" type="text" required placeholder="Your full name"
+                <label for="cont-nombre" data-es="Nombre completo" class="block text-xs font-medium text-yana-navy mb-1.5">Full Name</label>
+                <input id="cont-nombre" type="text" required placeholder="Your full name" data-placeholder-es="Tu nombre completo"
                   class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-yana-navy mb-1.5">Phone / WhatsApp</label>
+                <label for="cont-telefono" data-es="Teléfono / WhatsApp" class="block text-xs font-medium text-yana-navy mb-1.5">Phone / WhatsApp</label>
                 <input id="cont-telefono" type="tel" required placeholder="+593 99 999 9999"
                   class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
+              <label for="cont-email" data-es="Correo electrónico" class="block text-xs font-medium text-yana-navy mb-1.5">Email Address</label>
               <input id="cont-email" type="email" required placeholder="you@example.com"
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none" />
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1.5">Area of Interest</label>
+              <label for="cont-interes" data-es="Área de interés" class="block text-xs font-medium text-yana-navy mb-1.5">Area of Interest</label>
               <select id="cont-interes" class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none">
-                <option value="Free Trial & Assessment">Free Trial Class &amp; Diagnostic Assessment</option>
-                <option value="Personalized English or Spanish Training">Personalized English or Spanish Training</option>
-                <option value="Accent Method - Listening & Pronunciation">Accent Method™ – Listening &amp; Pronunciation</option>
-                <option value="English for Professional Communication">English for Professional Communication</option>
-                <option value="LIYA Core Training">LIYA Core Training</option>
-                <option value="LIYA Extended Training">LIYA Extended Training</option>
-                <option value="LIYA Intensive Training">LIYA Intensive Training</option>
-                <option value="LIYA Business Core">LIYA Business Core</option>
-                <option value="LIYA Business Extended">LIYA Business Extended</option>
-                <option value="LIYA Business Intensive">LIYA Business Intensive</option>
-                <option value="LIYA Institutional Excellence Program">LIYA Institutional Excellence Program</option>
-                <option value="LIYA Teacher Replacement Service">LIYA Teacher Replacement Service</option>
-                <option value="LIYA Educator Selection & Recruitment">LIYA Educator Selection &amp; Recruitment</option>
-                <option value="LIYA Corporate English Partnerships">LIYA Corporate English Partnerships</option>
-                <option value="YANA CARE & Pet-Friendly">YANA CARE &amp; Pet-Friendly Enquiry</option>
+                <option value="Free Trial &amp; Assessment" data-es="Clase de prueba gratuita y evaluación diagnóstica">Free Trial Class &amp; Diagnostic Assessment</option>
+                <option value="Personalized English or Spanish Training" data-es="Entrenamiento personalizado de inglés o español">Personalized English or Spanish Training</option>
+                <option value="Accent Method - Listening &amp; Pronunciation" data-es="Accent Method™ – Comprensión auditiva y pronunciación">Accent Method™ – Listening &amp; Pronunciation</option>
+                <option value="English for Professional Communication" data-es="Inglés para la comunicación profesional">English for Professional Communication</option>
+                <option value="LIYA Core Training" data-es="LIYA – Entrenamiento esencial">LIYA Core Training</option>
+                <option value="LIYA Extended Training" data-es="LIYA – Entrenamiento extendido">LIYA Extended Training</option>
+                <option value="LIYA Intensive Training" data-es="LIYA – Entrenamiento intensivo">LIYA Intensive Training</option>
+                <option value="LIYA Business Core" data-es="LIYA Business – Esencial">LIYA Business Core</option>
+                <option value="LIYA Business Extended" data-es="LIYA Business – Extendido">LIYA Business Extended</option>
+                <option value="LIYA Business Intensive" data-es="LIYA Business – Intensivo">LIYA Business Intensive</option>
+                <option value="LIYA Institutional Excellence Program" data-es="LIYA – Programa de excelencia institucional">LIYA Institutional Excellence Program</option>
+                <option value="LIYA Teacher Replacement Service" data-es="LIYA – Servicio de reemplazo docente">LIYA Teacher Replacement Service</option>
+                <option value="LIYA Educator Selection &amp; Recruitment" data-es="LIYA – Selección y contratación docente">LIYA Educator Selection &amp; Recruitment</option>
+                <option value="LIYA Corporate English Partnerships" data-es="LIYA – Convenios corporativos de inglés">LIYA Corporate English Partnerships</option>
+                <option value="YANA CARE &amp; Pet-Friendly" data-es="YANA CARE – Consulta sobre bienestar animal">YANA CARE &amp; Pet-Friendly Enquiry</option>
+                <option value="Institutional &amp; Corporate Enquiry" data-es="Consulta institucional y corporativa">Institutional &amp; Corporate Enquiry</option>
+                <option value="Student Support" data-es="Apoyo al estudiante">Student Support</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
-              <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your goal, preferred language, currency, and availability..."
+              <label for="cont-mensaje" data-es="Mensaje" class="block text-xs font-medium text-yana-navy mb-1.5">Message</label>
+              <textarea id="cont-mensaje" rows="4" required placeholder="Tell us about your goal, preferred language, currency, and availability..." data-placeholder-es="Cuéntanos tu objetivo, idioma, moneda y disponibilidad..."
                 class="w-full bg-[#FAF7F0] border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-[#D6AF5C] focus:outline-none"></textarea>
             </div>
 
-            <button type="submit"
+            <button type="submit" data-es="Enviar mensaje →"
               class="w-full bg-yana-navy hover:bg-[#203868] text-[#D6AF5C] font-semibold py-3.5 rounded-full text-sm tracking-wide shadow-md transition">
               Send Message →
             </button>
           </form>
-          <p id="msg-contacto" class="text-xs font-medium text-emerald-700 mt-3 min-h-[1rem]"></p>
-        </div>
+          <p id="msg-contacto" role="status" aria-live="polite" class="text-xs font-medium text-emerald-700 mt-3 min-h-[1rem]"></p>
+        </section>
+
+        <section class="contact-panel contact-faq" aria-labelledby="contact-faq-title">
+          <h2 id="contact-faq-title" data-es="Preguntas frecuentes">Frequently Asked Questions</h2>
+          <div class="contact-faq-list">
+            <details>
+              <summary><span data-es="¿Cómo empiezo a estudiar en LIYA?">How do I start learning with LIYA?</span></summary>
+              <p data-es="Solicita una evaluación diagnóstica y una clase de prueba gratuitas. Nuestro equipo te orientará hacia un plan de entrenamiento según tu nivel actual y tus objetivos.">Request a free diagnostic assessment and trial lesson. Our team will guide you toward a training plan based on your current level and objectives.</p>
+            </details>
+            <details>
+              <summary><span data-es="¿Las clases son en línea?">Are the lessons online?</span></summary>
+              <p data-es="Sí. LIYA ofrece entrenamiento personalizado de inglés y español en línea, con énfasis en comprensión auditiva, pronunciación y comunicación natural.">Yes. LIYA offers personalized online English and Spanish training, with a focus on listening, pronunciation and natural communication.</p>
+            </details>
+            <details>
+              <summary><span data-es="¿Cómo puedo conocer los paquetes y precios?">How can I find out about packages and prices?</span></summary>
+              <p data-es="Cuéntanos tus objetivos de aprendizaje y moneda preferida. Después de tu evaluación inicial, nuestro equipo compartirá los paquetes disponibles y una propuesta personalizada.">Tell us your learning goals and preferred currency. After your initial assessment, our team will share the available packages and a personalized quote.</p>
+            </details>
+            <details>
+              <summary><span data-es="¿Cómo se programan las clases?">How are lessons scheduled?</span></summary>
+              <p data-es="El horario se coordina según el paquete contratado, la disponibilidad del docente y tu zona horaria. Consulta con nuestro equipo las opciones disponibles.">The schedule is coordinated according to your selected training package, the instructor&#x27;s availability and your time zone. Ask our team for available options.</p>
+            </details>
+            <details>
+              <summary><span data-es="¿Trabajan con colegios y empresas?">Do you work with schools and companies?</span></summary>
+              <p data-es="Sí. LIYA ofrece programas institucionales, servicios de selección y reemplazo docente, y convenios corporativos de inglés. Elige la consulta de instituciones y empresas para conversar sobre tus necesidades.">Yes. LIYA offers institutional programs, teacher selection and replacement services, and corporate English partnerships. Use the Institutional &amp; Corporate enquiry to discuss your needs.</p>
+            </details>
+            <details>
+              <summary><span data-es="Ya soy estudiante. ¿Cómo puedo recibir ayuda?">I&#x27;m already a student. How can I get help?</span></summary>
+              <p data-es="Selecciona Apoyo al estudiante y explica tu consulta en el formulario. Para asuntos académicos, también puedes contactar a tu docente asignado por los canales establecidos de la academia.">Choose Student Support and explain your question in the form. For academic matters, you may also contact your assigned instructor through the academy&#x27;s established channels.</p>
+            </details>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -1797,6 +1910,63 @@
   <!-- =========================================================
        SCRIPTS
   ========================================================== -->
+
+  <!-- Contact interactions. The existing Firebase form remains the only submission path. -->
+  <script>
+    (() => {
+      const section = document.getElementById("vista-contacto");
+      const form = document.getElementById("form-contacto");
+      const interest = document.getElementById("cont-interes");
+      const cards = Array.from(section.querySelectorAll("[data-contact-topic]"));
+      const languages = Array.from(section.querySelectorAll("[data-contact-lang]"));
+      const localized = Array.from(section.querySelectorAll("[data-es]")).map(el => ({
+        el, en: el.textContent.trim(), es: el.dataset.es
+      }));
+      const placeholders = Array.from(section.querySelectorAll("[data-placeholder-es]")).map(el => ({
+        el, en: el.placeholder, es: el.dataset.placeholderEs
+      }));
+
+      function selectLanguage(lang) {
+        section.lang = lang;
+        const status = document.getElementById("msg-contacto");
+        if (status.dataset.messageEn !== undefined) {
+          status.textContent = lang === "es" ? status.dataset.messageEs : status.dataset.messageEn;
+        }
+        localized.forEach(({el,en,es}) => { el.textContent = lang === "es" ? es : en; });
+        placeholders.forEach(({el,en,es}) => { el.placeholder = lang === "es" ? es : en; });
+        languages.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.contactLang === lang)));
+        const tooltip = document.getElementById("yana-translator-tooltip");
+        tooltip?.classList.remove("visible");
+        if (tooltip) tooltip.style.transform = "";
+      }
+      function syncTopics() {
+        cards.forEach(card => {
+          const selected = card.dataset.contactTopic === interest.value;
+          card.setAttribute("aria-pressed", String(selected));
+          const action = card.querySelector(".contact-topic-action");
+          const translation = localized.find(item => item.el === action);
+          translation.en = selected ? "Selected ✓" : "Choose this topic →";
+          translation.es = selected ? "Seleccionado ✓" : "Elegir esta consulta →";
+          action.dataset.es = translation.es;
+          action.textContent = section.lang === "es" ? translation.es : translation.en;
+        });
+      }
+      languages.forEach(button => button.addEventListener("click", () => selectLanguage(button.dataset.contactLang)));
+      cards.forEach(card => card.addEventListener("click", () => {
+        interest.value = card.dataset.contactTopic;
+        interest.dispatchEvent(new Event("change", { bubbles: true }));
+        if (window.innerWidth <= 900) {
+          section.querySelector(".contact-form-panel").scrollIntoView({
+            block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+          });
+        }
+      }));
+      interest.addEventListener("change", syncTopics);
+      form.addEventListener("reset", () => setTimeout(syncTopics, 0));
+      syncTopics();
+    })();
+  </script>
+
   <script type="module">
     import { auth, db } from "./js/firebase-config.js";
     import { iniciarSesion } from "./js/auth.js";
@@ -1819,14 +1989,17 @@
 
     document.querySelectorAll("[data-es]").forEach((el) => {
       el.addEventListener("mouseenter", (e) => {
+        if (el.closest('#vista-contacto[lang="es"]')) return;
         tooltipText.textContent = el.getAttribute("data-es");
         tooltip.classList.add("visible");
         posicionarTooltip(e);
       });
-      el.addEventListener("mousemove", posicionarTooltip);
+      el.addEventListener("mousemove", (e) => {
+        if (tooltip.classList.contains("visible") && !el.closest('#vista-contacto[lang="es"]')) posicionarTooltip(e);
+      });
       el.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
       el.addEventListener("click", () => {
-        if (window.innerWidth < 1024) {
+        if (window.innerWidth < 1024 && !el.closest('#vista-contacto[lang="es"]')) {
           tooltipText.textContent = el.getAttribute("data-es");
           tooltip.classList.add("visible");
           tooltip.style.left = "50%";
@@ -2053,7 +2226,14 @@
     document.getElementById("form-contacto").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = document.getElementById("msg-contacto");
-      msg.textContent = "Sending message...";
+      function showContactStatus(en, es, error = false) {
+        msg.dataset.messageEn = en;
+        msg.dataset.messageEs = es;
+        msg.textContent = document.getElementById("vista-contacto").lang === "es" ? es : en;
+        msg.classList.toggle("text-red-700", error);
+        msg.classList.toggle("text-emerald-700", !error);
+      }
+      showContactStatus("Sending message...", "Enviando mensaje...");
       try {
         await addDoc(collection(db, "contactos"), {
           nombre: document.getElementById("cont-nombre").value.trim(),
@@ -2064,9 +2244,9 @@
           creadoEn: serverTimestamp()
         });
         e.target.reset();
-        msg.textContent = "Message sent! Thank you for contacting LIYA ACCENT METHOD.";
+        showContactStatus("Message sent! Thank you for contacting LIYA ACCENT METHOD.", "¡Mensaje enviado! Gracias por comunicarte con LIYA ACCENT METHOD.");
       } catch (err) {
-        msg.textContent = "Error sending message: " + err.message;
+        showContactStatus("Error sending message: " + err.message, "No se pudo enviar el mensaje. Inténtalo nuevamente. Detalle: " + err.message, true);
       }
     });
         const botVentana = document.getElementById("fb-bot-ventana");
