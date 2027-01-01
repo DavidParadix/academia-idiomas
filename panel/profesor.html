@@ -272,7 +272,7 @@
           </div>
           <div id="cards-estudiantes-personales" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs"></div>
         </div>
-      </section>
+      <div class="bg-white border border-yana-gold rounded-3xl p-5 space-y-3"><h3 class="font-bold text-lg">Student status &amp; birthdays / Estados y cumpleaños</h3><div id="liya-social-docente" class="grid gap-2 md:grid-cols-2"></div></div></section>
 
       <!-- 2. PLACEMENT & EVAL BUILDER (LISTENING / SPEAKING / AUDIO RESPONSE / MODALS) -->
       <section id="vista-evaluaciones" class="prof-vista space-y-6">
@@ -389,9 +389,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg font-semibold text-yana-navy">Completion Control &amp; Session Feedback</h3>
-              <p class="text-xs text-slate-600">1) Confirm class completion first → 2) Status activates automatically → 3) Write feedback.</p>
+              <p class="text-xs text-slate-600">1) Register entry → 2) Request closure after class → 3) Administration verifies → 4) Feedback. / Administración verifica el cierre.</p>
             </div>
-            <button id="btn-marcar-completada-fb" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-full text-xs">✓ Confirm Class Completed</button>
+            <button id="btn-marcar-completada-fb" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-full text-xs">Request closure / Solicitar cierre</button>
           </div>
           <form id="form-feedback-sesion" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end text-xs">
             <div class="md:col-span-4">
@@ -416,7 +416,7 @@
             </div>
           </form>
         </div>
-      </section>
+      <div class="bg-white border border-yana-gold rounded-3xl p-5 space-y-3"><h3 class="font-bold text-lg">Class closure / Solicitudes de cierre</h3><p>Enter via attendance button, then request review after the scheduled end. Student confirms independently. / Registra entrada, solicita cierre al finalizar y espera revisión del administrador.</p><div id="liya-cierres-docente"></div></div></section>
 
       <!-- 4. MY CLASSES & PLANS (MODAL NUEVA EVALUACIÓN TIPO WORD + DETALLES SINCRONIZADOS CON PUNTO 3) -->
       <section id="vista-clases" class="prof-vista space-y-6">
@@ -469,7 +469,7 @@
             </div>
             <div class="flex gap-2">
               <button id="btn-registrar-asist-sala" type="button" class="bg-yana-gold text-yana-navy font-semibold px-4 py-2.5 rounded-full text-xs">Log Attendance</button>
-              <button id="btn-completar-clase-sala" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-full text-xs">✓ Mark Completed</button>
+              <button id="btn-completar-clase-sala" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-full text-xs">Request closure / Solicitar cierre</button>
               <button id="btn-copiar-meet-sala" type="button" class="bg-white border border-yana-gold text-yana-navy font-semibold px-4 py-2.5 rounded-full text-xs">Copy Link</button>
             </div>
           </div>
@@ -565,8 +565,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Teacher AI Activation</span>
-              <h2 class="text-xl font-semibold text-yana-navy mt-1">Gemini AI &amp; Assistant Configuration</h2>
-              <p class="text-xs text-slate-600">Each faculty member saves their own API Key, model, default accent, voice preset &amp; video workflow settings.</p>
+              <h2 class="text-xl font-semibold text-yana-navy mt-1">AI Material Studio / Estudio de materiales IA</h2>
+              <p class="text-xs text-slate-600">Select a provider or local template, specify the topic, review and publish. / Selecciona el proveedor, tema, revisa y publica.</p>
             </div>
           </div>
 
@@ -732,7 +732,7 @@
             </div>
           </div>
         </div>
-      </section>
+      <div class="bg-white border border-yana-gold rounded-3xl p-5 space-y-3"><h3 class="font-bold text-lg">Student submissions / Entregas de estudiantes</h3><div id="liya-entregas-docente" class="grid gap-3 md:grid-cols-2"></div></div></section>
 
       <!-- 10. ADMIN REQUESTS (TODAS LAS SITUACIONES) -->
       <section id="vista-admin-enlace" class="prof-vista space-y-6">
@@ -923,8 +923,8 @@
         <div class="flex flex-wrap justify-between gap-2">
           <button id="btn-marcar-no-cumplida-modal" type="button" class="bg-rose-600 text-white font-semibold px-4 py-2 rounded-full">Mark Unfulfilled</button>
           <div class="flex gap-2">
-            <button id="btn-marcar-cumplida-modal" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-2 rounded-full">✓ Mark Fulfilled</button>
-            <button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2 rounded-full">Save Recovery &amp; Mark Fulfilled</button>
+            <button id="btn-marcar-cumplida-modal" type="button" class="bg-emerald-700 text-white font-semibold px-4 py-2 rounded-full">Request closure / Solicitar cierre</button>
+            <button type="submit" class="bg-yana-navy text-yana-gold font-semibold px-5 py-2 rounded-full">Save Recovery / Guardar recuperación</button>
           </div>
         </div>
       </form>
@@ -1064,7 +1064,7 @@
         <h3 class="text-lg font-bold text-yana-navy">Publish Educational Material</h3>
         <button type="button" data-close-modal="modal-material" class="px-3 py-1 rounded-full bg-slate-200 font-bold">✕</button>
       </div>
-      <form id="form-material-asignado" class="space-y-3">
+      <form id="form-material-asignado" class="space-y-3"><input id="mat-edit-id" type="hidden">
         <input id="mat-titulo" type="text" required placeholder="Title" class="w-full bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm" />
         <div class="grid grid-cols-2 gap-3">
           <select id="mat-clase" class="bg-[#FAF7F0] border rounded-xl px-3 py-2 text-sm"><option value="">-- Any class --</option></select>
@@ -1147,6 +1147,10 @@
   </div>
 
   <script type="module">
+    import { rich as richSafe } from "../js/liya-ui.js";
+    import { configurarFrases, activarDocente, perfilesDocente } from "../js/liya-docente.js";
+    import { confirmarClase } from "../js/liya-control.js";
+    import { activarIA } from "../js/liya-ia.js";
     import { seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { observarPanel as onSnapshot, datosListos } from "../js/panel-runtime.js";
@@ -1159,6 +1163,8 @@
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+    configurarFrases();
+    let refrescarExtras=()=>{};
     const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
     const GEMINI_MODEL = "gemini-2.5-flash";
 
@@ -1182,6 +1188,7 @@
     function archivoABase64(file, maxW = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
         if (!file) return resolve(null);
+        if (file.size > 450000 && !file.type.startsWith("image/")) return reject(new Error("File exceeds 450 KB; use Drive / Usa Drive."));
         if (file.type.startsWith("image/")) {
           const reader = new FileReader();
           reader.onload = () => {
@@ -1360,7 +1367,7 @@
         const sel = document.getElementById(id); if (!sel) return;
         const prev = sel.value, first = sel.options[0]?.outerHTML || `<option value="">-- Select --</option>`;
         sel.innerHTML = first;
-        clasesCache.forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.titulo} [${c.estado || "scheduled"}]`; sel.appendChild(o); });
+        clasesCache.filter(c=>id!=="cal-clase"||c.estado==="completed").forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.titulo} [${c.estado || "scheduled"}]`; sel.appendChild(o); });
         if (prev) sel.value = prev;
       });
       actualizarSalaDocente();
@@ -1448,6 +1455,7 @@
           document.getElementById("eval-titulo").value = ev.titulo || "";
           seleccionarNivel(document.getElementById("eval-nivel"), ev.nivel || "B1 Basic");
           document.getElementById("eval-video-url").value = ev.videoUrl || "";
+          document.getElementById("eval-estudiante-id").value=ev.estudianteId||"";
           evalImgBase64 = ev.imagenBase64 || null; evalAudioBase64 = ev.audioBase64 || null;
           evalPreguntasDraft = Array.isArray(ev.preguntas) ? JSON.parse(JSON.stringify(ev.preguntas)) : [];
           renderEvalPreguntas(); abrirModal("modal-eval-builder");
@@ -1468,6 +1476,7 @@
         card.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-3.5 flex flex-wrap justify-between items-center gap-2";
         card.innerHTML = `
           <div><p class="font-bold text-yana-navy">${escapeHTML(ev.estudianteNombre || ev.estudianteEmail || "Student")} · <span class="text-emerald-800">${escapeHTML(ev.estado || "pendiente_revision")}</span></p>
+          <p class="font-semibold">${escapeHTML(ev.titulo||"")}</p>${(ev.respuestas||[]).map(r=>`<p class="whitespace-pre-wrap"><strong>${escapeHTML(r.pregunta)}</strong>: ${escapeHTML(r.respuesta)}</p>`).join("")}
           ${ev.audioRespuestaBase64 ? `<audio controls src="${ev.audioRespuestaBase64}" class="h-7 mt-1"></audio>` : ""}</div>
           ${esFree ? `<button type="button" data-eval-free class="bg-yana-navy text-yana-gold font-semibold px-4 py-1.5 rounded-full">Evaluate</button>` : ""}`;
         card.querySelector("[data-eval-free]")?.addEventListener("click", () => {
@@ -1568,12 +1577,13 @@
     }
     document.getElementById("btn-abrir-modal-eval-clase").addEventListener("click", () => {
       const cid = clasesCache[0]?.id || "";
+      document.getElementById("form-eval-clase-word").reset();document.getElementById("eword-edit-id").value="";ewordDocBase64=null;ewordDocNombre="";
       document.getElementById("eword-clase-id").value = cid;
       document.getElementById("eword-editor").innerHTML = "";
       abrirModal("modal-eval-clase-word");
     });
     document.getElementById("btn-detalle-editar-clase").addEventListener("click", () => { cerrarModal("modal-detalle-clase"); const c = clasesCache.find((x) => x.id === claseDetalleActualId); if (c) abrirModalCalendarioClase(c); });
-    document.getElementById("btn-detalle-eliminar-clase").addEventListener("click", async () => { if (claseDetalleActualId) { await deleteDoc(doc(db, "clases", claseDetalleActualId)); cerrarModal("modal-detalle-clase"); } });
+    document.getElementById("btn-detalle-eliminar-clase").hidden=true;
 
     // Guardar el enlace sin cambiar fecha, estado, cuota ni docente.
     document.getElementById("form-guardar-meet").addEventListener("submit", async e => {
@@ -1605,7 +1615,8 @@
       document.getElementById("sala-meet-url-texto").textContent = url || "Meet pending / Enlace pendiente";
       const link = document.getElementById("btn-abrir-meet-ext");
       link.href = url || "https://meet.google.com/new";
-      link.textContent = url ? "Open Meet / Abrir Meet ↗" : "Create Meet / Crear Meet ↗";
+      link.textContent = url ? "Join & log entry / Entrar y registrar ↗" : "Create Meet / Crear Meet ↗";
+      link.onclick=async e=>{if(url){e.preventDefault();try{await profMod.entrarClaseYRegistrarAsistencia(c.id);}catch(err){alert(err.message);}}};
     }
     document.getElementById("sala-clase-select").addEventListener("change", actualizarSalaDocente);
     document.getElementById("btn-copiar-meet-sala").addEventListener("click", async () => {
@@ -1620,10 +1631,7 @@
       try { await profMod.entrarClaseYRegistrarAsistencia(c.id); } catch(err) { alert(err.message); }
     });
     document.getElementById("btn-completar-clase-sala").addEventListener("click", async () => {
-      const c = clasesCache.find(x=>x.id===document.getElementById("sala-clase-select").value);
-      if (!c || claseCerrada(c)) return;
-      if (!confirm("Mark class completed? / ¿Marcar clase como completada?")) return;
-      try { await updateDoc(doc(db,"clases",c.id),{estado:"completed",estadoSesion:"Completed",actualizadoEn:serverTimestamp()}); } catch(err) { alert(err.message); }
+      try { await confirmarClase(document.getElementById("sala-clase-select").value,true); alert("Request sent / Solicitud enviada a administración"); } catch(err){alert(err.message);}
     });
 
     // 5. Meet Timer & Pre-recorded Classes
@@ -1642,14 +1650,14 @@
         document.getElementById("sala-progreso-tiempo").textContent = `Elapsed: ${mm}:${ss} / Target: ${clase?.duracionMinutos || 45} min`;
         if (cid && meetSegundos >= targetSeg) {
           clearInterval(meetTimerInterval);
-          await updateDoc(doc(db, "clases", cid), { estado: "completed", estadoSesion: "Completed", completadaPorTimer: true, actualizadoEn: serverTimestamp() });
-          document.getElementById("msg-sala-meet").textContent = "Class time completed! Automatically marked as Fulfilled.";
+          // Timer is informational only. No Firestore write.
+          document.getElementById("msg-sala-meet").textContent = "Time elapsed. Request administrative review / Tiempo transcurrido; solicita revisión.";
         }
       }, 1000);
     });
     document.getElementById("btn-ver-meet-modal").addEventListener("click", () => {
       const url = urlMeetValida(document.getElementById("sala-meet-url-texto").textContent);
-      if (url) window.open(url, "_blank", "noopener,noreferrer"); else alert("Configure Meet first / Configura Meet primero.");
+      if (url) profMod.entrarClaseYRegistrarAsistencia(document.getElementById("sala-clase-select").value).catch(err=>alert(err.message)); else alert("Configure Meet first / Configura Meet primero.");
     });
 
     // 6. Grades Sheet, Trophies & Certificate
@@ -1711,6 +1719,7 @@
     // Abrir modal de Nuevo Material (botón + New Material)
     document.getElementById("btn-abrir-modal-material")?.addEventListener("click", () => {
       document.getElementById("form-material-asignado").reset();
+      document.getElementById("mat-edit-id").value="";
       matFileBase64 = null;
       matFileNombre = "";
       document.getElementById("msg-material-asignado").textContent = "";
@@ -1732,15 +1741,16 @@
               <p class="font-bold text-yana-navy text-sm mt-1">${escapeHTML(m.titulo || "Untitled")}</p>
               <p class="text-slate-600">${escapeHTML(m.contenido || "")}</p>
             </div>
-            <button type="button" data-del-mat class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button>
+            <div class="flex gap-2"><button type="button" data-edit-mat class="bg-yana-navy text-yana-gold px-3 py-1 rounded-full">Edit / Editar</button><button type="button" data-del-mat class="bg-rose-600 text-white font-semibold px-3 py-1 rounded-full">Delete</button></div>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             ${m.url ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer" class="bg-yana-navy text-yana-gold font-semibold px-3 py-1 rounded-full">Open Link ↗</a>` : ""}
             ${m.archivoBase64 ? `<a href="${m.archivoBase64}" download="${escapeHTML(m.archivoNombre || "material")}" class="bg-emerald-700 text-white font-semibold px-3 py-1 rounded-full">⬇ Download Offline</a>` : ""}
           </div>`;
-        card.querySelector("[data-del-mat]").addEventListener("click", async () => {
-          await deleteDoc(doc(db, "materiales", m.id));
-        });
+        card.querySelector("[data-edit-mat]").onclick=()=>{document.getElementById("form-material-asignado").reset();document.getElementById("mat-edit-id").value=m.id;
+          for(const [id,v] of Object.entries({"mat-titulo":m.titulo,"mat-clase":m.claseId,"mat-estudiante":m.estudianteId,"mat-formato":m.formato,"mat-idioma":m.idioma,"mat-nivel":m.nivel,"mat-url":m.url,"mat-contenido":m.contenido}))document.getElementById(id).value=v||"";
+          matFileBase64=m.archivoBase64||null;matFileNombre=m.archivoNombre||"";abrirModal("modal-material");};
+        card.querySelector("[data-del-mat]").onclick=async()=>{if(confirm("¿Eliminar material? / Delete material?"))try{await deleteDoc(doc(db,"materiales",m.id));}catch(err){alert(err.message);}};
         cont.appendChild(card);
       });
     }
@@ -1748,11 +1758,14 @@
     onAuthStateChanged(auth, (user) => {
       if (!user) return;
       usuarioActual = user;
+      const extra=activarDocente(user,()=>clasesCache,()=>estudiantesCache,d=>{
+        document.getElementById("eword-edit-id").value=d.id;document.getElementById("eword-clase-id").value=d.claseId||"";document.getElementById("eword-drive-url").value=d.driveUrl||"";document.getElementById("eword-editor").innerHTML=richSafe(d.contenidoHtml||"");ewordDocBase64=d.adjuntoBase64||null;ewordDocNombre=d.adjuntoNombre||"";abrirModal("modal-eval-clase-word");
+      });refrescarExtras=()=>{extra.refreshPlans();extra.update();};activarIA(user);
       document.getElementById("info-profesor").textContent = `Faculty: ${user.email}`;
       onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante"), where("docenteAsignadoId", "==", user.uid)), (s) => {
         estudiantesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
         refrescarSelectores();
-        renderCardsEstudiantes();
+        renderCardsEstudiantes(); perfilesDocente(estudiantesCache);
       }, (err) => console.error("Error cargando estudiantes asignados:", err));
       onSnapshot(query(collection(db, "evaluaciones_diagnosticas"), where("profesorId", "==", user.uid)), (s) => {
         evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1763,7 +1776,7 @@
         renderMaterialesProf();
       });
       onSnapshot(doc(db, "usuarios", user.uid), (s) => { if (s.exists()) { perfilDocente = s.data(); renderCardsEstudiantes(); } });
-      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { datosListos(); clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); actualizarSalaDocente(); }, err => { document.getElementById("lista-clases-profesor").textContent = "Could not load classes / Error: " + err.message; });
+      onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { datosListos(); clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); actualizarSalaDocente(); refrescarExtras(); }, err => { document.getElementById("lista-clases-profesor").textContent = "Could not load classes / Error: " + err.message; });
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (s) => { evaluacionesDocenteCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderEvaluacionesDocente(); });
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (s) => { deberesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderDeberes(); });
       onSnapshot(query(collection(db, "pregrabadas"), where("profesorId", "==", user.uid)), (s) => {
@@ -1790,7 +1803,7 @@
         e.preventDefault();
         const id = document.getElementById("eval-edit-id").value;
         const payload = { profesorId: user.uid, tipo: document.getElementById("eval-tipo").value, estudianteId: document.getElementById("eval-estudiante-id").value || null, titulo: document.getElementById("eval-titulo").value.trim(), nivel: document.getElementById("eval-nivel").value, videoUrl: document.getElementById("eval-video-url").value.trim(), imagenBase64: evalImgBase64, audioBase64: evalAudioBase64, preguntas: evalPreguntasDraft, actualizadoEn: serverTimestamp() };
-        if (id) await updateDoc(doc(db, "evaluaciones_docente", id), payload); else await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });
+        try{if(!payload.preguntas.some(p=>p.pregunta?.trim()))throw Error("Add questions / Añade preguntas");if (id) await updateDoc(doc(db, "evaluaciones_docente", id), payload); else await addDoc(collection(db, "evaluaciones_docente"), { ...payload, creadoEn: serverTimestamp() });}catch(err){alert(err.message);return;}
         cerrarModal("modal-eval-builder");
       });
 
@@ -1818,12 +1831,14 @@
         cerrarModal("modal-calendario-clase");
       });
       document.getElementById("btn-marcar-no-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "no_cumplida", estadoSesion:"Missed" }); cerrarModal("modal-calendario-clase"); });
-      document.getElementById("btn-marcar-cumplida-modal").addEventListener("click", async () => { await updateDoc(doc(db, "clases", document.getElementById("reprog-clase-id").value), { estado: "completed", estadoSesion:"Completed" }); cerrarModal("modal-calendario-clase"); });
+      document.getElementById("btn-marcar-cumplida-modal").addEventListener("click", async () => { try{await confirmarClase(document.getElementById("reprog-clase-id").value,true);alert("Request sent / Solicitud enviada");cerrarModal("modal-calendario-clase");}catch(err){alert(err.message);} });
 
       document.getElementById("form-eval-clase-word").addEventListener("submit", async (e) => {
         e.preventDefault();
         const cid = document.getElementById("eword-clase-id").value;
-        await addDoc(collection(db, "evaluaciones_clase_word"), { profesorId: user.uid, claseId: cid, driveUrl: document.getElementById("eword-drive-url").value.trim(), contenidoHtml: document.getElementById("eword-editor").innerHTML, adjuntoBase64: ewordDocBase64, adjuntoNombre: ewordDocNombre, creadoEn: serverTimestamp() });
+        const payload={ profesorId: user.uid, claseId: cid, driveUrl: document.getElementById("eword-drive-url").value.trim(), contenidoHtml: document.getElementById("eword-editor").innerHTML, adjuntoBase64: ewordDocBase64, adjuntoNombre: ewordDocNombre, actualizadoEn: serverTimestamp() };
+        const id=document.getElementById("eword-edit-id").value;
+        try{if(id)await updateDoc(doc(db,"evaluaciones_clase_word",id),payload);else await addDoc(collection(db,"evaluaciones_clase_word"),{...payload,creadoEn:serverTimestamp()});}catch(err){alert(err.message);return;}
         cerrarModal("modal-eval-clase-word");
       });
 
@@ -1837,13 +1852,16 @@
         e.preventDefault();
         const estId = document.getElementById("cal-estudiante").value;
         const est = estudiantesCache.find((x) => x.id === estId);
-        await addDoc(collection(db, "calificaciones"), { profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "", claseId: document.getElementById("cal-clase").value || null, fraseMotivadora: document.getElementById("cal-frase").value.trim(), trofeoNumero: Number(document.getElementById("cal-trofeo-num").value || 1), videoMensualUrl: document.getElementById("cal-video-mensual").value.trim(), observacion: document.getElementById("cal-observacion").value.trim(), nota: configAdminFlags.promedioActivo ? Number(document.getElementById("cal-nota").value || 0) : null, creadoEn: serverTimestamp() });
+        const cid=document.getElementById("cal-clase").value;if(cid&&!clasesCache.some(c=>c.id===cid&&c.estado==="completed"&&(!c.estudianteId||c.estudianteId===estId)))return alert("Class must be validated / La clase debe estar validada");
+        await addDoc(collection(db, "calificaciones"), { profesorId: user.uid, estudianteId: estId, estudianteNombre: est?.nombre || est?.email || "", claseId: document.getElementById("cal-clase").value || null, fraseMotivadora: document.getElementById("cal-frase").value.trim(), tipoReconocimiento: document.getElementById("cal-tipo-recon").value==="1"?"mensual":"logro", gifUrl: document.getElementById("cal-gif").value.trim(), trofeoNumero: Number(document.getElementById("cal-trofeo-num").value || 1), videoMensualUrl: document.getElementById("cal-video-mensual").value.trim(), observacion: document.getElementById("cal-observacion").value.trim(), nota: configAdminFlags.promedioActivo ? Number(document.getElementById("cal-nota").value || 0) : null, creadoEn: serverTimestamp() });
         cerrarModal("modal-calificar-estudiante");
       });
 
       document.getElementById("form-material-asignado").addEventListener("submit", async (e) => {
         e.preventDefault();
-        await addDoc(collection(db, "materiales"), { profesorId: user.uid, titulo: document.getElementById("mat-titulo").value.trim(), claseId: document.getElementById("mat-clase").value || null, estudianteId: document.getElementById("mat-estudiante").value || null, formato: document.getElementById("mat-formato").value, visibleParaEstudiantes: true, idioma: document.getElementById("mat-idioma").value, nivel: document.getElementById("mat-nivel").value, url: document.getElementById("mat-url").value.trim(), archivoBase64: matFileBase64, archivoNombre: matFileNombre, contenido: document.getElementById("mat-contenido").value.trim(), creadoEn: serverTimestamp() });
+        const payload = { profesorId: user.uid, titulo: document.getElementById("mat-titulo").value.trim(), claseId: document.getElementById("mat-clase").value || null, estudianteId: document.getElementById("mat-estudiante").value || null, formato: document.getElementById("mat-formato").value, visibleParaEstudiantes: true, idioma: document.getElementById("mat-idioma").value, nivel: document.getElementById("mat-nivel").value, url: document.getElementById("mat-url").value.trim(), archivoBase64: matFileBase64, archivoNombre: matFileNombre, contenido: document.getElementById("mat-contenido").value.trim(), actualizadoEn: serverTimestamp() };
+        const id=document.getElementById("mat-edit-id").value;
+        try{if(id)await updateDoc(doc(db,"materiales",id),payload);else await addDoc(collection(db,"materiales"),{...payload,creadoEn:serverTimestamp()});}catch(err){document.getElementById("msg-material-asignado").textContent=err.message;return;}
         cerrarModal("modal-material");
       });
 
@@ -1851,7 +1869,7 @@
         e.preventDefault();
         const id = document.getElementById("deb-edit-id").value;
         const payload = { profesorId: user.uid, titulo: document.getElementById("deb-titulo").value.trim(), estudianteId: document.getElementById("deb-estudiante").value || null, claseId: document.getElementById("deb-clase").value || null, fechaLimite: document.getElementById("deb-fecha").value || null, mediaUrl: document.getElementById("deb-media-url").value.trim(), audioBase64: debAudioBase64, instruccionesHtml: document.getElementById("deb-editor").innerHTML, preguntas: configAdminFlags.quizDeberesActivo ? debPreguntasDraft : [], actualizadoEn: serverTimestamp() };
-        if (id) await updateDoc(doc(db, "deberes", id), payload); else await addDoc(collection(db, "deberes"), { ...payload, estadoRevision: "pendiente", creadoEn: serverTimestamp() });
+        try{if (id) await updateDoc(doc(db, "deberes", id), payload); else await addDoc(collection(db, "deberes"), { ...payload, estadoRevision: "pendiente", creadoEn: serverTimestamp() });}catch(err){alert(err.message);return;}
         cerrarModal("modal-tarea");
       });
 
@@ -1863,7 +1881,8 @@
 
       document.getElementById("form-solicitud-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
-        await addDoc(collection(db, "solicitudes_admin"), { profesorId: user.uid, profesorEmail: user.email || "", tipo: document.getElementById("adm-tipo").value, estudianteId: document.getElementById("adm-estudiante").value || null, mensaje: document.getElementById("adm-mensaje").value.trim(), evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(), estado: "In progress", creadoEn: serverTimestamp() });
+        if(/cambio de alumno|student change/i.test(document.getElementById("adm-tipo").value)&&!document.getElementById("adm-estudiante").value)return alert("Selecciona el estudiante / Select student");
+        try{await addDoc(collection(db, "solicitudes_admin"), { profesorId: user.uid, profesorEmail: user.email || "", tipo: document.getElementById("adm-tipo").value, estudianteId: document.getElementById("adm-estudiante").value || null, estudianteNombre: estudiantesCache.find(x=>x.id===document.getElementById("adm-estudiante").value)?.nombre||"", mensaje: document.getElementById("adm-mensaje").value.trim(), evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(), estado: "In progress", creadoEn: serverTimestamp() });}catch(err){document.getElementById("msg-solicitud-admin").textContent=err.message;return;}
         e.target.reset(); document.getElementById("msg-solicitud-admin").textContent = "Sent to Admin.";
       });
     });
