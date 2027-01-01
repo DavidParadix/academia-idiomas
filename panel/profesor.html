@@ -1150,6 +1150,7 @@
     import { rich as richSafe } from "../js/liya-ui.js";
     import { configurarFrases, activarDocente, perfilesDocente } from "../js/liya-docente.js";
     import { confirmarClase } from "../js/liya-control.js";
+    import { activarVideos } from "../js/liya-videos.js";
     import { activarIA } from "../js/liya-ia.js";
     import { seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
@@ -1165,8 +1166,6 @@
 
     configurarFrases();
     let refrescarExtras=()=>{};
-    const GEMINI_STORAGE_KEY = "yana_accent_gemini_api_key";
-    const GEMINI_MODEL = "gemini-2.5-flash";
 
     const PARTNER_TOOLS = [
       { name: "British Council", icon: "🇬🇧", url: "https://learnenglish.britishcouncil.org", desc: "Listening, grammar & skills" },
@@ -1305,6 +1304,7 @@
             <button type="button" data-hw class="bg-yana-gold text-yana-navy font-semibold px-3.5 py-1.5 rounded-full">Assign as Homework</button>
           </div>`;
         card.querySelector("[data-hw]").addEventListener("click", () => {
+          reiniciarTarea();
           document.getElementById("deb-titulo").value = `Alliance Practice: ${t.name}`;
           document.getElementById("deb-media-url").value = t.url;
           document.getElementById("deb-editor").innerHTML = `<p>Complete the activity on <strong>${escapeHTML(t.name)}</strong> and upload your summary/audio.</p>`;
@@ -1334,16 +1334,14 @@
     document.getElementById("eword-doc-file")?.addEventListener("change", async (e) => { const f = e.target.files[0]; ewordDocBase64 = await archivoABase64(f); ewordDocNombre = f?.name || ""; document.getElementById("eword-doc-info").textContent = f ? `Attached: ${f.name}` : ""; });
     document.querySelectorAll("[data-deb-cmd]").forEach((b) => b.addEventListener("click", () => document.execCommand(b.dataset.deb-cmd, false, null)));
     document.getElementById("deb-img-file")?.addEventListener("change", async (e) => { const b64 = await archivoABase64(e.target.files[0]); if (b64) document.execCommand("insertHTML", false, `<img src="${b64}" alt="task" />`); });
-    document.getElementById("deb-audio-file")?.addEventListener("change", async (e) => { debAudioBase64 = await archivoABase64(e.target.files[0], 600, 0.6); });
+    document.getElementById("deb-audio-file")?.addEventListener("change", async (e) => { const file=e.target.files[0];if(!file)return;if(file.size>450000){alert("Audio máximo 450 KB; usa un enlace privado para archivos más grandes.");e.target.value="";return;}const value=await archivoABase64(file, 600, 0.6);if(value){debAudioBase64=value;audioInfo.textContent="Audio attached / Audio adjunto";} });
     document.getElementById("reprog-archivo")?.addEventListener("change", async (e) => { reprogArchivoBase64 = await archivoABase64(e.target.files[0]); });
     document.getElementById("mat-file")?.addEventListener("change", async (e) => { const f = e.target.files[0]; matFileBase64 = await archivoABase64(f); matFileNombre = f?.name || ""; });
 
     // Gemini Key & C1 Advanced kit
     const inputGeminiKey = document.getElementById("input-gemini-api-key");
-    const obtenerGeminiKey = () => (inputGeminiKey?.value || "").trim();
-    const refrescarGeminiBadge = () => { document.getElementById("estado-gemini-header").textContent = obtenerGeminiKey() ? "Active" : "Pending Key"; };
     if (inputGeminiKey) inputGeminiKey.value = "";
-    refrescarGeminiBadge();
+
 
     document.getElementById("btn-cargar-ejemplo-c1c2")?.addEventListener("click", () => {
       document.getElementById("ia-titulo-compartir").value = "C1 Advanced Subtle Negotiation & Diplomatic Reframing";
@@ -1360,7 +1358,7 @@
         const prev = sel.value, first = sel.options[0]?.outerHTML || `<option value="">-- Select --</option>`;
         sel.innerHTML = first;
         estudiantesCache.forEach((e) => { const o = document.createElement("option"); o.value = e.id; o.textContent = `${e.nombre || e.email} (${e.nivel || "Pending"})`; sel.appendChild(o); });
-        if (prev) sel.value = prev;
+        if (prev) {if(["deb-estudiante","deb-clase","preg-estudiante"].includes(id)&&!Array.from(sel.options).some(o=>o.value===prev))sel.add(new Option("Previous assignment / Asignación anterior",prev));sel.value = prev;}
       });
       const clIds = ["sala-clase-select", "asist-clase-filtro", "cal-clase", "mat-clase", "deb-clase", "fb-clase-id", "eword-clase-id"];
       clIds.forEach((id) => {
@@ -1368,7 +1366,7 @@
         const prev = sel.value, first = sel.options[0]?.outerHTML || `<option value="">-- Select --</option>`;
         sel.innerHTML = first;
         clasesCache.filter(c=>id!=="cal-clase"||c.estado==="completed").forEach((c) => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.titulo} [${c.estado || "scheduled"}]`; sel.appendChild(o); });
-        if (prev) sel.value = prev;
+        if (prev) {if(["deb-estudiante","deb-clase","preg-estudiante"].includes(id)&&!Array.from(sel.options).some(o=>o.value===prev))sel.add(new Option("Previous assignment / Asignación anterior",prev));sel.value = prev;}
       });
       actualizarSalaDocente();
       const pSel = document.getElementById("act-paquete");
@@ -1672,7 +1670,21 @@
     }
 
     // 9. Homework & Quizzes
-    document.getElementById("btn-abrir-modal-tarea").addEventListener("click", () => { document.getElementById("form-deber").reset(); document.getElementById("deb-edit-id").value = ""; document.getElementById("deb-editor").innerHTML = ""; abrirModal("modal-tarea"); });
+    const formTarea=document.getElementById("form-deber");
+    const showArchived=document.createElement("label");showArchived.className="flex items-center gap-2 text-xs font-semibold mb-2";showArchived.innerHTML='<input type="checkbox"> Show archived / Ver archivadas';document.getElementById("lista-deberes").before(showArchived);showArchived.querySelector("input").onchange=()=>renderDeberes();
+    let tareaOriginal=null;
+    const audioInfo=document.createElement("p");audioInfo.className="text-xs";document.getElementById("deb-audio-file").after(audioInfo);
+    const removeAudio=document.createElement("button");removeAudio.type="button";removeAudio.className="underline text-rose-700";removeAudio.textContent="Remove audio / Quitar audio";audioInfo.after(removeAudio);removeAudio.onclick=()=>{debAudioBase64=null;document.getElementById("deb-audio-file").value="";audioInfo.textContent="";};
+    function renderDebPreguntas(){
+      const root=document.getElementById("deb-preguntas-lista");root.replaceChildren();
+      debPreguntasDraft.forEach((q,i)=>{const row=document.createElement("div");row.className="flex gap-2";const field=document.createElement("textarea");field.className="flex-1 rounded-xl border p-2 bg-white";field.rows=2;field.maxLength=1000;field.value=typeof q==="string"?q:q?.pregunta||q?.texto||"";field.disabled=!configAdminFlags.quizDeberesActivo;field.oninput=()=>{debPreguntasDraft[i]={...(typeof q==="object"?q:{}),pregunta:field.value};};const del=document.createElement("button");del.type="button";del.className="text-rose-700 underline";del.textContent="Remove / Quitar";del.disabled=!configAdminFlags.quizDeberesActivo;del.onclick=()=>{debPreguntasDraft.splice(i,1);renderDebPreguntas();};row.append(field,del);root.append(row);});
+    }
+    document.getElementById("btn-agregar-pregunta-deb").onclick=()=>{if(configAdminFlags.quizDeberesActivo&&debPreguntasDraft.length<50){debPreguntasDraft.push({pregunta:""});renderDebPreguntas();}};
+    function reiniciarTarea(){formTarea.reset();tareaOriginal=null;document.getElementById("deb-edit-id").value="";document.getElementById("deb-editor").innerHTML="";debAudioBase64=null;audioInfo.textContent="";debPreguntasDraft=[];renderDebPreguntas();formTarea.querySelector("[type=submit]").textContent="Send Task / Enviar tarea";document.getElementById("msg-deber").textContent="";}
+    function editarTarea(deb){reiniciarTarea();tareaOriginal=deb;document.getElementById("deb-edit-id").value=deb.id;
+      for(const [id,v] of Object.entries({"deb-titulo":deb.titulo,"deb-estudiante":deb.estudianteId,"deb-clase":deb.claseId,"deb-fecha":deb.fechaLimite,"deb-media-url":deb.mediaUrl||deb.presentacionUrl})){const el=document.getElementById(id);if(el.tagName==="SELECT"&&v&&!Array.from(el.options).some(o=>o.value===v))el.add(new Option("Previous assignment / Asignación anterior",v));el.value=v||"";}
+      document.getElementById("deb-editor").innerHTML=richSafe(deb.instruccionesHtml||escapeHTML(deb.instrucciones||"").replace(/\n/g,"<br>"));debAudioBase64=deb.audioBase64||null;audioInfo.textContent=debAudioBase64?"Existing audio retained / Audio existente conservado":"";debPreguntasDraft=JSON.parse(JSON.stringify(Array.isArray(deb.preguntas)?deb.preguntas:[]));renderDebPreguntas();formTarea.querySelector("[type=submit]").textContent="Save Changes / Guardar cambios";abrirModal("modal-tarea");}
+    document.getElementById("btn-abrir-modal-tarea").addEventListener("click",()=>{reiniciarTarea();abrirModal("modal-tarea");});
     function renderEstudiantesTareas() {
       const cont = document.getElementById("lista-estudiantes-tareas"); cont.innerHTML = "";
       estudiantesCache.filter(esAsignado).forEach((est) => {
@@ -1685,15 +1697,17 @@
     document.getElementById("btn-ver-todas-tareas").addEventListener("click", () => { filtroEstudianteTareaId = ""; renderDeberes(); });
     function renderDeberes() {
       const cont = document.getElementById("lista-deberes");
-      const list = deberesCache.filter((d) => !filtroEstudianteTareaId || !d.estudianteId || d.estudianteId === filtroEstudianteTareaId);
+      const list = deberesCache.filter(d=>(!d.archivado||showArchived.querySelector("input").checked)&&(!filtroEstudianteTareaId||!d.estudianteId||d.estudianteId===filtroEstudianteTareaId));
       cont.innerHTML = list.length ? "" : `<p class="text-slate-500">No tasks.</p>`;
       list.forEach((deb) => {
         const card = document.createElement("div"); card.className = "border bg-[#FAF7F0] rounded-2xl p-3.5 flex justify-between items-center gap-2";
         card.innerHTML = `<div><p class="font-bold text-yana-navy">${escapeHTML(deb.titulo)}</p><p class="text-slate-600">Status: <strong>${escapeHTML(deb.estadoRevision || "pendiente")}</strong></p></div>
-          <button type="button" data-rev class="bg-yana-navy text-yana-gold font-semibold px-3.5 py-1.5 rounded-full">Review Task</button>`;
+          <div class="flex flex-wrap gap-2"><button type="button" data-rev class="bg-yana-navy text-yana-gold font-semibold px-3.5 py-1.5 rounded-full">Review Task</button><button type="button" data-edit class="underline font-semibold">Edit / Editar</button><button type="button" data-archive class="underline text-rose-700">${deb.archivado?"Restore / Restaurar":"Delete / Eliminar"}</button></div>`;
+        card.querySelector("[data-edit]").onclick=()=>editarTarea(deb);
+        card.querySelector("[data-archive]").onclick=async()=>{if(!confirm(deb.archivado?"Restore task / ¿Restaurar tarea?":"Hide task and retain student submissions? / ¿Eliminar de la lista conservando las entregas?"))return;try{await updateDoc(doc(db,"deberes",deb.id),{archivado:!deb.archivado,archivadoEn:deb.archivado?null:serverTimestamp(),actualizadoEn:serverTimestamp()});}catch(e){alert(e.message);}};
         card.querySelector("[data-rev]").addEventListener("click", () => {
           document.getElementById("rev-tarea-id").value = deb.id;
-          document.getElementById("rev-tarea-detalle").innerHTML = `<p class="font-bold">${escapeHTML(deb.titulo)}</p><div>${deb.instruccionesHtml || ""}</div>${deb.audioBase64 ? `<audio controls src="${deb.audioBase64}" class="w-full h-8 mt-2"></audio>` : ""}`;
+          document.getElementById("rev-tarea-detalle").innerHTML = `<p class="font-bold">${escapeHTML(deb.titulo)}</p><div>${richSafe(deb.instruccionesHtml || escapeHTML(deb.instrucciones||""))}</div>${deb.audioBase64 ? `<audio controls src="${escapeHTML(deb.audioBase64)}" class="w-full h-8 mt-2"></audio>` : ""}`;
           abrirModal("modal-revisar-tarea");
         });
         cont.appendChild(card);
@@ -1713,7 +1727,7 @@
       document.getElementById("flag-certificado-admin").textContent = configAdminFlags.certificadoActivo ? "Enabled" : "Disabled by Admin";
       document.getElementById("btn-abrir-certificado-modal").disabled = !configAdminFlags.certificadoActivo;
       document.getElementById("btn-agregar-pregunta-deb").disabled = !configAdminFlags.quizDeberesActivo;
-      document.getElementById("box-quiz-opcional-admin").classList.toggle("opacity-60", !configAdminFlags.quizDeberesActivo);
+      document.getElementById("box-quiz-opcional-admin").classList.toggle("opacity-60", !configAdminFlags.quizDeberesActivo); renderDebPreguntas();
     }, () => {});
 
     // Abrir modal de Nuevo Material (botón + New Material)
@@ -1758,6 +1772,7 @@
     onAuthStateChanged(auth, (user) => {
       if (!user) return;
       usuarioActual = user;
+      const renderVideos=activarVideos(user,()=>estudiantesCache);
       const extra=activarDocente(user,()=>clasesCache,()=>estudiantesCache,d=>{
         document.getElementById("eword-edit-id").value=d.id;document.getElementById("eword-clase-id").value=d.claseId||"";document.getElementById("eword-drive-url").value=d.driveUrl||"";document.getElementById("eword-editor").innerHTML=richSafe(d.contenidoHtml||"");ewordDocBase64=d.adjuntoBase64||null;ewordDocNombre=d.adjuntoNombre||"";abrirModal("modal-eval-clase-word");
       });refrescarExtras=()=>{extra.refreshPlans();extra.update();};activarIA(user);
@@ -1765,7 +1780,7 @@
       onSnapshot(query(collection(db, "usuarios"), where("rol", "==", "estudiante"), where("docenteAsignadoId", "==", user.uid)), (s) => {
         estudiantesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
         refrescarSelectores();
-        renderCardsEstudiantes(); perfilesDocente(estudiantesCache);
+        renderCardsEstudiantes(); perfilesDocente(estudiantesCache); extra.renderTickets(); renderVideos();
       }, (err) => console.error("Error cargando estudiantes asignados:", err));
       onSnapshot(query(collection(db, "evaluaciones_diagnosticas"), where("profesorId", "==", user.uid)), (s) => {
         evaluacionesCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1779,15 +1794,6 @@
       onSnapshot(query(collection(db, "clases"), where("profesorId", "==", user.uid)), (s) => { datosListos(); clasesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); refrescarSelectores(); renderCalendarioYBalance(); renderClasesProfesor(); actualizarSalaDocente(); refrescarExtras(); }, err => { document.getElementById("lista-clases-profesor").textContent = "Could not load classes / Error: " + err.message; });
       onSnapshot(query(collection(db, "evaluaciones_docente"), where("profesorId", "==", user.uid)), (s) => { evaluacionesDocenteCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderEvaluacionesDocente(); });
       onSnapshot(query(collection(db, "deberes"), where("profesorId", "==", user.uid)), (s) => { deberesCache = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderDeberes(); });
-      onSnapshot(query(collection(db, "pregrabadas"), where("profesorId", "==", user.uid)), (s) => {
-        pregrabadasCache = s.docs.map((d) => ({ id: d.id, ...d.data() }));
-        const cont = document.getElementById("lista-pregrabadas"); cont.innerHTML = "";
-        pregrabadasCache.forEach((p) => {
-          const emb = convertirVideoEmbed(p.url);
-          cont.innerHTML += `<div class="border bg-[#FAF7F0] rounded-2xl p-3 space-y-2"><p class="font-bold text-yana-navy">${escapeHTML(p.titulo)}</p><iframe src="${escapeHTML(emb)}" class="w-full h-36 rounded-xl bg-black" allowfullscreen></iframe></div>`;
-        });
-      });
-
       // Forms submit
       document.getElementById("form-disponibilidad-docente").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1842,12 +1848,6 @@
         cerrarModal("modal-eval-clase-word");
       });
 
-      document.getElementById("form-pregrabada").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        await addDoc(collection(db, "pregrabadas"), { profesorId: user.uid, titulo: document.getElementById("preg-titulo").value.trim(), url: document.getElementById("preg-url").value.trim(), nivel: document.getElementById("preg-nivel").value, estudianteId: document.getElementById("preg-estudiante").value || null, notas: document.getElementById("preg-notas").value.trim(), creadoEn: serverTimestamp() });
-        e.target.reset();
-      });
-
       document.getElementById("form-calificacion").addEventListener("submit", async (e) => {
         e.preventDefault();
         const estId = document.getElementById("cal-estudiante").value;
@@ -1867,9 +1867,10 @@
 
       document.getElementById("form-deber").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const submit=e.target.querySelector("[type=submit]");if(submit.disabled)return;submit.disabled=true;
         const id = document.getElementById("deb-edit-id").value;
-        const payload = { profesorId: user.uid, titulo: document.getElementById("deb-titulo").value.trim(), estudianteId: document.getElementById("deb-estudiante").value || null, claseId: document.getElementById("deb-clase").value || null, fechaLimite: document.getElementById("deb-fecha").value || null, mediaUrl: document.getElementById("deb-media-url").value.trim(), audioBase64: debAudioBase64, instruccionesHtml: document.getElementById("deb-editor").innerHTML, preguntas: configAdminFlags.quizDeberesActivo ? debPreguntasDraft : [], actualizadoEn: serverTimestamp() };
-        try{if (id) await updateDoc(doc(db, "deberes", id), payload); else await addDoc(collection(db, "deberes"), { ...payload, estadoRevision: "pendiente", creadoEn: serverTimestamp() });}catch(err){alert(err.message);return;}
+        const payload = { profesorId: user.uid, titulo: document.getElementById("deb-titulo").value.trim(), estudianteId: document.getElementById("deb-estudiante").value || (document.getElementById("deb-estudiante").selectedIndex<0?tareaOriginal?.estudianteId:null) || null, claseId: document.getElementById("deb-clase").value || (document.getElementById("deb-clase").selectedIndex<0?tareaOriginal?.claseId:null) || null, fechaLimite: document.getElementById("deb-fecha").value || null, mediaUrl: document.getElementById("deb-media-url").value.trim(), audioBase64: debAudioBase64, instruccionesHtml: richSafe(document.getElementById("deb-editor").innerHTML), preguntas: configAdminFlags.quizDeberesActivo ? debPreguntasDraft.filter(q=>String(typeof q==="string"?q:q?.pregunta||q?.texto||"").trim()) : (tareaOriginal?.preguntas||[]), actualizadoEn: serverTimestamp() };
+        try{if(!payload.titulo)throw Error("Title required / Título requerido");if (id) await updateDoc(doc(db, "deberes", id), payload); else await addDoc(collection(db, "deberes"), { ...payload, estadoRevision: "pendiente", creadoEn: serverTimestamp() });}catch(err){alert(err.message);return;}finally{submit.disabled=false;}
         cerrarModal("modal-tarea");
       });
 
@@ -1882,7 +1883,7 @@
       document.getElementById("form-solicitud-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
         if(/cambio de alumno|student change/i.test(document.getElementById("adm-tipo").value)&&!document.getElementById("adm-estudiante").value)return alert("Selecciona el estudiante / Select student");
-        try{await addDoc(collection(db, "solicitudes_admin"), { profesorId: user.uid, profesorEmail: user.email || "", tipo: document.getElementById("adm-tipo").value, estudianteId: document.getElementById("adm-estudiante").value || null, estudianteNombre: estudiantesCache.find(x=>x.id===document.getElementById("adm-estudiante").value)?.nombre||"", mensaje: document.getElementById("adm-mensaje").value.trim(), evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(), estado: "In progress", creadoEn: serverTimestamp() });}catch(err){document.getElementById("msg-solicitud-admin").textContent=err.message;return;}
+        try{await addDoc(collection(db, "solicitudes_admin"), { profesorId: user.uid, profesorEmail: user.email || "", tipo: document.getElementById("adm-tipo").value, estudianteId: document.getElementById("adm-estudiante").value || null, estudianteNombre: estudiantesCache.find(x=>x.id===document.getElementById("adm-estudiante").value)?.nombre||estudiantesCache.find(x=>x.id===document.getElementById("adm-estudiante").value)?.email||"", mensaje: document.getElementById("adm-mensaje").value.trim(), evidenciaUrl: document.getElementById("adm-evidencia-url").value.trim(), estado: "In progress", creadoEn: serverTimestamp() });}catch(err){document.getElementById("msg-solicitud-admin").textContent=err.message;return;}
         e.target.reset(); document.getElementById("msg-solicitud-admin").textContent = "Sent to Admin.";
       });
     });
