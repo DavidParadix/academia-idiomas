@@ -79,6 +79,239 @@
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
+
+    /* LIYA public website — editorial polish, preserving the existing brand. */
+    .liya-site-header .liya-header-brand { min-width: 0; }
+    .liya-site-header .liya-header-brand > div { min-width: 0; }
+    .liya-site-header .liya-header-accounts { flex-shrink: 0; }
+    .liya-site-header .liya-header-nav { flex-shrink: 0; }
+    .liya-site-header #btn-mobile-menu { flex-shrink: 0; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #b08737; outline-offset: 3px;
+    }
+    @media (min-width: 1024px) and (max-width: 1259px) {
+      .liya-site-header .liya-header-nav { display: none; }
+      .liya-site-header #btn-mobile-menu { display: block; }
+      .liya-site-header #mobile-menu-panel:not(.hidden) { display: block; }
+    }
+    @media (min-width: 640px) and (max-width: 819px) {
+      .liya-site-header .liya-header-accounts { display: none; }
+    }
+    @media (max-width: 639px) {
+      .liya-site-header .liya-header-inner { gap: .65rem; padding: .7rem .85rem; }
+      .liya-site-header .liya-header-brand { gap: .65rem; }
+      .liya-site-header .liya-header-brand img { width: 3.1rem; height: 3.1rem; }
+      .liya-site-header .liya-header-brand > div > span:first-child { font-size: .85rem; letter-spacing: .04em; }
+      .liya-site-header .liya-header-brand > div > span:last-child { font-size: .58rem; letter-spacing: .045em; line-height: 1.45; }
+      .liya-site-header #btn-mobile-menu { padding: .5rem; }
+    }
+
+    /* Long public forms must start at the top when they are taller than the viewport. */
+    #modal-registro, #modal-institucional, #modal-login, #modal-terminos {
+      align-items: flex-start; overflow-y: auto; overscroll-behavior: contain;
+    }
+    #modal-registro > div, #modal-institucional > div, #modal-login > div, #modal-terminos > div {
+      flex-shrink: 0; margin-top: auto; margin-bottom: auto;
+    }
+
+    #vista-nosotros {
+      --about-ink: #17294d;
+      --about-muted: #475569;
+      --about-gold-ink: #826123;
+      --about-border: #e6dbc3;
+      background: #faf7f0;
+    }
+    #vista-nosotros .about-masthead {
+      background: radial-gradient(ellipse at 80% 0%, #304b78 0%, transparent 60%), #17294d;
+      color: #fff;
+      padding: clamp(1.7rem, 3vw, 2.75rem) 1.25rem;
+      border-bottom: 2px solid #d6af5c;
+      text-align: center;
+    }
+    #vista-nosotros .about-masthead h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 600; line-height: 1.12; letter-spacing: -.035em;
+      margin: 0 0 .95rem;
+    }
+    #vista-nosotros .about-masthead h1::after {
+      content: ""; display: block; height: 2px; width: 3.75rem;
+      background: #d6af5c; margin: 1rem auto 0;
+    }
+    #vista-nosotros .about-masthead p {
+      color: #e5eaf2; font-size: clamp(.9rem, 1.8vw, 1.05rem);
+      line-height: 1.85; max-width: 42rem; margin: 0 auto;
+    }
+    #vista-nosotros .about-content {
+      width: min(1200px, 100%); margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 3.4rem) clamp(.9rem, 2.6vw, 2rem) clamp(3rem, 6vw, 5rem);
+      display: grid; gap: clamp(1.6rem, 4vw, 3.5rem);
+    }
+    #vista-nosotros .about-card {
+      background: #fff; border: 1px solid var(--about-border);
+      border-radius: 26px; box-shadow: 0 12px 40px -30px rgba(23,41,77,.5);
+      padding: clamp(1.2rem, 3.5vw, 2.75rem);
+      min-width: 0;
+    }
+    #vista-nosotros .about-founder {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start;
+      padding: clamp(1.2rem, 3.2vw, 2.75rem);
+    }
+    #vista-nosotros .about-founder-figure {
+      margin: 0; width: 100%; max-width: 31rem;
+      align-self: start; justify-self: center; min-width: 0;
+      background: #17294d; color: #fff;
+      padding: clamp(.6rem, 1.3vw, .95rem);
+      border: 1px solid #d6af5c; border-radius: 23px;
+      box-shadow: 0 21px 45px -28px rgba(13,28,54,.75);
+    }
+    #vista-nosotros .about-photo-trigger {
+      display: block; width: 100%; padding: 0; margin: 0;
+      background: #10213d; border: 0; cursor: zoom-in;
+      border-radius: 14px; overflow: hidden;
+    }
+    #vista-nosotros .about-portrait {
+      display: block; width: 100%; height: auto; max-width: 100%;
+      object-fit: contain; object-position: center center;
+      border-radius: 13px; margin: 0 auto;
+    }
+    #vista-nosotros .about-founder-caption {
+      display: flex; flex-wrap: wrap; gap: .6rem 1rem;
+      align-items: flex-start; justify-content: space-between;
+      padding: .9rem .3rem .15rem;
+    }
+    #vista-nosotros .about-founder-caption strong {
+      display: block; color: #f4d992; font-size: .91rem; font-weight: 600;
+      line-height: 1.5;
+    }
+    #vista-nosotros .about-founder-caption p {
+      font-size: .76rem; color: #e3e8ef; line-height: 1.55; margin: .2rem 0 0;
+    }
+    #vista-nosotros .about-photo-link {
+      display: inline-flex; align-items: center; gap: .35rem; flex-shrink: 0;
+      padding: .42rem .72rem; border-radius: 999px; text-decoration: none;
+      color: #f6dfaa; border: 1px solid #d6af5c; background: transparent;
+      font-size: .71rem; font-weight: 600; cursor: zoom-in;
+    }
+    #vista-nosotros .about-photo-link:hover { background: #d6af5c; color: #17294d; }
+    #vista-nosotros .about-founder-copy { min-width: 0; }
+    #vista-nosotros .about-kicker {
+      color: var(--about-gold-ink); font-size: .72rem; line-height: 1.5;
+      font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    }
+    #vista-nosotros .about-founder-title {
+      color: var(--about-ink); margin: .65rem 0 1.3rem; font-weight: 600;
+      font-size: clamp(1.75rem, 3vw, 2.7rem); letter-spacing: -.028em; line-height: 1.18;
+    }
+    #vista-nosotros .about-founder-title span { color: #826123; font-style: italic; }
+    #vista-nosotros .about-founder-copy > p {
+      color: #334155; font-size: clamp(.9rem, 1.12vw, .98rem);
+      line-height: 1.78; margin: 0 0 1.05rem; 
+    }
+    #vista-nosotros .about-founder-copy strong { color: #17294d; font-weight: 650; }
+    #vista-nosotros .about-quote {
+      margin: 1.6rem 0 0; background: #faf5e9; color: #17294d;
+      font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1rem, 1.9vw, 1.23rem);
+      font-weight: 500; line-height: 1.6; font-style: italic;
+      padding: 1.15rem 1.25rem; border-left: 3px solid #c9a047;
+      border-radius: 0 14px 14px 0;
+    }
+    #vista-nosotros .about-section-title {
+      color: var(--about-ink); font-size: clamp(1.65rem, 2.7vw, 2.3rem); font-weight: 600;
+      letter-spacing: -.02em; line-height: 1.23; margin: .28rem 0 .75rem;
+    }
+    #vista-nosotros .about-purpose-item p { line-height: 1.78; }
+    #vista-nosotros :is(h1,h2,.about-kicker)[data-es] { border-bottom: 0; }
+    #vista-nosotros .about-text { color: #475569; font-size: .94rem; line-height: 1.85; }
+    #vista-nosotros .about-purpose-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.6rem; }
+    #vista-nosotros .about-purpose-item { background: #faf7f0; border: 1px solid #e6dbc3; border-radius: 16px; padding: 1.5rem; border-top: 4px solid #d6af5c; }
+    #vista-nosotros .about-purpose-item:first-child { border-top-color: #17294d; }
+    #vista-nosotros .about-purpose-item h3 { font-size: 1.4rem; font-weight: 600; color: #17294d; margin: 0 0 .55rem; }
+    #vista-nosotros .about-values-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+    #vista-nosotros .about-value { padding: 1.45rem 1.35rem; border: 1px solid #e6dbc3; border-radius: 18px; background: #fff; }
+    #vista-nosotros .about-value h4 { color: #17294d; font-size: 1.15rem; line-height: 1.25; font-weight: 600; margin: .65rem 0 .6rem; }
+    #vista-nosotros .about-value::before { content: ""; width: 2rem; height: 3px; display: block; background: #d6af5c; border-radius: 4px; }
+    #vista-nosotros .about-value p { color: #475569; font-size: .85rem; line-height: 1.75; margin: 0; }
+    #vista-nosotros .about-learning-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
+    #vista-nosotros .about-learning-grid .about-card { padding: clamp(1.25rem, 2.6vw, 2.15rem); }
+    #vista-nosotros .about-learning-grid p, #vista-nosotros .about-learning-grid li { font-size: .85rem; line-height: 1.72; }
+    #vista-nosotros .about-learning-grid .text-yana-gold { color: #826123 !important; }
+    #vista-nosotros .about-care {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+      gap: clamp(1.5rem,3vw,3rem); align-items: center;
+      background: #17294d; color: #fff; border: 1px solid #d6af5c;
+      border-radius: 26px; padding: clamp(1.25rem,3vw,2.75rem);
+    }
+    #vista-nosotros .about-care h3 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: .7rem 0 1rem; font-weight: 600; line-height: 1.22; }
+    #vista-nosotros .about-care .about-kicker { color: #f0d497; }
+    #vista-nosotros .about-care p { color: #e3e8ef; line-height: 1.85; font-size: .91rem; margin: 0 0 .85rem; }
+    #vista-nosotros .about-care-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; align-items: start; }
+    #vista-nosotros .about-care-gallery figure { margin: 0; min-width: 0; }
+    #vista-nosotros .about-care-gallery .about-photo-trigger {
+      border: 1px solid #d6af5c; border-radius: 14px; padding: .35rem;
+    }
+    #vista-nosotros .about-care-gallery img {
+      display: block; width: 100%; height: 15rem; object-fit: contain;
+      object-position: center center; border-radius: 9px;
+    }
+    #vista-nosotros .about-care-gallery figcaption { color: #f4e3b9; font-size: .75rem; font-weight: 500; margin: .45rem 0 0; }
+    #vista-nosotros .about-actions {
+      display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: center;
+      padding: .6rem 0 0;
+    }
+    #vista-nosotros .about-action {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: .85rem 1.35rem; border-radius: 100px; font-size: .88rem; font-weight: 650;
+      background: #17294d; color: #f4d992; border: 1px solid #17294d;
+      text-decoration: none; transition: background .18s ease, color .18s ease; 
+    }
+    #vista-nosotros .about-action:hover { background: #29436d; color: #fff; }
+    #vista-nosotros .about-action.secondary { background: #fff; color: #17294d; border-color: #b89242; }
+    #vista-nosotros .about-action.secondary:hover { background: #f1e8d6; }
+    @media (max-width: 900px) {
+      #vista-nosotros .about-founder { grid-template-columns: minmax(0,1fr); }
+      #vista-nosotros .about-founder-figure { max-width: 28rem; }
+      #vista-nosotros .about-care { grid-template-columns: minmax(0,1fr); }
+      #vista-nosotros .about-care-gallery img { height: 17rem; }
+      #vista-nosotros .about-values-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #vista-nosotros .about-learning-grid { grid-template-columns: minmax(0,1fr); }
+    }
+    @media (max-width: 520px) {
+      #vista-nosotros .about-card, #vista-nosotros .about-care { border-radius: 20px; }
+      #vista-nosotros .about-founder-figure { border-radius: 16px; padding: .5rem; }
+      #vista-nosotros .about-founder-caption { padding: .75rem .25rem .3rem; }
+      #vista-nosotros .about-purpose-grid { grid-template-columns: minmax(0,1fr); }
+      #vista-nosotros .about-purpose-item { padding: 1.15rem; }
+      #vista-nosotros .about-values-grid { gap: .7rem; }
+      #vista-nosotros .about-value { padding: 1rem; }
+      #vista-nosotros .about-value h4 { font-size: 1.05rem; }
+      #vista-nosotros .about-value p { font-size: .81rem; }
+      #vista-nosotros .about-care-gallery img { height: clamp(8rem, 35vw, 13rem); }
+      #vista-nosotros .about-actions { flex-direction: column; }
+      #vista-nosotros .about-action { width: 100%; }
+    }
+    @media (max-width: 360px) {
+      #vista-nosotros .about-values-grid { grid-template-columns: minmax(0,1fr); }
+    }
+
+    /* Full photograph viewer (independent of Firebase, keyboard accessible). */
+    #liya-about-photo-dialog {
+      position: fixed; inset: 0; margin: auto; width: min(94vw, 980px);
+      max-width: 94vw; max-height: 94vh; max-height: 94dvh; overflow: auto;
+      border: 1px solid #d6af5c; border-radius: 18px;
+      padding: clamp(.8rem,2vw,1.25rem); background: #122440; color: #fff;
+      box-shadow: 0 20px 90px #0008; box-sizing: border-box;
+    }
+    #liya-about-photo-dialog::backdrop { background: rgba(5,13,26,.88); backdrop-filter: blur(5px); }
+    #liya-about-photo-dialog .about-dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: .75rem; }
+    #liya-about-photo-dialog h2 { color: #f4d992; font-size: clamp(1rem,2vw,1.35rem); font-weight: 600; margin: 0; }
+    #liya-about-photo-dialog .about-dialog-close { border-radius: 100px; border: 1px solid #d6af5c; padding: .5rem .8rem; color: #f4d992; background: transparent; font-size: .83rem; white-space: nowrap; }
+    #liya-about-photo-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(89vh - 6rem); max-height: calc(89dvh - 6rem); object-fit: contain; object-position: center; margin: 0 auto; border-radius: 10px; }
+    #liya-about-photo-dialog a { display: block; margin-top: .75rem; color: #f4d992; font-size: .8rem; text-align: center; text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) {
+      .vista-pagina { animation: none; }
+      #vista-nosotros .about-action { transition: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#D6AF5C]/30 selection:text-[#17294D]">
@@ -94,10 +327,10 @@
   <!-- =========================================================
        MAIN HEADER
   ========================================================== -->
-  <header style="background-color: #17294D;" class="bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#D6AF5C]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+  <header style="background-color: #17294D;" class="liya-site-header bg-yana-navy text-white sticky top-0 z-40 shadow-xl border-b-2 border-[#D6AF5C]">
+    <div class="liya-header-inner max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
 
-      <button type="button" data-nav="inicio" class="flex items-center gap-4 text-left group">
+      <button type="button" data-nav="inicio" class="liya-header-brand flex items-center gap-4 text-left group">
         <img src="./assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
           class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
         <div>
@@ -111,7 +344,7 @@
       </button>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-2 text-xs sm:text-sm font-medium tracking-wide">
+      <nav class="liya-header-nav hidden lg:flex items-center gap-2 text-xs sm:text-sm font-medium tracking-wide">
         <button type="button" data-nav="inicio" class="nav-link px-4 py-2 rounded-full bg-yana-gold text-yana-navy font-semibold shadow-xs transition">
           Home
         </button>
@@ -127,7 +360,7 @@
       </nav>
 
       <!-- Account Buttons (Desktop) -->
-      <div class="hidden sm:flex items-center gap-3">
+      <div class="liya-header-accounts hidden sm:flex items-center gap-3">
         <button type="button" id="btn-abrir-registro"
           class="text-xs sm:text-sm border border-[#D6AF5C] text-[#D6AF5C] hover:bg-[#D6AF5C] hover:text-[#17294D] px-5 py-2.5 rounded-full font-medium tracking-wide transition">
           Free Trial &amp; Register
@@ -342,12 +575,7 @@
                 Professionals developing workplace communication and presentation fluency.
               </p>
             </div>
-            <div class="bg-[#FAF7F0] p-5 rounded-2xl border border-yana-gold/50 space-y-1.5">
-              <p class="font-bold text-yana-navy">Exam Candidates</p>
-              <p data-es="Candidatos que se preparan para exámenes y certificaciones externas." class="text-slate-600 leading-relaxed">
-                Candidates preparing for external examinations aligned with published criteria.
-              </p>
-            </div>
+
             <div class="bg-[#FAF7F0] p-5 rounded-2xl border border-yana-gold/50 space-y-1.5">
               <p class="font-bold text-yana-navy">Teachers &amp; Institutions</p>
               <p data-es="Docentes y organizaciones educativas que buscan asesoría pedagógica." class="text-slate-600 leading-relaxed">
@@ -404,78 +632,72 @@
          PAGE 2: ABOUT US & FOUNDER TRAJECTORY
     ======================================================== -->
     <section id="vista-nosotros" class="vista-pagina">
-      <div class="bg-yana-navy text-white py-16 px-6 border-b border-yana-gold">
-        <div class="max-w-4xl mx-auto text-center space-y-3">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#D6AF5C] font-semibold">Strategic Identity &amp; Founder</span>
-          <h1 class="text-3xl sm:text-5xl font-semibold">About Us</h1>
-          <p data-es="Formación lingüística personalizada y práctica con rigor pedagógico, honestidad y sensibilidad hacia la vida."
-            class="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Personalized, practical language education grounded in pedagogical rigor, honesty, and care for life.
-          </p>
-        </div>
+      <div class="about-masthead">
+        <h1 data-es="Sobre nosotros">About Us</h1>
+        <p data-es="Formación lingüística personalizada y práctica con rigor pedagógico, honestidad y sensibilidad hacia la vida.">
+          Personalized, practical language education grounded in pedagogical rigor, honesty, and care for life.
+        </p>
       </div>
 
-      <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
+      <div class="about-content">
 
-        <!-- Founder Trajectory Block -->
-        <div class="bg-white rounded-3xl p-8 sm:p-12 border-2 border-[#D6AF5C] shadow-md grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-4 flex flex-col items-center">
-            <div class="w-full max-w-sm rounded-3xl overflow-hidden border-2 border-[#D6AF5C] shadow-lg bg-[#FAF7F0]">
-              <img src="./assets/WhatsApp Image 2026-12-10 at 9.39.08 PM (3).jpeg"
+        <!-- Founder: original portrait, no fixed height and no cropping. -->
+        <div class="about-card about-founder">
+          <figure class="about-founder-figure">
+            <a href="./assets/fundadora-yana.jpeg" class="about-photo-trigger" data-about-photo aria-label="View the founder photograph in full">
+              <img src="./assets/fundadora-yana.jpeg"
                 alt="Founder of LIYA ACCENT METHOD with Yana and Liko"
-                onerror="this.onerror=null;this.src='./assets/fundadora-yana.jpeg';"
-                class="w-full h-80 sm:h-96 object-cover" />
-            </div>
-            <p class="text-[11px] uppercase tracking-widest text-yana-gold font-semibold mt-3 text-center">
-              Founder · B.Ed. &amp; M.Ed. in Educational Innovation &amp; Management
-            </p>
-          </div>
+                width="1376" height="1824" loading="lazy" decoding="async" class="about-portrait" />
+            </a>
+            <figcaption class="about-founder-caption">
+              <div>
+                <strong data-es="Fundadora de LIYA ACCENT METHOD">Founder · LIYA ACCENT METHOD</strong>
+                <p data-es="Licenciatura en Ciencias de la Educación y Maestría en Innovación y Gestión Educativa">B.Ed. &amp; M.Ed. in Educational Innovation &amp; Management</p>
+              </div>
+              <a href="./assets/fundadora-yana.jpeg" class="about-photo-link" data-about-photo data-image-target=".about-portrait" data-es="Ver foto completa" aria-label="View full founder photograph">View full photo ↗</a>
+            </figcaption>
+          </figure>
 
-          <div class="lg:col-span-8 space-y-4">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-yana-gold">
-              The Founder · Professional Journey, Educational Philosophy &amp; Vision
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">
-              Teaching Is More Than a Profession. It Is My Calling.
-            </h2>
+          <div class="about-founder-copy">
+            <div class="about-kicker" data-es="Trayectoria y filosofía educativa de la fundadora">The Founder · Educational Journey</div>
+            <h2 class="about-founder-title" data-es="Enseñar es más que una profesión. Es mi vocación.">Teaching Is More Than a Profession. <span>It Is My Calling.</span></h2>
 
             <p data-es="Nunca he dejado de enseñar porque la educación nunca ha sido solo una profesión para mí: es parte de lo que soy. A lo largo de más de dos décadas en la educación, cada aula, cada clase y cada estudiante han formado parte de mi camino."
-              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              class="about-biography">
               I have never stopped teaching because education has never been just a profession to me—it is part of who I am. Throughout <strong>more than two decades</strong> in education, every classroom, every lesson, and every student has become part of my journey.
             </p>
 
             <p data-es="Mi formación académica incluye la Licenciatura en Ciencias de la Educación y una Maestría en Innovación y Gestión Educativa. Comencé en Ecuador con niños de primer grado, continué en básica y bachillerato, y luego trabajé en una academia bilingüe internacional con adultos y profesionales de distintos países, coordinando áreas de idiomas en modalidad presencial, híbrida y personalizada uno a uno, además de cursos de Cambridge."
-              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              class="about-biography">
               My academic qualifications include a <strong>Bachelor's degree in Educational Sciences (Licenciatura en Ciencias de la Educación)</strong> and a <strong>Master's degree in Educational Innovation and Management (Maestría en Innovación y Gestión Educativa)</strong>. My path began in Ecuador with young learners in first grade, continued through secondary and high school, and expanded in an international bilingual academy with adults and professionals from different countries—including coordinating language departments, teaching face-to-face, hybrid, and one-to-one sessions, and completing Cambridge courses.
             </p>
 
             <p data-es="Ha sido un honor acompañar a directores ejecutivos, gerentes, abogados, escritores, freelancers, docentes, ingenieros y otros profesionales en sus metas de idioma, y ver nacer LIYA ACCENT METHOD tras más de dos años de aplicación y perfeccionamiento con estudiantes de distintos contextos internacionales."
-              class="text-xs sm:text-sm text-slate-700 leading-loose">
+              class="about-biography">
               It has been an honour to support CEOs, managers, lawyers, writers, freelancers, teachers, engineers, and other professionals. <strong>LIYA ACCENT METHOD</strong> was born from that vocation and refined over more than two years across international contexts—developing the ear, strengthening pronunciation, encouraging confident speaking, and preserving grammatical accuracy.
             </p>
 
             <blockquote data-es="Educación con vocación. Innovación con propósito. Una patita que ayuda por un mundo mejor."
-              class="bg-[#FAF7F0] border-l-4 border-[#D6AF5C] rounded-r-2xl p-4 text-xs sm:text-sm italic text-yana-navy leading-relaxed">
+              class="about-quote">
               "Education with vocation. Innovation with purpose. A helping paw for a better world."
             </blockquote>
           </div>
         </div>
 
         <!-- Purpose, Mission & Vision -->
-        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-yana-gold shadow-sm space-y-8">
+        <div class="about-card">
           <div class="space-y-2">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Purpose &amp; Essence</span>
-            <h2 class="text-2xl sm:text-3xl font-semibold text-yana-navy">Why LIYA ACCENT METHOD Exists</h2>
+            <span class="about-kicker">Purpose &amp; Essence</span>
+            <h2 class="about-section-title">Why LIYA ACCENT METHOD Exists</h2>
             <p data-es="Ampliar la capacidad de comunicación de las personas mediante experiencias de aprendizaje rigurosas, prácticas y humanas, sustentadas en la empatía y el respeto por la vida."
-              class="text-sm text-slate-600 leading-loose">
+              class="about-text">
               <strong>Purpose:</strong> To broaden people's ability to communicate through rigorous, practical, and humane learning experiences, grounded in empathy and respect for life.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-            <div class="bg-[#FAF7F0] rounded-2xl overflow-hidden border border-yana-gold/50 flex flex-col">
-              <div class="h-1.5 bg-[#17294D] w-full"></div>
-              <div class="p-7 space-y-3">
+          <div class="about-purpose-grid">
+            <div class="about-purpose-item">
+              <div>
                 <h3 class="text-xl font-semibold text-yana-navy">Mission</h3>
                 <p data-es="Brindar experiencias de aprendizaje de inglés y español que desarrollen escucha, pronunciación, interacción y uso contextual del idioma según los objetivos de cada estudiante."
                   class="text-xs sm:text-sm text-slate-600 leading-loose">
@@ -484,9 +706,8 @@
               </div>
             </div>
 
-            <div class="bg-[#FAF7F0] rounded-2xl overflow-hidden border border-yana-gold/50 flex flex-col">
-              <div class="h-1.5 bg-[#D6AF5C] w-full"></div>
-              <div class="p-7 space-y-3">
+            <div class="about-purpose-item">
+              <div>
                 <h3 class="text-xl font-semibold text-yana-navy">Vision</h3>
                 <p data-es="Consolidar la academia como una institución en línea reconocida por su calidad pedagógica, su propio marco de entrenamiento auditivo y fonético, y una cultura institucional responsable."
                   class="text-xs sm:text-sm text-slate-600 leading-loose">
@@ -498,26 +719,28 @@
         </div>
 
         <!-- Core Values -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+        <div>
+          <h2 class="about-section-title" data-es="Nuestros valores">Our Values</h2>
+          <div class="about-values-grid">
+          <div class="about-value">
             <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Pedagogical Rigor</h4>
             <p data-es="Preparación, criterio académico y práctica enfocada en evidencia." class="text-xs text-slate-600 leading-relaxed">
               Thorough preparation, academic judgment, and evidence-linked practice.
             </p>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+          <div class="about-value">
             <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Respect &amp; Empathy</h4>
             <p data-es="Trato digno, escucha activa e inclusión para distintos contextos y edades." class="text-xs text-slate-600 leading-relaxed">
               Dignified treatment, active listening, and inclusive support across contexts and ages.
             </p>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+          <div class="about-value">
             <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Discipline &amp; Consistency</h4>
             <p data-es="Constancia, responsabilidad y seguimiento continuo del proceso." class="text-xs text-slate-600 leading-relaxed">
               Consistency, responsibility, and steady engagement with learning agreements.
             </p>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-yana-gold space-y-2">
+          <div class="about-value">
             <h4 class="font-serif-editorial font-semibold text-lg text-yana-navy">Integrity &amp; Sustainability</h4>
             <p data-es="Honestidad, transparencia y crecimiento sostenible de la institución." class="text-xs text-slate-600 leading-relaxed">
               Honesty, transparency, and sustainable institutional oversight.
@@ -525,9 +748,11 @@
           </div>
         </div>
 
+        </div>
+
         <!-- Initial Diagnosis & Session Architecture -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-6 bg-white rounded-3xl p-8 border border-yana-gold shadow-sm space-y-4">
+        <div class="about-learning-grid">
+          <div class="about-card space-y-4">
             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Assessment &amp; Pathway</span>
             <h3 class="text-2xl font-semibold text-yana-navy">Initial Diagnosis &amp; Individual Plan</h3>
             <p data-es="La evaluación diagnóstica orienta la ruta de aprendizaje y permite ubicar al estudiante en su nivel interno sin presentarse como certificación oficial."
@@ -548,7 +773,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-6 bg-white rounded-3xl p-8 border border-yana-gold shadow-sm space-y-4">
+          <div class="about-card space-y-4">
             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-yana-gold">Quality Standard</span>
             <h3 class="text-2xl font-semibold text-yana-navy">Session Architecture &amp; Feedback</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -585,9 +810,9 @@
         </div>
 
         <!-- Liya, Liko & YANA CARE -->
-        <div class="bg-yana-navy text-white rounded-3xl p-8 sm:p-12 border border-[#D6AF5C] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6AF5C]">Yana, Liko &amp; A Purpose Beyond Education</span>
+        <div class="about-care">
+          <div class="about-care-copy">
+            <span class="about-kicker">Yana, Liko &amp; A Purpose Beyond Education</span>
             <h3 class="text-2xl sm:text-3xl font-semibold">Compassion in Action &amp; Pet-Friendly Culture</h3>
             <p data-es="Yana y Liko son mis queridos compañeros y la inspiración detrás del espíritu compasivo de LIYA. Me recuerdan que algunas de las relaciones más significativas no dependen de las palabras."
               class="text-sm text-slate-200 font-light leading-loose">
@@ -598,12 +823,25 @@
               LIYA embraces a <strong>pet-friendly</strong> philosophy and a commitment to supporting animals who cannot speak for themselves—including dogs, cats, and other vulnerable creatures—directing part of the academy's growth toward animal-welfare initiatives.
             </p>
           </div>
-          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-            <img src="./assets/yana-liko-cancha.jpeg" alt="Yana and Liko outdoors"
-              class="w-full h-48 object-cover rounded-2xl border border-[#D6AF5C]" />
-            <img src="./assets/yana-liko-casa.jpeg" alt="Yana and Liko at home"
-              class="w-full h-48 object-cover rounded-2xl border border-[#D6AF5C]" />
+          <div class="about-care-gallery">
+            <figure>
+              <a href="./assets/yana-liko-cancha.jpeg" class="about-photo-trigger" data-about-photo aria-label="View the complete photo of Yana and Liko outdoors">
+                <img src="./assets/yana-liko-cancha.jpeg" alt="Yana and Liko outdoors" width="1600" height="1200" loading="lazy" decoding="async" />
+              </a>
+              <figcaption data-es="Yana y Liko al aire libre">Yana &amp; Liko outdoors</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/yana-liko-casa.jpeg" class="about-photo-trigger" data-about-photo aria-label="View the complete photo of Yana and Liko at home">
+                <img src="./assets/yana-liko-casa.jpeg" alt="Yana and Liko at home" width="1080" height="1296" loading="lazy" decoding="async" />
+              </a>
+              <figcaption data-es="Yana y Liko en casa">Yana &amp; Liko at home</figcaption>
+            </figure>
           </div>
+        </div>
+
+        <div class="about-actions">
+          <button type="button" data-nav="cursos" class="about-action" data-es="Explorar nuestros programas">Explore Our Programs</button>
+          <button type="button" class="about-action secondary abrir-registro-link" data-es="Reservar una evaluación gratuita">Book a Free Assessment</button>
         </div>
 
       </div>
@@ -794,33 +1032,9 @@
               </button>
             </div>
 
-            <div class="bg-white rounded-3xl border border-yana-gold p-7 flex flex-col justify-between space-y-5 shadow-xs">
-              <div class="space-y-2">
-                <h3 class="text-xl font-semibold text-yana-navy">Exam Preparation &amp; Certification Readiness</h3>
-                <p data-es="Preparación estructurada para exámenes externos, adaptada a tu evaluación diagnóstica y objetivos específicos. LIYA ACCENT METHOD no emite certificados oficiales."
-                  class="text-xs text-slate-600 leading-relaxed">
-                  Structured preparation for external examinations, tailored to your diagnostic assessment and specific learning objectives. LIYA ACCENT METHOD does not issue official certificates.
-                </p>
-              </div>
-              <button type="button" data-curso="Exam Preparation & Certification Readiness"
-                class="btn-inscribir-curso self-start bg-yana-navy text-white hover:bg-[#203868] px-5 py-2.5 rounded-full text-xs font-semibold transition">
-                Book a Free Trial →
-              </button>
-            </div>
 
-            <div class="bg-white rounded-3xl border border-yana-gold p-7 flex flex-col justify-between space-y-5 shadow-xs">
-              <div class="space-y-2">
-                <h3 class="text-xl font-semibold text-yana-navy">Teacher &amp; Institutional Development</h3>
-                <p data-es="Orientación pedagógica y apoyo en diseño instruccional para docentes, colegios e instituciones educativas."
-                  class="text-xs text-slate-600 leading-relaxed">
-                  Pedagogical guidance and instructional design support for teachers, schools, and educational institutions.
-                </p>
-              </div>
-              <button type="button" data-curso="Teacher & Institutional Development"
-                class="btn-inscribir-curso self-start bg-yana-navy text-white hover:bg-[#203868] px-5 py-2.5 rounded-full text-xs font-semibold transition">
-                Book a Free Trial →
-              </button>
-            </div>
+
+
 
             <div class="bg-white rounded-3xl border border-yana-gold p-7 flex flex-col justify-between space-y-5 shadow-xs">
               <div class="space-y-2">
@@ -841,6 +1055,16 @@
         <!-- =======================================================
              3. PAQUETES INSTITUCIONALES & 4. LIYA PURPOSE
         ======================================================== -->
+<div id="paquetes-liya" class="bg-white rounded-3xl border-2 border-yana-gold p-7 sm:p-10 shadow-md space-y-8">
+<h2 class="text-3xl font-semibold text-yana-navy" data-es="Planes y precios mensuales">Training Packages &amp; Monthly Pricing</h2>
+<div class="space-y-4"><h3 class="text-xl font-semibold text-yana-navy" data-es="Entrenamiento personalizado en inglés y español">Personalized English &amp; Spanish Training</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Core Training</h4><p class="text-3xl font-bold text-yana-navy">$65 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">30 min / session · clase</p><button type="button" data-curso="LIYA Core Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Extended Training</h4><p class="text-3xl font-bold text-yana-navy">$85 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">45 min / session · clase</p><button type="button" data-curso="LIYA Extended Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Intensive Training</h4><p class="text-3xl font-bold text-yana-navy">$105 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">60 min / session · clase</p><button type="button" data-curso="LIYA Intensive Training" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article></div></div>
+<div class="space-y-4"><h3 class="text-xl font-semibold text-yana-navy" data-es="Inglés para negocios y comunicación profesional">Business English Training</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Core</h4><p class="text-3xl font-bold text-yana-navy">$120 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">30 min / session · clase</p><button type="button" data-curso="LIYA Business Core" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Extended</h4><p class="text-3xl font-bold text-yana-navy">$170 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">45 min / session · clase</p><button type="button" data-curso="LIYA Business Extended" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article>
+<article class="bg-[#FAF7F0] rounded-3xl border border-yana-gold p-6 space-y-4 flex flex-col"><h4 class="text-lg font-semibold text-yana-navy">LIYA Business Intensive</h4><p class="text-3xl font-bold text-yana-navy">$220 <span class="text-sm font-normal">USD / month · mes</span></p><p class="text-sm text-slate-700">60 min / session · clase</p><button type="button" data-curso="LIYA Business Intensive" class="btn-inscribir-curso mt-auto self-start bg-yana-navy text-yana-gold px-5 py-2.5 rounded-full text-sm font-semibold">Request plan / Solicitar plan →</button></article></div></div>
+<p class="text-sm text-slate-700" data-es="Solicita un plan. La academia confirmará el horario, cuota de sesiones y condiciones después de la evaluación.">Request a plan. The academy will confirm your schedule, session allocation and conditions after assessment.</p>
+</div>
         <div id="seccion-institucional-publica" class="bg-white rounded-3xl border-2 border-[#D6AF5C] p-7 sm:p-10 shadow-md space-y-8">
           <div class="space-y-2 max-w-3xl">
             <span class="text-[10px] font-bold uppercase tracking-widest bg-yana-navy text-yana-gold px-3 py-1 rounded-full">
@@ -851,9 +1075,9 @@
                 Institutional Packages for Schools &amp; Institutions
               </span>
             </h2>
-            <p data-es="Para ambos paquetes institucionales: no publicar precios en la plataforma. Incorporar el botón “Solicitar información” para que la institución pueda explicar sus necesidades y recibir una propuesta."
+            <p data-es="Solicita información para recibir una propuesta personalizada según las necesidades de tu institución."
               class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              For both institutional packages, prices are not published on the platform. Use <strong>“Solicitar información”</strong> so the institution can explain its needs and receive a tailored proposal.
+              Request information to receive a tailored proposal based on your institution’s needs.
             </p>
           </div>
 
@@ -1096,8 +1320,12 @@
                 <option value="Personalized English or Spanish Training">Personalized English or Spanish Training</option>
                 <option value="Accent Method - Listening & Pronunciation">Accent Method™ – Listening &amp; Pronunciation</option>
                 <option value="English for Professional Communication">English for Professional Communication</option>
-                <option value="Exam Preparation & Certification Readiness">Exam Preparation &amp; Certification Readiness</option>
-                <option value="Teacher & Institutional Development">Teacher &amp; Institutional Development</option>
+                <option value="LIYA Core Training">LIYA Core Training</option>
+                <option value="LIYA Extended Training">LIYA Extended Training</option>
+                <option value="LIYA Intensive Training">LIYA Intensive Training</option>
+                <option value="LIYA Business Core">LIYA Business Core</option>
+                <option value="LIYA Business Extended">LIYA Business Extended</option>
+                <option value="LIYA Business Intensive">LIYA Business Intensive</option>
                 <option value="LIYA Institutional Excellence Program">LIYA Institutional Excellence Program</option>
                 <option value="LIYA Teacher Replacement Service">LIYA Teacher Replacement Service</option>
                 <option value="LIYA Educator Selection & Recruitment">LIYA Educator Selection &amp; Recruitment</option>
@@ -1216,34 +1444,41 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-yana-navy mb-1">Institution / Company Name *</label>
-            <input id="inst-colegio" type="text" required placeholder="e.g., Colegio Internacional / Empresa..."
+            <input id="inst-colegio" maxlength="200" type="text" required placeholder="e.g., Colegio Internacional / Empresa..."
               class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
           </div>
           <div>
             <label class="block font-semibold text-yana-navy mb-1">City / Location *</label>
-            <input id="inst-ciudad" type="text" required placeholder="e.g., Quito"
+            <input id="inst-ciudad" maxlength="120" type="text" required placeholder="e.g., Quito"
               class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-yana-navy mb-1">Contact Person &amp; Role *</label>
-            <input id="inst-contacto" type="text" required placeholder="Name / Academic or HR Manager"
+            <input id="inst-contacto" maxlength="180" type="text" required placeholder="Name / Academic or HR Manager"
               class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
           </div>
           <div>
             <label class="block font-semibold text-yana-navy mb-1">Email or Phone / WhatsApp *</label>
-            <input id="inst-canal" type="text" required placeholder="contact@organization.com / +593..."
+            <input id="inst-canal" maxlength="200" type="text" required placeholder="contact@organization.com / +593..."
               class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:border-[#D6AF5C] focus:outline-none" />
           </div>
         </div>
         <div>
           <label class="block font-semibold text-yana-navy mb-1">Needs, Modality &amp; Notes *</label>
-          <textarea id="inst-necesidades" rows="3" required
+          <textarea id="inst-necesidades" maxlength="4000" rows="3" required
             placeholder="Specify teacher profile/requirements, individual or group corporate training, participant count, coverage period, or notes..."
             class="w-full bg-white border border-slate-300 rounded-xl p-3 focus:border-[#D6AF5C] focus:outline-none"></textarea>
         </div>
 
+        <fieldset id="inst-recruitment" class="space-y-3 border rounded-xl p-3" hidden disabled>
+          <legend class="font-semibold">Teacher recruitment / Selección docente</legend>
+          <label class="block">Vacancies / Vacantes <input id="inst-vacantes" type="number" min="1" max="1000" value="1" required class="w-full bg-white border rounded-xl p-2.5"></label>
+          <label class="block">Desired teacher profile / Perfil requerido <textarea id="inst-perfil" maxlength="3000" required class="w-full bg-white border rounded-xl p-2.5" rows="3"></textarea></label>
+          <label class="block">Modality / Modalidad <select id="inst-modalidad" class="w-full bg-white border rounded-xl p-2.5"><option>Presencial</option><option>Virtual</option><option>Híbrida</option><option>Por definir</option></select></label>
+          <label class="block">Target hiring date (optional) / Fecha prevista <input id="inst-fecha" type="date" class="w-full bg-white border rounded-xl p-2.5"></label>
+        </fieldset>
         <button id="btn-submit-institucional" type="submit"
           class="w-full bg-yana-navy hover:bg-[#203868] text-yana-gold font-semibold py-3 rounded-full text-xs sm:text-sm shadow-md transition">
           Enviar solicitud de información →
@@ -1426,9 +1661,9 @@
       <div class="overflow-y-auto pr-2 space-y-4 text-xs text-slate-600 leading-loose">
         <div>
           <h3 class="font-serif-editorial font-semibold text-sm text-yana-navy">1. Educational Framework &amp; Transparency</h3>
-          <p data-es="Accent Method™ es un marco formativo propio (no un tratamiento clínico ni un método con validación científica independiente). La academia ofrece preparación para exámenes externos y no emite certificados oficiales."
+          <p data-es="Accent Method™ es un marco formativo propio (no un tratamiento clínico ni un método con validación científica independiente). La academia no emite certificados oficiales."
             class="text-slate-600">
-            Accent Method™ is an educational training framework—not a clinical treatment or independently scientifically validated method. The academy prepares candidates for external examinations and does not issue official certificates.
+            Accent Method™ is an educational training framework—not a clinical treatment or independently scientifically validated method. The academy does not issue official certificates.
           </p>
         </div>
         <div>
@@ -1528,6 +1763,47 @@
   </div>
 
 
+  <!-- About photo viewer: original image, full aspect ratio. -->
+  <dialog id="liya-about-photo-dialog" aria-labelledby="liya-about-photo-title">
+    <div class="about-dialog-bar">
+      <h2 id="liya-about-photo-title">LIYA · Full photograph</h2>
+      <button type="button" class="about-dialog-close" id="liya-about-photo-close">Close / Cerrar ✕</button>
+    </div>
+    <img id="liya-about-photo-image" alt="" />
+    <a id="liya-about-photo-original" target="_blank" rel="noopener noreferrer">Open original / Abrir original ↗</a>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById("liya-about-photo-dialog");
+      const photo = document.getElementById("liya-about-photo-image");
+      const original = document.getElementById("liya-about-photo-original");
+      const title = document.getElementById("liya-about-photo-title");
+      const close = document.getElementById("liya-about-photo-close");
+      let trigger = null;
+      document.querySelectorAll("#vista-nosotros [data-about-photo]").forEach(link => {
+        link.addEventListener("click", event => {
+          if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const image = link.querySelector("img") || document.querySelector(link.dataset.imageTarget || ".about-portrait");
+          const source = image?.currentSrc || link.href;
+          trigger = link; photo.src = source; photo.alt = image?.alt || "LIYA photograph";
+          title.textContent = photo.alt; original.href = source;
+          dialog.showModal(); close.focus();
+        });
+      });
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        photo.removeAttribute("src");
+        trigger?.focus(); trigger = null;
+      });
+    })();
+  </script>
+
   <!-- =========================================================
        SCRIPTS
   ========================================================== -->
@@ -1624,6 +1900,8 @@
     document.querySelectorAll("[data-solicitar-inst]").forEach((btn) => {
       btn.addEventListener("click", () => {
         inpInstPaquete.value = btn.dataset.solicitarInst;
+        const recruit=inpInstPaquete.value==="LIYA Educator Selection & Recruitment";
+        document.getElementById("inst-recruitment").hidden=!recruit;document.getElementById("inst-recruitment").disabled=!recruit;
         msgInst.textContent = "";
         modalInst.classList.remove("hidden");
         modalInst.classList.add("flex");
@@ -1649,11 +1927,8 @@
           contacto: document.getElementById("inst-contacto").value.trim(),
           canalContacto: document.getElementById("inst-canal").value.trim(),
           necesidades: document.getElementById("inst-necesidades").value.trim(),
-          liyaPurpose: {
-            becaEstudianteMeses: 3,
-            visitasRuralesFiscales: 2,
-            estadoApadrinamiento: "pendiente_asignacion"
-          },
+          ...(paqueteSeleccionado==="LIYA Institutional Excellence Program"?{liyaPurpose:{becaEstudianteMeses:3,visitasRuralesFiscales:2,estadoApadrinamiento:"pendiente_asignacion"}}:{}),
+          ...(paqueteSeleccionado==="LIYA Educator Selection & Recruitment"?{reclutamiento:{vacantes:Number(document.getElementById("inst-vacantes").value),perfil:document.getElementById("inst-perfil").value.trim(),modalidad:document.getElementById("inst-modalidad").value,fechaObjetivo:document.getElementById("inst-fecha").value}}:{}),
           estado: "nueva",
           creadoEn: serverTimestamp()
         });
@@ -1820,7 +2095,7 @@
       },
       courses: {
         pregunta: "📚 Courses & Personalized Training",
-        respuesta: "We offer tailored <strong>English and Spanish</strong> training, Accent Method™ listening &amp; pronunciation, professional communication, exam readiness, and institutional/corporate solutions."
+        respuesta: "We offer tailored <strong>English and Spanish</strong> training, Accent Method™ listening &amp; pronunciation, professional communication, and institutional/corporate solutions."
       },
       scheduling: {
         pregunta: "🗓️ Flexible Scheduling",
