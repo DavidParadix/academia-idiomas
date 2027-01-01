@@ -261,7 +261,7 @@
         </span>
         <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
           Faculty Tickets: <strong id="count-tickets-prof">—</strong>
-        </span>
+        </span><button type="button" data-tab="contactos" class="rounded-full border border-yana-gold px-3 py-2 text-xs font-semibold text-yana-gold">✉ Web Enquiries: <strong id="count-web-nuevos">—</strong></button>
         <a href="../index.html"
           class="text-xs border border-[#D6AF5C]/70 hover:border-[#D6AF5C] hover:bg-white/10 text-white px-3.5 py-2 rounded-full font-medium transition">
           View Website
@@ -353,6 +353,7 @@
           <span class="nav-label">Billing Validation</span>
         </button>
 
+        <button type="button" data-tab="actividades" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Activities">▤ Activities &amp; Class Control / Actividades</button>
         <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Contactos">
           <span>📩</span>
           <span class="nav-label">Web Enquiries</span>
@@ -1540,6 +1541,14 @@
       <!-- =======================================================
            7. VIEW: WEB ENQUIRIES
       ======================================================== -->
+      <section id="vista-actividades" class="admin-vista space-y-6">
+      <div class="bg-white border border-yana-gold rounded-3xl p-6 space-y-4"><h2 class="text-xl font-semibold text-yana-navy">Class completion review / Validación de clases</h2><div id="liya-cierres-admin" class="grid gap-3 lg:grid-cols-2"></div></div>
+      <div class="bg-white border border-yana-gold rounded-3xl p-6 space-y-4"><h2 class="text-xl font-semibold text-yana-navy">Student status &amp; birthdays / Estados y cumpleaños</h2><div id="liya-social-admin" class="grid gap-3 lg:grid-cols-2"></div></div>
+      <div class="bg-white border border-yana-gold rounded-3xl p-6 space-y-4"><h2 class="text-xl font-semibold text-yana-navy">Registered activities / Actividades registradas</h2><p class="text-sm">Latest stored records from existing collections / Registros guardados; no rastrea navegación ni acciones no almacenadas.</p>
+      <button id="actividad-cargar" class="bg-yana-navy text-yana-gold px-4 py-2 rounded-full font-semibold">Load / Refresh · Cargar / Actualizar</button><p id="actividad-info" role="status"></p>
+      <div class="grid gap-2 md:grid-cols-3"><input id="actividad-buscar" placeholder="Search / Buscar nombre o actividad" class="border rounded-xl p-3"><select id="actividad-rol" class="border rounded-xl p-3"><option value="">All roles / Todos</option><option value="profesor">Teacher / Docente</option><option value="estudiante">Student / Estudiante</option></select><select id="actividad-tipo" class="border rounded-xl p-3"></select><label>From / Desde<input id="actividad-desde" type="date" class="block border rounded-xl p-2"></label><label>To / Hasta<input id="actividad-hasta" type="date" class="block border rounded-xl p-2"></label></div>
+      <div id="actividad-lista" class="grid gap-2 lg:grid-cols-2"></div><div class="flex items-center gap-4"><button id="actividad-prev" class="underline">← Previous / Anterior</button><span id="actividad-pagina"></span><button id="actividad-next" class="underline">Next / Siguiente →</button></div></div>
+      </section>
       <section id="vista-contactos" class="admin-vista space-y-6">
         <div class="bg-white rounded-3xl border border-yana-gold shadow-sm p-7">
           <span class="text-[10px] font-semibold uppercase tracking-widest bg-[#efe2c4] text-yana-navy px-3 py-1 rounded-full">
@@ -1590,6 +1599,8 @@
   </dialog>
 
   <script type="module">
+    import { activarAdmin } from "../js/liya-admin.js";
+    import { esc as escNuevo, link as linkNuevo } from "../js/liya-ui.js";
     import { NIVELES_LIYA, seleccionarNivel, urlMeetValida, enlaceClase, fechaInputLocal, claseCerrada } from "../js/liya-academico.js";
     import { protegerPanel, cerrarSesion } from "../js/auth.js";
     import { observarPanel as onSnapshot, observarOrdenado, consultaPanel as query, datosListos, marcaTiempo } from "../js/panel-runtime.js?v=20261231.2";
@@ -1811,6 +1822,7 @@
     });
 
     const mapaUsuarios = {};
+    const refreshAdminExtras=activarAdmin(()=>mapaUsuarios);
     const mapaClases = {};
     let listaUsuariosCache = [];
     let planesCatalogoCache = [];
@@ -2278,6 +2290,8 @@
       poblarSelectDocentesUsuario();
       sincronizarSelectoresInstitucionales();
       renderizarSolicitudesCambioDocente();
+      if(typeof ultimoTickets!=="undefined"&&ultimoTickets)renderTickets(ultimoTickets);
+      refreshAdminExtras();
       renderListaUsuarios();
       renderizarDisponibilidadDocentesAdmin();
       if (document.getElementById("liya-asignacion").open) poblarAsignacionClase();
@@ -3160,10 +3174,12 @@
       });
     });
 
-    observarOrdenado(collection(db, "solicitudes_admin"), "creadoEn", (snap) => {
+    let ultimoTickets=null;
+    function renderTickets(snap){
+      if(!snap)return;ultimoTickets=snap;
       const cont = document.getElementById("lista-tickets-admin");
       const countEl = document.getElementById("count-tickets-prof");
-      if (countEl) countEl.textContent = String(snap.size);
+      if (countEl) countEl.textContent = String(snap.docs.filter(d=>!["Resolved","Rejected"].includes(d.data().estado)).length);
       if (!cont) return;
       cont.innerHTML = "";
       if (snap.empty) {
@@ -3177,13 +3193,13 @@
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="font-bold text-yana-navy text-sm">${t.tipo} ${t.estudianteNombre ? `· Student: ${t.estudianteNombre}` : ""}</p>
-              <p class="text-[11px] text-slate-600">Teacher: <strong>${t.profesorEmail || t.profesorId}</strong></p>
+              <p class="font-bold text-yana-navy text-sm">${escNuevo(t.tipo)} · Student / Estudiante: ${escNuevo(mapaUsuarios[t.estudianteId]?.nombre || t.estudianteNombre || t.estudianteId || "—")}</p>
+              <p class="text-[11px] text-slate-600">Teacher: <strong>${escNuevo(mapaUsuarios[t.profesorId]?.nombre || t.profesorEmail || t.profesorId)}</strong></p>
             </div>
-            <span class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">${t.estado || "In progress"}</span>
+            <span class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">${escNuevo(t.estado || "In progress")}</span>
           </div>
-          <p class="text-slate-700">${t.mensaje}</p>
-          ${t.evidenciaUrl ? `<a href="${t.evidenciaUrl}" target="_blank" rel="noopener" class="inline-block text-yana-navy underline font-semibold">Open evidence →</a>` : ""}
+          <p class="text-slate-700">${escNuevo(t.mensaje)}</p>
+          ${linkNuevo(t.evidenciaUrl,"Open evidence / Abrir evidencia")}
           <div class="flex flex-wrap gap-2 pt-1">
             <button data-estado="Resolved" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1 rounded-full font-semibold">Mark Resolved</button>
             <button data-estado="In progress" class="bg-yana-gold hover:bg-[#c9a047] text-yana-navy px-3.5 py-1 rounded-full font-semibold">In Progress</button>
@@ -3197,7 +3213,8 @@
         });
         cont.appendChild(card);
       });
-    });
+    }
+    observarOrdenado(collection(db,"solicitudes_admin"),"creadoEn",renderTickets);
 
     // =========================================================
     // 3. SCHEDULES MANAGEMENT
@@ -3730,6 +3747,7 @@
     observarOrdenado(collection(db, "contactos"), "creadoEn", (snap) => {
       const cont = document.getElementById("lista-contactos");
       cont.innerHTML = "";
+      const n=snap.docs.filter(d=>d.data().leido!==true).length;const badge=document.getElementById("count-web-nuevos");badge.textContent=n;badge.parentElement.classList.toggle("bg-rose-800",n>0);
       if (snap.empty) {
         cont.innerHTML = `<p class="text-slate-500">No messages received yet.</p>`;
         return;
@@ -3740,11 +3758,12 @@
         div.className = "border border-yana-gold/50 bg-[#FAF7F0] rounded-2xl p-4 space-y-1";
         div.innerHTML = `
           <div class="flex flex-wrap justify-between gap-2">
-            <p class="font-bold text-yana-navy text-sm">${c.nombre} <span class="text-xs font-normal text-slate-600">(${c.email} · ${c.telefono})</span></p>
-            <span class="px-2.5 py-0.5 rounded-full bg-[#efe2c4] text-yana-navy font-semibold">${c.interes}</span>
+            <p class="font-bold text-yana-navy text-sm">${escNuevo(c.nombre)} <span class="text-xs font-normal text-slate-600">(${escNuevo(c.email)} · ${escNuevo(c.telefono)})</span></p>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#efe2c4] text-yana-navy font-semibold">${escNuevo(c.interes)}</span>
           </div>
-          <p class="text-slate-700 pt-1">${c.mensaje}</p>
+          <p class="text-slate-700 pt-1 whitespace-pre-wrap">${escNuevo(c.mensaje)}</p><p>${escNuevo(c.leido?"Read / Leído":"New / Nuevo")}</p>${!c.leido?'<button data-read class="bg-yana-navy text-yana-gold rounded-full px-3 py-1">Mark read / Marcar leído</button>':""}
         `;
+        div.querySelector("[data-read]")?.addEventListener("click",async()=>{try{await updateDoc(doc(db,"contactos",docSnap.id),{leido:true,leidoEn:serverTimestamp(),leidoPor:auth.currentUser.uid});}catch(err){alert(err.message);}});
         cont.appendChild(div);
       });
     });
