@@ -26,7 +26,7 @@
     "command": "node scripts/build-cloudflare.mjs"
   },
   "vars": {
-    "APP_ORIGIN": "https://liyaaccentmethod.com",
+    "APP_ORIGIN": "https://liya-acent-method.yanaaccentmethod.workers.dev",
     "FIREBASE_PROJECT_ID": "academia-ingles-63f5a"
   }
 }
