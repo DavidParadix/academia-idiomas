@@ -29,4 +29,11 @@
     "APP_ORIGIN": "https://liya-acent-method.yanaaccentmethod.workers.dev",
     "FIREBASE_PROJECT_ID": "academia-ingles-63f5a"
   }
+  "d1_databases": [
+  {
+    "binding": "LIYA_AI_DB",
+    "database_name": "liya-ia-credenciales",
+    "database_id": "1aa268bd-c623-4898-8c56-217dbac19d04"
+  }
+]
 }
