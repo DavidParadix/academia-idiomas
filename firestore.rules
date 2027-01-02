@@ -525,6 +525,26 @@ service cloud.firestore {
       allow read, create, update, delete: if tieneRol('admin');
     }
 
+    // SEO public homepage: this one document is public by design; no list or other public writes.
+    match /seo_publico/home {
+      allow get: if true;
+      allow create, update: if tieneRol('admin') && seoPublicoValido(request.resource.data);
+    }
+    function seoPublicoValido(d) {
+      return d.keys().hasAll(['title','description','focusPhrase','socialTitle','socialDescription','imagePath','googleVerification','indexable','actualizadoEn']) &&
+        d.keys().hasOnly(['title','description','focusPhrase','socialTitle','socialDescription','imagePath','googleVerification','indexable','actualizadoEn']) &&
+        d.title is string && d.title.size() > 0 && d.title.size() <= 120 &&
+        d.description is string && d.description.size() > 0 && d.description.size() <= 320 &&
+        d.focusPhrase is string && d.focusPhrase.size() <= 100 &&
+        d.socialTitle is string && d.socialTitle.size() <= 120 &&
+        d.socialDescription is string && d.socialDescription.size() <= 320 &&
+        d.imagePath is string && d.imagePath.size() <= 300 &&
+        d.imagePath.matches('^/assets/[A-Za-z0-9_/%.-]+[.]([jJ][pP][eE]?[gG]|[pP][nN][gG]|[wW][eE][bB][pP]|[gG][iI][fF]|[aA][vV][iI][fF])$') &&
+        !d.imagePath.matches('.*[.][.].*') && !d.imagePath.matches('.*%([2][eEfF]|[5][cC]|00).*') &&
+        d.googleVerification is string && (d.googleVerification == '' || d.googleVerification.matches('^[A-Za-z0-9_-]{1,200}$')) &&
+        d.indexable is bool && d.actualizadoEn == request.time;
+    }
+
     // Configuración global activada por el administrador
     // (ej: mostrarPromedio, habilitarCertificado, habilitarQuizzesDeberes)
     match /configuracion_academia/{docId} {
