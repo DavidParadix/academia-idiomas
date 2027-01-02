@@ -7,7 +7,19 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/.netlify/*", "/cloudflare/*", "/panel/estudiante", "/panel/estudiante.html"],
+    "run_worker_first": [
+  "/api/*",
+  "/.netlify/*",
+  "/cloudflare/*",
+  "/panel/estudiante",
+  "/panel/estudiante.html",
+  "/",
+  "/index.html",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/panel/*",
+  "/panel"
+],
     "html_handling": "auto-trailing-slash"
   },
   "build": {
