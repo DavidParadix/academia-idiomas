@@ -3,7 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LIYA ACCENT METHOD | Train Your Ear · Speak Like a Native</title>
+  <!-- LIYA_SEO_START -->
+  <title>LIYA Accent Method | Online English &amp; Spanish Academy</title>
+  <meta name="description" content="Personalized online English and Spanish training with LIYA Accent Method. Improve listening, pronunciation and communication. Request a free diagnostic assessment." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://liya-acent-method.yanaaccentmethod.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LIYA ACCENT METHOD ACADEMY" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="LIYA Accent Method | Online English &amp; Spanish Academy" />
+  <meta property="og:description" content="Personalized online English and Spanish training with LIYA Accent Method. Improve listening, pronunciation and communication. Request a free diagnostic assessment." />
+  <meta property="og:url" content="https://liya-acent-method.yanaaccentmethod.workers.dev/" />
+  <meta property="og:image" content="https://liya-acent-method.yanaaccentmethod.workers.dev/assets/logo-yana-escudo.jpeg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LIYA Accent Method | Online English &amp; Spanish Academy" />
+  <meta name="twitter:description" content="Personalized online English and Spanish training with LIYA Accent Method. Improve listening, pronunciation and communication. Request a free diagnostic assessment." />
+  <meta name="twitter:image" content="https://liya-acent-method.yanaaccentmethod.workers.dev/assets/logo-yana-escudo.jpeg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"LIYA ACCENT METHOD ACADEMY","url":"https://liya-acent-method.yanaaccentmethod.workers.dev/","logo":"https://liya-acent-method.yanaaccentmethod.workers.dev/assets/logo-yana-escudo.jpeg","description":"Personalized online English and Spanish training with LIYA Accent Method. Improve listening, pronunciation and communication. Request a free diagnostic assessment."}</script>
+  <!-- LIYA_SEO_END -->
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/liya-favicon.png" />
+  <link rel="shortcut icon" href="/assets/liya-favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/liya-apple-touch-icon.png" />
+  <meta name="theme-color" content="#17294D" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,6 +102,8 @@
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
 
     /* LIYA public website — editorial polish, preserving the existing brand. */
+    .liya-site-header .liya-header-brand img { width: 108px; height: 108px; object-fit: contain; }
+    .liya-site-header .liya-header-brand { gap: .9rem; }
     .liya-site-header .liya-header-brand { min-width: 0; }
     .liya-site-header .liya-header-brand > div { min-width: 0; }
     .liya-site-header .liya-header-accounts { flex-shrink: 0; }
@@ -89,18 +112,22 @@
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 3px solid #b08737; outline-offset: 3px;
     }
-    @media (min-width: 1024px) and (max-width: 1259px) {
+    @media (min-width: 1024px) and (max-width: 1299px) {
       .liya-site-header .liya-header-nav { display: none; }
       .liya-site-header #btn-mobile-menu { display: block; }
       .liya-site-header #mobile-menu-panel:not(.hidden) { display: block; }
     }
-    @media (min-width: 640px) and (max-width: 819px) {
+    @media (max-width: 1023px) {
       .liya-site-header .liya-header-accounts { display: none; }
+      .liya-site-header .liya-header-brand img { width: 92px; height: 92px; }
+    }
+    @media (min-width: 1024px) and (max-width: 1299px) {
+      .liya-site-header .liya-header-brand img { width: 100px; height: 100px; }
     }
     @media (max-width: 639px) {
       .liya-site-header .liya-header-inner { gap: .65rem; padding: .7rem .85rem; }
       .liya-site-header .liya-header-brand { gap: .65rem; }
-      .liya-site-header .liya-header-brand img { width: 3.1rem; height: 3.1rem; }
+      .liya-site-header .liya-header-brand img { width: clamp(68px,20vw,84px); height: clamp(68px,20vw,84px); }
       .liya-site-header .liya-header-brand > div > span:first-child { font-size: .85rem; letter-spacing: .04em; }
       .liya-site-header .liya-header-brand > div > span:last-child { font-size: .58rem; letter-spacing: .045em; line-height: 1.45; }
       .liya-site-header #btn-mobile-menu { padding: .5rem; }
@@ -343,7 +370,7 @@
     #vista-contacto .contact-topic .contact-topic-action { display: block; color: #795923; font-size: .78rem; font-weight: 700; margin-top: auto; }
     #vista-contacto .contact-topic[aria-pressed="true"] .contact-topic-action { color: #f4d992; }
     #vista-contacto .contact-topic [data-es], #vista-contacto summary [data-es] { cursor: pointer; }
-    #vista-contacto .contact-form-panel { scroll-margin-top: 7rem; }
+    #vista-contacto .contact-form-panel { scroll-margin-top: 9rem; }
     #vista-contacto #form-contacto label { font-size: .82rem; line-height: 1.45; color: #17294d; font-weight: 600; }
     #vista-contacto #form-contacto input, #vista-contacto #form-contacto select, #vista-contacto #form-contacto textarea { font-size: .88rem; min-width: 0; max-width: 100%; color: #17294d; }
     #vista-contacto #form-contacto button[type="submit"] { color: #f6dc96; min-height: 46px; }
@@ -366,7 +393,7 @@
     }
     @media (max-width: 900px) {
       #vista-contacto .contact-layout { grid-template-columns: minmax(0,1fr); }
-      #vista-contacto .contact-form-panel { scroll-margin-top: 5.5rem; }
+      #vista-contacto .contact-form-panel { scroll-margin-top: 7.25rem; }
     }
     @media (max-width: 520px) {
       #vista-contacto .contact-panel { border-radius: 19px; }
@@ -397,7 +424,7 @@
     <div class="liya-header-inner max-w-7xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
 
       <button type="button" data-nav="inicio" class="liya-header-brand flex items-center gap-4 text-left group">
-        <img src="./assets/logo-yana-escudo.jpeg" alt="YANA'S ACCENT METHOD ACADEMY"
+        <img src="./assets/logo-yana-escudo.jpeg" alt="LIYA ACCENT METHOD ACADEMY" width="108" height="108"
           class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#D6AF5C] bg-white shrink-0 shadow-lg group-hover:scale-105 transition duration-300" />
         <div>
           <span class="font-serif-editorial font-semibold text-base sm:text-xl tracking-wider block leading-snug text-[#D6AF5C]">
