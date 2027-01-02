@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/liya-favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>System Administration | LIYA ACCENT METHOD ACADEMY</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -143,6 +145,65 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #FAF7F0; }
     ::-webkit-scrollbar-thumb { background: #D6AF5C; border-radius: 10px; }
+    /* Make the existing admin action bar wrap instead of overflowing phones. */
+    @media(max-width:1023px) {
+      .liya-seo-admin-header .liya-admin-header-brand { width:100%; min-width:0; }
+      .liya-seo-admin-header #btn-toggle-sidebar { display:none; }
+      .liya-seo-admin-header #btn-mobile-menu { flex-shrink:0; }
+      .liya-seo-admin-header .liya-admin-header-actions { flex-wrap:wrap; flex-shrink:1; min-width:0; max-width:100%; gap:.4rem; }
+      .liya-seo-admin-header .liya-admin-header-actions > * { min-width:0; }
+    }
+    /* LIYA search settings — native navy and gold design. */
+    #vista-seo { color:#17294d; min-width:0; }
+    #vista-seo .seo-admin-panel { border:1px solid #d6af5c; background:white; border-radius:24px; padding:clamp(1rem,2.8vw,2rem); }
+    #vista-seo .seo-admin-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+    #vista-seo #seo-fields { min-width:0; max-width:100%; }
+    #vista-seo .seo-admin-heading > div { flex:1; min-width:min(15rem,100%); }
+    #vista-seo .seo-admin-heading h2 { font-size:clamp(1.5rem,2.5vw,2rem); line-height:1.2; font-weight:600; }
+    #vista-seo .seo-admin-heading p { color:#475569; font-size:.87rem; line-height:1.65; margin-top:.5rem; max-width:50rem; }
+    #vista-seo .seo-admin-grid { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); align-items:start; gap:clamp(1rem,2.4vw,1.7rem); }
+    #vista-seo .seo-admin-editor { background:#faf7f0; border:1px solid #e5d8bc; padding:clamp(.85rem,1.8vw,1.4rem); border-radius:17px; min-width:0; }
+    #vista-seo h3 {font-size:1.1rem; font-weight:650; margin:0 0 .85rem; }
+    #vista-seo .seo-admin-editor h3:not(:first-child) { border-top:1px solid #e1d6c1; margin:1.35rem 0 .95rem; padding-top:1.1rem; }
+    #vista-seo .seo-admin-editor label:not(.seo-checkbox) { display:block; font-size:.8rem; font-weight:650; margin:.9rem 0 .35rem; }
+    #vista-seo input:not([type=checkbox]), #vista-seo textarea { width:100%; min-width:0; border:1px solid #c5ccd6; background:white; border-radius:10px; padding:.72rem .8rem; font-size:.88rem; line-height:1.55; color:#17294d; }
+    #vista-seo input:focus,#vista-seo textarea:focus {outline:2px solid #b08737; outline-offset:1px;}
+    #vista-seo textarea { resize:vertical; }
+    #vista-seo .seo-checkbox { display:flex; align-items:center; gap:.7rem; padding:.75rem; border-radius:10px; background:white; font-size:.83rem; font-weight:600; }
+    #vista-seo .seo-checkbox input { flex-shrink:0; width:18px; height:18px; accent-color:#17294d; }
+    #vista-seo .seo-meter { display:flex; gap:.6rem; justify-content:space-between; flex-wrap:wrap; margin:.35rem 0 .65rem; font-size:.69rem; color:#475569; }
+    #vista-seo .seo-help { font-size:.76rem; line-height:1.6; color:#475569; margin-top:.38rem; }
+    #vista-seo .seo-admin-preview { display:grid; gap:1rem; min-width:0; }
+    #vista-seo .seo-preview-card { border:1px solid #e3d5b8; border-radius:17px; padding:clamp(.85rem,1.7vw,1.2rem); min-width:0; }
+    #vista-seo .seo-search-result { margin-top:.8rem; border:1px solid #e2e8f0; padding:1rem; border-radius:12px; font-family:Arial,sans-serif; color:#202124; overflow-wrap:anywhere; }
+    #vista-seo .seo-search-site { display:flex; align-items:flex-start; gap:.55rem; font-size:.72rem; line-height:1.4; }
+    #vista-seo .seo-search-site img { width:24px; height:24px; border-radius:50%; flex-shrink:0; }
+    #vista-seo .seo-url { color:#475569; overflow-wrap:anywhere; }
+    #vista-seo .seo-preview-title { font-size:1.1rem; color:#1a0dab; margin-top:.7rem; line-height:1.35; }
+    #vista-seo .seo-preview-desc { font-size:.83rem; line-height:1.55; margin-top:.35rem; color:#3c4043; }
+    #vista-seo .seo-social-result { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; overflow-wrap:anywhere; }
+    #vista-seo .seo-social-result img { width:100%; height:clamp(120px,16vw,200px); object-fit:contain; background:#17294d; display:block; }
+    #vista-seo .seo-social-result div { background:#faf7f0; padding:.8rem; font-size:.85rem; line-height:1.5; }
+    #vista-seo .seo-social-result p { font-size:.76rem; color:#475569; margin-top:.4rem; }
+    #vista-seo #seo-checklist { display:grid; gap:.55rem; margin-top:.85rem; }
+    #vista-seo #seo-checklist li { display:flex; align-items:flex-start; gap:.55rem; font-size:.8rem; line-height:1.45; color:#334155; }
+    #vista-seo .seo-check-dot {display:inline-grid; place-items:center; flex-shrink:0; width:1.15rem; height:1.15rem; border-radius:50%; font-weight:700; color:#14532d; background:#dcfce7; }
+    #vista-seo .seo-check-dot.review { color:#854d0e; background:#fef3c7; }
+    #vista-seo .seo-publish-info { font-size:.8rem; line-height:1.5; }
+    #vista-seo .seo-publish-info dt {font-weight:700; margin-top:.65rem;}
+    #vista-seo .seo-publish-info dd {color:#475569; margin-top:.2rem; overflow-wrap:anywhere;}
+    #vista-seo .seo-links {display:flex; flex-wrap:wrap; gap:.65rem; margin:.9rem 0;}
+    #vista-seo .seo-links a {color:#17294d; font-size:.76rem; text-decoration:underline; text-underline-offset:3px; font-weight:600;}
+    #vista-seo .seo-secondary,#vista-seo .seo-primary {padding:.7rem 1.1rem; border:1px solid #b89242; border-radius:999px; font-size:.8rem; font-weight:700; line-height:1.4;}
+    #vista-seo .seo-secondary {background:white; color:#17294d;}
+    #vista-seo .seo-primary {background:#17294d; color:#f4d992;}
+    #vista-seo button:disabled {opacity:.5; cursor:not-allowed;}
+    #vista-seo .seo-publish-actions {display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; margin-top:1.25rem;}
+    #vista-seo .seo-admin-status {border:1px solid #e6d9bd; padding:.75rem .9rem; border-radius:10px; margin-bottom:1rem; background:#faf7f0; font-size:.81rem; line-height:1.5; overflow-wrap:anywhere;}
+    #vista-seo .seo-admin-status[data-state="error"] {color:#991b1b; border-color:#fecaca; background:#fef2f2;}
+    #vista-seo .seo-admin-status[data-state="success"] {color:#166534; border-color:#bbf7d0; background:#f0fdf4;}
+    @media(max-width:1200px) {#vista-seo .seo-admin-grid {grid-template-columns:minmax(0,1fr);}}
+    @media(max-width:550px) {#vista-seo .seo-admin-panel {border-radius:17px;} #vista-seo .seo-publish-actions button {width:100%;} #vista-seo input:not([type=checkbox]),#vista-seo textarea {font-size:16px;}}
   </style>
 <style>
 #liya-asignacion{border:2px solid #D6AF5C;border-radius:22px;width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:0;background:#fff;color:#17294D;box-shadow:0 24px 90px #06132d55;margin:auto;overflow:auto}
@@ -229,9 +290,9 @@
   <!-- =========================================================
        TOP HEADER
   ========================================================== -->
-  <header style="background-color: #17294D;" class="bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
+  <header style="background-color: #17294D;" class="liya-seo-admin-header bg-yana-navy text-white border-b-2 border-[#D6AF5C] sticky top-0 z-30 shadow-xl">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="liya-admin-header-brand flex items-center gap-3 min-w-0">
         <button id="btn-toggle-sidebar" type="button" title="Collapse or expand menu" aria-label="Collapse or expand menu" aria-controls="sidebar-admin" aria-expanded="true"
           class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 transition text-lg font-bold">
           <span class="sidebar-chevron" aria-hidden="true">‹</span>
@@ -251,7 +312,7 @@
         </a>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="liya-admin-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
         <button id="btn-language" type="button" aria-label="Switch interface language" class="text-[11px] border border-[#D6AF5C]/70 text-[#D6AF5C] hover:bg-white/10 px-3 py-2 rounded-full font-bold transition">EN / ES</button>
         <span class="hidden md:inline-flex items-center gap-1.5 text-[11px] bg-white/10 border border-[#D6AF5C]/50 text-[#D6AF5C] px-3 py-1.5 rounded-full">
           Teacher Changes: <strong id="count-cambios-docente">—</strong>
@@ -357,6 +418,10 @@
         <button type="button" data-tab="contactos" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="Contactos">
           <span>📩</span>
           <span class="nav-label">Web Enquiries</span>
+        </button>
+        <button type="button" data-tab="seo" class="admin-tab px-3.5 py-2.5 rounded-2xl text-slate-200 hover:bg-white/10 transition" data-tooltip="SEO & Indexación">
+          <span aria-hidden="true">⌕</span>
+          <span class="nav-label" data-es="SEO e indexación web">Website SEO &amp; Indexing</span>
         </button>
       </nav>
       <div class="hidden lg:block mt-6 px-2">
@@ -1563,6 +1628,98 @@
         </div>
       </section>
 
+      <!-- SEO Manager — only public website metadata, no academic or payment data. -->
+      <section id="vista-seo" class="admin-vista space-y-6">
+        <div class="seo-admin-panel">
+          <div class="seo-admin-heading">
+            <div>
+              <h2 data-es="SEO e indexación web">Website SEO &amp; Indexing</h2>
+              <p data-es="Personaliza cómo se presenta la página principal de LIYA en buscadores y redes. Al publicar se actualizará el HTML público mediante Cloudflare.">Manage how LIYA's homepage appears in search engines and social media. Publishing updates the public HTML through Cloudflare.</p>
+            </div>
+            <button type="button" id="seo-reload" class="seo-secondary" data-es="Recargar configuración">Reload settings</button>
+          </div>
+          <p id="seo-load-state" class="seo-admin-status" role="status" aria-live="polite">Open this section to load the settings.</p>
+          <form id="seo-form">
+            <fieldset id="seo-fields" disabled>
+              <div class="seo-admin-grid">
+                <div class="seo-admin-editor">
+                  <h3 data-es="Resultado de búsqueda">Search result settings</h3>
+                  <label for="seo-title" data-es="Título SEO">SEO title</label>
+                  <input id="seo-title" maxlength="120" required type="text" />
+                  <div class="seo-meter"><span id="seo-title-meter"></span><span data-es="Orientativo: 35–65 caracteres">Guide: 35–65 characters</span></div>
+
+                  <label for="seo-description" data-es="Meta descripción">Meta description</label>
+                  <textarea id="seo-description" maxlength="320" rows="4" required></textarea>
+                  <div class="seo-meter"><span id="seo-description-meter"></span><span data-es="Orientativo: 90–160 caracteres">Guide: 90–160 characters</span></div>
+
+                  <label for="seo-focusPhrase" data-es="Frase clave objetivo">Focus keyphrase</label>
+                  <input id="seo-focusPhrase" maxlength="100" placeholder="online English and Spanish training" />
+                  <p class="seo-help" data-es="Sirve para revisar la relevancia del título y la descripción. No se publica una etiqueta de palabras clave.">Used for content guidance only, not a meta keywords tag.</p>
+
+                  <h3 data-es="Vista para redes sociales">Social sharing settings</h3>
+                  <label for="seo-socialTitle" data-es="Título para redes (opcional)">Social title (optional)</label>
+                  <input id="seo-socialTitle" maxlength="120" placeholder="Use SEO title if empty" />
+                  <label for="seo-socialDescription" data-es="Descripción para redes (opcional)">Social description (optional)</label>
+                  <textarea id="seo-socialDescription" maxlength="320" rows="3" placeholder="Use meta description if empty"></textarea>
+                  <label for="seo-imagePath" data-es="Ruta de la imagen pública">Public image path</label>
+                  <input id="seo-imagePath" maxlength="300" required placeholder="/assets/logo-yana-escudo.jpeg" />
+                  <p class="seo-help" data-es="Usa una imagen existente de la carpeta assets/ del sitio. Se utilizará al compartir el enlace.">Choose an existing image in the website's assets/ directory for link previews.</p>
+
+                  <h3 data-es="Indexación y verificación">Indexing &amp; verification</h3>
+                  <label class="seo-checkbox" for="seo-indexable">
+                    <input id="seo-indexable" type="checkbox" checked />
+                    <span data-es="Permitir indexación de la página pública">Allow search engines to index the public homepage</span>
+                  </label>
+                  <p class="seo-help" data-es="Desactivar esta opción indica noindex; no es una medida de privacidad. Los paneles quedan fuera del sitemap.">Turning this off requests noindex; it is not privacy protection. Panels are excluded from the sitemap.</p>
+                  <label for="seo-googleVerification" data-es="Código de verificación de Google Search Console">Google Search Console verification code</label>
+                  <input id="seo-googleVerification" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Google verification content only" />
+                  <p class="seo-help" data-es="Pega únicamente el valor content de la etiqueta HTML de Google; no pegues claves, contraseñas ni la etiqueta completa.">Paste only the content value from Google's HTML verification tag. Never enter passwords, API keys or the entire tag.</p>
+                </div>
+                <aside class="seo-admin-preview">
+                  <div class="seo-preview-card">
+                    <h3 data-es="Vista previa en buscadores">Search preview</h3>
+                    <p class="seo-help" data-es="Ejemplo orientativo; Google puede elegir un título o descripción diferente.">Illustrative preview; Google can choose a different title or description.</p>
+                    <div class="seo-search-result">
+                      <div class="seo-search-site"><img src="/assets/liya-favicon.png" alt="" width="24" height="24"><div><strong>LIYA ACCENT METHOD</strong><div id="seo-preview-url" class="seo-url"></div></div></div>
+                      <p id="seo-preview-title" class="seo-preview-title"></p>
+                      <p id="seo-preview-desc" class="seo-preview-desc"></p>
+                    </div>
+                  </div>
+                  <div class="seo-preview-card">
+                    <h3 data-es="Vista previa al compartir">Social preview</h3>
+                    <div class="seo-social-result">
+                      <img id="seo-preview-image" src="/assets/logo-yana-escudo.jpeg" alt="LIYA link preview" width="320" height="160" />
+                      <div><strong id="seo-social-preview-title"></strong><p id="seo-social-preview-desc"></p></div>
+                    </div>
+                  </div>
+                  <div class="seo-preview-card">
+                    <h3 data-es="Revisión de SEO">SEO checklist</h3>
+                    <p class="seo-help" data-es="Sugerencias editoriales, no una puntuación oficial de Google.">Editorial guidance, not an official Google ranking score.</p>
+                    <ul id="seo-checklist" aria-live="polite"></ul>
+                  </div>
+                  <div class="seo-preview-card">
+                    <h3 data-es="Herramientas de publicación">Publishing tools</h3>
+                    <dl class="seo-publish-info"><dt data-es="URL canónica">Canonical URL</dt><dd id="seo-canonical"></dd><dt data-es="Última publicación guardada">Last saved publication</dt><dd id="seo-updated">—</dd></dl>
+                    <div class="seo-links">
+                      <a id="seo-sitemap-link" href="/sitemap.xml" target="_blank" rel="noopener noreferrer">sitemap.xml ↗</a>
+                      <a id="seo-robots-link" href="/robots.txt" target="_blank" rel="noopener noreferrer">robots.txt ↗</a>
+                      <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console ↗</a>
+                    </div>
+                    <button type="button" id="seo-check-live" class="seo-secondary" data-es="Comprobar HTML publicado">Check published HTML</button>
+                    <p id="seo-live-status" class="seo-help" role="status" aria-live="polite"></p>
+                  </div>
+                </aside>
+              </div>
+              <div class="seo-publish-actions">
+                <button type="submit" id="seo-save" class="seo-primary" data-es="Guardar y publicar SEO">Save &amp; publish SEO</button>
+                <button type="button" id="seo-defaults" class="seo-secondary" data-es="Cargar valores sugeridos">Load suggested defaults</button>
+                <span data-es="Estos datos son públicos. Los cambios pueden tardar hasta 60 segundos por la caché de Cloudflare." class="seo-help">These settings are public. Changes can take up to 60 seconds due to Cloudflare caching.</span>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -1600,6 +1757,7 @@
   </dialog>
 
   <script type="module">
+    import { initSeoAdmin } from "../js/liya-seo-admin.js";
     import { activarReclutamiento } from "../js/liya-reclutamiento.js";
     import { activarAdmin } from "../js/liya-admin.js";
     import { esc as escNuevo, link as linkNuevo } from "../js/liya-ui.js";
@@ -1680,6 +1838,8 @@
     if (!sesionPanel) throw new Error("Sesión no disponible / Session unavailable.");
 
     const updateRecruitment=activarReclutamiento();
+    // SEO editor is initialized only after the existing administrator role check.
+    try { initSeoAdmin({db,auth,user:sesionPanel.user}); } catch (error) { console.error("[LIYA SEO]",error); }
 
     // Sidebar: desktop collapse is persisted; mobile uses an accessible off-canvas drawer.
     const sidebar = document.getElementById("sidebar-admin");
